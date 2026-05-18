@@ -25,6 +25,7 @@ mvn -version
 
 * Setup and install dependencies
 ```bash
+# in folder main/
 mvn clean install
 ```
 
@@ -111,17 +112,7 @@ If your local environment has graphics-related issues, use CI/autograder Linux e
 
 ## Project Structure
 
-```text
-tugas-besar-2-oop/
-├── src/
-│   ├── main/
-│   │   ├── java/org/example/
-│   │   └── resources/
-│   └── test/java/org/example/
-├── pom.xml
-├── makefile
-└── README.md
-```
+> WIP
 
 ## Credits
 

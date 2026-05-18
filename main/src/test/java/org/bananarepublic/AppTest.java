@@ -1,4 +1,4 @@
-package org.example;
+package org.bananarepublic;
 
 import org.junit.jupiter.api.Test;
 
