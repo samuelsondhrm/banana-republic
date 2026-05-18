@@ -1,24 +1,29 @@
 package org.bananarepublic.core.board;
 
 public class EdgeLocation extends Location{
-    private final int orientation; // 0 = top left, 1 = top right, 2 = right
-
+    public enum EdgeOrientation{
+        TOP_LEFT,
+        TOP_RIGHT,
+        LEFT,
+        RIGHT
+    }
+    private final EdgeOrientation orientation; // 0 = top left, 1 = top right, 2 = right
     /**
      * Constructor:
      * @param x xCoord
      * @param y yCoord
      * @param o orientation
      */
-    public EdgeLocation(int x, int y, int o){
+    public EdgeLocation(int x, int y, EdgeOrientation o){
         super(x ,y);
         orientation = o;
     }
 
     /**
      * Getter orientation
-     * @return orientationm
+     * @return orientation
      */
-    public int getOrientation() {
+    public EdgeOrientation getOrientation() {
         return orientation;
     }
 
