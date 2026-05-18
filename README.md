@@ -1,83 +1,127 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/FE4lxIC7)
-# Template Tugas Besar 2
 
-## Prerequisites
+# Banana Republic
 
-- IntelliJ IDEA (Sangat disarankan, karena mempermudah hidup kalian wkwkwk)
-- Java Development Kit (JDK) 8 or higher (disarankan pilih sdk terbaru yang compatible dengan sdk javaFX)
-- Apache Maven
-- JavaFX SDK
+## Installation
 
-## Installation (Jika tidak menggunakan IntelliJ, bisa install dan setup sendiri. Jangan lupa setup maven dlu ya)
+### Prerequisites
 
-1. **Download JavaFX SDK:**
+**Technology Stack:**
+- **Java**: 25 LTS
+- **UI Framework**: JavaFX 25.0.1 (resolved automatically by Maven)
+- **Build Tool**: Maven 3.9+
+- **Testing**: JUnit 5 + TestFX + Monocle
 
-   Pakai curl, download JavaFX SDK. Untuk memudahkan, pastikan lakukan command ini pada folder `app/` bukan pada root directory.
-   source: https://gluonhq.com/products/javafx/
-   ```bash
-   curl -L "https://download2.gluonhq.com/openjfx/21.0.2/openjfx-21.0.2_linux-x64_bin-sdk.zip" -o javafx-sdk.zip
-   ```
+**Required tools:**
+- **JDK 25**
+- **Maven 3.9+**
 
-2. **Unzip JavaFX SDK**
+**Verify installation:**
+```bash
+java -version
+mvn -version
+```
+### Quick Setup
 
-   Setelah download berhasil, unzip sdk.
+* Setup and install dependencies
+```bash
+mvn clean install
+```
 
-   ```bash
-   unzip javafx-sdk.zip
-   ```
+* Run tests
+```bash
+mvn test
+```
 
-3. **Set Path Variable untuk JavaFX SDK:**
+* Run app
+```bash
+mvn javafx:run
+```
+* Build artifact
+```bash
+mvn clean package
+```
 
-   Set `PATH_TO_FX` env variable
+Output JAR:
+- `target/if2010-oop2526-tubes2-1.0-SNAPSHOT.jar`
 
-   ```bash
-   export PATH_TO_FX="$PWD/javafx-sdk-21.0.2/lib"
-   ```
+### Multiple JDKs on one machine
 
-4. **Compile Aplikasi**
+If you have several JDKs installed, ensure Maven uses Java 25.
 
-   Untuk membuat runnable JAR file, gunakan command berikut.
+* Linux/macOS
+```bash
+export JAVA_HOME=/path/to/jdk-25
+export PATH="$JAVA_HOME/bin:$PATH"
+java -version
+mvn -version
+```
 
-   ```bash
-   mvn package
-   ```
+* macOS helper
+```bash
+export JAVA_HOME=$(/usr/libexec/java_home -v 25)
+export PATH="$JAVA_HOME/bin:$PATH"
+```
 
-   Jar file akan berada di folder `target/`. Jalankan jar file dengan command berikut.
+* Windows PowerShell
+```powershell
+$env:JAVA_HOME="C:\Path\To\JDK-25"
+$env:Path="$env:JAVA_HOME\bin;$env:Path"
+java -version
+mvn -version
+```
 
-   ```bash
-   java --module-path $PATH_TO_FX --add-modules javafx.controls,javafx.fxml -jar target/courier-app-1.0-SNAPSHOT.jar
-   ```
+### Optional Makefile
 
-5. **Menjalankan Unit Testing**
+This repository includes a minimal `makefile`, but it only wraps Maven commands and does not download SDKs:
+- `make build` -> `mvn clean package`
+- `make test` -> `mvn test`
+- `make run` -> `mvn javafx:run`
+- `make all` -> `mvn clean verify`
 
-   Untuk menjalankan unit testing, gunakan command berikut.
+### Common Problems
 
-   ```bash
-   mvn test -Djava.awt.headless=true -Dtestfx.robot=glass -Dglass.platform=Monocle -Dmonocle.platform=Headless -Dprism.order=sw
-   ```
+#### Maven is not using Java 25
 
-## Common Problems
+Check:
 
-1. Rendering Issue untuk MacOS Apple Silicon (Development)
+```bash
+mvn -version
+```
 
-   Seharusnya ini tidak terjadi karena seharusnya menggunakan lingkungan Linux, tetapi jika kalian ada yang memakai MacOS untuk development (tidak disarankan), ini beberapa fix yang bisa dilakukan, download JavaFX SDK dengan `arch64`.
+If Java version is not 25, set `JAVA_HOME` to JDK 25 and retry.
 
-   **Cek arsitektur sistem:**
-   ```bash
-   <!-- Cek apakah sistem menggunakan ARM architecture (Apple Silicon) -->
-   uname -m
-   ```
+#### JavaFX runtime errors when launching
 
-   ```bash
-   <!-- Download JavaFX SDK untuk Apple Silicon (M1/M2/M3) -->
-   curl -L "https://download2.gluonhq.com/openjfx/21.0.2/openjfx-21.0.2_osx-aarch64_bin-sdk.zip" -o javafx-sdk.zip
+Run from project root and force dependency refresh:
 
-   <!-- Unzip file -->
-   unzip javafx-sdk.zip
+```bash
+mvn -U clean javafx:run
+```
 
-   <!-- Set path -->
-   export PATH_TO_FX="$PWD/javafx-sdk-21.0.2/lib"
+#### TestFX/Monocle headless test issues
 
-   <!-- Jalankan aplikasi dengan tambahan flag berikut -->
-   java --module-path $PATH_TO_FX --add-modules javafx.controls,javafx.fxml -Dprism.order=sw -jar target/courier-app-1.0-SNAPSHOT.jar
-   ```
+Run tests with Maven defaults first:
+
+```bash
+mvn test
+```
+
+If your local environment has graphics-related issues, use CI/autograder Linux environment as source of truth.
+
+## Project Structure
+
+```text
+tugas-besar-2-oop/
+├── src/
+│   ├── main/
+│   │   ├── java/org/example/
+│   │   └── resources/
+│   └── test/java/org/example/
+├── pom.xml
+├── makefile
+└── README.md
+```
+
+## Credits
+

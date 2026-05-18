@@ -9,13 +9,15 @@
     <version>1.0-SNAPSHOT</version>
 
     <properties>
-        <!-- Using standard of Java 21 -->
-        <java.version>21</java.version>
-        <javafx.version>21.0.2</javafx.version>
+        <!-- Using standard of Java 25 -->
+        <java.version>25</java.version>
+        <javafx.version>25.0.1</javafx.version>
+        <!-- openjfx-monocle has no JavaFX 25 release; pin separately at the last compatible version -->
+        <monocle.version>21.0.2</monocle.version>
         <junit.version>5.10.2</junit.version>
         <testfx.version>4.0.18</testfx.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <assertj.version>3.27.7</assertj.version> <!-- CVE-2026-24400 di maven:org.assertj:assertj-core:3.13.2-->
+        <assertj.version>3.27.7</assertj.version> <!-- CVE-2026-24400 maven:org.assertj:assertj-core:3.13.2-->
     </properties>
 
     <dependencies>
@@ -61,7 +63,7 @@
         <dependency>
             <groupId>org.testfx</groupId>
             <artifactId>openjfx-monocle</artifactId>
-            <version>${javafx.version}</version>
+            <version>${monocle.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
