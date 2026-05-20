@@ -5,7 +5,7 @@ package org.bananarepublic.core.board;
  */
 public class Lab extends Structure {
 
-    public Lab(VertexLocation loc){
+    public Lab(Vertex loc){
         setLocation(loc);
         setType(StructureType.LABORATORIUM);
     }

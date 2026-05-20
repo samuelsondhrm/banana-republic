@@ -1,43 +1,40 @@
 package org.bananarepublic.core.board;
 
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Tile represents a single tile in hex grid
  */
 public class Tile {
+    private final int gridX;
+    private final int gridY;
     private int number = 0; // determines dice number
-    private Location location;
     private boolean hasNimonUngu = false;
-    private final TerrainType type;
-    /*
-     * Possible values:
-     * Hutan
-     * Bukit
-     * Ladang
-     * Gunung
-     * Kebun Pisang
-     * Gurun
-     */
+    private TerrainType type;
+
+    private final List<Vertex> adjacentVertices = new ArrayList<>();
+    private final List<Edge> adjacentEdges = new ArrayList<>();
 
     /**
      * Constructor:
-     * @param x x coord
-     * @param y y coord
+     * @param gridX x coord
+     * @param gridY y coord
      * @param n num of tile
      * @param type resource type
      */
-    public Tile(int x, int y, int n, TerrainType type){
-        this.location = new Location(x, y);
+    public Tile(int gridX, int gridY, int n, TerrainType type){
+        this.gridX = gridX;
+        this.gridY = gridY;
         this.number = n;
         this.type = type;
     }
 
-    /**
-     * Constructor, for type name :
-     * @param type tile type
-     */
-    public Tile(TerrainType type){
-        this.type = type;
+    public void addVertex(Vertex v) {
+        if (!adjacentVertices.contains(v)) adjacentVertices.add(v);
     }
 
     /**
@@ -45,9 +42,20 @@ public class Tile {
      * @param type tile type
      * @param hasU boolean hasNimonUngu
      */
-    public Tile(TerrainType type, boolean hasU){
+    public Tile(int gridX, int gridY, TerrainType type, boolean hasU){
+        this.gridX = gridX;
+        this.gridY = gridY;
         this.type = type;
         this.hasNimonUngu = hasU;
+    }
+
+    /**
+     * Construtor, defaults type to null
+     */
+    public Tile(int gridX, int gridY){
+        this.gridX = gridX;
+        this.gridY = gridY;
+        this.type = null;
     }
 
     /**
@@ -58,13 +66,6 @@ public class Tile {
         return number;
     }
 
-    /**
-     * Getter for tile's location
-     * @return Location object
-     */
-    public Location getLocation() {
-        return location;
-    }
 
     /**
      * Getter for tile's type
@@ -87,6 +88,36 @@ public class Tile {
      * @param hasU boolean
      */
     public void setNimonUngu(boolean hasU){
-         this.hasNimonUngu = true;
+         this.hasNimonUngu = hasU;
+    }
+
+    public int getGridX() {
+        return gridX;
+    }
+
+    public int getGridY() {
+        return gridY;
+    }
+    public void linkTileVertex(Vertex v){
+        this.addVertex(v);
+    }
+
+    public void addEdge(Edge e) {
+        if (!adjacentEdges.contains(e)) adjacentEdges.add(e);
+    }
+
+    public List<Vertex> getAdjacentVertices() {
+        return adjacentVertices;
+    }
+    public List<Edge> getAdjacentEdges() {
+        return adjacentEdges;
+    }
+
+    public void setType(TerrainType type) {
+        this.type = type;
+    }
+
+    public void setNumber(int number) {
+        this.number = number;
     }
 }

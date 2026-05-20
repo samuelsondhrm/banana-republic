@@ -10,7 +10,7 @@ import org.bananarepublic.core.game.Player;
  */
 public abstract class Structure{
     private Player owner = null;
-    private VertexLocation location;
+    private Vertex location;
     private StructureType type;
 
     /**
@@ -40,14 +40,14 @@ public abstract class Structure{
      * Getter for location
      * @return location
      */
-    public VertexLocation getLocation() {
+    public Vertex getLocation() {
         return location;
     }
     /**
      * Setter for location
      * @param location coord
      */
-    public void setLocation(VertexLocation location) {
+    public void setLocation(Vertex location) {
         this.location = location;
     }
 

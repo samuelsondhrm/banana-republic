@@ -6,7 +6,7 @@ package org.bananarepublic.core.board;
 
 public class Post extends Structure {
 
-    public Post(VertexLocation loc){
+    public Post(Vertex loc){
         setLocation(loc);
         setType(StructureType.POS_PANTAU);
     }
