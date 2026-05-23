@@ -160,10 +160,61 @@ public class Board {
          *             {2,-2}, {3,-2}, {4,-2}         // Row 4 (y=-2): 3 tiles
          *     };
          */
-//        harbors.add(
-//                Harbor.HarborType.GENERAL,
-//                vertices.get("0, 2, TOP"),
-//                vertices.get("")
+        harbors.add(new Harbor(
+                Harbor.HarborType.GENERAL,
+                vertices.get("0,1,BOTTOM"),
+                vertices.get("0,2,TOP")
+        ));
+
+        harbors.add(new Harbor(
+                Harbor.HarborType.GANDUM,
+                vertices.get("1,2,TOP"),
+                vertices.get("2,1,BOTTOM")
+        ));
+
+        harbors.add(new Harbor(
+                Harbor.HarborType.BIJIH,
+                vertices.get("3,1,BOTTOM"),
+                vertices.get("2,3,TOP")
+        ));
+
+        harbors.add(new Harbor(
+                Harbor.HarborType.BATU_BATA,
+                vertices.get("4,0,TOP"),
+                vertices.get("4,-1,BOTTOM")
+        ));
+
+        harbors.add(new Harbor(
+                Harbor.HarborType.GENERAL,
+                vertices.get("0,0,TOP"),
+                vertices.get("1,-2,BOTTOM")
+        ));
+
+        harbors.add(new Harbor(
+                Harbor.HarborType.KAYU,
+                vertices.get("-1,2,TOP"),
+                vertices.get("0,0,BOTTOM")
+        ));
+
+
+        harbors.add(new Harbor(
+                Harbor.HarborType.PISANG,
+                vertices.get("1,-1,TOP"),
+                vertices.get("2,-2,BOTTOM")
+        ));
+
+        harbors.add(new Harbor(
+                Harbor.HarborType.GENERAL,
+                vertices.get("4,1,TOP"),
+                vertices.get("5,-1,BOTTOM")
+        ));
+
+        harbors.add(new Harbor(
+                Harbor.HarborType.GENERAL,
+                vertices.get("3,-1,TOP"),
+                vertices.get("4,-2,BOTTOM")
+        ));
+
     }
 
     private void linkTileVertex(Tile t, Vertex v){

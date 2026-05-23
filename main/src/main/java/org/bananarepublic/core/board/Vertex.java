@@ -1,6 +1,7 @@
 package org.bananarepublic.core.board;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import org.bananarepublic.core.game.Player;
 
@@ -36,12 +37,15 @@ public class Vertex {
     /**
      * List of vertices adjacent to this vertex
      */
-    final private List<Vertex> adjacentVertices;
+    private final List<Vertex> adjacentVertices;
 
     /**
      * List of edges adjacent to this vertex
      */
-    final private List<Edge> adjacentEdges;
+    private final List<Edge> adjacentEdges;
+
+    private final List<Tile> adjacentTiles = new ArrayList<>();
+
 
     /**
      * Constructor for Vertex
@@ -119,6 +123,17 @@ public class Vertex {
      */
     public void addAdjacentVertex(Vertex v) { if (v != this && !adjacentVertices.contains(v)) adjacentVertices.add(v); }
 
+    public List<Vertex> getAdjacentVertices() {
+        return adjacentVertices;
+    }
+
+    void addAdjacentTile(Tile t) {
+        if (t != null && !adjacentTiles.contains(t)) adjacentTiles.add(t);
+    }
+
+    public List<Tile> getAdjacentTiles() {
+        return Collections.unmodifiableList(adjacentTiles);
+    }
     /**
      * Getter for adjacent edges
      * @return list of adjacent edges
