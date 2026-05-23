@@ -18,6 +18,12 @@ public class Dice {
         return d1 + d2;
     }
 
+    public int rollDiceManual(int d1, int d2){
+        this.d1 = d1;
+        this.d2 = d2;
+        return d1 + d2;
+    }
+
     // getter for UI
     public int getD1() {
         return d1;
