@@ -2,25 +2,34 @@ package org.bananarepublic.core.board;
 
 import org.bananarepublic.core.game.Player;
 
-
 /**
- * Player p
- * VertextLocation for coordiante
- * StructureType enum
+ * Abstract class representing a structure built on a vertex
+ * Has owner (Player), location (Vertex), and type (StructureType)
  */
 public abstract class Structure{
+    /**
+     * Player who owns this structure
+     */
     private Player owner = null;
+
+    /**
+     * Vertex location where this structure is placed
+     */
     private Vertex location;
+
+    /**
+     * Type of this structure
+     */
     private StructureType type;
 
     /**
-     * gives resources of type to the owner
+     * Gives resources of type to the owner
      * @param type of enum StructureType
      */
     public abstract void giveResources(StructureType type);
 
     /**
-     * sets the owner of a structure
+     * Sets the owner of a structure
      * @param p player
      */
     public void setOwner(Player p){
@@ -43,6 +52,7 @@ public abstract class Structure{
     public Vertex getLocation() {
         return location;
     }
+
     /**
      * Setter for location
      * @param location coord
@@ -67,5 +77,3 @@ public abstract class Structure{
         this.type = t;
     }
 }
-
-
