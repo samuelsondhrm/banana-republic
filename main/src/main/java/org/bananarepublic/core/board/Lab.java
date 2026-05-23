@@ -13,13 +13,4 @@ public class Lab extends Structure {
         setLocation(loc);
         setType(StructureType.LABORATORIUM);
     }
-
-    /**
-     * Gives resources to the owner based on structure type
-     * @param type of enum StructureType
-     */
-    @Override
-    public void giveResources(StructureType type){
-        System.out.println("Stub");
-    }
 }

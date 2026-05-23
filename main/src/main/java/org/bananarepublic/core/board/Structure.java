@@ -24,9 +24,14 @@ public abstract class Structure{
 
     /**
      * Gives resources of type to the owner
-     * @param type of enum StructureType
+     * @param terrain enum
      */
-    public abstract void giveResources(StructureType type);
+    public void giveResources(TerrainType terrain){
+        if (terrain == TerrainType.GURUN) return;
+
+        ResourceType resource = terrain.toResource();
+        getOwner().addResource(resource, getType().getResourceCount());
+    }
 
     /**
      * Sets the owner of a structure

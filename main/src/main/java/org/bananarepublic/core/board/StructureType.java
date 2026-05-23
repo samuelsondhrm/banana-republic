@@ -5,7 +5,17 @@ package org.bananarepublic.core.board;
  */
 public enum StructureType{
     /** Laboratorium structure type */
-    LABORATORIUM,
+    LABORATORIUM (2),
     /** Pos Pantau structure type */
-    POS_PANTAU
+    POS_PANTAU(1);
+
+    private final int resourceCount;
+
+    StructureType(int count){
+        this.resourceCount = count;
+    }
+
+    public int getResourceCount() {
+        return resourceCount;
+    }
 }
