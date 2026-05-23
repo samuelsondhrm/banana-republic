@@ -20,12 +20,15 @@ public class Board {
     private final Map<String, Tile>   tiles    = new HashMap<>();
     private final Map<String, Vertex> vertices = new HashMap<>();
     private final Map<String, Edge>   edges    = new HashMap<>();
+    private final List<Harbor> harbors = new ArrayList<>();
+
     /**
      * Initialization
      */
     public Board() {
         buildGraph();
         initTerrain();
+//        initHarbor();
     }
 
     public void buildGraph(){
@@ -38,20 +41,14 @@ public class Board {
             Tile tile = new Tile(x, y);
             tiles.put(tileKey, tile);
 
-            boolean isEvenY = (y % 2 == 0);
-
             Vertex vNorth = getOrCreateVertex(x, y, Vertex.Orientation.TOP);
             Vertex vSouth = getOrCreateVertex(x, y, Vertex.Orientation.BOTTOM);
 
-            Vertex vNorthWest = isEvenY ? getOrCreateVertex(x - 1, y - 1, Vertex.Orientation.BOTTOM)
-                    : getOrCreateVertex(x, y - 1, Vertex.Orientation.BOTTOM);
-            Vertex vNorthEast = isEvenY ? getOrCreateVertex(x, y - 1, Vertex.Orientation.BOTTOM)
-                    : getOrCreateVertex(x + 1, y - 1, Vertex.Orientation.BOTTOM);
+            Vertex vNorthWest = getOrCreateVertex(x, y - 1, Vertex.Orientation.BOTTOM);
+            Vertex vNorthEast = getOrCreateVertex(x + 1, y - 1, Vertex.Orientation.BOTTOM);
 
-            Vertex vSouthWest = isEvenY ? getOrCreateVertex(x - 1, y + 1, Vertex.Orientation.TOP)
-                    : getOrCreateVertex(x, y + 1, Vertex.Orientation.TOP);
-            Vertex vSouthEast = isEvenY ? getOrCreateVertex(x, y + 1, Vertex.Orientation.TOP)
-                    : getOrCreateVertex(x + 1, y + 1, Vertex.Orientation.TOP);
+            Vertex vSouthWest = getOrCreateVertex(x - 1, y + 1, Vertex.Orientation.TOP);
+            Vertex vSouthEast = getOrCreateVertex(x, y + 1, Vertex.Orientation.TOP);
 
             linkTileVertex(tile, vNorth);
             linkTileVertex(tile, vNorthWest);
@@ -60,14 +57,19 @@ public class Board {
             linkTileVertex(tile, vSouthWest);
             linkTileVertex(tile, vSouthEast);
 
+            vNorth.addAdjacentTile(tile);
+            vNorthWest.addAdjacentTile(tile);
+            vNorthEast.addAdjacentTile(tile);
+            vSouth.addAdjacentTile(tile);
+            vSouthWest.addAdjacentTile(tile);
+            vSouthEast.addAdjacentTile(tile);
+
             Edge eTopLeft  = getOrCreateEdge(x, y, Edge.Orientation.TOP_LEFT);
             Edge eTopRight = getOrCreateEdge(x, y, Edge.Orientation.TOP_RIGHT);
             Edge eRight    = getOrCreateEdge(x, y, Edge.Orientation.RIGHT);
 
-            Edge eBottomLeft  = isEvenY ? getOrCreateEdge(x - 1, y + 1, Edge.Orientation.TOP_RIGHT)
-                    : getOrCreateEdge(x, y + 1, Edge.Orientation.TOP_RIGHT);
-            Edge eBottomRight = isEvenY ? getOrCreateEdge(x, y + 1, Edge.Orientation.TOP_LEFT)
-                    : getOrCreateEdge(x + 1, y + 1, Edge.Orientation.TOP_LEFT);
+            Edge eBottomLeft  = getOrCreateEdge(x - 1, y + 1, Edge.Orientation.TOP_RIGHT);
+            Edge eBottomRight = getOrCreateEdge(x, y + 1, Edge.Orientation.TOP_LEFT);
             Edge eLeft        = getOrCreateEdge(x - 1, y, Edge.Orientation.RIGHT);
 
             tile.addEdge(eTopLeft);
@@ -76,7 +78,6 @@ public class Board {
             tile.addEdge(eBottomLeft);
             tile.addEdge(eBottomRight);
             tile.addEdge(eLeft);
-
             wireEdge(eTopLeft,     vNorthWest, vNorth);
             wireEdge(eTopRight,    vNorth,     vNorthEast);
             wireEdge(eRight,       vNorthEast, vSouthEast);
@@ -148,6 +149,23 @@ public class Board {
             }
         }
     }
+
+    private void initHarbor(){
+        /**
+         *     private static final int[][] VALID_TILES = {
+         *             {0,2}, {1,2}, {2,2},           // Row 0 (y=2): 3 tiles
+         *             {0,1}, {1,1}, {2,1}, {3,1},       // Row 1 (y=1): 4 tiles
+         *             {0,0}, {1,0}, {2,0}, {3,0}, {4,0},   // Row 2 (y=0): 5 tiles
+         *             {1,-1}, {2,-1}, {3,-1}, {4,-1},   // Row 3 (y=-1): 4 tiles
+         *             {2,-2}, {3,-2}, {4,-2}         // Row 4 (y=-2): 3 tiles
+         *     };
+         */
+//        harbors.add(
+//                Harbor.HarborType.GENERAL,
+//                vertices.get("0, 2, TOP"),
+//                vertices.get("")
+    }
+
     private void linkTileVertex(Tile t, Vertex v){
         t.linkTileVertex(v);
     }
@@ -322,6 +340,7 @@ public class Board {
                 Vertex v = tile.getAdjacentVertices().get(i);
                 System.out.print(v.getId() + (i < tile.getAdjacentVertices().size() - 1 ? " | " : ""));
             }
+
             System.out.println();
 
             System.out.println("  └── Edges (" + tile.getAdjacentEdges().size() + "):");
@@ -335,7 +354,19 @@ public class Board {
             }
             System.out.println();
         }
+
+        System.out.println("\nvertex");
+        for (Map.Entry<String, Vertex> entry : vertices.entrySet()) {
+            int tileCount = entry.getValue().getAdjacentTiles().size();
+            if (tileCount == 0) {
+                System.out.println("BUG at " + entry.getKey());
+            } else {
+                System.out.println("Coast: " + entry.getKey());
+            }
+        }
+
         System.out.printf("Total Map Network Elements -> Tiles: %d | Vertices: %d | Edges: %d\n",
                 tiles.size(), vertices.size(), edges.size());
+
     }
 }
