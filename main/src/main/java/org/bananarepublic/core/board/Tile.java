@@ -45,41 +45,9 @@ public class Tile {
      */
     private final List<Edge> adjacentEdges = new ArrayList<>();
 
-    /**
-     * Constructor:
-     * @param gridX x coord
-     * @param gridY y coord
-     * @param n num of tile
-     * @param type resource type
-     */
-    public Tile(int gridX, int gridY, int n, TerrainType type){
-        this.gridX = gridX;
-        this.gridY = gridY;
-        this.number = n;
-        this.type = type;
-    }
 
-    /**
-     * Adds a vertex to the tile's adjacent vertices
-     * @param v vertex to add
-     */
-    public void addVertex(Vertex v) {
-        if (!adjacentVertices.contains(v)) adjacentVertices.add(v);
-    }
 
-    /**
-     * Constructor, for boolean of hasNimonUngu:
-     * @param gridX x coord
-     * @param gridY y coord
-     * @param type tile type
-     * @param hasU boolean hasNimonUngu
-     */
-    public Tile(int gridX, int gridY, TerrainType type, boolean hasU){
-        this.gridX = gridX;
-        this.gridY = gridY;
-        this.type = type;
-        this.hasNimonUngu = hasU;
-    }
+
 
     /**
      * Constructor, defaults type to null
@@ -90,6 +58,16 @@ public class Tile {
         this.gridX = gridX;
         this.gridY = gridY;
         this.type = null;
+        this.hasNimonUngu = false;
+    }
+
+
+    /**
+     * Adds a vertex to the tile's adjacent vertices
+     * @param v vertex to add
+     */
+    public void addVertex(Vertex v) {
+        if (!adjacentVertices.contains(v)) adjacentVertices.add(v);
     }
 
     /**
