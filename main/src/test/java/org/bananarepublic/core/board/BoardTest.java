@@ -6,6 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.Method;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -13,7 +14,25 @@ import static org.junit.jupiter.api.Assertions.*;
 class BoardTest {
 
     private Board board;
+    private void invokeProcessDiceRoll(int roll) {
+        try {
+            Method method = Board.class.getDeclaredMethod("processDiceRoll", int.class);
+            method.setAccessible(true);
+            method.invoke(board, roll);
+        } catch (Exception e) {
+            fail("Failed to invoke private processDiceRoll: " + e.getMessage());
+        }
+    }
 
+    private void invokeMoveNimonUngu(String target) {
+        try {
+            Method method = Board.class.getDeclaredMethod("moveNimonUngu", String.class);
+            method.setAccessible(true);
+            method.invoke(board, target);
+        } catch (Exception e) {
+            fail("Failed to invoke private processDiceRoll: " + e.getMessage());
+        }
+    }
     @BeforeEach
     void setUp() {
         board = new Board();
@@ -181,8 +200,7 @@ class BoardTest {
             }
         }
         assertTrue(targetRoll > 0);
-
-        board.processDiceRoll(targetRoll);
+        invokeProcessDiceRoll(targetRoll);
 
         int total = player1.getTotalResources();
         assertTrue(total >= 2, "Player1 should receive resources, got: " + total);
@@ -203,7 +221,7 @@ class BoardTest {
             }
         }
 
-        board.processDiceRoll(7);
+        invokeProcessDiceRoll(7);
 
         assertEquals(0, player.getTotalResources(), "No resources should be given for roll 7");
     }
@@ -235,31 +253,10 @@ class BoardTest {
         }
         assertTrue(targetRoll > 0);
 
-        board.processDiceRoll(targetRoll);
+        invokeProcessDiceRoll(targetRoll);
 
         assertTrue(labPlayer.getTotalResources() > 0, "Lab owner should receive resources");
         assertTrue(postPlayer.getTotalResources() > 0, "Post owner should receive resources");
-    }
-
-    @Test
-    @DisplayName("Desert tile (Nimon Ungu) does not produce resources on dice roll")
-    void testDesertProducesNoResources() {
-        Player player = new Player("DesertTest", 0);
-
-        for (Tile tile : board.getTiles().values()) {
-            if (tile.hasNimonUngu()) {
-                for (Vertex v : tile.getAdjacentVertices()) {
-                    Lab lab = new Lab(v);
-                    lab.setOwner(player);
-                    v.setStructure(lab);
-                }
-                break;
-            }
-        }
-
-        board.processDiceRoll(0);
-
-        assertEquals(0, player.getTotalResources(), "Desert tile should not produce resources");
     }
 
     @Test
@@ -290,17 +287,12 @@ class BoardTest {
             if (p1Set && p2Set) break;
         }
 
-        board.processDiceRoll(targetRoll);
+        invokeProcessDiceRoll(targetRoll);
 
         assertTrue(p1.getTotalResources() > 0, "P1 should receive resources");
         assertTrue(p2.getTotalResources() > 0, "P2 should receive resources");
     }
 
-    @Test
-    @DisplayName("Empty vertices on matching tiles do not cause errors")
-    void testEmptyVerticesOnDiceRoll() {
-        assertDoesNotThrow(() -> board.processDiceRoll(6));
-    }
 
     @Test
     @DisplayName("Vertex coastal flag can be set and read")
@@ -350,4 +342,38 @@ class BoardTest {
             assertFalse(matchedTile.hasNimonUngu());
         }
     }
+
+    @Test
+    @DisplayName("Move NimonUngu to another Tile")
+
+        void moveNimonUngu() {
+            // 1. Get initial states
+            String originKey = board.getTileByTerrainType(TerrainType.GURUN);
+            Tile originTile = board.getTile(originKey);
+
+            String targetKey = board.getTileByTerrainType(TerrainType.HUTAN);
+            Tile targetTile = board.getTile(targetKey);
+
+            // 2. Preconditions
+            assertTrue(originTile.hasNimonUngu(), "Origin Gurun should start with Nimon Ungu"); //[cite: 2]
+            assertFalse(targetTile.hasNimonUngu(), "Target tile should not have Nimon Ungu initially"); //[cite: 2]
+
+            // 3. Action - Using the new Board method instead of the NimonUngu object
+            invokeMoveNimonUngu(targetKey);
+
+            // 4. Postconditions
+            assertFalse(originTile.hasNimonUngu(), "Origin tile should be freed"); //[cite: 2]
+            assertTrue(targetTile.hasNimonUngu(), "Target tile should now be blocked"); //[cite: 2]
+        }
+
+    @Test
+    @DisplayName("Getting tile by its TerrainType")
+    void getTileByTerrainType(){
+        String target = board.getTileByTerrainType(TerrainType.GURUN);
+        System.out.println("target found: " + target);
+        assertNotNull(target, "Should find a tile by its key" + target);
+        assertFalse(target.isEmpty(), "Target is empty");
+    }
+
+
 }

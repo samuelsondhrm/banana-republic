@@ -28,7 +28,7 @@ public class Board {
     public Board() {
         buildGraph();
         initTerrain();
-//        initHarbor();
+        initHarbor();
     }
 
     public void buildGraph(){
@@ -228,7 +228,8 @@ public class Board {
      * Distributes resources to all Players with a Structure bordering Tiles with number roll
      * @param roll the value of the Tile
      */
-    public void processDiceRoll(int roll){
+
+    private void processDiceRoll(int roll){
         for (Tile tile : tiles.values()){
             if (tile.getNumber() != roll) continue;
             if (tile.hasNimonUngu()) continue;
@@ -240,6 +241,31 @@ public class Board {
             }
         }
     }
+
+    private boolean moveNimonUngu(String targetTileKey){
+        Tile originTile = null;
+        for (Tile tile : tiles.values()) {
+            if (tile.hasNimonUngu()){
+                originTile = tile;
+                break;
+            }
+        }
+
+        if (originTile == null) {
+            throw new IllegalStateException("Origin Tile Not Found");
+        }
+
+        originTile.setNimonUngu(false);
+
+        Tile targetTile = tiles.get(targetTileKey);
+        if (targetTile != null) {
+            targetTile.setNimonUngu(true);
+            return true;
+        }
+        return false;
+    }
+
+
 
 
 
@@ -370,54 +396,12 @@ public class Board {
         e.addAdjacentVertex(v1);
     }
 
-    /**
-     * Prints a complete structural overview of the graph map to the console.
-     */
-    public void printGraphStructure() {
-
-        for (int[] coord : VALID_TILES) {
-            int x = coord[0];
-            int y = coord[1];
-            String key = tKey(x, y);
-            Tile tile = tiles.get(key);
-
-            if (tile == null) continue;
-
-            System.out.printf("TILE [%d,%d] (Type: %s, Number: %d)\n",
-                    tile.getGridX(), tile.getGridY(), tile.getType(), tile.getNumber());
-
-            System.out.print("  ├── Vertices (" + tile.getAdjacentVertices().size() + "): ");
-            for (int i = 0; i < tile.getAdjacentVertices().size(); i++) {
-                Vertex v = tile.getAdjacentVertices().get(i);
-                System.out.print(v.getId() + (i < tile.getAdjacentVertices().size() - 1 ? " | " : ""));
-            }
-
-            System.out.println();
-
-            System.out.println("  └── Edges (" + tile.getAdjacentEdges().size() + "):");
-            for (Edge e : tile.getAdjacentEdges()) {
-                Vertex[] endpoints = e.endpoints();
-                String v0Id = (endpoints[0] != null) ? endpoints[0].getId() : "NULL";
-                String v1Id = (endpoints[1] != null) ? endpoints[1].getId() : "NULL";
-
-                System.out.printf("      ├── %-20s Paths: (%s <---> %s)\n",
-                        "[" + e.getId() + "]", v0Id, v1Id);
-            }
-            System.out.println();
-        }
-
-        System.out.println("\nvertex");
-        for (Map.Entry<String, Vertex> entry : vertices.entrySet()) {
-            int tileCount = entry.getValue().getAdjacentTiles().size();
-            if (tileCount == 0) {
-                System.out.println("BUG at " + entry.getKey());
-            } else {
-                System.out.println("Coast: " + entry.getKey());
+    public String getTileByTerrainType(TerrainType type) {
+        for (Map.Entry<String, Tile> entry : tiles.entrySet()) {
+            if (entry.getValue().getType() == type) { //[cite: 2]
+                return entry.getKey();
             }
         }
-
-        System.out.printf("Total Map Network Elements -> Tiles: %d | Vertices: %d | Edges: %d\n",
-                tiles.size(), vertices.size(), edges.size());
-
+        return null;
     }
 }
