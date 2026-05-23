@@ -10,6 +10,10 @@ import java.util.*;
 public class Board {
 
 
+    /**
+     * Valid tile coordinates in the hex grid layout.
+     * Each row shifts to form the hexagonal board shape.
+     */
     private static final int[][] VALID_TILES = {
             {0,2}, {1,2}, {2,2},           // Row 0 (y=2): 3 tiles
             {0,1}, {1,1}, {2,1}, {3,1},       // Row 1 (y=1): 4 tiles
@@ -17,9 +21,25 @@ public class Board {
             {1,-1}, {2,-1}, {3,-1}, {4,-1},   // Row 3 (y=-1): 4 tiles
             {2,-2}, {3,-2}, {4,-2}         // Row 4 (y=-2): 3 tiles
     };
+
+    /**
+     * Map of tile keys to Tile objects
+     */
     private final Map<String, Tile>   tiles    = new HashMap<>();
+
+    /**
+     * Map of vertex keys to Vertex objects
+     */
     private final Map<String, Vertex> vertices = new HashMap<>();
+
+    /**
+     * Map of edge keys to Edge objects
+     */
     private final Map<String, Edge>   edges    = new HashMap<>();
+
+    /**
+     * List of harbors on the board
+     */
     private final List<Harbor> harbors = new ArrayList<>();
 
     /**
@@ -31,6 +51,9 @@ public class Board {
         initHarbor();
     }
 
+    /**
+     * Builds the hex graph by creating tiles, vertices, edges, and wiring their connections
+     */
     public void buildGraph(){
         for (int[] coord : VALID_TILES){
             int x = coord[0];
@@ -150,6 +173,9 @@ public class Board {
         }
     }
 
+    /**
+     * Initializes harbors on coastal vertices
+     */
     private void initHarbor(){
         /**
          *     private static final int[][] VALID_TILES = {
@@ -217,18 +243,19 @@ public class Board {
 
     }
 
+    /**
+     * Links a tile to a vertex
+     * @param t tile to link
+     * @param v vertex to link
+     */
     private void linkTileVertex(Tile t, Vertex v){
         t.linkTileVertex(v);
     }
 
     /**
-     * Rules
-     */
-    /**
      * Distributes resources to all Players with a Structure bordering Tiles with number roll
-     * @param roll the value of the Tile
+     * @param roll the dice value to match
      */
-
     private void processDiceRoll(int roll){
         for (Tile tile : tiles.values()){
             if (tile.getNumber() != roll) continue;
@@ -242,6 +269,12 @@ public class Board {
         }
     }
 
+    /**
+     * Moves Nimon Ungu from its current tile to a target tile
+     * @param targetTileKey key of the target tile
+     * @return true if move was successful, false if target tile not found
+     * @throws IllegalStateException if no tile currently has Nimon Ungu
+     */
     private boolean moveNimonUngu(String targetTileKey){
         Tile originTile = null;
         for (Tile tile : tiles.values()) {
@@ -396,9 +429,14 @@ public class Board {
         e.addAdjacentVertex(v1);
     }
 
+    /**
+     * Finds the key of the first tile matching a given terrain type
+     * @param type terrain type to search for
+     * @return tile key string, or null if not found
+     */
     public String getTileByTerrainType(TerrainType type) {
         for (Map.Entry<String, Tile> entry : tiles.entrySet()) {
-            if (entry.getValue().getType() == type) { //[cite: 2]
+            if (entry.getValue().getType() == type) {
                 return entry.getKey();
             }
         }

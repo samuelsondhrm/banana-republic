@@ -347,23 +347,19 @@ class BoardTest {
     @DisplayName("Move NimonUngu to another Tile")
 
         void moveNimonUngu() {
-            // 1. Get initial states
             String originKey = board.getTileByTerrainType(TerrainType.GURUN);
             Tile originTile = board.getTile(originKey);
 
             String targetKey = board.getTileByTerrainType(TerrainType.HUTAN);
             Tile targetTile = board.getTile(targetKey);
 
-            // 2. Preconditions
-            assertTrue(originTile.hasNimonUngu(), "Origin Gurun should start with Nimon Ungu"); //[cite: 2]
-            assertFalse(targetTile.hasNimonUngu(), "Target tile should not have Nimon Ungu initially"); //[cite: 2]
+            assertTrue(originTile.hasNimonUngu(), "Origin Gurun should start with Nimon Ungu");
+            assertFalse(targetTile.hasNimonUngu(), "Target tile should not have Nimon Ungu initially");
 
-            // 3. Action - Using the new Board method instead of the NimonUngu object
             invokeMoveNimonUngu(targetKey);
 
-            // 4. Postconditions
-            assertFalse(originTile.hasNimonUngu(), "Origin tile should be freed"); //[cite: 2]
-            assertTrue(targetTile.hasNimonUngu(), "Target tile should now be blocked"); //[cite: 2]
+            assertFalse(originTile.hasNimonUngu(), "Origin tile should be freed");
+            assertTrue(targetTile.hasNimonUngu(), "Target tile should now be blocked");
         }
 
     @Test

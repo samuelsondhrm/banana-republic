@@ -17,12 +17,23 @@ public enum TerrainType{
     /** Gurun (Desert) terrain - produces no resources, has Nimon Ungu */
     GURUN (null);
 
+    /**
+     * Resource type produced by this terrain
+     */
     private final ResourceType resource;
 
+    /**
+     * Constructor for TerrainType
+     * @param resource the resource type produced, null for desert
+     */
     TerrainType(ResourceType resource) {
         this.resource = resource;
     }
 
+    /**
+     * Converts this terrain type to the resource it produces
+     * @return the ResourceType produced, or null for desert
+     */
     public ResourceType toResource(){
         return resource;
     }

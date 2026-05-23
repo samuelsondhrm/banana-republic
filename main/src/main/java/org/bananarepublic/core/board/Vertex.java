@@ -44,6 +44,9 @@ public class Vertex {
      */
     private final List<Edge> adjacentEdges;
 
+    /**
+     * List of tiles adjacent to this vertex
+     */
     private final List<Tile> adjacentTiles = new ArrayList<>();
 
 
@@ -123,14 +126,26 @@ public class Vertex {
      */
     public void addAdjacentVertex(Vertex v) { if (v != this && !adjacentVertices.contains(v)) adjacentVertices.add(v); }
 
+    /**
+     * Getter for adjacent vertices
+     * @return list of adjacent vertices
+     */
     public List<Vertex> getAdjacentVertices() {
         return adjacentVertices;
     }
 
+    /**
+     * Adds a tile to the adjacent tiles list
+     * @param t tile to add
+     */
     void addAdjacentTile(Tile t) {
         if (t != null && !adjacentTiles.contains(t)) adjacentTiles.add(t);
     }
 
+    /**
+     * Getter for adjacent tiles
+     * @return unmodifiable list of adjacent tiles
+     */
     public List<Tile> getAdjacentTiles() {
         return Collections.unmodifiableList(adjacentTiles);
     }

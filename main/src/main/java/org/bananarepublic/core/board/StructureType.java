@@ -9,12 +9,23 @@ public enum StructureType{
     /** Pos Pantau structure type */
     POS_PANTAU(1);
 
+    /**
+     * Number of resources given per production roll
+     */
     private final int resourceCount;
 
+    /**
+     * Constructor for StructureType
+     * @param count number of resources given per roll
+     */
     StructureType(int count){
         this.resourceCount = count;
     }
 
+    /**
+     * Getter for resource count
+     * @return number of resources given per roll
+     */
     public int getResourceCount() {
         return resourceCount;
     }
