@@ -159,7 +159,7 @@ public class Board {
      * Distributes resources to all Players with a Structure bordering Tiles with number roll
      * @param roll the value of the Tile
      */
-    public void distributeResources(int roll){
+    public void processDiceRoll(int roll){
         for (Tile tile : tiles.values()){
             if (tile.getNumber() != roll) continue;
             if (tile.hasNimonUngu()) continue;
