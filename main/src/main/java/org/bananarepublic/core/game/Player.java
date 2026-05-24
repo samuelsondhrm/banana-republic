@@ -89,4 +89,9 @@ public interface Player {
     boolean canBuildPost();
 
     boolean hasResource(ResourceType resource, int amount);
+
+    boolean isActive();
+
+    void setActive(boolean b);
+
 }

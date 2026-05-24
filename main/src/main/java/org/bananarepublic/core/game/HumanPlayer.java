@@ -23,6 +23,8 @@ public class HumanPlayer implements Player {
     private final String colorId;
     private int numVictoryPoints;
 
+    private boolean isActive = false;
+
 
     public HumanPlayer(String name, int id, String colorId){
         this.name = name;
@@ -296,4 +298,13 @@ public class HumanPlayer implements Player {
         return resources.getOrDefault(resource, 0) >= amount;
     }
 
+    @Override
+    public boolean isActive(){
+        return isActive;
+    }
+
+    @Override
+    public void setActive(boolean b){
+        isActive = b;
+    }
 }
