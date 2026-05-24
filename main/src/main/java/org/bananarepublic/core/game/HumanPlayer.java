@@ -117,7 +117,7 @@ public class HumanPlayer implements Player {
 
     @Override
     public boolean canBuildLab(){
-        for (Map.Entry<ResourceType, Integer> price: Settings.POST_COST.entrySet()) {
+        for (Map.Entry<ResourceType, Integer> price: Settings.LAB_COST.entrySet()) {
             double result = resources.get(price.getKey()) - price.getValue();
             if (result < 0) {
                 return false;
@@ -176,12 +176,11 @@ public class HumanPlayer implements Player {
     @Override
     public void useLab(){
         assert numLabs > 0;
-        assert numPosts != Settings.INITIAL_LABS;
         numLabs--;
-        numPosts--;
+        numPosts++;
     }
 
-@Override
+    @Override
     public void usePost() {
         assert numPosts > 0;
         numPosts--;
