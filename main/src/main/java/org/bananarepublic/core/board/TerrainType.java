@@ -1,5 +1,7 @@
 package org.bananarepublic.core.board;
 
+import org.bananarepublic.core.game.ResourceType;
+
 /**
  * Enum representing the terrain types of tiles on the board
  */

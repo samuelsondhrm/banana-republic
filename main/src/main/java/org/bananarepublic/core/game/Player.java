@@ -1,7 +1,6 @@
 package org.bananarepublic.core.game;
 
 
-import org.bananarepublic.core.board.ResourceType;
 import org.bananarepublic.core.board.Road;
 import org.bananarepublic.core.board.Structure;
 
