@@ -1,6 +1,7 @@
 package org.bananarepublic.core.board;
 
 import org.bananarepublic.core.game.Dice;
+import org.bananarepublic.core.game.HumanPlayer;
 import org.bananarepublic.core.game.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -184,8 +185,8 @@ class BoardTest {
     @Test
     @DisplayName("processDiceRoll gives resources to players with structures on matching tiles")
     void testProcessDiceRollGivesResources() {
-        Player player1 = new Player("Alice", 0);
-        Player player2 = new Player("Bob", 1);
+        Player player1 = new HumanPlayer("Alice", 0, "red");
+        Player player2 = new HumanPlayer("Bob", 1, "blue");
 
         int targetRoll = -1;
 
@@ -209,7 +210,7 @@ class BoardTest {
     @Test
     @DisplayName("processDiceRoll does not give resources on a roll that matches no tile")
     void testProcessDiceRollNoMatch() {
-        Player player = new Player("Test", 0);
+        Player player = new HumanPlayer("Test", 0, "green");
 
         for (Tile tile : board.getTiles().values()) {
             if (!tile.hasNimonUngu()) {
@@ -229,8 +230,8 @@ class BoardTest {
     @Test
     @DisplayName("Lab gives more resources than Post on same dice roll")
     void testLabAndPostResourceDifference() {
-        Player labPlayer = new Player("LabPlayer", 0);
-        Player postPlayer = new Player("PostPlayer", 1);
+        Player labPlayer = new HumanPlayer("LabPlayer", 0, "red");
+        Player postPlayer = new HumanPlayer("PostPlayer", 1, "blue");
 
         int targetRoll = -1;
 
@@ -262,8 +263,8 @@ class BoardTest {
     @Test
     @DisplayName("Multiple players on same tile number all receive resources")
     void testMultiplePlayersOnSameNumber() {
-        Player p1 = new Player("P1", 0);
-        Player p2 = new Player("P2", 1);
+        Player p1 = new HumanPlayer("P1", 0, "red");
+        Player p2 = new HumanPlayer("P2", 1, "blue");
 
         int targetRoll = -1;
         boolean p1Set = false;

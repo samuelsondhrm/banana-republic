@@ -1,97 +1,92 @@
 package org.bananarepublic.core.game;
 
-
-import org.bananarepublic.core.board.Road;
-import org.bananarepublic.core.board.Structure;
-
-import java.util.*;
+import java.util.Map;
 
 /**
- * Player represents a player in the game with resources, structures, and roads
+ * Interface representing a player in the game.
+ * Implemented by HumanPlayer and can be extended by bot players.
  */
-public class Player {
-    /**
-     * Maximum number of Pos Pantau structures a player can build
-     */
-    private static final int MAX_POST = 5;
+public interface Player {
 
-    /**
-     * Maximum number of Laboratorium structures a player can build
-     */
-    private static final int MAX_LAB = 4;
 
-    /**
-     * Maximum number of roads a player can build
-     */
-    private static final int MAX_ROAD = 15;
+    int numRoads();
 
-    /**
-     * Player's name
-     */
-    private final String name;
+    int numPosts();
 
-    /**
-     * Player's color identifier
-     */
-    private final int colorId;
+    int numLabs();
 
-    /**
-     * List of structures owned by this player
-     */
-    private final List<Structure> structures = new ArrayList<Structure>();
+    void buildRoad();
 
-    /**
-     * Map of resource types to their quantities
-     */
-    private final Map<ResourceType, Integer> resources = new EnumMap<>(ResourceType.class);
+    void buildPost();
 
-    /**
-     * List of roads owned by this player
-     */
-    private final List<Road> roads = new ArrayList<>();
+    void buildLab();
 
-    /**
-     * Set of port IDs this player has access to
-     */
-    private final Set<Integer> ports = new HashSet<>();
+    void buyDevelopmentCard();
 
-    /**
-     * Constructor for Player
-     * @param name player's name
-     * @param colorId player's color identifier
-     */
-    public Player(String name, int colorId){
-        this.name = name;
-        this.colorId = colorId;
-    }
+    void useRoad();
+
+    void usePost();
+
+    void useLab();
+
+    void playDevelopmentCard(DevelopmentCard card);
+
+    Map<DevelopmentCard, Integer> getDevCards();
+
+//    void addResource(ResourceType type, int amount, Bank bank);
+
 
     /**
      * Adds a resource of a given type and amount to the player's inventory
      * @param type the resource type to add
      * @param amount the quantity to add
      */
-    public void addResource(ResourceType type, int amount){
-        resources.merge(type, amount, Integer::sum);
-    }
+    void addResource(ResourceType type, int amount);
 
     /**
      * Gets the quantity of a specific resource type
      * @param type the resource type to query
      * @return the quantity of the resource, or 0 if not present
      */
-    public int getResources(ResourceType type) {
-        return resources.getOrDefault(type,0);
-    }
+    int getResources(ResourceType type);
 
     /**
      * Gets the total number of all resources the player has
      * @return sum of all resource quantities
      */
-    public int getTotalResources() {
-        return resources.values().stream()
-                .mapToInt(Integer::intValue)
-                .sum();
-    }
+    int getTotalResources();
 
+    void removeResource(ResourceType resource);
 
+    void removeResource(ResourceType resource, int amount);
+
+//    void removeResource(ResourceType resource, int amount, Bank bank);
+
+    double getNumResourceCards();
+
+    int getNumDevelopmentCards();
+
+    void addDevelopmentCard(DevelopmentCard card);
+
+    Player getImmutableCopy();
+
+    String getName();
+
+    int getId();
+
+    int numPlayedKnights();
+
+    int numVictoryPoints();
+
+    String getColor();
+
+    boolean canBuyDevelopmentCard();
+
+    boolean canBuildRoad();
+
+    boolean canBuildLab();
+
+    boolean canBuildPost();
+
+    boolean hasResource(ResourceType resource, int amount);
 }
