@@ -210,25 +210,25 @@ class BoardTest {
         assertTrue(total >= 2, "Player1 should receive resources, got: " + total);
     }
 
-//    @Test
-//    @DisplayName("processDiceRoll does not give resources on a roll that matches no tile")
-//    void testProcessDiceRollNoMatch() {
-//        Player player = new HumanPlayer("Test", 0, "green");
-//
-//        for (Tile tile : board.getTiles().values()) {
-//            if (!tile.hasNimonUngu()) {
-//                Vertex v = tile.getAdjacentVertices().get(0);
-//                Lab lab = new Lab(v);
-//                lab.setOwner(player);
-//                v.setStructure(lab);
-//                break;
-//            }
-//        }
-//
-//        invokeProcessDiceRoll(7);
-//
-//        assertEquals(0, player.getTotalResources(), "No resources should be given for roll 7");
-//    }
+    @Test
+    @DisplayName("processDiceRoll does not give resources on a roll that matches no tile")
+    void testProcessDiceRollNoMatch() {
+        Player player = new HumanPlayer("Test", 0, "green");
+
+        for (Tile tile : board.getTiles().values()) {
+            if (!tile.hasNimonUngu()) {
+                Vertex v = tile.getAdjacentVertices().get(0);
+                Lab lab = new Lab(v);
+                lab.setOwner(player);
+                v.setStructure(lab);
+                break;
+            }
+        }
+
+        invokeProcessDiceRoll(7);
+
+        assertEquals(5, player.getTotalResources(), "No resources should be given for roll 7 (remains initial resource count of 5)");
+    }
 
     @Test
     @DisplayName("Lab gives more resources than Post on same dice roll")
