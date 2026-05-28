@@ -84,6 +84,12 @@ public class MainController {
         renderDiceFace(dice2Box, 6);
         updateActionButtonsState();
 
+        // Jadikan dadu dapat diklik untuk lempar (manual/acak)
+        dice1Box.setCursor(javafx.scene.Cursor.HAND);
+        dice2Box.setCursor(javafx.scene.Cursor.HAND);
+        dice1Box.setOnMouseClicked(e -> showDiceRollDialog());
+        dice2Box.setOnMouseClicked(e -> showDiceRollDialog());
+
         // Initialize Board and Render it
         gameBoard = new Board();
         
@@ -144,6 +150,53 @@ public class MainController {
         }
 
         diceBox.getChildren().add(dotsPane);
+    }
+
+    private void showDiceRollDialog() {
+        javafx.scene.control.Dialog<int[]> dialog = new javafx.scene.control.Dialog<>();
+        dialog.setTitle("Lempar Dadu");
+        dialog.setHeaderText("Pilih mode pelemparan dadu untuk pengujian:");
+
+        javafx.scene.control.ButtonType randomBtnType = new javafx.scene.control.ButtonType("Lempar Acak", javafx.scene.control.ButtonBar.ButtonData.LEFT);
+        javafx.scene.control.ButtonType manualBtnType = new javafx.scene.control.ButtonType("Tetapkan Manual", javafx.scene.control.ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(randomBtnType, manualBtnType, javafx.scene.control.ButtonType.CANCEL);
+
+        javafx.scene.layout.GridPane grid = new javafx.scene.layout.GridPane();
+        grid.setHgap(10);
+        grid.setVgap(10);
+
+        javafx.scene.control.Spinner<Integer> dice1Spinner = new javafx.scene.control.Spinner<>(1, 6, 1);
+        javafx.scene.control.Spinner<Integer> dice2Spinner = new javafx.scene.control.Spinner<>(1, 6, 1);
+        
+        // Memungkinkan edit langsung dari keyboard
+        dice1Spinner.setEditable(true);
+        dice2Spinner.setEditable(true);
+
+        grid.add(new javafx.scene.control.Label("Hasil Dadu 1:"), 0, 0);
+        grid.add(dice1Spinner, 1, 0);
+        grid.add(new javafx.scene.control.Label("Hasil Dadu 2:"), 0, 1);
+        grid.add(dice2Spinner, 1, 1);
+
+        dialog.getDialogPane().setContent(grid);
+
+        dialog.setResultConverter(dialogButton -> {
+            if (dialogButton == manualBtnType) {
+                return new int[]{dice1Spinner.getValue(), dice2Spinner.getValue()};
+            } else if (dialogButton == randomBtnType) {
+                java.util.Random rand = new java.util.Random();
+                return new int[]{rand.nextInt(6) + 1, rand.nextInt(6) + 1};
+            }
+            return null;
+        });
+
+        java.util.Optional<int[]> result = dialog.showAndWait();
+        result.ifPresent(diceResult -> {
+            renderDiceFace(dice1Box, diceResult[0]);
+            renderDiceFace(dice2Box, diceResult[1]);
+            
+            String msg = "Melempar dadu dan mendapatkan angka " + (diceResult[0] + diceResult[1]) + " (" + diceResult[0] + " + " + diceResult[1] + ").";
+            logbookList.getItems().add(0, msg);
+        });
     }
 
     private void renderOceanBackground() {

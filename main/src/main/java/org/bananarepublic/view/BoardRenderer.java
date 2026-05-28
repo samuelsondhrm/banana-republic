@@ -83,7 +83,7 @@ public class BoardRenderer {
 
         for (Tile tile : board.getTiles().values()) {
             int q = tile.getGridX();
-            int r = tile.getGridY()
+            int r = tile.getGridY();
             double x = LAYOUT_SIZE * Math.sqrt(3) * (q + r / 2.0);
             double y = LAYOUT_SIZE * 3.0 / 2.0 * r;
 
