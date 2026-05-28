@@ -254,7 +254,7 @@ public class Board {
      * Distributes resources to all Players with a Structure bordering Tiles with number roll
      * @param roll the dice value to match
      */
-    private void processDiceRoll(int roll){
+    public void processDiceRoll(int roll){
         for (Tile tile : tiles.values()){
             if (tile.getNumber() != roll) continue;
             if (tile.hasNimonUngu()) continue;
@@ -273,7 +273,7 @@ public class Board {
      * @return true if move was successful, false if target tile not found
      * @throws IllegalStateException if no tile currently has Nimon Ungu
      */
-    private boolean moveNimonUngu(String targetTileKey){
+    public boolean moveNimonUngu(String targetTileKey){
         Tile originTile = null;
         for (Tile tile : tiles.values()) {
             if (tile.hasNimonUngu()){
