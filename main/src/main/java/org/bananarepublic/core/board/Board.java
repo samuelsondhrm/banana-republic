@@ -177,67 +177,67 @@ public class Board {
      * Initializes harbors on coastal vertices
      */
     private void initHarbor(){
-        // Harbor 1 (GENERAL 3:1) - Top-Left
+        // Harbor 1 (GENERAL 3:1) - Top-Left (North-West slanted edge of tile 0,2)
         harbors.add(new Harbor(
                 Harbor.HarborType.GENERAL,
-                vertices.get("-1,3,TOP"),
-                vertices.get("0,2,BOTTOM")
+                vertices.get("0,2,TOP"),
+                vertices.get("0,1,BOTTOM")
         ));
 
-        // Harbor 2 (GENERAL 3:1) - Top-Right
+        // Harbor 2 (GENERAL 3:1) - Top-Right (North-West slanted edge of tile 2,2)
         harbors.add(new Harbor(
                 Harbor.HarborType.GENERAL,
-                vertices.get("1,3,TOP"),
-                vertices.get("2,2,BOTTOM")
+                vertices.get("2,2,TOP"),
+                vertices.get("2,1,BOTTOM")
         ));
 
-        // Harbor 3 (PISANG 2:1) - Upper-Right (Sheep equivalent)
+        // Harbor 3 (PISANG 2:1) - Upper-Right (North-East slanted edge of tile 2,2)
         harbors.add(new Harbor(
                 Harbor.HarborType.PISANG,
-                vertices.get("2,3,TOP"),
+                vertices.get("2,2,TOP"),
                 vertices.get("3,1,BOTTOM")
         ));
 
-        // Harbor 4 (BIJIH 2:1) - Middle-Right (Ore equivalent)
+        // Harbor 4 (BIJIH 2:1) - Middle-Right (North-East slanted edge of tile 3,1)
         harbors.add(new Harbor(
                 Harbor.HarborType.BIJIH,
-                vertices.get("4,1,TOP"),
-                vertices.get("5,-1,BOTTOM")
+                vertices.get("3,1,TOP"),
+                vertices.get("4,0,BOTTOM")
         ));
 
-        // Harbor 5 (BATU_BATA 2:1) - Bottom-Right (Brick equivalent)
+        // Harbor 5 (BATU_BATA 2:1) - Bottom-Right (South-East slanted edge of tile 4,-1)
         harbors.add(new Harbor(
                 Harbor.HarborType.BATU_BATA,
-                vertices.get("4,-1,TOP"),
-                vertices.get("5,-3,BOTTOM")
+                vertices.get("4,-1,BOTTOM"),
+                vertices.get("4,0,TOP")
         ));
 
-        // Harbor 6 (GENERAL 3:1) - Bottom
+        // Harbor 6 (GENERAL 3:1) - Bottom (South-West slanted edge of tile 3,-2)
         harbors.add(new Harbor(
                 Harbor.HarborType.GENERAL,
-                vertices.get("3,-2,TOP"),
-                vertices.get("3,-3,BOTTOM")
+                vertices.get("3,-2,BOTTOM"),
+                vertices.get("2,-1,TOP")
         ));
 
-        // Harbor 7 (GANDUM 2:1) - Bottom-Left (Wheat equivalent)
+        // Harbor 7 (GANDUM 2:1) - Bottom-Left (South-West slanted edge of tile 2,-2)
         harbors.add(new Harbor(
                 Harbor.HarborType.GANDUM,
-                vertices.get("2,-3,BOTTOM"),
+                vertices.get("2,-2,BOTTOM"),
                 vertices.get("1,-1,TOP")
         ));
 
-        // Harbor 8 (KAYU 2:1) - Middle-Left (Wood equivalent)
+        // Harbor 8 (KAYU 2:1) - Middle-Left (South-West slanted edge of tile 1,-1)
         harbors.add(new Harbor(
                 Harbor.HarborType.KAYU,
-                vertices.get("0,0,TOP"),
-                vertices.get("0,-1,BOTTOM")
+                vertices.get("1,-1,BOTTOM"),
+                vertices.get("0,0,TOP")
         ));
 
-        // Harbor 9 (GENERAL 3:1) - Far-Left
+        // Harbor 9 (GENERAL 3:1) - Far-Left (North-West slanted edge of tile 0,1)
         harbors.add(new Harbor(
                 Harbor.HarborType.GENERAL,
-                vertices.get("0,0,BOTTOM"),
-                vertices.get("-1,2,TOP")
+                vertices.get("0,1,TOP"),
+                vertices.get("0,0,BOTTOM")
         ));
     }
 
