@@ -123,7 +123,7 @@ public class HumanPlayer implements Player {
                 return false;
             }
         }
-        if (numPosts > 0) {
+        if (numLabs > 0) {
             return true;
         }
         return false;
@@ -144,10 +144,7 @@ public class HumanPlayer implements Player {
                 return false;
             }
         }
-        if (numPosts > 0) {
-            return true;
-        }
-        return false;
+        return true;
     }
 
     @Override
@@ -210,10 +207,14 @@ public class HumanPlayer implements Player {
    @Override
     public void addDevelopmentCard(DevelopmentCard card) {
         if (card == DevelopmentCard.PRESTASI) {
-            numVictoryPoints++;
+            incrementVP();
         }
         int newVal = devCards.get(card) + 1;
         devCards.put(card, newVal);
+   }
+
+   private void incrementVP(){
+        numVictoryPoints++;
    }
 
    @Override

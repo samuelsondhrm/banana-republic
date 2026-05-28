@@ -73,7 +73,7 @@ public class Harbor {
      * @return true if the player has structures on both harbor vertices
      */
     public boolean accessibleByPlayer(Player p){
-        return !v0.isEmpty() && v0.getStructure().getOwner() == p &&
+        return !v0.isEmpty() && v0.getStructure().getOwner() == p ||
                 !v1.isEmpty() && v1.getStructure().getOwner() == p;
     }
 

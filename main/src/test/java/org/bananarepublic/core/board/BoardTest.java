@@ -155,7 +155,7 @@ class BoardTest {
 
     @Test
     @DisplayName("Tile can be retrieved by key")
-    void testGetTile() {
+    void tagaestGetTile() {
         Tile tile = board.getTile("2,0");
         assertNotNull(tile);
         assertEquals(2, tile.getGridX());
