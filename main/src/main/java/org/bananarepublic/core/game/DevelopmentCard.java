@@ -6,9 +6,11 @@ package org.bananarepublic.core.game;
 public enum DevelopmentCard{
     PENJAGA("Knight", "a Knight"),
     PROGRESS("Innovation", "an Innovation"),
-    PRESTASI("Victory Point", "a Victory Point"),
-    JALUR_TERPANJANG("Longest Road", "The Longest Road"),
+    PRESTASI("Victory Point", "a Victory Point");
+    // below cards should be under prestasi
+    /** JALUR_TERPANJANG("Longest Road", "The Longest Road"),
     PASUKAN_TERBESAR("Army", "The Largest Army");
+     **/
 
     private final String name;
     private final String description;
