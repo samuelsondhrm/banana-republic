@@ -22,6 +22,9 @@ import javafx.scene.shape.Circle;
 import javafx.scene.control.Tooltip;
 import javafx.util.Duration;
 
+import org.bananarepublic.core.board.Board;
+import org.bananarepublic.view.BoardRenderer;
+
 public class MainController {
 
     // Placeholder Player Resources for testing
@@ -30,6 +33,8 @@ public class MainController {
     private int playerBanana = 2;
     private int playerWheat = 1;
     private int playerOre = 0;
+
+    private Board gameBoard;
 
     @FXML
     private StackPane rootPane;
@@ -78,6 +83,15 @@ public class MainController {
         renderDiceFace(dice1Box, 6);
         renderDiceFace(dice2Box, 6);
         updateActionButtonsState();
+
+        // Initialize Board and Render it
+        gameBoard = new Board();
+        
+        // Ensure mapContainer has size layout pass before rendering, or run later
+        javafx.application.Platform.runLater(() -> {
+            BoardRenderer renderer = new BoardRenderer();
+            renderer.render(gameBoard, mapContainer);
+        });
     }
 
     public void renderDiceFace(StackPane diceBox, int value) {
