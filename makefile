@@ -10,7 +10,7 @@ test:
 	mvn test
 
 run:
-	mvn javafx:run
+	cd main && mvn javafx:run
 
 verify:
 	mvn clean verify
