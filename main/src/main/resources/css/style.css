@@ -363,5 +363,76 @@
   -fx-font-size: 15px;
 }
 
+.back-btn-large {
+  -fx-pref-width: 320;
+  -fx-pref-height: 52;
+  -fx-font-size: 20px;
+}
+
+/* LOAD GAME STYLING */
+
+.save-slots-box {
+  -fx-padding: 5px;
+}
+
+.save-card-btn {
+  -fx-background-color: #8b5a2b, #d19f68;
+  -fx-background-insets: 0, 2;
+  -fx-background-radius: 8, 6;
+  -fx-pref-width: 540;
+  -fx-cursor: hand;
+  -fx-padding: 0 0 0 20;
+  -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.25), 5, 0, 0, 3);
+}
+
+.save-slot-row:hover .save-card-btn,
+.save-card-btn:focused {
+  -fx-background-color: #724921, #b78853;
+}
+
+.save-card-title {
+  -fx-font-family: "Cinzel Bold", "Cinzel", serif;
+  -fx-font-size: 16px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #3e2723;
+  -fx-cursor: hand;
+}
+
+.save-slot-row:hover .save-card-title,
+.save-card-btn:focused .save-card-title {
+  -fx-text-fill: #ffffff;
+}
+
+.save-card-time {
+  -fx-font-family: "Cinzel", serif;
+  -fx-font-size: 11px;
+  -fx-text-fill: #4e342e;
+  -fx-cursor: hand;
+}
+
+.save-slot-row:hover .save-card-time,
+.save-card-btn:focused .save-card-time {
+  -fx-text-fill: #ffedc3;
+}
+
+.empty-save-card {
+  -fx-background-color: rgba(0, 0, 0, 0.45);
+  -fx-background-radius: 8;
+  -fx-border-color: #8b5a2b;
+  -fx-border-width: 2;
+  -fx-border-style: dashed;
+  -fx-border-radius: 8;
+  -fx-pref-width: 540;
+  -fx-pref-height: 76;
+  -fx-opacity: 0.8;
+}
+
+.save-slot-row:hover .menu-icon {
+  -fx-opacity: 1.0;
+  -fx-translate-x: 0;
+}
+
+
+
 
 
