@@ -21,7 +21,8 @@ public class HumanPlayer implements Player {
 
     private int numPlayedKnights;
     private final String colorId;
-    private int numVictoryPoints;
+    private int numPublicVictoryPoints = 0;   // dari bangunan + special cards
+    private int numSecretVictoryPoints = 0;   // dari kartu PRESTASI saja
 
     private boolean isActive = false;
 
@@ -33,7 +34,8 @@ public class HumanPlayer implements Player {
         this.numRoads = Settings.INITIAL_ROADS;
         this.numLabs = Settings.INITIAL_LABS;
         this.numPosts = Settings.INITIAL_POSTS;
-        numVictoryPoints = 0;
+        this.numPublicVictoryPoints = 0;
+        this.numSecretVictoryPoints = 0;
         // initialize resources
         this.resources = new HashMap<>();
         for (ResourceType r : ResourceType.values()){
@@ -175,12 +177,14 @@ public class HumanPlayer implements Player {
         assert numLabs > 0;
         numLabs--;
         numPosts++;
+        numPublicVictoryPoints++;
     }
 
     @Override
     public void usePost() {
         assert numPosts > 0;
         numPosts--;
+        numPublicVictoryPoints++;
     }
 
     @Override
@@ -204,18 +208,14 @@ public class HumanPlayer implements Player {
         }
    }
 
-   @Override
+    @Override
     public void addDevelopmentCard(DevelopmentCard card) {
         if (card == DevelopmentCard.PRESTASI) {
-            incrementVP();
+            numSecretVictoryPoints++;
         }
         int newVal = devCards.get(card) + 1;
         devCards.put(card, newVal);
-   }
-
-   private void incrementVP(){
-        numVictoryPoints++;
-   }
+    }
 
    @Override
     public double getNumResourceCards(){
@@ -247,7 +247,17 @@ public class HumanPlayer implements Player {
 
     @Override
     public int numVictoryPoints(){
-        return numVictoryPoints;
+        return numPublicVictoryPoints + numSecretVictoryPoints;
+    }
+
+    @Override
+    public int getPublicVictoryPoints(){
+        return numPublicVictoryPoints;
+    }
+
+    @Override
+    public int getSecretVictoryPoints(){
+        return numSecretVictoryPoints;
     }
 
     @Override

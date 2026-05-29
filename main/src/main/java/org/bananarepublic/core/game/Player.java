@@ -78,6 +78,10 @@ public interface Player {
 
     int numVictoryPoints();
 
+    int getPublicVictoryPoints();
+
+    int getSecretVictoryPoints();
+
     String getColor();
 
     boolean canBuyDevelopmentCard();
