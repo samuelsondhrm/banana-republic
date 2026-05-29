@@ -3,6 +3,8 @@ package org.bananarepublic.core.board;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+
+import org.bananarepublic.core.game.Mediator;
 import org.bananarepublic.core.game.Player;
 
 /**
@@ -114,6 +116,24 @@ public class Vertex {
         return false;
     }
 
+    public boolean hasAdjacentPosts(){
+        for (Vertex v : adjacentVertices) {
+            if (v.getStructure().getType().equals(StructureType.POS_PANTAU)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean hasAdjacentLabs(){
+        for (Vertex v : adjacentVertices) {
+            if (v.getStructure().getType().equals(StructureType.LABORATORIUM)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /**
      * Adds an adjacent edge to this vertex
      * @param e edge to add
@@ -191,5 +211,27 @@ public class Vertex {
         return id;
     }
 
+    public boolean canPlacePost (int playerID){
+        if (!hasAdjacentStructure()) {
+            for (Edge e : adjacentEdges) {
+                if (e.getRoad() != null && e.getRoad().getOwner().getId() == playerID) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public boolean canPlaceLab(int playerID) {
+        return getStructure().equals(StructureType.POS_PANTAU);
+    }
+
+    public void placePost(Player p){
+        this.structure = new Post(this, p);
+    }
+
+    public void placeLab(Player p){
+        this.structure = new Lab(this, p);
+    }
 
 }

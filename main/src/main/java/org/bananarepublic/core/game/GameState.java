@@ -61,7 +61,7 @@ public class GameState {
         if (players != null) {
             this.players.addAll(players);
             if (!this.players.isEmpty()) {
-                this.players.get(0).setActive(true);
+                this.players.getFirst().setActive(true);
             }
         }
     }
@@ -209,7 +209,7 @@ public class GameState {
         }
 
         // Draw card and add to player
-        DevelopmentCard card = devCardDeck.remove(0);
+        DevelopmentCard card = devCardDeck.removeFirst();
         player.addDevelopmentCard(card);
 
         return card;

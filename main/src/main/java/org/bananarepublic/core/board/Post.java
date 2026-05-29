@@ -15,8 +15,9 @@ public class Post extends Structure implements Building{
      * Constructor for Post (Pos Pantau)
      * @param loc vertex location where the post is placed
      */
-    public Post(Vertex loc){
+    public Post(Vertex loc, Player p){
         setLocation(loc);
+        setOwner(p);
         setType(StructureType.POS_PANTAU);
     }
     @Override
