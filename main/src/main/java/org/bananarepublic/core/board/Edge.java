@@ -153,4 +153,15 @@ public class Edge {
     public String getId() {
         return this.id;
     }
+
+    public boolean canPlaceRoad(int playerID) {
+        // each edge has two endpoints and three adjacent edges.
+        return this.v0.getStructure().getType().equals(StructureType.LABORATORIUM) && this.v0.getStructure().getOwner().getId() == playerID ||
+                this.v0.getStructure().getType().equals(StructureType.POS_PANTAU) && this.v0.getStructure().getOwner().getId() == playerID ||
+                this.v1.getStructure().getType().equals(StructureType.LABORATORIUM) && this.v0.getStructure().getOwner().getId() == playerID ||
+                this.v1.getStructure().getType().equals(StructureType.POS_PANTAU) && this.v0.getStructure().getOwner().getId() == playerID ||
+                adjacentEdges.getFirst().getRoad() != null && adjacentEdges.getFirst().getRoad().getOwner().getId() == playerID ||
+                adjacentEdges.get(1).getRoad() != null && adjacentEdges.get(1).getRoad().getOwner().getId() == playerID ||
+                adjacentEdges.getLast().getRoad() != null && adjacentEdges.getLast().getRoad().getOwner().getId() == playerID;
+    }
 }
