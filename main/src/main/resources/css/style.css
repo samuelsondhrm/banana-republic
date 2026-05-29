@@ -112,15 +112,20 @@
 }
 
 .wood-button {
-  -fx-background-color: #d19f68;
-  -fx-border-color: #8b5a2b;
-  -fx-border-width: 2;
-  -fx-border-radius: 6;
-  -fx-background-radius: 8;
+  -fx-background-color: #8b5a2b, #d19f68;
+  -fx-background-insets: 0, 2;
+  -fx-background-radius: 8, 6;
   -fx-text-fill: #3e2723;
+  -fx-font-family: "Cinzel Bold", "Cinzel", serif;
   -fx-font-weight: bold;
   -fx-padding: 5 15 5 15;
   -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 3, 0, 0, 2);
+  -fx-cursor: hand;
+}
+
+.wood-button:hover,
+.wood-button:focused {
+  -fx-background-color: #724921, #b78853;
 }
 
 .turn-label {
@@ -296,5 +301,67 @@
   -fx-opacity: 1.0;
   -fx-translate-x: 0;
 }
+
+/* MANAGE PLUGINS STYLING */
+
+.plugin-list-container {
+  -fx-background-color: rgba(0, 0, 0, 0.45);
+  -fx-background-radius: 12;
+  -fx-border-color: rgba(139, 90, 43, 0.35);
+  -fx-border-width: 2;
+  -fx-border-radius: 10;
+  -fx-padding: 10px;
+  -fx-effect: inset dropshadow(three-pass-box, rgba(0, 0, 0, 0.6), 8, 0, 0, 0);
+}
+
+.plugin-list-view {
+  -fx-background-color: transparent;
+  -fx-background-insets: 0;
+  -fx-padding: 5px;
+}
+
+.plugin-list-view .viewport {
+  -fx-background-color: transparent;
+}
+
+.plugin-list-view .list-cell {
+  -fx-background-color: transparent;
+  -fx-padding: 10 15 10 15;
+}
+
+.plugin-list-view .list-cell:hover {
+  -fx-background-color: rgba(255, 255, 255, 0.04);
+}
+
+.plugin-list-view .list-cell:filled:selected {
+  -fx-background-color: rgba(255, 255, 255, 0.08);
+}
+
+.plugin-list-view .list-cell:hover .menu-icon {
+  -fx-opacity: 1.0;
+  -fx-translate-x: 0;
+}
+
+.trash-btn {
+  -fx-background-color: transparent;
+  -fx-border-color: transparent;
+  -fx-border-width: 0;
+  -fx-text-fill: #E74C3C;
+  -fx-font-size: 20px;
+  -fx-cursor: hand;
+  -fx-padding: 0;
+}
+
+.trash-btn:hover {
+  -fx-text-fill: #C0392B;
+  -fx-effect: dropshadow(three-pass-box, rgba(192, 57, 43, 0.8), 6, 0.5, 0, 0);
+}
+
+.plugin-action-btn {
+  -fx-pref-width: 220;
+  -fx-pref-height: 44;
+  -fx-font-size: 15px;
+}
+
 
 
