@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="org.bananarepublic.controller.MainMenuController"
+            style="-fx-background-color: transparent;">
+
+    <VBox alignment="CENTER" spacing="45.0" 
+          AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" 
+          AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+          
+        <VBox alignment="CENTER" spacing="10.0">
+            <ImageView fitWidth="560.0" preserveRatio="true">
+                <image>
+                    <Image url="@../../assets/main-logo.png" />
+                </image>
+            </ImageView>
+            
+            <Label fx:id="subtitleText" text="A TACTICAL BOARD GAME OF COOPERATION &amp; COMPETITION" styleClass="menu-subtitle" />
+        </VBox>
+        
+        <VBox alignment="CENTER" spacing="15.0" styleClass="menu-buttons-box">
+            
+            <Button fx:id="newGameBtn" styleClass="menu-btn" onAction="#handleNewGame">
+                <graphic>
+                    <HBox alignment="CENTER" spacing="12.0">
+                        <ImageView styleClass="menu-icon" fitHeight="20.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <Image url="@../../assets/finger-ptr.png" />
+                        </ImageView>
+                        <Label text="NEW GAME" styleClass="menu-btn-text" />
+                        <Pane styleClass="menu-icon-spacer" prefWidth="30.0" />
+                    </HBox>
+                </graphic>
+            </Button>
+
+            <Button fx:id="loadGameBtn" styleClass="menu-btn" onAction="#handleLoadGame">
+                <graphic>
+                    <HBox alignment="CENTER" spacing="12.0">
+                        <ImageView styleClass="menu-icon" fitHeight="20.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <Image url="@../../assets/finger-ptr.png" />
+                        </ImageView>
+                        <Label text="LOAD GAME" styleClass="menu-btn-text" />
+                        <Pane styleClass="menu-icon-spacer" prefWidth="30.0" />
+                    </HBox>
+                </graphic>
+            </Button>
+
+            <Button fx:id="managePluginsBtn" styleClass="menu-btn" onAction="#handleManagePlugins">
+                <graphic>
+                    <HBox alignment="CENTER" spacing="12.0">
+                        <ImageView styleClass="menu-icon" fitHeight="20.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <Image url="@../../assets/finger-ptr.png" />
+                        </ImageView>
+                        <Label text="MANAGE PLUGINS" styleClass="menu-btn-text" />
+                        <Pane styleClass="menu-icon-spacer" prefWidth="30.0" />
+                    </HBox>
+                </graphic>
+            </Button>
+
+            <Button fx:id="exitBtn" styleClass="menu-btn" onAction="#handleExit">
+                <graphic>
+                    <HBox alignment="CENTER" spacing="12.0">
+                        <ImageView styleClass="menu-icon" fitHeight="20.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <Image url="@../../assets/finger-ptr.png" />
+                        </ImageView>
+                        <Label text="EXIT" styleClass="menu-btn-text" />
+                        <Pane styleClass="menu-icon-spacer" prefWidth="30.0" />
+                    </HBox>
+                </graphic>
+            </Button>
+            
+        </VBox>
+        
+    </VBox>
+
+</AnchorPane>

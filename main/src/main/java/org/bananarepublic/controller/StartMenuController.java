@@ -1,0 +1,20 @@
+package org.bananarepublic.controller;
+
+import javafx.fxml.FXML;
+import javafx.scene.layout.Pane;
+
+/**
+ * Controller for the pre-game StartMenuView container.
+ * Lays the foundation for dynamic content routing. Latar belakang dikelola 
+ * sepenuhnya secara terpusat oleh JavaFX CSS Engine.
+ */
+public class StartMenuController {
+
+    @FXML
+    private Pane backgroundPane;
+
+    @FXML
+    public void initialize() {
+        // Background loading is fully managed by CSS for robust multi-module compile assets
+    }
+}

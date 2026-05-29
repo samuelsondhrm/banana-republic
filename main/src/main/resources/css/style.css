@@ -218,3 +218,83 @@
   -fx-padding: 2 6 0 0;
   -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.3), 2, 0, 0, 1);
 }
+
+/* START MENU & MAIN MENU STYLE tokens */
+
+.start-menu-bg {
+  -fx-background-color: radial-gradient(center 50% 50%, radius 75%, #5d3f1c, #3f2600, #1f1100);
+  -fx-background-image: url("../assets/main-bg.png");
+  -fx-background-size: cover;
+  -fx-background-position: center;
+  -fx-background-repeat: no-repeat;
+}
+
+.menu-title {
+  -fx-font-family: "Cinzel Decorative";
+  -fx-font-size: 52px;
+  -fx-font-weight: bold;
+  -fx-text-fill: linear-gradient(to bottom, #ffe8a1, #dcb381, #c49558);
+  -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.7), 10, 0, 0, 5);
+  -fx-alignment: center;
+}
+
+.menu-subtitle {
+  -fx-font-family: "Cinzel";
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #ffedc3;
+  -fx-opacity: 0.8;
+  -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.5), 4, 0, 0, 2);
+  -fx-alignment: center;
+}
+
+.menu-buttons-box {
+  -fx-padding: 10px;
+}
+
+.menu-btn {
+  -fx-background-color: transparent;
+  -fx-border-color: transparent;
+  -fx-border-width: 0;
+  -fx-background-radius: 0;
+  -fx-pref-width: 320;
+  -fx-pref-height: 48;
+  -fx-cursor: hand;
+  -fx-padding: 0;
+  -fx-alignment: center;
+}
+
+.menu-btn:hover {
+  -fx-background-color: transparent;
+  -fx-border-color: transparent;
+}
+
+.menu-btn:pressed {
+  -fx-background-color: transparent;
+  -fx-border-color: transparent;
+}
+
+.menu-btn-text {
+  -fx-font-family: "Cinzel Bold", "Cinzel", serif;
+  -fx-font-size: 24px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #ffedc3;
+  -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.85), 5, 0, 0, 3);
+}
+
+.menu-btn:hover .menu-btn-text {
+  -fx-text-fill: #ffffff;
+  -fx-effect: dropshadow(three-pass-box, #ffe8a1, 12, 0.5, 0, 0);
+}
+
+.menu-icon {
+  -fx-opacity: 0.0;
+  -fx-translate-x: -12;
+}
+
+.menu-btn:hover .menu-icon {
+  -fx-opacity: 1.0;
+  -fx-translate-x: 0;
+}
+
+
