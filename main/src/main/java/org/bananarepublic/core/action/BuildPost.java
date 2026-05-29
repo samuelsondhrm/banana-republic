@@ -14,10 +14,17 @@ public class BuildPost implements Action{
     private static final String MESSAGE = "Post is built!";
     public static final String ID = "buildPost";
 
-    public BuildPost(Mediator m, int playerID, Vertex v){
-        assert v != null;
-        player = m.getPlayerByID(playerID);
-        this.vertex = v;
+    public BuildPost(Mediator m, int playerID, String vertexID){
+        this.mediator = m;
+        this.player = mediator.getPlayerByID(playerID);
+        if (player == null) {
+            String err = String.format("No player exists with the id: %d", playerID);
+            throw new IllegalArgumentException(err);
+        }
+        this.vertex = mediator.getBoard().getVertices().get(vertexID);
+        if (vertex == null) {
+            throw new IllegalArgumentException("The vertex coordinate doesn't exist");
+        }
     }
 
 
@@ -26,6 +33,7 @@ public class BuildPost implements Action{
         if (mediator.getGameStatus() == Mediator.GameStatus.PROGRESS
             && !mediator.currentPlayer().equals(player)) {
             ActionResponse resp = new ActionResponse(false, "You cannot build outside your turn!", null);
+            return Map.of(player.getId(), resp);
         }
 
         if (!player.canBuildPost()) {

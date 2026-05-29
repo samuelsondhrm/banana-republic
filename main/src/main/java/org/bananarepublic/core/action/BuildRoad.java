@@ -31,14 +31,22 @@ public class BuildRoad implements Action{
        if (endPoint == null) {
            throw new IllegalArgumentException("The starting coordinate doesn't exist");
        }
-       this.edge = mediator.getBoard().getEdges().get(startID + ", " + endID);
-       if (edge == null) {
-           throw new IllegalArgumentException("The edge connecting start to end does not exist");
-       }
-       if (player == null) {
-           String err = String.format("No player exists with the id: %d", playerID);
-           throw new IllegalArgumentException(err);
-       }
+        Edge foundEdge = null;
+        for (Edge e : startPoint.getAdjacentEdges()) {
+            if ((e.endpoints()[0] == startPoint && e.endpoints()[1] == endPoint) ||
+                (e.endpoints()[1] == startPoint && e.endpoints()[0] == endPoint)) {
+                foundEdge = e;
+                break;
+            }
+        }
+        this.edge = foundEdge;
+        if (edge == null) {
+            throw new IllegalArgumentException("The edge connecting start to end does not exist");
+        }
+        if (player == null) {
+            String err = String.format("No player exists with the id: %d", playerID);
+            throw new IllegalArgumentException(err);
+        }
     }
 
 
@@ -47,6 +55,7 @@ public class BuildRoad implements Action{
         if (mediator.getGameStatus() == Mediator.GameStatus.PROGRESS
                 && !mediator.currentPlayer().equals(player)) {
             ActionResponse resp = new ActionResponse(false, "You cannot build outside your turn!", null);
+            return Map.of(player.getId(), resp);
         }
 
         if (!player.canBuildRoad()) {

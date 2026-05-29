@@ -14,10 +14,17 @@ public class BuildLab implements Action{
     private static final String MESSAGE = "Lab is built!";
     public static final String ID = "buildLab";
 
-    public BuildLab(Mediator m, int playerID, Vertex v){
-        assert v != null;
-        player = m.getPlayerByID(playerID);
-        this.vertex = v;
+    public BuildLab(Mediator m, int playerID, String vertexID){
+        this.mediator = m;
+        this.player = mediator.getPlayerByID(playerID);
+        if (player == null) {
+            String err = String.format("No player exists with the id: %d", playerID);
+            throw new IllegalArgumentException(err);
+        }
+        this.vertex = mediator.getBoard().getVertices().get(vertexID);
+        if (vertex == null) {
+            throw new IllegalArgumentException("The vertex coordinate doesn't exist");
+        }
     }
 
     @Override
@@ -25,6 +32,7 @@ public class BuildLab implements Action{
         if (mediator.getGameStatus() == Mediator.GameStatus.PROGRESS
                 && !mediator.currentPlayer().equals(player)) {
             ActionResponse resp = new ActionResponse(false, "You cannot build outside your turn!", null);
+            return Map.of(player.getId(), resp);
         }
 
         if (!player.canBuildLab()) {
