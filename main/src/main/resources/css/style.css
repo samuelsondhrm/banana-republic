@@ -436,3 +436,15 @@
 
 
 
+
+/* PLAYER SETTINGS STYLING */
+.player-input, .player-dropdown {
+  -fx-background-color: #ffedc3;
+  -fx-background-radius: 12;
+  -fx-border-color: #d19f68;
+  -fx-border-radius: 12;
+  -fx-padding: 8 15 8 15;
+  -fx-font-family: "Cinzel", serif;
+  -fx-font-size: 14px;
+  -fx-text-fill: #4e342e;
+}

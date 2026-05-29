@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.controller.NewGameController">
+    <ImageView fitHeight="80.0" preserveRatio="true">
+        <Image url="@../../assets/new-game-header.png" />
+    </ImageView>
+
+    <HBox alignment="CENTER" spacing="15.0">
+        <Button fx:id="btn3P" styleClass="save-card-btn" prefWidth="250.0" prefHeight="250.0" focusTraversable="false" onAction="#handleSelect3P">
+            <graphic>
+                <VBox alignment="CENTER" spacing="10.0">
+                    <ImageView fitHeight="100.0" preserveRatio="true">
+                        <Image url="@../../assets/3P-icon.png" />
+                    </ImageView>
+                    <Label text="3 PLAYERS" styleClass="menu-btn-text" style="-fx-text-fill: #3e2723; -fx-effect: none;"/>
+                </VBox>
+            </graphic>
+        </Button>
+
+        <Button fx:id="btn4P" styleClass="save-card-btn" prefWidth="250.0" prefHeight="250.0" focusTraversable="false" onAction="#handleSelect4P">
+            <graphic>
+                <VBox alignment="CENTER" spacing="10.0">
+                    <ImageView fitHeight="100.0" preserveRatio="true">
+                        <Image url="@../../assets/4P-icon.png" />
+                    </ImageView>
+                    <Label text="4 PLAYERS" styleClass="menu-btn-text" style="-fx-text-fill: #3e2723; -fx-effect: none;"/>
+                </VBox>
+            </graphic>
+        </Button>
+    </HBox>
+
+    <VBox alignment="CENTER" spacing="15.0" style="-fx-padding: 30 0 0 0;">
+        <Button fx:id="continueBtn" text="CONTINUE" styleClass="wood-button, plugin-action-btn" prefWidth="320.0" prefHeight="52.0" onAction="#handleContinue" disable="true" focusTraversable="false"/>
+        <Button fx:id="backBtn" text="BACK" styleClass="wood-button, plugin-action-btn" prefWidth="220.0" onAction="#handleBack" focusTraversable="false"/>
+    </VBox>
+</VBox>

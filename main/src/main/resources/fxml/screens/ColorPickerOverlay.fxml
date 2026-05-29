@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.control.Label?>
+
+<VBox alignment="CENTER" spacing="15.0" style="-fx-background-color: rgba(0,0,0,0.8); -fx-background-radius: 12;" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.controller.ColorPickerOverlayController">
+    <padding>
+        <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+    </padding>
+
+    <Label text="CHOOSE COLOR" styleClass="menu-subtitle" style="-fx-font-size: 16px;"/>
+
+    <HBox alignment="CENTER" spacing="15.0">
+        <Circle fx:id="colorRed" radius="25.0" fill="#C0392B" stroke="#ffedc3" strokeWidth="2.0" style="-fx-cursor: hand;" onMouseClicked="#handlePickRed" />
+        <Circle fx:id="colorBlue" radius="25.0" fill="#2980B9" stroke="#ffedc3" strokeWidth="2.0" style="-fx-cursor: hand;" onMouseClicked="#handlePickBlue" />
+        <Circle fx:id="colorOrange" radius="25.0" fill="#E67E22" stroke="#ffedc3" strokeWidth="2.0" style="-fx-cursor: hand;" onMouseClicked="#handlePickOrange" />
+        <Circle fx:id="colorGreen" radius="25.0" fill="#27AE60" stroke="#ffedc3" strokeWidth="2.0" style="-fx-cursor: hand;" onMouseClicked="#handlePickGreen" />
+    </HBox>
+</VBox>
