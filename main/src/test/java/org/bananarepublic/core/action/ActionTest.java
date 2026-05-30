@@ -235,5 +235,14 @@ public class ActionTest {
         public GameStatus getGameStatus() {
             return status;
         }
+
+        @Override
+        public ArrayList<Integer> getTurnOrder() {
+            ArrayList<Integer> order = new ArrayList<>();
+            for (Player p : playersMap.values()) {
+                order.add(p.getId());
+            }
+            return order;
+        }
     }
 }

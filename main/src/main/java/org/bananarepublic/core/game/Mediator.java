@@ -2,6 +2,7 @@ package org.bananarepublic.core.game;
 
 import org.bananarepublic.core.board.Board;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Map;
 
@@ -48,6 +49,8 @@ public interface Mediator {
 
     GameStatus getGameStatus();
 
+    void setGameStatus(GameStatus status);
+    ArrayList<Integer> getTurnOrder();
     public enum GameStatus {
         WAITING, // Waiting for players (pre-game)
         SETUP, // Placement of settlements
