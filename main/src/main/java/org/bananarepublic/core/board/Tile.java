@@ -1,6 +1,8 @@
 package org.bananarepublic.core.board;
 
 
+import org.bananarepublic.core.game.ResourceType;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -165,5 +167,30 @@ public class Tile {
      */
     public void setNumber(int number) {
         this.number = number;
+    }
+
+    public Map<Integer, Map<ResourceType, Integer>> notifyVertices(){
+       Map<Integer, Map<ResourceType, Integer>> playerResourceCount = new HashMap<>();
+       for (Vertex v : adjacentVertices) {
+           Map<Integer, Map<ResourceType, Integer>> fromVertex = v.notifyResource(type.toResource());
+
+           for (int playerID : fromVertex.keySet()) {
+               if (!playerResourceCount.containsKey(playerID))
+                playerResourceCount.put(playerID, new HashMap<ResourceType, Integer>());
+
+               Map<ResourceType, Integer> resourceCount = fromVertex.get(playerID);
+
+               Map<ResourceType, Integer> playerCount = playerResourceCount.get(playerID);
+
+               for (ResourceType res : resourceCount.keySet()) {
+                   if (playerCount.containsKey(res)) {
+                       playerCount.replace(res, playerCount.get(res) + resourceCount.get(res));
+                   } else {
+                       playerCount.put(res, resourceCount.get(res));
+                   }
+               }
+           }
+       }
+       return playerResourceCount;
     }
 }

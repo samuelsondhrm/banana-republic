@@ -34,7 +34,6 @@ public interface Mediator {
 
     boolean hasLargestArmy(int playerID);
 
-
     GameState getGameState();
 
     int getNumPublicPoints(int playerID);

@@ -153,6 +153,12 @@ public class HumanPlayer implements Player {
     }
 
     @Override
+    public void addResource(ResourceType type, int amount, Bank bank){
+        bank.getResource(type, amount);
+        addResource(type, amount);
+    }
+
+    @Override
     public int getResources(ResourceType type) {
         return resources.getOrDefault(type,0);
     }
@@ -218,7 +224,7 @@ public class HumanPlayer implements Player {
    }
 
    @Override
-    public double getNumResourceCards(){
+    public int getNumResourceCards(){
         int count = 0;
         for (Map.Entry<ResourceType, Integer> entry : resources.entrySet()) {
             count += entry.getValue();

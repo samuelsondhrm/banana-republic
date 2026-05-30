@@ -3,9 +3,11 @@ package org.bananarepublic.core.board;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 import org.bananarepublic.core.game.Mediator;
 import org.bananarepublic.core.game.Player;
+import org.bananarepublic.core.game.ResourceType;
 
 /**
  * Vertex represents an intersection point on the board where structures can be built
@@ -232,6 +234,10 @@ public class Vertex {
 
     public void placeLab(Player p){
         this.structure = new Lab(this, p);
+    }
+
+    public Map<Integer, Map<ResourceType, Integer>> notifyResource(ResourceType type){
+        return this.structure.collectResource(type);
     }
 
 }
