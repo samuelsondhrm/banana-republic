@@ -55,7 +55,7 @@
         </VBox>
 
         <VBox spacing="8.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0">
-            <Button fx:id="revealSecretBtn" styleClass="wood-button, victory-btn" text="REVEAL SECRET &amp; DECLARE VICTORY" visible="true" />
+            <Button fx:id="revealSecretBtn" styleClass="wood-button, victory-btn" text="REVEAL SECRET &amp; DECLARE VICTORY" visible="true" onAction="#handleRevealSecret" />
             <HBox fx:id="playerHandBox" spacing="10.0" styleClass="wood-panel, hand-panel">
                 <Pane prefWidth="50" prefHeight="75">
                     <ImageView fitWidth="50" fitHeight="75" layoutX="-6"><Image url="@../assets/wood-card.png"/></ImageView>

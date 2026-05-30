@@ -24,6 +24,7 @@ import javafx.util.Duration;
 
 import org.bananarepublic.core.board.Board;
 import org.bananarepublic.view.BoardRenderer;
+import org.bananarepublic.view.SceneRouter;
 
 public class GameController {
 
@@ -276,5 +277,10 @@ public class GameController {
         pane.setStyle("-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 3, 0, 0, 2);");
         
         return pane;
+    }
+
+    @FXML
+    private void handleRevealSecret() {
+        SceneRouter.getInstance().navigateTo(SceneRouter.Screen.END_GAME);
     }
 }
