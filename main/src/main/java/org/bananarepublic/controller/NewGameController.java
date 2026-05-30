@@ -35,13 +35,13 @@ public class NewGameController {
     private void updateSelectionState() {
         int count = GameSetupContext.getInstance().getPlayerCount();
         
-        btn3P.setStyle("-fx-border-color: transparent;");
-        btn4P.setStyle("-fx-border-color: transparent;");
+        btn3P.setStyle("");
+        btn4P.setStyle("");
 
         if (count == 3) {
-            btn3P.setStyle("-fx-border-color: #3498db; -fx-border-width: 4px;");
+            btn3P.setStyle("-fx-background-color: #724921, #b78853;");
         } else if (count == 4) {
-            btn4P.setStyle("-fx-border-color: #3498db; -fx-border-width: 4px;");
+            btn4P.setStyle("-fx-background-color: #724921, #b78853;");
         }
 
         continueBtn.setDisable(count == 0);

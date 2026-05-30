@@ -38,9 +38,22 @@ public class PlayerSettingsController {
         types.addAll(ManagePluginsController.dummyPlugins);
 
         ComboBox<String>[] typeBoxes = new ComboBox[]{type1, type2, type3, type4};
-        for (ComboBox<String> cb : typeBoxes) {
+        TextField[] nameFields = new TextField[]{name1, name2, name3, name4};
+
+        for (int i = 0; i < typeBoxes.length; i++) {
+            ComboBox<String> cb = typeBoxes[i];
+            TextField tf = nameFields[i];
             cb.setItems(types);
             cb.getSelectionModel().selectFirst();
+            
+            cb.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
+                if (newV != null && !newV.equals("Human")) {
+                    String baseName = formatBotName(newV);
+                    tf.setText(getUniqueBotName(baseName, nameFields, tf));
+                } else if (newV != null && newV.equals("Human")) {
+                    tf.setText("");
+                }
+            });
         }
 
         color1.setFill(Color.web("#C0392B"));
@@ -53,7 +66,6 @@ public class PlayerSettingsController {
             row4.setManaged(false);
         }
 
-        TextField[] nameFields = new TextField[]{name1, name2, name3, name4};
         for (TextField tf : nameFields) {
             tf.textProperty().addListener((obs, oldV, newV) -> validateForm());
         }
@@ -131,5 +143,38 @@ public class PlayerSettingsController {
     @FXML
     private void handleBack() {
         SceneRouter.getInstance().navigateTo(SceneRouter.Screen.NEW_GAME);
+    }
+
+    private String formatBotName(String jarName) {
+        String botName = jarName;
+        if (botName.toLowerCase().endsWith(".jar")) {
+            botName = botName.substring(0, botName.length() - 4);
+        }
+        if (botName.length() > 0) {
+            botName = botName.substring(0, 1).toUpperCase() + botName.substring(1).toLowerCase();
+            if (botName.endsWith("bot")) {
+                botName = botName.substring(0, botName.length() - 3) + "Bot";
+            }
+        }
+        return botName;
+    }
+
+    private String getUniqueBotName(String baseName, TextField[] allFields, TextField currentField) {
+        String finalName = baseName;
+        int suffix = 2;
+        while (isNameUsed(finalName, allFields, currentField)) {
+            finalName = baseName + "-" + suffix;
+            suffix++;
+        }
+        return finalName;
+    }
+
+    private boolean isNameUsed(String name, TextField[] allFields, TextField excludeField) {
+        for (TextField field : allFields) {
+            if (field != excludeField && field.getText().trim().equalsIgnoreCase(name)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

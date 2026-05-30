@@ -438,7 +438,7 @@
 
 
 /* PLAYER SETTINGS STYLING */
-.player-input, .player-dropdown {
+.player-input {
   -fx-background-color: #ffedc3;
   -fx-background-radius: 12;
   -fx-border-color: #d19f68;
@@ -447,4 +447,51 @@
   -fx-font-family: "Cinzel", serif;
   -fx-font-size: 14px;
   -fx-text-fill: #4e342e;
+}
+
+.player-dropdown {
+  -fx-background-color: #ffedc3;
+  -fx-background-radius: 12;
+  -fx-border-color: #d19f68;
+  -fx-border-radius: 12;
+  -fx-padding: 4 10 4 10;
+}
+
+.player-dropdown .list-cell {
+  -fx-background-color: transparent;
+  -fx-text-fill: #4e342e;
+  -fx-font-family: "Cinzel", serif;
+  -fx-font-size: 14px;
+}
+
+.player-dropdown .arrow-button {
+  -fx-background-color: transparent;
+}
+
+.player-dropdown .arrow {
+  -fx-background-color: #4e342e;
+}
+
+/* COMBO BOX POPUP STYLING */
+.combo-box-popup .list-view {
+  -fx-background-color: #ffedc3;
+  -fx-border-color: #d19f68;
+  -fx-border-width: 2;
+  -fx-border-radius: 6;
+  -fx-background-radius: 6;
+}
+
+.combo-box-popup .list-cell {
+  -fx-background-color: transparent;
+  -fx-text-fill: #4e342e;
+  -fx-font-family: "Cinzel", serif;
+  -fx-font-size: 14px;
+  -fx-padding: 8 15 8 15;
+}
+
+.combo-box-popup .list-cell:hover,
+.combo-box-popup .list-cell:filled:selected:hover,
+.combo-box-popup .list-cell:filled:selected {
+  -fx-background-color: #d19f68;
+  -fx-text-fill: #3e2723;
 }

@@ -8,11 +8,13 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
+<?import javafx.scene.control.Label?>
 
 <VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.controller.PlayerSettingsController">
     <ImageView fitHeight="80.0" preserveRatio="true">
         <Image url="@../../assets/player-settings-header.png" />
     </ImageView>
+    <Label text="Configure players and bots" styleClass="menu-subtitle" />
 
     <VBox fx:id="playerRowsContainer" alignment="CENTER" spacing="15.0" styleClass="wood-panel" maxWidth="600.0">
         <padding>
