@@ -283,4 +283,36 @@ public class GameController {
     private void handleRevealSecret() {
         SceneRouter.getInstance().navigateTo(SceneRouter.Screen.END_GAME);
     }
+
+    @FXML
+    private void handleSettingsClick() {
+        try {
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/fxml/screens/SettingsPopup.fxml"));
+            javafx.scene.Parent popup = loader.load();
+            
+            SettingsPopupController controller = loader.getController();
+            controller.setListener(new org.bananarepublic.controller.SettingsPopupListener() {
+                @Override
+                public void onSaveRequested(int slotIndex) {
+                    System.out.println("Save requested from game: " + slotIndex);
+                    rootPane.getChildren().remove(popup);
+                }
+                @Override
+                public void onPluginLoadRequested(java.io.File file) {
+                    System.out.println("Plugin load from game: " + file);
+                    rootPane.getChildren().remove(popup);
+                }
+                @Override
+                public void onVolumeApplyRequested(double master, double music, double sfx) {
+                    System.out.println("Volume apply from game: " + master);
+                    rootPane.getChildren().remove(popup);
+                }
+            });
+            controller.setCloseCallback(() -> rootPane.getChildren().remove(popup));
+
+            rootPane.getChildren().add(popup);
+        } catch (java.io.IOException e) {
+            e.printStackTrace();
+        }
+    }
 }
