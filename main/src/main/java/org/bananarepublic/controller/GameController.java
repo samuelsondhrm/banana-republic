@@ -93,6 +93,9 @@ public class GameController {
             BoardRenderer renderer = new BoardRenderer();
             renderer.render(gameBoard, mapContainer);
         });
+
+        // Play Background Music
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playBgm("/audio/bgm.mp3");
     }
 
     public void renderDiceFace(StackPane diceBox, int value) {
