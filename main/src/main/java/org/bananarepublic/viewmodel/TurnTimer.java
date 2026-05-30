@@ -1,0 +1,75 @@
+package org.bananarepublic.viewmodel;
+
+import javafx.application.Platform;
+import javafx.beans.property.IntegerProperty;
+import javafx.beans.property.SimpleIntegerProperty;
+import java.util.Timer;
+import java.util.TimerTask;
+
+
+// utility class to manage the turn countdown timer that runs in a background thread
+public class TurnTimer {
+    private final IntegerProperty secondsRemaining = new SimpleIntegerProperty(0);
+    private Timer timer;
+    private Runnable onTimeUpAction;
+    private final int maxSeconds;
+
+    public TurnTimer(int maxSeconds) {
+        this.maxSeconds = maxSeconds;
+    }
+
+    /**
+     * Sets the action to be executed when the timer reaches 0.
+     * @param onTimeUpAction The action to execute.
+     */
+    public void setOnTimeUp(Runnable onTimeUpAction) {
+        this.onTimeUpAction = onTimeUpAction;
+    }
+
+    public IntegerProperty secondsRemainingProperty() {
+        return secondsRemaining;
+    }
+
+    public int getSecondsRemaining() {
+        return secondsRemaining.get();
+    }
+
+    /**
+     * Starts the timer from the maximum seconds.
+     * If a timer is already running, it will be stopped and restarted.
+     */
+    public void start() {
+        stop(); // Ensure any existing timer is stopped
+        
+        Platform.runLater(() -> secondsRemaining.set(maxSeconds));
+
+        timer = new Timer("TurnTimer-Thread", true); // Run as daemon thread
+        timer.scheduleAtFixedRate(new TimerTask() {
+            @Override
+            public void run() {
+                Platform.runLater(() -> {
+                    int current = secondsRemaining.get();
+                    if (current > 0) {
+                        secondsRemaining.set(current - 1);
+                    } else {
+                        stop();
+                        if (onTimeUpAction != null) {
+                            onTimeUpAction.run();
+                        }
+                    }
+                });
+            }
+        }, 1000, 1000); // delay 1s, period 1s
+    }
+
+    /**
+     * Stops the timer if it is currently running.
+     */
+    public void stop() {
+        if (timer != null) {
+            timer.cancel();
+            timer.purge();
+            timer = null;
+        }
+    }
+}
