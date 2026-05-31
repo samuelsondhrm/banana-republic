@@ -912,3 +912,58 @@
 .cancel-button:hover {
   -fx-background-color: #e74c3c;
 }
+
+/* DICE POPUP & GLOBAL COMBOBOX ICONS */
+.icon-button {
+  -fx-background-color: transparent;
+  -fx-border-color: transparent;
+  -fx-cursor: hand;
+  -fx-padding: 0;
+  -fx-opacity: 0.8;
+  -fx-transition: opacity 0.2s;
+}
+.icon-button:hover {
+  -fx-opacity: 1.0;
+  -fx-effect: dropshadow(three-pass-box, rgba(255, 255, 255, 0.5), 10, 0.5, 0, 0);
+}
+
+.dice-content-area {
+  -fx-background-color: #a4764b;
+  -fx-background-radius: 0 0 8 8;
+  -fx-padding: 25;
+}
+
+.dice-dropdown {
+  -fx-background-color: #d19f68;
+  -fx-background-radius: 6;
+  -fx-border-color: #8b5a2b;
+  -fx-border-radius: 6;
+  -fx-border-width: 2;
+  -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 3, 0, 0, 1);
+  -fx-padding: 0;
+}
+
+.dice-dropdown .list-cell {
+  -fx-background-color: transparent;
+  -fx-text-fill: #3e2723;
+  -fx-font-family: "Cinzel", serif;
+  -fx-font-size: 16px;
+  -fx-font-weight: bold;
+  -fx-alignment: center;
+  -fx-padding: 5 10 5 10;
+}
+
+.combo-box .arrow-button {
+  -fx-background-color: transparent;
+  -fx-padding: 0 10 0 0;
+}
+
+.combo-box .arrow, .player-dropdown .arrow {
+  -fx-background-color: transparent;
+  -fx-background-image: url("../assets/dropdown.png");
+  -fx-background-size: 12px 12px;
+  -fx-background-repeat: no-repeat;
+  -fx-background-position: center;
+  -fx-shape: null;
+  -fx-padding: 8;
+}

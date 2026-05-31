@@ -141,12 +141,16 @@ public class GameViewModel implements GameEventListener {
     // ========== COMMANDS ==========
 
     public void rollDice() {
+        rollDice(null, null);
+    }
+
+    public void rollDice(Integer manualD1, Integer manualD2) {
         if (isDummyMode) {
-            int d1 = (int)(Math.random() * 6) + 1;
-            int d2 = (int)(Math.random() * 6) + 1;
+            int d1 = manualD1 != null ? manualD1 : (int)(Math.random() * 6) + 1;
+            int d2 = manualD2 != null ? manualD2 : (int)(Math.random() * 6) + 1;
             diceResult1.set(d1);
             diceResult2.set(d2);
-            logbookViewModel.addEntry("🎲 Rolled " + (d1 + d2) + " (" + d1 + "+" + d2 + ")");
+            logbookViewModel.addEntry("Rolled " + (d1 + d2) + " (" + d1 + "+" + d2 + ")");
             AudioManager.getInstance().playSfx("/audio/dice-sfx.mp3");
             return;
         }
@@ -154,6 +158,9 @@ public class GameViewModel implements GameEventListener {
         try {
             int playerId = currentPlayerId.get();
             Action action = new RollDice(mediator, playerId);
+            if (manualD1 != null && manualD2 != null) {
+                ((RollDice) action).setManualRoll(manualD1, manualD2);
+            }
             Map<Integer, ActionResponse> responses = action.execute();
 
             ActionResponse myResponse = responses.get(playerId);

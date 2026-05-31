@@ -85,6 +85,9 @@ public class GameController {
         renderDiceFace(dice2Box, 6);
         updateActionButtonsState();
 
+        dice1Box.setOnMouseClicked(e -> showDicePopup());
+        dice2Box.setOnMouseClicked(e -> showDicePopup());
+
         // Initialize Board and Render it
         gameBoard = new Board();
         
@@ -313,6 +316,37 @@ public class GameController {
                     settings.setSfxVolume(sfx / 100.0);
                     System.out.println("Volume applied and saved: Master=" + master + " Music=" + music + " SFX=" + sfx);
                     rootPane.getChildren().remove(popup);
+                }
+            });
+            controller.setCloseCallback(() -> rootPane.getChildren().remove(popup));
+
+            rootPane.getChildren().add(popup);
+        } catch (java.io.IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void showDicePopup() {
+        try {
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/fxml/screens/DicePopup.fxml"));
+            javafx.scene.Parent popup = loader.load();
+            
+            org.bananarepublic.controller.DicePopupController controller = loader.getController();
+            controller.setListener(new org.bananarepublic.controller.DicePopupController.DicePopupListener() {
+                @Override
+                public void onManualRoll(int d1, int d2) {
+                    renderDiceFace(dice1Box, d1);
+                    renderDiceFace(dice2Box, d2);
+                    org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/dice-sfx.mp3");
+                }
+
+                @Override
+                public void onRandomRoll() {
+                    int d1 = (int)(Math.random() * 6) + 1;
+                    int d2 = (int)(Math.random() * 6) + 1;
+                    renderDiceFace(dice1Box, d1);
+                    renderDiceFace(dice2Box, d2);
+                    org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/dice-sfx.mp3");
                 }
             });
             controller.setCloseCallback(() -> rootPane.getChildren().remove(popup));
