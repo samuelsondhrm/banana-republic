@@ -47,9 +47,11 @@ public class BoardRenderer {
     private final List<Node> harborLayer = new ArrayList<>();
     private final List<Node> tileLayer = new ArrayList<>();
     private final List<Node> tokenLayer = new ArrayList<>();
+    private final javafx.scene.Group nimonLayer = new javafx.scene.Group();
     private final List<Node> edgeLayer = new ArrayList<>();
     private final List<Node> vertexLayer = new ArrayList<>();
     private final List<Node> structLayer = new ArrayList<>(); // reserved
+    private final List<Node> tileClickLayer = new ArrayList<>();
 
     public BoardRenderer(GameViewModel gameVM) {
         this.gameVM = gameVM;
@@ -58,7 +60,7 @@ public class BoardRenderer {
     public void render(Board board, Pane container) {
         container.getChildren().clear();
         bgLayer.clear(); harborLayer.clear(); tileLayer.clear();
-        tokenLayer.clear(); edgeLayer.clear(); vertexLayer.clear(); structLayer.clear();
+        tokenLayer.clear(); nimonLayer.getChildren().clear(); edgeLayer.clear(); vertexLayer.clear(); structLayer.clear(); tileClickLayer.clear();
 
         double paneWidth  = container.getWidth()  > 0 ? container.getWidth()  : 800;
         double paneHeight = container.getHeight() > 0 ? container.getHeight() : 600;
@@ -82,9 +84,11 @@ public class BoardRenderer {
         container.getChildren().addAll(harborLayer);
         container.getChildren().addAll(tileLayer);
         container.getChildren().addAll(tokenLayer);
+        container.getChildren().addAll(nimonLayer);
         container.getChildren().addAll(edgeLayer);
         container.getChildren().addAll(vertexLayer);
         container.getChildren().addAll(structLayer);
+        container.getChildren().addAll(tileClickLayer);
 
         // 6. Pasang listener interaksi mode — re-highlight saat mode berubah
         gameVM.interactionModeProperty().addListener((obs, oldMode, newMode) ->
@@ -182,6 +186,39 @@ public class BoardRenderer {
                 tokenPane.setLayoutX(x - 18);
                 tokenPane.setLayoutY(y - 18);
                 tokenLayer.add(tokenPane);
+            }
+
+            // Render Nimon Ungu (skip desert — nimon starts there but no need to show)
+            if (tile.hasNimonUngu() && tile.getType() != TerrainType.GURUN) {
+                ImageView nimonView = new ImageView();
+                try {
+                    Image nimonImg = new Image(getClass().getResourceAsStream("/assets/purple-nimon.png"));
+                    nimonView.setImage(nimonImg);
+                    nimonView.setFitWidth(30);
+                    nimonView.setFitHeight(30);
+                    nimonView.setLayoutX(x - 15);
+                    nimonView.setLayoutY(y + 12); // below number token
+                    nimonLayer.getChildren().add(nimonView);
+                } catch (Exception e) {}
+            }
+
+            // Render Tile Click Overlay untuk interaksi MOVING_ROBBER
+            Circle tileCircle = new Circle(x, y, 25);
+            tileCircle.setFill(Color.TRANSPARENT);
+            tileCircle.setStroke(Color.TRANSPARENT);
+            String tileId = q + "," + r;
+            tileCircle.setId(tileId);
+            tileCircle.setOnMouseClicked(e -> handleTileClick(tileId, tile));
+            tileCircle.setCursor(javafx.scene.Cursor.HAND);
+            tileClickLayer.add(tileCircle);
+        }
+    }
+
+    private void handleTileClick(String tileId, Tile tile) {
+        BoardInteractionMode mode = gameVM.interactionModeProperty().get();
+        if (mode == BoardInteractionMode.MOVING_ROBBER) {
+            if (tile.getType() != TerrainType.GURUN && !tile.hasNimonUngu()) {
+                gameVM.moveRobber(tile);
             }
         }
     }
@@ -301,6 +338,31 @@ public class BoardRenderer {
                                               BoardInteractionMode mode) {
         int playerId = gameVM.currentPlayerIdProperty().get();
 
+        // Update Nimon visual placement
+        nimonLayer.getChildren().clear();
+        for (Tile tile : board.getTiles().values()) {
+            if (tile.hasNimonUngu() && tile.getType() != TerrainType.GURUN) {
+                int q = tile.getGridX();
+                int r = tile.getGridY();
+                double x = LAYOUT_SIZE * Math.sqrt(3) * (q + r / 2.0);
+                double y = LAYOUT_SIZE * 3.0 / 2.0 * r;
+                y = -y;
+                x += centerOffsetX;
+                y += centerOffsetY;
+
+                ImageView nimonView = new ImageView();
+                try {
+                    Image nimonImg = new Image(getClass().getResourceAsStream("/assets/purple-nimon.png"));
+                    nimonView.setImage(nimonImg);
+                    nimonView.setFitWidth(30);
+                    nimonView.setFitHeight(30);
+                    nimonView.setLayoutX(x - 15);
+                    nimonView.setLayoutY(y + 12); // below number token
+                    nimonLayer.getChildren().add(nimonView);
+                } catch (Exception e) {}
+            }
+        }
+
         // Update vertex circles
         for (Node node : vertexLayer) {
             if (!(node instanceof Circle)) continue;
@@ -339,6 +401,31 @@ public class BoardRenderer {
                 line.setStroke(Color.web("#00BFA5", 0.7));
             } else {
                 line.setStroke(Color.TRANSPARENT);
+            }
+        }
+
+        // Update tile click layer for MOVING_ROBBER
+        for (Node node : tileClickLayer) {
+            if (!(node instanceof Circle)) continue;
+            Circle c = (Circle) node;
+            String tileId = c.getId();
+            String[] parts = tileId.split(",");
+            int q = Integer.parseInt(parts[0]);
+            int r = Integer.parseInt(parts[1]);
+            Tile tile = board.getTile(q + "," + r);
+
+            if (mode == BoardInteractionMode.MOVING_ROBBER) {
+                if (tile != null && tile.getType() != TerrainType.GURUN && !tile.hasNimonUngu()) {
+                    c.setFill(Color.web("#FF5252", 0.4));
+                    c.setStroke(Color.web("#FF5252"));
+                    c.setStrokeWidth(2);
+                } else {
+                    c.setFill(Color.TRANSPARENT);
+                    c.setStroke(Color.TRANSPARENT);
+                }
+            } else {
+                c.setFill(Color.TRANSPARENT);
+                c.setStroke(Color.TRANSPARENT);
             }
         }
     }

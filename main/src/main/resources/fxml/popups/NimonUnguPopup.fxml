@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.effect.DropShadow?>
+
+<StackPane fx:id="rootPane" alignment="BOTTOM_LEFT" prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: rgba(0,0,0,0.4);" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.controller.NimonUnguPopupController">
+    <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="170.0" prefWidth="330.0" spacing="10.0" style="-fx-background-color: #cda87a; -fx-background-radius: 15; -fx-border-color: #8c6035; -fx-border-radius: 15; -fx-border-width: 4;" StackPane.alignment="BOTTOM_LEFT">
+        <StackPane.margin>
+            <Insets bottom="160.0" left="20.0" />
+        </StackPane.margin>
+        <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+        </padding>
+        <effect>
+            <DropShadow color="#00000080" offsetX="5.0" offsetY="5.0" radius="10.0" />
+        </effect>
+        
+        <VBox alignment="CENTER" prefWidth="80.0">
+            <ImageView fitHeight="80.0" fitWidth="80.0" pickOnBounds="true" preserveRatio="true">
+                <image>
+                    <Image url="@../../assets/purple-nimon.png" />
+                </image>
+            </ImageView>
+        </VBox>
+        
+        <VBox alignment="TOP_LEFT" spacing="8.0" HBox.hgrow="ALWAYS">
+            <Label text="THE PURPLE NIMON" textFill="#3d2b1f" style="-fx-font-family: 'Cinzel Bold', 'Cinzel'; -fx-font-size: 17px; -fx-font-weight: 900;" minHeight="-Infinity" />
+            <Label wrapText="true" text="7 rolled! Move the purple nimon to a tile to block its production. Choose a player to steal a random resource from." textFill="#4a3628" style="-fx-font-size: 11px; -fx-line-spacing: 1px;" minHeight="-Infinity" VBox.vgrow="ALWAYS" />
+            
+            <HBox alignment="BOTTOM_RIGHT" VBox.vgrow="ALWAYS">
+                <Button fx:id="okButton" mnemonicParsing="false" onAction="#handleOkClick" prefHeight="25.0" prefWidth="60.0" style="-fx-background-color: #3d2b1f; -fx-text-fill: #f5e6d3; -fx-font-family: 'Cinzel'; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8;" text="OK" >
+                    <effect>
+                        <DropShadow color="#00000040" offsetY="3.0" />
+                    </effect>
+                </Button>
+            </HBox>
+        </VBox>
+    </HBox>
+</StackPane>

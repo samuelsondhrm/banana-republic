@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.effect.DropShadow?>
+
+<StackPane fx:id="rootPane" alignment="BOTTOM_LEFT" prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: rgba(0,0,0,0.4);" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.controller.StealPopupController">
+    <VBox alignment="TOP_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="220.0" prefWidth="330.0" style="-fx-background-color: #cda87a; -fx-background-radius: 15; -fx-border-color: #8c6035; -fx-border-radius: 15; -fx-border-width: 4;" StackPane.alignment="BOTTOM_LEFT">
+        <StackPane.margin>
+            <Insets bottom="160.0" left="20.0" />
+        </StackPane.margin>
+        <effect>
+            <DropShadow color="#00000080" offsetX="5.0" offsetY="5.0" radius="10.0" />
+        </effect>
+        
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <padding>
+                <Insets bottom="5.0" left="15.0" right="15.0" top="10.0" />
+            </padding>
+            <VBox alignment="CENTER" prefWidth="60.0">
+                <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../../assets/purple-nimon.png" />
+                    </image>
+                </ImageView>
+            </VBox>
+            <VBox alignment="CENTER_LEFT" spacing="2.0" HBox.hgrow="ALWAYS">
+                <Label text="THE PURPLE NIMON" textFill="#3d2b1f" style="-fx-font-family: 'Cinzel Bold', 'Cinzel'; -fx-font-size: 17px; -fx-font-weight: 900;" />
+                <Label text="Choose a player to steal 1 random card." textFill="#4a3628" style="-fx-font-size: 11px; -fx-line-spacing: 1px;" />
+            </VBox>
+        </HBox>
+        
+        <Region prefHeight="2.0" style="-fx-background-color: #e0c29a; -fx-border-color: #b58550; -fx-border-width: 1 0 0 0;" />
+        
+        <HBox alignment="BOTTOM_LEFT" VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets bottom="15.0" left="20.0" right="15.0" top="15.0" />
+            </padding>
+            
+            <ScrollPane vbarPolicy="NEVER" hbarPolicy="NEVER" style="-fx-background-color: transparent; -fx-background: transparent;" HBox.hgrow="ALWAYS">
+                <HBox fx:id="playersContainer" spacing="20.0" alignment="CENTER_LEFT" />
+            </ScrollPane>
+            
+            <Button fx:id="confirmButton" mnemonicParsing="false" onAction="#handleConfirmClick" style="-fx-background-color: #3d2b1f; -fx-background-radius: 10; -fx-border-color: #2a1a10; -fx-border-radius: 10; -fx-border-width: 2;" prefHeight="45.0" prefWidth="45.0" disable="true">
+                <graphic>
+                    <SVGPath content="M 8 22 L 18 32 L 35 10" stroke="#f5e6d3" strokeWidth="5" fill="transparent" strokeLineCap="ROUND" strokeLineJoin="ROUND"/>
+                </graphic>
+                <effect>
+                    <DropShadow color="#00000040" offsetY="3.0" />
+                </effect>
+            </Button>
+        </HBox>
+    </VBox>
+</StackPane>
