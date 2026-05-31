@@ -57,7 +57,10 @@ public class Board {
      * @param harbors        The list of harbors to place on the board.
      * @throws IllegalArgumentException if two tiles share the same coordinate.
      */
-    public Board(Collection<Tile> tileCollection, List<Harbor> harbors) {
+    public Board(BoardGenerator generator) {
+        Collection<Tile> tileCollection = generator.generateTiles();
+        List<Harbor> harbors = generator.generateHarbors();
+
         Map<Hex, Tile> tilesMap = new HashMap<>();
         for (Tile tile : tileCollection) {
             if (tilesMap.put(tile.coordinate(), tile) != null) {

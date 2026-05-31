@@ -1,9 +1,15 @@
 package org.bananarepublic.core.board;
 
-import org.bananarepublic.core.game.ResourceType;
+import org.bananarepublic.core.game.Player;
 
-import java.util.Map;
+public abstract class Building extends Structure {
+    /**
+     * Create a building with the given owner
+     *
+     * @param owner
+     */
+    Building(Player owner) {
+        super(owner);
+    }
 
-public interface Building {
-    Map<Integer, Map<ResourceType, Integer>> collectResource(ResourceType resource);
 }
