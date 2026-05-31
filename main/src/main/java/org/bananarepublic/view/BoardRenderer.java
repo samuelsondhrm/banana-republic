@@ -1,46 +1,98 @@
 package org.bananarepublic.view;
 
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+import javafx.scene.shape.Line;
+import javafx.scene.shape.Polygon;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import org.bananarepublic.core.board.Board;
+import org.bananarepublic.core.board.Edge;
+import org.bananarepublic.core.board.Harbor;
+import org.bananarepublic.core.board.Structure;
+import org.bananarepublic.core.board.StructureType;
 import org.bananarepublic.core.board.TerrainType;
 import org.bananarepublic.core.board.Tile;
-import org.bananarepublic.core.board.Harbor;
 import org.bananarepublic.core.board.Vertex;
-import javafx.scene.shape.Polygon;
-import javafx.scene.shape.Line;
-import javafx.scene.Node;
-import javafx.scene.layout.VBox;
+import org.bananarepublic.viewmodel.BoardInteractionMode;
+import org.bananarepublic.viewmodel.GameViewModel;
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class BoardRenderer {
 
-    private static final double LAYOUT_SIZE = 48.0; 
-    private static final double IMAGE_SIZE = 45.0;
+    private static final double LAYOUT_SIZE = 48.0;
+    private static final double IMAGE_SIZE  = 45.0;
+
+    // Radius/ukuran elemen interaktif
+    private static final double VERTEX_RADIUS_IDLE    = 7.0;
+    private static final double VERTEX_RADIUS_ACTIVE  = 11.0;
+    private static final double EDGE_STROKE_WIDTH     = 5.0;
+
+    private final GameViewModel gameVM;
+    private double centerOffsetX, centerOffsetY;
+
+    // Layer-layer rendering (urutan z-order penting)
+    private final List<Node> bgLayer = new ArrayList<>();
+    private final List<Node> harborLayer = new ArrayList<>();
+    private final List<Node> tileLayer = new ArrayList<>();
+    private final List<Node> tokenLayer = new ArrayList<>();
+    private final List<Node> edgeLayer = new ArrayList<>();
+    private final List<Node> vertexLayer = new ArrayList<>();
+    private final List<Node> structLayer = new ArrayList<>(); // reserved
+
+    public BoardRenderer(GameViewModel gameVM) {
+        this.gameVM = gameVM;
+    }
 
     public void render(Board board, Pane container) {
         container.getChildren().clear();
+        bgLayer.clear(); harborLayer.clear(); tileLayer.clear();
+        tokenLayer.clear(); edgeLayer.clear(); vertexLayer.clear(); structLayer.clear();
 
-        double paneWidth = container.getWidth() > 0 ? container.getWidth() : 800;
+        double paneWidth  = container.getWidth()  > 0 ? container.getWidth()  : 800;
         double paneHeight = container.getHeight() > 0 ? container.getHeight() : 600;
-        double centerOffsetX = paneWidth / 2.0;
-        double centerOffsetY = paneHeight / 2.0;
-        centerOffsetX -= LAYOUT_SIZE * Math.sqrt(3) * 2;
-        centerOffsetX += 40.0;
+        centerOffsetX = paneWidth / 2.0 - LAYOUT_SIZE * Math.sqrt(3) * 2 + 40.0;
+        centerOffsetY = paneHeight / 2.0;
 
-        List<Node> bgGroup = new ArrayList<>();
-        List<Node> harborGroup = new ArrayList<>();
-        List<Node> tileGroup = new ArrayList<>();
-        List<Node> tokenGroup = new ArrayList<>();
+        // 1. Tiles + harbors (sudah ada, tidak berubah)
+        renderTilesAndHarbors(board);
+
+        // 2. Edges — render sebagai Line interaktif
+        renderEdges(board);
+
+        // 3. Vertices — render sebagai Circle interaktif
+        renderVertices(board);
+
+        // 4. Structures yang sudah ada di board (Post, Lab, Road)
+        renderExistingStructures(board);
+
+        // 5. Commit semua layer ke container (z-order: bg -> harbor -> tile -> token -> edge -> vertex -> struct)
+        container.getChildren().addAll(bgLayer);
+        container.getChildren().addAll(harborLayer);
+        container.getChildren().addAll(tileLayer);
+        container.getChildren().addAll(tokenLayer);
+        container.getChildren().addAll(edgeLayer);
+        container.getChildren().addAll(vertexLayer);
+        container.getChildren().addAll(structLayer);
+
+        // 6. Pasang listener interaksi mode — re-highlight saat mode berubah
+        gameVM.interactionModeProperty().addListener((obs, oldMode, newMode) ->
+            updateInteractionHighlights(board, container, newMode)
+        );
+    }
+
+    private void renderTilesAndHarbors(Board board) {
         List<Harbor> boardHarbors = getHarborsFromBoard(board);
         for (int i = 0; i < boardHarbors.size(); i++) {
             Harbor harbor = boardHarbors.get(i);
@@ -72,13 +124,13 @@ public class BoardRenderer {
             l2.setStroke(Color.web("#8b5a2b"));
             l2.setStrokeWidth(4);
             
-            harborGroup.add(l1);
-            harborGroup.add(l2);
+            harborLayer.add(l1);
+            harborLayer.add(l2);
             
             StackPane shipPane = createHarborNode(harbor);
             shipPane.setLayoutX(hx - 30);
             shipPane.setLayoutY(hy - 30);
-            harborGroup.add(shipPane);
+            harborLayer.add(shipPane);
         }
 
         for (Tile tile : board.getTiles().values()) {
@@ -103,7 +155,7 @@ public class BoardRenderer {
                 x - w, y - LAYOUT_SIZE / 2
             );
             hexBg.setFill(Color.web("#d19f68"));
-            bgGroup.add(hexBg);
+            bgLayer.add(hexBg);
 
             String assetName = getAssetForTerrain(tile.getType());
             ImageView tileView = new ImageView();
@@ -119,7 +171,7 @@ public class BoardRenderer {
                 tileView.setLayoutX(x - width / 2);
                 tileView.setLayoutY(y - height / 2);
                 
-                tileGroup.add(tileView);
+                tileLayer.add(tileView);
             } catch (Exception e) {
                 System.err.println("Gagal meload asset: " + assetName);
             }
@@ -129,14 +181,166 @@ public class BoardRenderer {
                 StackPane tokenPane = createNumberToken(tile.getNumber());
                 tokenPane.setLayoutX(x - 18);
                 tokenPane.setLayoutY(y - 18);
-                tokenGroup.add(tokenPane);
+                tokenLayer.add(tokenPane);
             }
         }
+    }
+
+    private void renderExistingStructures(Board board) {
+        // intentionally left blank, structures are handled in renderVertices and renderEdges
+    }
+
+    private double[] vertexToPixel(String vertexId, double centerOffsetX, double centerOffsetY) {
+        // Format: "q,r,ORIENTATION"
+        String[] parts = vertexId.split(",");
+        int q = Integer.parseInt(parts[0]);
+        int r = Integer.parseInt(parts[1]);
+        String orientation = parts[2]; // "TOP" atau "BOTTOM"
+
+        double cx = LAYOUT_SIZE * Math.sqrt(3) * (q + r / 2.0) + centerOffsetX;
+        double cy = -(LAYOUT_SIZE * 3.0 / 2.0 * r) + centerOffsetY;
+
+        if ("TOP".equals(orientation)) return new double[]{cx, cy - LAYOUT_SIZE};
+        else                           return new double[]{cx, cy + LAYOUT_SIZE};
+    }
+
+    private double[] edgeMidpoint(Edge edge, double offsetX, double offsetY) {
+        double[] p0 = vertexToPixel(edge.endpoints()[0].getId(), offsetX, offsetY);
+        double[] p1 = vertexToPixel(edge.endpoints()[1].getId(), offsetX, offsetY);
+        return new double[]{(p0[0] + p1[0]) / 2.0, (p0[1] + p1[1]) / 2.0};
+    }
+
+    private void renderVertices(Board board) {
+        int currentPlayerId = gameVM.currentPlayerIdProperty().get();
+
+        for (Map.Entry<String, Vertex> entry : board.getVertices().entrySet()) {
+            String vId  = entry.getKey();
+            Vertex vertex = entry.getValue();
+            double[] px = vertexToPixel(vId, centerOffsetX, centerOffsetY);
+
+            Circle circle = new Circle(px[0], px[1], VERTEX_RADIUS_IDLE);
+            circle.setId(vId);
+
+            if (vertex.isEmpty()) {
+                // Kosong: transparan — hanya terlihat saat mode aktif
+                circle.setFill(Color.TRANSPARENT);
+                circle.setStroke(Color.TRANSPARENT);
+            } else {
+                // Ada bangunan: render solid dengan warna pemain
+                Structure s = vertex.getStructure();
+                Color playerColor = Color.web(s.getOwner().getColor());
+                boolean isLab = s.getType() == StructureType.LABORATORIUM;
+                circle.setRadius(isLab ? 14 : VERTEX_RADIUS_ACTIVE);
+                circle.setFill(playerColor);
+                circle.setStroke(Color.WHITE);
+                circle.setStrokeWidth(2);
+            }
+
+            // Click handler — aktif saat mode PLACING_POST atau PLACING_LAB
+            circle.setOnMouseClicked(e -> handleVertexClick(vId, vertex, currentPlayerId));
+            circle.setCursor(javafx.scene.Cursor.HAND);
+            vertexLayer.add(circle);
+        }
+    }
+
+    private void handleVertexClick(String vId, Vertex vertex, int playerId) {
+        BoardInteractionMode mode = gameVM.interactionModeProperty().get();
         
-        container.getChildren().addAll(bgGroup);
-        container.getChildren().addAll(harborGroup);
-        container.getChildren().addAll(tileGroup);
-        container.getChildren().addAll(tokenGroup);
+        if (mode == BoardInteractionMode.PLACING_POST && gameVM.canPlacePostAt(vertex)) {
+            gameVM.buildPost(vId);
+        } else if (mode == BoardInteractionMode.PLACING_LAB && gameVM.canPlaceLabAt(vertex)) {
+            gameVM.buildLab(vId);
+        }
+    }
+
+    private void renderEdges(Board board) {
+        int currentPlayerId = gameVM.currentPlayerIdProperty().get();
+
+        for (Map.Entry<String, Edge> entry : board.getEdges().entrySet()) {
+            String eId = entry.getKey();
+            Edge   edge = entry.getValue();
+
+            Vertex[] endpoints = edge.endpoints();
+            if (endpoints == null || endpoints[0] == null || endpoints[1] == null) continue;
+
+            double[] p0 = vertexToPixel(endpoints[0].getId(), centerOffsetX, centerOffsetY);
+            double[] p1 = vertexToPixel(endpoints[1].getId(), centerOffsetX, centerOffsetY);
+
+            Line line = new Line(p0[0], p0[1], p1[0], p1[1]);
+            line.setId(eId);
+            line.setStrokeWidth(EDGE_STROKE_WIDTH);
+            line.setStrokeLineCap(javafx.scene.shape.StrokeLineCap.ROUND);
+
+            if (edge.getRoad() != null) {
+                // Road sudah ada: render dengan warna pemilik
+                Color roadColor = Color.web(edge.getRoad().getOwner().getColor());
+                line.setStroke(roadColor);
+            } else {
+                // Kosong: transparan default
+                line.setStroke(Color.TRANSPARENT);
+            }
+
+            // Click handler — aktif saat mode PLACING_ROAD
+            String v0Id = endpoints[0].getId();
+            String v1Id = endpoints[1].getId();
+            line.setOnMouseClicked(e -> handleEdgeClick(eId, edge, v0Id, v1Id, currentPlayerId));
+            line.setCursor(javafx.scene.Cursor.HAND);
+            edgeLayer.add(line);
+        }
+    }
+
+    private void handleEdgeClick(String eId, Edge edge, String v0Id, String v1Id, int playerId) {
+        BoardInteractionMode mode = gameVM.interactionModeProperty().get();
+        
+        if (mode == BoardInteractionMode.PLACING_ROAD && gameVM.canPlaceRoadAt(edge)) {
+            gameVM.buildRoad(v0Id, v1Id);
+        }
+    }
+
+    private void updateInteractionHighlights(Board board, Pane container,
+                                              BoardInteractionMode mode) {
+        int playerId = gameVM.currentPlayerIdProperty().get();
+
+        // Update vertex circles
+        for (Node node : vertexLayer) {
+            if (!(node instanceof Circle)) continue;
+            Circle c = (Circle) node;
+            String vId = c.getId();
+            Vertex vertex = board.getVertex(vId);
+            if (vertex == null || !vertex.isEmpty()) continue; // skip jika ada bangunan
+
+            if (mode == BoardInteractionMode.PLACING_POST && gameVM.canPlacePostAt(vertex)) {
+                // Highlight teal — valid placement
+                c.setFill(Color.web("#00BFA5", 0.4));
+                c.setStroke(Color.web("#00BFA5"));
+                c.setStrokeWidth(2);
+                c.setRadius(VERTEX_RADIUS_ACTIVE);
+            } else if (mode == BoardInteractionMode.PLACING_LAB && gameVM.canPlaceLabAt(vertex)) {
+                c.setFill(Color.web("#7C4DFF", 0.4));
+                c.setStroke(Color.web("#7C4DFF"));
+                c.setStrokeWidth(2);
+                c.setRadius(VERTEX_RADIUS_ACTIVE);
+            } else {
+                // Reset ke transparan
+                c.setFill(Color.TRANSPARENT);
+                c.setStroke(Color.TRANSPARENT);
+                c.setRadius(VERTEX_RADIUS_IDLE);
+            }
+        }
+
+        // Update edge lines
+        for (Node node : edgeLayer) {
+            if (!(node instanceof Line)) continue;
+            Line line = (Line) node;
+            Edge edge = board.getEdge(line.getId());
+            if (edge == null || edge.getRoad() != null) continue; // skip jika sudah ada road
+
+            if (mode == BoardInteractionMode.PLACING_ROAD && gameVM.canPlaceRoadAt(edge)) {
+                line.setStroke(Color.web("#00BFA5", 0.7));
+            } else {
+                line.setStroke(Color.TRANSPARENT);
+            }
+        }
     }
 
     private StackPane createNumberToken(int number) {
@@ -229,8 +433,6 @@ public class BoardRenderer {
         double p2y = cy + LAYOUT_SIZE * Math.sin(Math.toRadians(angle2));        
         return new double[][]{{p1x, p1y}, {p2x, p2y}};
     }
-
-
 
     private String getIconForHarbor(Harbor.HarborType type) {
         switch (type) {

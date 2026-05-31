@@ -315,6 +315,33 @@ public class GameViewModel implements GameEventListener {
         interactionMode.set(BoardInteractionMode.IDLE);
     }
 
+    public boolean canPlacePostAt(org.bananarepublic.core.board.Vertex vertex) {
+        if (isDummyMode) return vertex.isEmpty();
+        try {
+            return vertex.canPlacePost(currentPlayerId.get());
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public boolean canPlaceLabAt(org.bananarepublic.core.board.Vertex vertex) {
+        if (isDummyMode) return vertex.getStructure() != null && vertex.getStructure().getType() == org.bananarepublic.core.board.StructureType.POS_PANTAU;
+        try {
+            return vertex.canPlaceLab(currentPlayerId.get());
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public boolean canPlaceRoadAt(org.bananarepublic.core.board.Edge edge) {
+        if (isDummyMode) return edge.isEmpty();
+        try {
+            return edge.canPlaceRoad(currentPlayerId.get());
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     // ========== SYNC ==========
 
     /**

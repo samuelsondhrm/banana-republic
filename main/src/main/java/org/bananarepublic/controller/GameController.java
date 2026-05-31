@@ -19,8 +19,20 @@ import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.geometry.Insets;
 import javafx.scene.paint.Color;
+import javafx.scene.control.Tooltip;
+import javafx.util.Duration;
 import javafx.beans.binding.Bindings;
+import javafx.scene.image.ImageView;
+import javafx.scene.Node;
+import javafx.geometry.Pos;
 import java.io.IOException;
+import javafx.scene.effect.ColorAdjust;
+import org.bananarepublic.core.game.ResourceType;
+import org.bananarepublic.viewmodel.PlayerViewModel;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Map;
+import java.util.HashMap;
 
 import org.bananarepublic.core.board.Board;
 import org.bananarepublic.view.BoardRenderer;
@@ -68,14 +80,14 @@ public class GameController {
             gameVM = new GameViewModel();
         }
 
-        //  Render board dari GameViewModel
         renderOceanBackground();
         javafx.application.Platform.runLater(() -> {
-            BoardRenderer renderer = new BoardRenderer();
+            BoardRenderer renderer = new BoardRenderer(gameVM);
             renderer.render(gameVM.getBoard(), mapContainer);
         });
 
         bindToViewModel();
+        setupTooltips();
         buildPlayerCards();
 
         if (dicePanelController != null) {
@@ -108,6 +120,99 @@ public class GameController {
         if (bankPanelController != null) {
             bankPanelController.bind(gameVM.getBankViewModel());
         }
+    }
+
+    private void setupTooltips() {
+        installGraphicTooltip(buildPipeWrapper, buildPipeBtn, "wood-card.png", 1, "brick-card.png", 1);
+        installGraphicTooltip(buildPosWrapper, buildPosBtn, "wood-card.png", 1, "brick-card.png", 1, "wheat-card.png", 1, "banana-card.png", 1);
+        installGraphicTooltip(buildLabWrapper, buildLabBtn, "wheat-card.png", 2, "ore-card.png", 3);
+        installGraphicTooltip(devCardWrapper, devCardBtn, "wheat-card.png", 1, "banana-card.png", 1, "ore-card.png", 1);
+        installTooltip(tradeBtn, "Trade (3:1 atau 2:1 di Pelabuhan)");
+    }
+
+    private void installGraphicTooltip(Node wrapper, Node btn, Object... args) {
+        if (wrapper == null || btn == null) return;
+        Tooltip tooltip = new Tooltip();
+        
+        HBox hbox = new HBox(3);
+        hbox.setAlignment(Pos.CENTER);
+
+        List<ImageView> cardViews = new ArrayList<>();
+        List<ResourceType> cardTypes = new ArrayList<>();
+
+        for (int i = 0; i < args.length; i += 2) {
+            String imageName = (String) args[i];
+            int count = (Integer) args[i + 1];
+            ResourceType type = getResourceTypeByImage(imageName);
+
+            for (int j = 0; j < count; j++) {
+                ImageView imgView = new ImageView();
+                try {
+                    Image img = new Image(getClass().getResourceAsStream("/assets/" + imageName));
+                    imgView.setImage(img);
+                    imgView.setFitWidth(35);
+                    imgView.setFitHeight(50);
+                    imgView.setPreserveRatio(false);
+                } catch (Exception e) {}
+
+                hbox.getChildren().add(imgView);
+                cardViews.add(imgView);
+                cardTypes.add(type);
+            }
+        }
+        
+        tooltip.setGraphic(hbox);
+        tooltip.setShowDelay(Duration.millis(100));
+        tooltip.setStyle("-fx-background-color: transparent; -fx-padding: 0;");
+        
+        tooltip.setOnShowing(e -> {
+            if (gameVM == null) return;
+            PlayerViewModel pvm = gameVM.getPlayerViewModels().stream()
+                .filter(p -> p.getPlayerId() == gameVM.currentPlayerIdProperty().get())
+                .findFirst().orElse(null);
+            if (pvm == null) return;
+
+            Map<ResourceType, Integer> currentCounts = new HashMap<>();
+            for (ResourceType t : ResourceType.values()) {
+                currentCounts.put(t, pvm.getResourceCount(t));
+            }
+
+            for (int i = 0; i < cardViews.size(); i++) {
+                ImageView view = cardViews.get(i);
+                ResourceType type = cardTypes.get(i);
+                if (type == null) continue;
+                
+                int remaining = currentCounts.get(type);
+                if (remaining > 0) {
+                    view.setEffect(null); // Colored
+                    currentCounts.put(type, remaining - 1);
+                } else {
+                    ColorAdjust grayscale = new ColorAdjust();
+                    grayscale.setSaturation(-1.0);
+                    view.setEffect(grayscale); // Grayscaled
+                }
+            }
+        });
+
+        Tooltip.install(wrapper, tooltip);
+        Tooltip.install(btn, tooltip);
+    }
+
+    private ResourceType getResourceTypeByImage(String imageName) {
+        if (imageName.contains("wood")) return ResourceType.KAYU;
+        if (imageName.contains("brick")) return ResourceType.BATU_BATA;
+        if (imageName.contains("wheat")) return ResourceType.GANDUM;
+        if (imageName.contains("ore")) return ResourceType.BIJIH;
+        if (imageName.contains("banana")) return ResourceType.PISANG;
+        return null;
+    }
+
+    private void installTooltip(Node target, String text) {
+        if (target == null) return;
+        Tooltip tooltip = new Tooltip(text);
+        tooltip.setShowDelay(Duration.millis(200));
+        tooltip.setStyle("-fx-font-size: 14px; -fx-background-color: #3e2723; -fx-text-fill: #ffecb3; -fx-padding: 5px;");
+        Tooltip.install(target, tooltip);
     }
 
     private void buildPlayerCards() {

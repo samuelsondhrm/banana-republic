@@ -64,6 +64,10 @@ public class PlayerViewModel {
         labsBuilt.set(org.bananarepublic.core.game.Settings.INITIAL_LABS - corePlayer.numLabs());
     }
 
+    public int getResourceCount(ResourceType type) {
+        return corePlayer.getResources(type);
+    }
+
     public void setHasLongestRoad(boolean v) { hasLongestRoad.set(v); }
     public void setHasLargestArmy(boolean v) { hasLargestArmy.set(v); }
 
