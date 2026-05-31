@@ -338,7 +338,14 @@ public class GameViewModel implements GameEventListener, org.bananarepublic.view
 
     public void endTurn() {
         if (isDummyMode) {
-            logbookViewModel.addEntry("⏭ Turn ended (dummy)");
+            timer.stop();
+            int nextId = (currentPlayerId.get() + 1) % playerViewModels.size();
+            PlayerViewModel nextPlayer = playerViewModels.get(nextId);
+            currentPlayerId.set(nextId);
+            currentPlayerName.set(nextPlayer.nameProperty().get());
+            updateBuildPermissions(nextPlayer.getCorePlayer());
+            logbookViewModel.addEntry("⏭ " + nextPlayer.nameProperty().get() + "'s turn (dummy)");
+            timer.start();
             return;
         }
 

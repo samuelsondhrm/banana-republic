@@ -1,0 +1,61 @@
+package org.bananarepublic.controller;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
+
+public class TurnTransitionOverlayController {
+
+    @FXML
+    private StackPane rootPane;
+
+    @FXML
+    private Label titleLabel;
+
+    @FXML
+    private Label subtitleLabel;
+
+    @FXML
+    private Label waitingLabel;
+
+    @FXML
+    private Circle playerColorCircle;
+
+    @FXML
+    private Button readyBtn;
+
+    private Runnable readyCallback;
+
+    public void setup(String message, String playerName, String playerColorHex, Runnable readyCallback) {
+        subtitleLabel.setText(message);
+        waitingLabel.setText("Waiting for " + playerName);
+        this.readyCallback = readyCallback;
+
+        if (playerColorHex != null && !playerColorHex.isEmpty()) {
+            try {
+                playerColorCircle.setFill(Color.web(playerColorHex));
+                waitingLabel.setStyle("-fx-text-fill: " + playerColorHex + "; -fx-font-family: 'Cinzel Bold'; -fx-font-size: 18px;");
+            } catch (Exception e) {
+                playerColorCircle.setFill(Color.GRAY);
+            }
+        }
+    }
+
+    @FXML
+    private void handleReady() {
+        if (readyCallback != null) {
+            readyCallback.run();
+        }
+        closeOverlay();
+    }
+
+    private void closeOverlay() {
+        if (rootPane != null && rootPane.getParent() instanceof StackPane) {
+            StackPane parent = (StackPane) rootPane.getParent();
+            parent.getChildren().remove(rootPane);
+        }
+    }
+}

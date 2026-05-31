@@ -107,6 +107,22 @@ public class GameController {
             showStealPopup(targets);
         });
 
+        // Set up listener for turn transition overlay
+        gameVM.currentPlayerIdProperty().addListener((obs, oldId, newId) -> {
+            if (newId.intValue() != -1) {
+                PlayerViewModel nextPlayer = gameVM.getPlayerViewModels().stream()
+                    .filter(p -> p.getPlayerId() == newId.intValue())
+                    .findFirst().orElse(null);
+                if (nextPlayer != null) {
+                    showTurnTransitionOverlay(
+                        "Turn Complete", 
+                        nextPlayer.nameProperty().get(), 
+                        nextPlayer.colorIdProperty().get()
+                    );
+                }
+            }
+        });
+
         // Debug key: Shift+S to preview StealPopup with dummy players
         rootPane.sceneProperty().addListener((obs, oldScene, newScene) -> {
             if (newScene != null) {
@@ -119,6 +135,28 @@ public class GameController {
         });
 
         org.bananarepublic.viewmodel.AudioManager.getInstance().playBgm("/audio/bgm.mp3");
+    }
+
+    private void showTurnTransitionOverlay(String message, String playerName, String playerColorHex) {
+        try {
+            if (playerHandBox != null) {
+                playerHandBox.setVisible(false);
+            }
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/popups/TurnTransitionOverlay.fxml"));
+            Parent overlay = loader.load();
+
+            TurnTransitionOverlayController controller = loader.getController();
+            controller.setup(message, playerName, playerColorHex, () -> {
+                if (playerHandBox != null) {
+                    playerHandBox.setVisible(true);
+                }
+            });
+
+            rootPane.getChildren().add(overlay);
+        } catch (IOException e) {
+            System.err.println("Error showing TurnTransitionOverlay: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 
     private void bindToViewModel() {
