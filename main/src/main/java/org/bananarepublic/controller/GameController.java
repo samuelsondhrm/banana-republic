@@ -91,11 +91,32 @@ public class GameController {
 
         if (dicePanelController != null) {
             gameVM.diceResult1Property().addListener((obs, o, n) -> dicePanelController.renderDiceFace(1, n.intValue()));
-            gameVM.diceResult2Property().addListener((obs, o, n) -> dicePanelController.renderDiceFace(2, n.intValue()));
+            gameVM.diceResult2Property().addListener((obs, o, n) -> {
+                dicePanelController.renderDiceFace(2, n.intValue());
+                if (gameVM.diceResult1Property().get() + n.intValue() == 7) {
+                    showNimonUnguPopup();
+                }
+            });
             dicePanelController.renderDiceFace(1, 6);
             dicePanelController.renderDiceFace(2, 6);
             dicePanelController.setOnDiceClicked(() -> showDicePopup());
         }
+
+        // Set up hook for steal targets
+        gameVM.setOnStealTargetsFound(targets -> {
+            showStealPopup(targets);
+        });
+
+        // Debug key: Shift+S to preview StealPopup with dummy players
+        rootPane.sceneProperty().addListener((obs, oldScene, newScene) -> {
+            if (newScene != null) {
+                newScene.setOnKeyPressed(e -> {
+                    if (e.getCode() == javafx.scene.input.KeyCode.S && e.isShiftDown()) {
+                        showStealPopup(gameVM.getPlayers());
+                    }
+                });
+            }
+        });
 
         org.bananarepublic.viewmodel.AudioManager.getInstance().playBgm("/audio/bgm.mp3");
     }
@@ -328,6 +349,43 @@ public class GameController {
                 public void onRandomRoll() {
                     gameVM.rollDice();
                 }
+            });
+            controller.setCloseCallback(() -> rootPane.getChildren().remove(popup));
+
+            rootPane.getChildren().add(popup);
+        } catch (java.io.IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void showNimonUnguPopup() {
+        try {
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/fxml/popups/NimonUnguPopup.fxml"));
+            javafx.scene.Parent popup = loader.load();
+            
+            org.bananarepublic.controller.NimonUnguPopupController controller = loader.getController();
+            controller.setOnOkCallback(() -> {
+                gameVM.interactionModeProperty().set(org.bananarepublic.viewmodel.BoardInteractionMode.MOVING_ROBBER);
+            });
+            controller.setCloseCallback(() -> rootPane.getChildren().remove(popup));
+
+            rootPane.getChildren().add(popup);
+        } catch (java.io.IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void showStealPopup(List<PlayerViewModel> targets) {
+        try {
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/fxml/popups/StealPopup.fxml"));
+            javafx.scene.Parent popup = loader.load();
+            
+            org.bananarepublic.controller.StealPopupController controller = loader.getController();
+            controller.setPlayers(targets);
+            controller.setSelectionCallback(player -> {
+                System.out.println("Steal confirmed from: " + player.nameProperty().get());
+                gameVM.stealFrom(player.getPlayerId());
+                gameVM.interactionModeProperty().set(org.bananarepublic.viewmodel.BoardInteractionMode.IDLE);
             });
             controller.setCloseCallback(() -> rootPane.getChildren().remove(popup));
 

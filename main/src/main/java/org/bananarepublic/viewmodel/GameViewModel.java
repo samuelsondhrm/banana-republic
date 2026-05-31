@@ -9,6 +9,7 @@ import org.bananarepublic.core.action.*;
 import org.bananarepublic.core.game.*;
 import org.bananarepublic.core.board.Board;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -33,17 +34,19 @@ public class GameViewModel implements GameEventListener, org.bananarepublic.view
     private final BooleanProperty canBuyDevCard = new SimpleBooleanProperty(false);
     private final BooleanProperty isTradePhase = new SimpleBooleanProperty(false);
     private final BooleanProperty canDeclareVictory = new SimpleBooleanProperty(false);
-    private final ObjectProperty<BoardInteractionMode> interactionMode =
-            new SimpleObjectProperty<>(BoardInteractionMode.IDLE);
+    private final ObjectProperty<BoardInteractionMode> interactionMode = new SimpleObjectProperty<>(BoardInteractionMode.IDLE);
     private final StringProperty currentPlayerName = new SimpleStringProperty("");
     private final IntegerProperty currentPlayerId = new SimpleIntegerProperty(-1);
 
-    // === Sub-ViewModels ===
-    private final ObservableList<PlayerViewModel> playerViewModels =
-            FXCollections.observableArrayList();
+    private final ObservableList<PlayerViewModel> playerViewModels = FXCollections.observableArrayList();
     private final BankViewModel bankViewModel = new BankViewModel();
     private final LogbookViewModel logbookViewModel = new LogbookViewModel();
     private final TurnTimer timer;
+    private java.util.function.Consumer<List<PlayerViewModel>> onStealTargetsFound;
+
+    public ObservableList<PlayerViewModel> getPlayers() {
+        return playerViewModels;
+    }
 
     // ========== CONSTRUCTORS ==========
 
@@ -278,6 +281,59 @@ public class GameViewModel implements GameEventListener, org.bananarepublic.view
         }
 
         interactionMode.set(BoardInteractionMode.IDLE);
+    }
+
+    public void setOnStealTargetsFound(java.util.function.Consumer<List<PlayerViewModel>> callback) {
+        this.onStealTargetsFound = callback;
+    }
+
+    public void moveRobber(org.bananarepublic.core.board.Tile targetTile) {
+        if (isDummyMode) {
+            // Unset old nimon
+            for (org.bananarepublic.core.board.Tile t : getBoard().getTiles().values()) {
+                if (t.hasNimonUngu()) {
+                    t.setNimonUngu(false);
+                    break;
+                }
+            }
+            // Set new nimon
+            targetTile.setNimonUngu(true);
+            logbookViewModel.addEntry("Moved Purple Nimon to tile " + targetTile.getNumber());
+
+            // Find targets
+            java.util.Set<Integer> targetIds = new java.util.HashSet<>();
+            for (org.bananarepublic.core.board.Vertex v : targetTile.getAdjacentVertices()) {
+                if (v.getStructure() != null) {
+                    int ownerId = v.getStructure().getOwner().getId();
+                    if (ownerId != currentPlayerId.get()) {
+                        targetIds.add(ownerId);
+                    }
+                }
+            }
+
+            List<PlayerViewModel> targets = new java.util.ArrayList<>();
+            for (PlayerViewModel p : playerViewModels) {
+                if (targetIds.contains(p.getPlayerId())) {
+                    targets.add(p);
+                }
+            }
+
+            if (targets.size() > 0 && onStealTargetsFound != null) {
+                onStealTargetsFound.accept(targets);
+            } else {
+                interactionMode.set(BoardInteractionMode.IDLE);
+            }
+        } else {
+            // Real backend action for MoveRobber
+        }
+    }
+
+    public void stealFrom(int targetPlayerId) {
+        if (isDummyMode) {
+            logbookViewModel.addEntry("Stole a card from player ID: " + targetPlayerId);
+        } else {
+            // Real backend action
+        }
     }
 
     public void endTurn() {
