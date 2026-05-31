@@ -211,13 +211,12 @@ public class BoardRenderer {
     }
 
     private void handleTileClick(String tileId, Tile tile) {
-        // TODO: fix cannot find symbol: variable gameVM
-        // BoardInteractionMode mode = gameVM.interactionModeProperty().get();
-        // if (mode == BoardInteractionMode.MOVING_ROBBER) {
-        //     if (tile.getType() != TerrainType.GURUN && !tile.hasNimonUngu()) {
-        //         gameVM.moveRobber(tile);
-        //     }
-        // }
+        BoardInteractionMode mode = interactionHandler.interactionModeProperty().get();
+        if (mode == BoardInteractionMode.MOVING_ROBBER) {
+            if (tile.getType() != TerrainType.GURUN && !tile.hasNimonUngu()) {
+                interactionHandler.moveRobber(tile);
+            }
+        }
     }
 
 

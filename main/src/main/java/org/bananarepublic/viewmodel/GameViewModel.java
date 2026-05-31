@@ -34,7 +34,8 @@ public class GameViewModel implements GameEventListener, org.bananarepublic.view
     private final BooleanProperty canBuyDevCard = new SimpleBooleanProperty(false);
     private final BooleanProperty isTradePhase = new SimpleBooleanProperty(false);
     private final BooleanProperty canDeclareVictory = new SimpleBooleanProperty(false);
-    private final ObjectProperty<BoardInteractionMode> interactionMode = new SimpleObjectProperty<>(BoardInteractionMode.IDLE);
+    private final ObjectProperty<BoardInteractionMode> interactionMode = new SimpleObjectProperty<>(
+            BoardInteractionMode.IDLE);
     private final StringProperty currentPlayerName = new SimpleStringProperty("");
     private final IntegerProperty currentPlayerId = new SimpleIntegerProperty(-1);
 
@@ -72,7 +73,7 @@ public class GameViewModel implements GameEventListener, org.bananarepublic.view
         this.isDummyMode = false;
         this.timer = new TurnTimer(90);
         this.timer.setOnTimeUp(() -> Platform.runLater(this::endTurn));
-        // mediator.registerListener(this);  // Uncomment when Core adds this
+        // mediator.registerListener(this); // Uncomment when Core adds this
         seedInitialState();
     }
 
@@ -95,10 +96,9 @@ public class GameViewModel implements GameEventListener, org.bananarepublic.view
         p3.addResource(ResourceType.PISANG, 2);
 
         playerViewModels.addAll(
-            new PlayerViewModel(p1),
-            new PlayerViewModel(p2),
-            new PlayerViewModel(p3)
-        );
+                new PlayerViewModel(p1),
+                new PlayerViewModel(p2),
+                new PlayerViewModel(p3));
 
         for (ResourceType r : ResourceType.values()) {
             bankViewModel.setCount(r, 19);
@@ -116,7 +116,8 @@ public class GameViewModel implements GameEventListener, org.bananarepublic.view
     // ========== REAL MODE INIT ==========
 
     private void seedInitialState() {
-        if (mediator == null) return;
+        if (mediator == null)
+            return;
 
         for (Player p : mediator.getPlayers()) {
             playerViewModels.add(new PlayerViewModel(p));
@@ -151,8 +152,8 @@ public class GameViewModel implements GameEventListener, org.bananarepublic.view
 
     public void rollDice(Integer manualD1, Integer manualD2) {
         if (isDummyMode) {
-            int d1 = manualD1 != null ? manualD1 : (int)(Math.random() * 6) + 1;
-            int d2 = manualD2 != null ? manualD2 : (int)(Math.random() * 6) + 1;
+            int d1 = manualD1 != null ? manualD1 : (int) (Math.random() * 6) + 1;
+            int d2 = manualD2 != null ? manualD2 : (int) (Math.random() * 6) + 1;
             diceResult1.set(d1);
             diceResult2.set(d2);
             logbookViewModel.addEntry("Rolled " + (d1 + d2) + " (" + d1 + "+" + d2 + ")");
@@ -174,7 +175,7 @@ public class GameViewModel implements GameEventListener, org.bananarepublic.view
                 Dice dice = mediator.getGameState().getDice();
                 int d1 = dice.getD1();
                 int d2 = dice.getD2();
-                
+
                 if (d1 <= 0 || d2 <= 0) {
                     int total = 7;
                     String msg = myResponse.getMessage();
@@ -182,7 +183,8 @@ public class GameViewModel implements GameEventListener, org.bananarepublic.view
                         try {
                             String numStr = msg.split(" ")[0].trim();
                             total = Integer.parseInt(numStr);
-                        } catch (Exception e) {}
+                        } catch (Exception e) {
+                        }
                     }
                     if (total == 7) {
                         d1 = 3;
@@ -192,7 +194,7 @@ public class GameViewModel implements GameEventListener, org.bananarepublic.view
                         d2 = total - d1;
                     }
                 }
-                
+
                 diceResult1.set(d1);
                 diceResult2.set(d2);
                 syncFromMediator();
@@ -381,7 +383,8 @@ public class GameViewModel implements GameEventListener, org.bananarepublic.view
     }
 
     public boolean canPlacePostAt(org.bananarepublic.core.board.Vertex vertex) {
-        if (isDummyMode) return vertex.isEmpty();
+        if (isDummyMode)
+            return vertex.isEmpty();
         try {
             return vertex.canPlacePost(currentPlayerId.get());
         } catch (Exception e) {
@@ -390,7 +393,9 @@ public class GameViewModel implements GameEventListener, org.bananarepublic.view
     }
 
     public boolean canPlaceLabAt(org.bananarepublic.core.board.Vertex vertex) {
-        if (isDummyMode) return vertex.getStructure() != null && vertex.getStructure().getType() == org.bananarepublic.core.board.StructureType.POS_PANTAU;
+        if (isDummyMode)
+            return vertex.getStructure() != null
+                    && vertex.getStructure().getType() == org.bananarepublic.core.board.StructureType.POS_PANTAU;
         try {
             return vertex.canPlaceLab(currentPlayerId.get());
         } catch (Exception e) {
@@ -399,7 +404,8 @@ public class GameViewModel implements GameEventListener, org.bananarepublic.view
     }
 
     public boolean canPlaceRoadAt(org.bananarepublic.core.board.Edge edge) {
-        if (isDummyMode) return edge.isEmpty();
+        if (isDummyMode)
+            return edge.isEmpty();
         try {
             return edge.canPlaceRoad(currentPlayerId.get());
         } catch (Exception e) {
@@ -416,7 +422,8 @@ public class GameViewModel implements GameEventListener, org.bananarepublic.view
      * Starts timer if turn change occurs.
      */
     private void syncFromMediator(boolean isTurnChange) {
-        if (mediator == null) return;
+        if (mediator == null)
+            return;
 
         Platform.runLater(() -> {
             Player current = mediator.currentPlayer();
@@ -482,26 +489,73 @@ public class GameViewModel implements GameEventListener, org.bananarepublic.view
 
     // ========== PROPERTY GETTERS (for View binding) ==========
 
-    public IntegerProperty diceResult1Property() { return diceResult1; }
-    public IntegerProperty diceResult2Property() { return diceResult2; }
-    public BooleanProperty canBuildRoadProperty() { return canBuildRoad; }
-    public BooleanProperty canBuildPostProperty() { return canBuildPost; }
-    public BooleanProperty canBuildLabProperty() { return canBuildLab; }
-    public BooleanProperty canBuyDevCardProperty() { return canBuyDevCard; }
-    public BooleanProperty isTradePhaseProperty() { return isTradePhase; }
-    public BooleanProperty canDeclareVictoryProperty() { return canDeclareVictory; }
-    public ObjectProperty<BoardInteractionMode> interactionModeProperty() { return interactionMode; }
-    public StringProperty currentPlayerNameProperty() { return currentPlayerName; }
-    public IntegerProperty currentPlayerIdProperty() { return currentPlayerId; }
+    public IntegerProperty diceResult1Property() {
+        return diceResult1;
+    }
 
-    public ObservableList<PlayerViewModel> getPlayerViewModels() { return playerViewModels; }
-    public BankViewModel getBankViewModel() { return bankViewModel; }
-    public LogbookViewModel getLogbookViewModel() { return logbookViewModel; }
-    public TurnTimer getTimer() { return timer; }
-    public boolean isDummyMode() { return isDummyMode; }
+    public IntegerProperty diceResult2Property() {
+        return diceResult2;
+    }
+
+    public BooleanProperty canBuildRoadProperty() {
+        return canBuildRoad;
+    }
+
+    public BooleanProperty canBuildPostProperty() {
+        return canBuildPost;
+    }
+
+    public BooleanProperty canBuildLabProperty() {
+        return canBuildLab;
+    }
+
+    public BooleanProperty canBuyDevCardProperty() {
+        return canBuyDevCard;
+    }
+
+    public BooleanProperty isTradePhaseProperty() {
+        return isTradePhase;
+    }
+
+    public BooleanProperty canDeclareVictoryProperty() {
+        return canDeclareVictory;
+    }
+
+    public ObjectProperty<BoardInteractionMode> interactionModeProperty() {
+        return interactionMode;
+    }
+
+    public StringProperty currentPlayerNameProperty() {
+        return currentPlayerName;
+    }
+
+    public IntegerProperty currentPlayerIdProperty() {
+        return currentPlayerId;
+    }
+
+    public ObservableList<PlayerViewModel> getPlayerViewModels() {
+        return playerViewModels;
+    }
+
+    public BankViewModel getBankViewModel() {
+        return bankViewModel;
+    }
+
+    public LogbookViewModel getLogbookViewModel() {
+        return logbookViewModel;
+    }
+
+    public TurnTimer getTimer() {
+        return timer;
+    }
+
+    public boolean isDummyMode() {
+        return isDummyMode;
+    }
 
     public Board getBoard() {
-        if (mediator != null) return mediator.getBoard();
+        if (mediator != null)
+            return mediator.getBoard();
         return dummyBoard;
     }
 }

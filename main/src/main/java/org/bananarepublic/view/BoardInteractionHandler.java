@@ -21,4 +21,5 @@ public interface BoardInteractionHandler {
     void buildPost(String vertexId);
     void buildLab(String vertexId);
     void buildRoad(String startVertexId, String endVertexId);
+    void moveRobber(org.bananarepublic.core.board.Tile tile);
 }
