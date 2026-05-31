@@ -38,7 +38,6 @@ import org.bananarepublic.core.board.Board;
 import org.bananarepublic.view.BoardRenderer;
 import org.bananarepublic.view.SceneRouter;
 import org.bananarepublic.viewmodel.GameViewModel;
-import org.bananarepublic.viewmodel.PlayerViewModel;
 import org.bananarepublic.controller.components.PlayerCardController;
 
 public class GameController {
