@@ -74,7 +74,9 @@ public class BuildRoad implements Action{
         }
         Road r = new Road();
         edge.setRoad(r);
-        return getIntegerActionResponseMap();
+        Map<Integer, ActionResponse> responses = getIntegerActionResponseMap();
+        org.bananarepublic.core.event.GameEventPublisher.getInstance().publishActionExecuted(this, responses);
+        return responses;
     }
 
     private Map<Integer, ActionResponse> getIntegerActionResponseMap() {

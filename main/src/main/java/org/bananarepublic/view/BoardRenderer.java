@@ -23,7 +23,6 @@ import org.bananarepublic.core.board.TerrainType;
 import org.bananarepublic.core.board.Tile;
 import org.bananarepublic.core.board.Vertex;
 import org.bananarepublic.viewmodel.BoardInteractionMode;
-import org.bananarepublic.viewmodel.GameViewModel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,7 +38,7 @@ public class BoardRenderer {
     private static final double VERTEX_RADIUS_ACTIVE  = 11.0;
     private static final double EDGE_STROKE_WIDTH     = 5.0;
 
-    private final GameViewModel gameVM;
+    private final BoardInteractionHandler interactionHandler;
     private double centerOffsetX, centerOffsetY;
 
     // Layer-layer rendering (urutan z-order penting)
@@ -53,8 +52,8 @@ public class BoardRenderer {
     private final List<Node> structLayer = new ArrayList<>(); // reserved
     private final List<Node> tileClickLayer = new ArrayList<>();
 
-    public BoardRenderer(GameViewModel gameVM) {
-        this.gameVM = gameVM;
+    public BoardRenderer(BoardInteractionHandler interactionHandler) {
+        this.interactionHandler = interactionHandler;
     }
 
     public void render(Board board, Pane container) {
@@ -76,10 +75,7 @@ public class BoardRenderer {
         // 3. Vertices — render sebagai Circle interaktif
         renderVertices(board);
 
-        // 4. Structures yang sudah ada di board (Post, Lab, Road)
-        renderExistingStructures(board);
-
-        // 5. Commit semua layer ke container (z-order: bg -> harbor -> tile -> token -> edge -> vertex -> struct)
+        // 4. Commit semua layer ke container (z-order: bg -> harbor -> tile -> token -> edge -> vertex -> struct)
         container.getChildren().addAll(bgLayer);
         container.getChildren().addAll(harborLayer);
         container.getChildren().addAll(tileLayer);
@@ -90,8 +86,8 @@ public class BoardRenderer {
         container.getChildren().addAll(structLayer);
         container.getChildren().addAll(tileClickLayer);
 
-        // 6. Pasang listener interaksi mode — re-highlight saat mode berubah
-        gameVM.interactionModeProperty().addListener((obs, oldMode, newMode) ->
+        // 5. Pasang listener interaksi mode — re-highlight saat mode berubah
+        interactionHandler.interactionModeProperty().addListener((obs, oldMode, newMode) ->
             updateInteractionHighlights(board, container, newMode)
         );
     }
@@ -161,7 +157,7 @@ public class BoardRenderer {
             hexBg.setFill(Color.web("#d19f68"));
             bgLayer.add(hexBg);
 
-            String assetName = getAssetForTerrain(tile.getType());
+            String assetName = tile.getType() != null ? tile.getType().getAssetFile() : "desert-tile.png";
             ImageView tileView = new ImageView();
             try {
                 Image img = new Image(getClass().getResourceAsStream("/assets/" + assetName));
@@ -223,9 +219,7 @@ public class BoardRenderer {
         }
     }
 
-    private void renderExistingStructures(Board board) {
-        // intentionally left blank, structures are handled in renderVertices and renderEdges
-    }
+
 
     private double[] vertexToPixel(String vertexId, double centerOffsetX, double centerOffsetY) {
         // Format: "q,r,ORIENTATION"
@@ -248,7 +242,7 @@ public class BoardRenderer {
     }
 
     private void renderVertices(Board board) {
-        int currentPlayerId = gameVM.currentPlayerIdProperty().get();
+        int currentPlayerId = interactionHandler.currentPlayerIdProperty().get();
 
         for (Map.Entry<String, Vertex> entry : board.getVertices().entrySet()) {
             String vId  = entry.getKey();
@@ -281,17 +275,17 @@ public class BoardRenderer {
     }
 
     private void handleVertexClick(String vId, Vertex vertex, int playerId) {
-        BoardInteractionMode mode = gameVM.interactionModeProperty().get();
+        BoardInteractionMode mode = interactionHandler.interactionModeProperty().get();
         
-        if (mode == BoardInteractionMode.PLACING_POST && gameVM.canPlacePostAt(vertex)) {
-            gameVM.buildPost(vId);
-        } else if (mode == BoardInteractionMode.PLACING_LAB && gameVM.canPlaceLabAt(vertex)) {
-            gameVM.buildLab(vId);
+        if (mode == BoardInteractionMode.PLACING_POST && interactionHandler.canPlacePostAt(vertex)) {
+            interactionHandler.buildPost(vId);
+        } else if (mode == BoardInteractionMode.PLACING_LAB && interactionHandler.canPlaceLabAt(vertex)) {
+            interactionHandler.buildLab(vId);
         }
     }
 
     private void renderEdges(Board board) {
-        int currentPlayerId = gameVM.currentPlayerIdProperty().get();
+        int currentPlayerId = interactionHandler.currentPlayerIdProperty().get();
 
         for (Map.Entry<String, Edge> entry : board.getEdges().entrySet()) {
             String eId = entry.getKey();
@@ -327,16 +321,16 @@ public class BoardRenderer {
     }
 
     private void handleEdgeClick(String eId, Edge edge, String v0Id, String v1Id, int playerId) {
-        BoardInteractionMode mode = gameVM.interactionModeProperty().get();
+        BoardInteractionMode mode = interactionHandler.interactionModeProperty().get();
         
-        if (mode == BoardInteractionMode.PLACING_ROAD && gameVM.canPlaceRoadAt(edge)) {
-            gameVM.buildRoad(v0Id, v1Id);
+        if (mode == BoardInteractionMode.PLACING_ROAD && interactionHandler.canPlaceRoadAt(edge)) {
+            interactionHandler.buildRoad(v0Id, v1Id);
         }
     }
 
     private void updateInteractionHighlights(Board board, Pane container,
                                               BoardInteractionMode mode) {
-        int playerId = gameVM.currentPlayerIdProperty().get();
+        int playerId = interactionHandler.currentPlayerIdProperty().get();
 
         // Update Nimon visual placement
         nimonLayer.getChildren().clear();
@@ -371,13 +365,13 @@ public class BoardRenderer {
             Vertex vertex = board.getVertex(vId);
             if (vertex == null || !vertex.isEmpty()) continue; // skip jika ada bangunan
 
-            if (mode == BoardInteractionMode.PLACING_POST && gameVM.canPlacePostAt(vertex)) {
+            if (mode == BoardInteractionMode.PLACING_POST && interactionHandler.canPlacePostAt(vertex)) {
                 // Highlight teal — valid placement
                 c.setFill(Color.web("#00BFA5", 0.4));
                 c.setStroke(Color.web("#00BFA5"));
                 c.setStrokeWidth(2);
                 c.setRadius(VERTEX_RADIUS_ACTIVE);
-            } else if (mode == BoardInteractionMode.PLACING_LAB && gameVM.canPlaceLabAt(vertex)) {
+            } else if (mode == BoardInteractionMode.PLACING_LAB && interactionHandler.canPlaceLabAt(vertex)) {
                 c.setFill(Color.web("#7C4DFF", 0.4));
                 c.setStroke(Color.web("#7C4DFF"));
                 c.setStrokeWidth(2);
@@ -397,7 +391,7 @@ public class BoardRenderer {
             Edge edge = board.getEdge(line.getId());
             if (edge == null || edge.getRoad() != null) continue; // skip jika sudah ada road
 
-            if (mode == BoardInteractionMode.PLACING_ROAD && gameVM.canPlaceRoadAt(edge)) {
+            if (mode == BoardInteractionMode.PLACING_ROAD && interactionHandler.canPlaceRoadAt(edge)) {
                 line.setStroke(Color.web("#00BFA5", 0.7));
             } else {
                 line.setStroke(Color.TRANSPARENT);
@@ -479,7 +473,7 @@ public class BoardRenderer {
             qMark.setTextFill(Color.BLACK);
             contentBox.getChildren().add(qMark);
         } else {
-            String iconFile = getIconForHarbor(harbor.getType());
+            String iconFile = harbor.getType().getIconFile();
             try {
                 ImageView resIcon = new ImageView(new Image(getClass().getResourceAsStream("/assets/" + iconFile)));
                 resIcon.setFitWidth(12);
@@ -521,39 +515,7 @@ public class BoardRenderer {
         return new double[][]{{p1x, p1y}, {p2x, p2y}};
     }
 
-    private String getIconForHarbor(Harbor.HarborType type) {
-        switch (type) {
-            case KAYU: return "tree-icon.png";
-            case BATU_BATA: return "brick-icon.png";
-            case GANDUM: return "wheat-icon.png";
-            case BIJIH: return "ore-icon.png";
-            case PISANG: return "banana-icon.png";
-            default: return "tree-icon.png";
-        }
-    }
-
-    private String getAssetForTerrain(TerrainType type) {
-        if (type == null) return "desert-tile.png"; // Fallback
-        switch (type) {
-            case HUTAN: return "forest-tile.png";
-            case LADANG: return "wheat-field-tile.png";
-            case KEBUN_PISANG: return "banana-field-tile.png";
-            case BUKIT: return "brick-hill-tile.png";
-            case GUNUNG: return "ore-mine-tile.png";
-            case GURUN: return "desert-tile.png";
-            default: return "desert-tile.png";
-        }
-    }
-
-    @SuppressWarnings("unchecked")
     private List<Harbor> getHarborsFromBoard(Board board) {
-        try {
-            java.lang.reflect.Field field = Board.class.getDeclaredField("harbors");
-            field.setAccessible(true);
-            return (List<Harbor>) field.get(board);
-        } catch (Exception e) {
-            System.err.println("Gagal mengakses private field harbors di Board.java via Reflection.");
-            return new java.util.ArrayList<>();
-        }
+        return board.getHarbors();
     }
 }

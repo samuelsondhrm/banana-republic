@@ -137,6 +137,7 @@ public class RollDice implements FollowUpAction, Action{
                 }
             }
         }
+        org.bananarepublic.core.event.GameEventPublisher.getInstance().publishActionExecuted(this, toRet);
         return toRet;
     }
 
@@ -174,6 +175,7 @@ public class RollDice implements FollowUpAction, Action{
             }
         }
         // mediator.addFollowUp(robberstuff);
+        org.bananarepublic.core.event.GameEventPublisher.getInstance().publishActionExecuted(this, toRet);
         return toRet;
     }
 

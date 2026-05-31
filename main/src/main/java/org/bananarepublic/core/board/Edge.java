@@ -155,13 +155,25 @@ public class Edge {
     }
 
     public boolean canPlaceRoad(int playerID) {
-        // each edge has two endpoints and three adjacent edges.
-        return this.v0.getStructure().getType().equals(StructureType.LABORATORIUM) && this.v0.getStructure().getOwner().getId() == playerID ||
-                this.v0.getStructure().getType().equals(StructureType.POS_PANTAU) && this.v0.getStructure().getOwner().getId() == playerID ||
-                this.v1.getStructure().getType().equals(StructureType.LABORATORIUM) && this.v0.getStructure().getOwner().getId() == playerID ||
-                this.v1.getStructure().getType().equals(StructureType.POS_PANTAU) && this.v0.getStructure().getOwner().getId() == playerID ||
-                adjacentEdges.getFirst().getRoad() != null && adjacentEdges.getFirst().getRoad().getOwner().getId() == playerID ||
-                adjacentEdges.get(1).getRoad() != null && adjacentEdges.get(1).getRoad().getOwner().getId() == playerID ||
-                adjacentEdges.getLast().getRoad() != null && adjacentEdges.getLast().getRoad().getOwner().getId() == playerID;
+        if (!isEmpty()) return false;
+
+        // Cek apakah salah satu endpoint punya struktur milik player
+        if (hasPlayerStructure(v0, playerID) || hasPlayerStructure(v1, playerID)) {
+            return true;
+        }
+
+        // Cek apakah ada adjacent edge yang punya road milik player
+        for (Edge adj : adjacentEdges) {
+            if (adj.getRoad() != null && adj.getRoad().getOwner().getId() == playerID) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private boolean hasPlayerStructure(Vertex v, int playerID) {
+        return v != null && v.getStructure() != null
+            && v.getStructure().getOwner().getId() == playerID;
     }
 }

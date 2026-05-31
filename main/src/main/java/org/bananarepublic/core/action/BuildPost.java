@@ -55,7 +55,9 @@ public class BuildPost implements Action{
         player.usePost();
         vertex.placePost(player);
 
-        return getIntegerActionResponseMap();
+        Map<Integer, ActionResponse> responses = getIntegerActionResponseMap();
+        org.bananarepublic.core.event.GameEventPublisher.getInstance().publishActionExecuted(this, responses);
+        return responses;
     }
 
     private Map<Integer, ActionResponse> getIntegerActionResponseMap() {
