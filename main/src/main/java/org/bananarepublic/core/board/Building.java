@@ -1,6 +1,5 @@
 package org.bananarepublic.core.board;
 
-import org.bananarepublic.core.game.Player;
 import org.bananarepublic.core.game.ResourceType;
 
 import java.util.Map;

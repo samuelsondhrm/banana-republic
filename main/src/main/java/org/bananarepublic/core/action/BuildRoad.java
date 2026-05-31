@@ -9,32 +9,32 @@ import org.bananarepublic.core.game.Player;
 import java.util.HashMap;
 import java.util.Map;
 
-public class BuildRoad implements Action{
+public class BuildRoad implements Action {
     public static final String ID = "buildRoad";
     public static final String MESSAGE = "Road created!";
     private final Mediator mediator;
     private final Player player;
     private final Edge edge;
-    //private final boolean mustPay;
+    // private final boolean mustPay;
 
-    public BuildRoad(Mediator m, int playerID, String startID, String endID /* boolean mustPay*/){
-       assert m != null:  "False state";
-       //this.mustPay = mustPay;
-       this.mediator = m;
-       this.player = mediator.getPlayerByID(playerID);
-       Vertex startPoint = mediator.getBoard().getVertices().get(startID);
-       Vertex endPoint = mediator.getBoard().getVertices().get(endID);
+    public BuildRoad(Mediator m, int playerID, String startID, String endID /* boolean mustPay */) {
+        assert m != null : "False state";
+        // this.mustPay = mustPay;
+        this.mediator = m;
+        this.player = mediator.getPlayerByID(playerID);
+        Vertex startPoint = mediator.getBoard().getVertices().get(startID);
+        Vertex endPoint = mediator.getBoard().getVertices().get(endID);
 
-       if (startPoint == null) {
-           throw new IllegalArgumentException("The starting coordinate doesn't exist");
-       }
-       if (endPoint == null) {
-           throw new IllegalArgumentException("The starting coordinate doesn't exist");
-       }
+        if (startPoint == null) {
+            throw new IllegalArgumentException("The starting coordinate doesn't exist");
+        }
+        if (endPoint == null) {
+            throw new IllegalArgumentException("The starting coordinate doesn't exist");
+        }
         Edge foundEdge = null;
         for (Edge e : startPoint.getAdjacentEdges()) {
             if ((e.endpoints()[0] == startPoint && e.endpoints()[1] == endPoint) ||
-                (e.endpoints()[1] == startPoint && e.endpoints()[0] == endPoint)) {
+                    (e.endpoints()[1] == startPoint && e.endpoints()[0] == endPoint)) {
                 foundEdge = e;
                 break;
             }
@@ -49,9 +49,8 @@ public class BuildRoad implements Action{
         }
     }
 
-
     @Override
-    public Map<Integer, ActionResponse> execute(){
+    public Map<Integer, ActionResponse> execute() {
         if (mediator.getGameStatus() == Mediator.GameStatus.PROGRESS
                 && !mediator.currentPlayer().equals(player)) {
             ActionResponse resp = new ActionResponse(false, "You cannot build outside your turn!", null);
@@ -63,7 +62,7 @@ public class BuildRoad implements Action{
             return Map.of(player.getId(), resp);
         }
 
-        if (player.numRoads() <= 0){
+        if (player.numRoads() <= 0) {
             ActionResponse resp = new ActionResponse(false, "You don't have roads left.", null);
             return Map.of(player.getId(), resp);
         }

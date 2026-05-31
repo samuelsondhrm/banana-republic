@@ -48,8 +48,11 @@ public interface Mediator {
     boolean removePlayer(int id);
 
     GameStatus getGameStatus();
+
     Setup getSetup();
+
     void setGameStatus(GameStatus status);
+
     ArrayList<Integer> getTurnOrder();
 
     void addFollowUp(Collection<org.bananarepublic.core.action.FollowUpAction> actions);

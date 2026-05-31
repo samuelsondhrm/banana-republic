@@ -9,7 +9,7 @@ import java.util.Map;
  * Abstract class representing a structure built on a vertex
  * Has owner (Player), location (Vertex), and type (StructureType)
  */
-public abstract class Structure implements Building{
+public abstract class Structure implements Building {
     /**
      * Player who owns this structure
      */
@@ -27,10 +27,12 @@ public abstract class Structure implements Building{
 
     /**
      * Gives resources of type to the owner
+     * 
      * @param terrain enum
      */
-    public void giveResources(TerrainType terrain){
-        if (terrain == TerrainType.GURUN) return;
+    public void giveResources(TerrainType terrain) {
+        if (terrain == TerrainType.GURUN)
+            return;
 
         ResourceType resource = terrain.toResource();
         getOwner().addResource(resource, getType().getResourceCount());
@@ -38,23 +40,26 @@ public abstract class Structure implements Building{
 
     /**
      * Sets the owner of a structure
+     * 
      * @param p player
      */
-    public void setOwner(Player p){
+    public void setOwner(Player p) {
         if (this.owner == null)
             this.owner = p;
     }
 
     /**
      * Getter for owner
+     * 
      * @return owner
      */
-    public Player getOwner(){
+    public Player getOwner() {
         return owner;
     }
 
     /**
      * Getter for location
+     * 
      * @return location
      */
     public Vertex getLocation() {
@@ -63,6 +68,7 @@ public abstract class Structure implements Building{
 
     /**
      * Setter for location
+     * 
      * @param location coord
      */
     public void setLocation(Vertex location) {
@@ -71,6 +77,7 @@ public abstract class Structure implements Building{
 
     /**
      * Getter for type
+     * 
      * @return type of enum StructureType
      */
     public StructureType getType() {
@@ -79,9 +86,10 @@ public abstract class Structure implements Building{
 
     /**
      * Setter for type
+     * 
      * @param t type of enum StructureType
      */
-    public void setType(StructureType t){
+    public void setType(StructureType t) {
         this.type = t;
     }
 

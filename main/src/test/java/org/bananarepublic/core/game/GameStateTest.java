@@ -1,7 +1,5 @@
 package org.bananarepublic.core.game;
 
-import org.bananarepublic.core.board.Board;
-import org.bananarepublic.core.board.Tile;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

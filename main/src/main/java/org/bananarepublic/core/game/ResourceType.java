@@ -3,7 +3,7 @@ package org.bananarepublic.core.game;
 /**
  * Enum representing the resource types available in the game
  */
-public enum ResourceType{
+public enum ResourceType {
     /** Kayu (Wood) resource */
     KAYU("Wood", "a wood"),
     /** Batu Bata (Brick) resource */
@@ -18,17 +18,17 @@ public enum ResourceType{
     private final String name;
     private final String description;
 
-    private ResourceType(String name, String description){
+    private ResourceType(String name, String description) {
         this.name = name;
         this.description = description;
     }
 
-    public String toFancyString(){
+    public String toFancyString() {
         return description;
     }
 
     @Override
-    public String toString(){
+    public String toString() {
         return this.name;
     }
 }

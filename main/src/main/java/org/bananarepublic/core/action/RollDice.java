@@ -6,13 +6,12 @@ import org.bananarepublic.core.game.Mediator;
 import org.bananarepublic.core.game.Player;
 import org.bananarepublic.core.game.ResourceType;
 
-import java.sql.Array;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
-public class RollDice implements FollowUpAction, Action{
+public class RollDice implements FollowUpAction, Action {
     private Player player;
     private final int playerID;
     private Mediator mediator;
@@ -20,7 +19,8 @@ public class RollDice implements FollowUpAction, Action{
     private static final String ID = "rollDice";
     private boolean isSetup = false;
     private Dice dice;
-    public RollDice(Mediator m, int playerID){
+
+    public RollDice(Mediator m, int playerID) {
         assert m != null;
         this.mediator = m;
         this.playerID = playerID;
@@ -42,23 +42,22 @@ public class RollDice implements FollowUpAction, Action{
     }
 
     @Override
-    public Map<Integer, ActionResponse> execute(){
+    public Map<Integer, ActionResponse> execute() {
 
         if (!isSetup) {
             throw new UnsupportedOperationException(
-                    "A follow up action must be setup before executed"
-            );
+                    "A follow up action must be setup before executed");
         }
         int diceRolled = this.dice.roll();
         Map<Integer, Map<ResourceType, Integer>> playerResourceCount = new HashMap<>();
         Map<Integer, ActionResponse> toRet = new HashMap<>();
         if (diceRolled == 7) {
             return handleSevenRoll();
-        }else {
+        } else {
             // standard, != 7
             Map<String, Tile> tiles = mediator.getBoard().getTiles();
             tiles.forEach((_, t) -> {
-               if (!t.hasNimonUngu()) {
+                if (!t.hasNimonUngu()) {
                     Map<Integer, Map<ResourceType, Integer>> fromTile = t.notifyVertices();
 
                     for (int playerID : fromTile.keySet()) {
@@ -73,7 +72,7 @@ public class RollDice implements FollowUpAction, Action{
                         for (ResourceType res : resourceCount.keySet()) {
                             if (playerCount.containsKey(res)) {
                                 playerCount.replace(res, playerCount.get(res) + resourceCount.get(res));
-                            }else {
+                            } else {
                                 playerCount.put(res, resourceCount.get(res));
                             }
 
@@ -82,7 +81,7 @@ public class RollDice implements FollowUpAction, Action{
                                     resourceCount.get(res), mediator.getBank());
                         }
                     }
-               }
+                }
             });
             for (Integer playerID : playerResourceCount.keySet()) {
                 StringBuilder message = new StringBuilder();
@@ -133,7 +132,7 @@ public class RollDice implements FollowUpAction, Action{
         return toRet;
     }
 
-    private Map<Integer, ActionResponse> handleSevenRoll(){
+    private Map<Integer, ActionResponse> handleSevenRoll() {
         Map<Integer, Integer> playersToDrop = new HashMap<>();
         Map<Integer, ActionResponse> toRet = new HashMap<>();
         String message = "7 was rolled";
@@ -143,6 +142,7 @@ public class RollDice implements FollowUpAction, Action{
             message += String.format(" %s must discard cards", p.getName());
         }
         if (playersToDrop.size() > 0) {
+            @SuppressWarnings("unused")
             Collection<FollowUpAction> followUps = new ArrayList<>();
             message += ".";
             for (Player p : mediator.getPlayers()) {
@@ -153,7 +153,7 @@ public class RollDice implements FollowUpAction, Action{
                 }
                 // mediator.addFollowUp(followUps);
             }
-        }else{
+        } else {
             ActionResponse respToAll = new ActionResponse(true,
                     "7 was rolled. No one has more than 7 cards.", null);
             ActionResponse respToPlayer = new ActionResponse(true,
@@ -177,12 +177,12 @@ public class RollDice implements FollowUpAction, Action{
     }
 
     @Override
-    public int getPlayerID(){
+    public int getPlayerID() {
         return playerID;
     }
 
     @Override
-    public void setupAction(Mediator mediator, int playerID){
+    public void setupAction(Mediator mediator, int playerID) {
         if (this.playerID != playerID) {
             throw new IllegalArgumentException("unmatched playerID");
         }
@@ -198,9 +198,9 @@ public class RollDice implements FollowUpAction, Action{
     }
 
     @Override
+    @SuppressWarnings("static-access")
     public String getMessage() {
         return this.MESSAGE;
     }
-
 
 }

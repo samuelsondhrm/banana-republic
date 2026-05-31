@@ -1,12 +1,10 @@
 package org.bananarepublic.core.game;
 
 import org.bananarepublic.core.board.Board;
-import org.bananarepublic.core.board.Tile;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 
 /**
  * GameState represents the central state of the game, managing players,
@@ -18,7 +16,7 @@ public class GameState {
     private final Bank bank;
     private final Dice dice;
     private final List<DevelopmentCard> devCardDeck;
-    
+
     private int currentPlayerIndex;
     private int currentTurn;
     private Player winner;
@@ -41,6 +39,7 @@ public class GameState {
 
     /**
      * Constructor initializing state with a predefined list of players.
+     * 
      * @param players the list of players to add
      */
     public GameState(List<Player> players) {
@@ -72,6 +71,7 @@ public class GameState {
 
     /**
      * Gets the player whose turn it currently is.
+     * 
      * @return the active Player, or null if no players exist
      */
     public Player getCurrentPlayer() {
@@ -83,6 +83,7 @@ public class GameState {
 
     /**
      * Appends a player to the list of participants.
+     * 
      * @param player the Player to add
      */
     public void addPlayer(Player player) {
@@ -133,8 +134,6 @@ public class GameState {
     public void setCurrentTurn(int turn) {
         this.currentTurn = turn;
     }
-
-
 
     public Player getWinner() {
         return winner;
