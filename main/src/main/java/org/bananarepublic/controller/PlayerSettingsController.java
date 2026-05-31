@@ -13,6 +13,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.stage.Popup;
 import org.bananarepublic.view.SceneRouter;
+import org.bananarepublic.viewmodel.GameViewModel;
 
 import java.io.IOException;
 import java.util.HashSet;
@@ -137,6 +138,10 @@ public class PlayerSettingsController {
 
     @FXML
     private void handleContinue() {
+        // GameViewModel dummy mode for now
+        GameViewModel gvm = new GameViewModel();
+        GameContext.getInstance().setGameViewModel(gvm);
+
         SceneRouter.getInstance().navigateTo(SceneRouter.Screen.GAME);
     }
 
