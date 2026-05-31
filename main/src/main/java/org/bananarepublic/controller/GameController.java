@@ -3,7 +3,6 @@ package org.bananarepublic.controller;
 import javafx.fxml.FXML;
 import javafx.scene.image.Image;
 import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
@@ -17,7 +16,6 @@ import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.geometry.Insets;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Circle;
 
 import javafx.scene.control.Tooltip;
 import javafx.util.Duration;
@@ -41,8 +39,10 @@ public class GameController {
     private StackPane rootPane;
     @FXML
     private Pane oceanBackground;
-    @FXML
-    private ListView<String> logbookList;
+    
+    @FXML private org.bananarepublic.controller.components.BankPanelController bankPanelController;
+    @FXML private org.bananarepublic.controller.components.LogbookPanelController logbookPanelController;
+    @FXML private org.bananarepublic.controller.components.DicePanelController dicePanelController;
     @FXML
     private Button settingsBtn;
     @FXML
@@ -51,10 +51,6 @@ public class GameController {
     private Button revealSecretBtn;
     @FXML
     private HBox playerHandBox;
-    @FXML
-    private StackPane dice1Box;
-    @FXML
-    private StackPane dice2Box;
     @FXML
     private Label timerLabel;
     @FXML
@@ -81,12 +77,14 @@ public class GameController {
     @FXML
     public void initialize() {
         renderOceanBackground();
-        renderDiceFace(dice1Box, 6);
-        renderDiceFace(dice2Box, 6);
-        updateActionButtonsState();
+        
+        if (dicePanelController != null) {
+            dicePanelController.renderDiceFace(1, 6);
+            dicePanelController.renderDiceFace(2, 6);
+            dicePanelController.setOnDiceClicked(() -> showDicePopup());
+        }
 
-        dice1Box.setOnMouseClicked(e -> showDicePopup());
-        dice2Box.setOnMouseClicked(e -> showDicePopup());
+        updateActionButtonsState();
 
         // Initialize Board and Render it
         gameBoard = new Board();
@@ -101,57 +99,7 @@ public class GameController {
         org.bananarepublic.viewmodel.AudioManager.getInstance().playBgm("/audio/bgm.mp3");
     }
 
-    public void renderDiceFace(StackPane diceBox, int value) {
-        diceBox.getChildren().clear();
 
-        Pane dotsPane = new Pane();
-        dotsPane.setMouseTransparent(true);
-        dotsPane.setPrefSize(44, 44);
-
-        double dotRadius = 4.5;
-        double left = 10;
-        double centerX = 22;
-        double right = 34;
-        double top = 10;
-        double centerY = 22;
-        double bottom = 34;
-
-        double[][] positions;
-
-        switch (value) {
-            case 1:
-                positions = new double[][] { { centerX, centerY } };
-                break;
-            case 2:
-                positions = new double[][] { { right, top }, { left, bottom } };
-                break;
-            case 3:
-                positions = new double[][] { { right, top }, { centerX, centerY }, { left, bottom } };
-                break;
-            case 4:
-                positions = new double[][] { { left, top }, { right, top }, { left, bottom }, { right, bottom } };
-                break;
-            case 5:
-                positions = new double[][] { { left, top }, { right, top }, { centerX, centerY }, { left, bottom },
-                        { right, bottom } };
-                break;
-            case 6:
-                positions = new double[][] { { left, top }, { right, top }, { left, centerY }, { right, centerY },
-                        { left, bottom }, { right, bottom } };
-                break;
-            default:
-                positions = new double[][] {};
-                break;
-        }
-
-        for (double[] pos : positions) {
-            Circle dot = new Circle(pos[0], pos[1], dotRadius);
-            dot.setFill(Color.web("#3F2600"));
-            dotsPane.getChildren().add(dot);
-        }
-
-        diceBox.getChildren().add(dotsPane);
-    }
 
     private void renderOceanBackground() {
         try {
@@ -335,8 +283,10 @@ public class GameController {
             controller.setListener(new org.bananarepublic.controller.DicePopupController.DicePopupListener() {
                 @Override
                 public void onManualRoll(int d1, int d2) {
-                    renderDiceFace(dice1Box, d1);
-                    renderDiceFace(dice2Box, d2);
+                    if (dicePanelController != null) {
+                        dicePanelController.renderDiceFace(1, d1);
+                        dicePanelController.renderDiceFace(2, d2);
+                    }
                     org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/dice-sfx.mp3");
                 }
 
@@ -344,8 +294,10 @@ public class GameController {
                 public void onRandomRoll() {
                     int d1 = (int)(Math.random() * 6) + 1;
                     int d2 = (int)(Math.random() * 6) + 1;
-                    renderDiceFace(dice1Box, d1);
-                    renderDiceFace(dice2Box, d2);
+                    if (dicePanelController != null) {
+                        dicePanelController.renderDiceFace(1, d1);
+                        dicePanelController.renderDiceFace(2, d2);
+                    }
                     org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/dice-sfx.mp3");
                 }
             });

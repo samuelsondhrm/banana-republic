@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+
+<HBox styleClass="wood-panel, panel-small-padding" spacing="15.0" alignment="CENTER_LEFT" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.controller.components.BankPanelController">
+    <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
+        <image>
+            <Image url="@../../assets/bank-icon.png" />
+        </image>
+    </ImageView>
+    <GridPane hgap="15.0" vgap="8.0">
+        <HBox GridPane.columnIndex="0" GridPane.rowIndex="0" spacing="5" alignment="CENTER_LEFT"><ImageView fitWidth="16" fitHeight="16"><Image url="@../../assets/tree-icon.png"/></ImageView><Label text="XX/19" styleClass="resource-text"/></HBox>
+        <HBox GridPane.columnIndex="1" GridPane.rowIndex="0" spacing="5" alignment="CENTER_LEFT"><ImageView fitWidth="16" fitHeight="16"><Image url="@../../assets/brick-icon.png"/></ImageView><Label text="XX/19" styleClass="resource-text"/></HBox>
+        <HBox GridPane.columnIndex="2" GridPane.rowIndex="0" spacing="5" alignment="CENTER_LEFT"><ImageView fitWidth="16" fitHeight="16"><Image url="@../../assets/banana-icon.png"/></ImageView><Label text="XX/19" styleClass="resource-text"/></HBox>
+
+        <HBox GridPane.columnIndex="0" GridPane.rowIndex="1" spacing="5" alignment="CENTER_LEFT"><ImageView fitWidth="16" fitHeight="16"><Image url="@../../assets/wheat-icon.png"/></ImageView><Label text="XX/19" styleClass="resource-text"/></HBox>
+        <HBox GridPane.columnIndex="1" GridPane.rowIndex="1" spacing="5" alignment="CENTER_LEFT"><ImageView fitWidth="16" fitHeight="16"><Image url="@../../assets/ore-icon.png"/></ImageView><Label text="XX/19" styleClass="resource-text"/></HBox>
+    </GridPane>
+</HBox>

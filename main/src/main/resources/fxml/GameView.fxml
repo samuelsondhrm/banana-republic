@@ -32,26 +32,9 @@
                 <fx:include source="components/PlayerCard.fxml" />
             </VBox>
 
-            <HBox styleClass="wood-panel, panel-small-padding" spacing="15.0" alignment="CENTER_LEFT">
-                <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
-                    <image>
-                        <Image url="@../assets/bank-icon.png" />
-                    </image>
-                </ImageView>
-                <GridPane hgap="15.0" vgap="8.0">
-                    <HBox GridPane.columnIndex="0" GridPane.rowIndex="0" spacing="5" alignment="CENTER_LEFT"><ImageView fitWidth="16" fitHeight="16"><Image url="@../assets/tree-icon.png"/></ImageView><Label text="XX/19" styleClass="resource-text"/></HBox>
-                    <HBox GridPane.columnIndex="1" GridPane.rowIndex="0" spacing="5" alignment="CENTER_LEFT"><ImageView fitWidth="16" fitHeight="16"><Image url="@../assets/brick-icon.png"/></ImageView><Label text="XX/19" styleClass="resource-text"/></HBox>
-                    <HBox GridPane.columnIndex="2" GridPane.rowIndex="0" spacing="5" alignment="CENTER_LEFT"><ImageView fitWidth="16" fitHeight="16"><Image url="@../assets/banana-icon.png"/></ImageView><Label text="XX/19" styleClass="resource-text"/></HBox>
+            <fx:include source="components/BankPanel.fxml" fx:id="bankPanel" />
 
-                    <HBox GridPane.columnIndex="0" GridPane.rowIndex="1" spacing="5" alignment="CENTER_LEFT"><ImageView fitWidth="16" fitHeight="16"><Image url="@../assets/wheat-icon.png"/></ImageView><Label text="XX/19" styleClass="resource-text"/></HBox>
-                    <HBox GridPane.columnIndex="1" GridPane.rowIndex="1" spacing="5" alignment="CENTER_LEFT"><ImageView fitWidth="16" fitHeight="16"><Image url="@../assets/ore-icon.png"/></ImageView><Label text="XX/19" styleClass="resource-text"/></HBox>
-                </GridPane>
-            </HBox>
-
-            <VBox styleClass="wood-panel" VBox.vgrow="ALWAYS" spacing="5.0">
-                <Label styleClass="log-title" text="LOG" />
-                <ListView fx:id="logbookList" styleClass="log-list" VBox.vgrow="ALWAYS" />
-            </VBox>
+            <fx:include source="components/LogbookPanel.fxml" fx:id="logbookPanel" />
         </VBox>
 
         <VBox spacing="8.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0">
@@ -83,10 +66,7 @@
 
         <VBox alignment="BOTTOM_RIGHT" spacing="12.0" AnchorPane.bottomAnchor="20.0" AnchorPane.rightAnchor="320.0">
 
-            <HBox alignment="BOTTOM_RIGHT" spacing="10.0">
-                <StackPane fx:id="dice1Box" styleClass="dice-box" />
-                <StackPane fx:id="dice2Box" styleClass="dice-box" />
-            </HBox>
+            <fx:include source="components/DicePanel.fxml" fx:id="dicePanel" />
 
             <HBox alignment="BOTTOM_RIGHT" spacing="15.0">
                 <Label styleClass="turn-label" text="Your Turn" />
