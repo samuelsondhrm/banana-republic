@@ -26,11 +26,7 @@
 
         <VBox spacing="10.0" prefWidth="280.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0" AnchorPane.bottomAnchor="20.0">
 
-            <VBox spacing="8.0">
-                <fx:include source="components/PlayerCard.fxml" />
-                <fx:include source="components/PlayerCard.fxml" />
-                <fx:include source="components/PlayerCard.fxml" />
-            </VBox>
+            <VBox fx:id="playerCardsVBox" spacing="8.0" />
 
             <fx:include source="components/BankPanel.fxml" fx:id="bankPanel" />
 
