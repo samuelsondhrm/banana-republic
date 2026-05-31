@@ -13,17 +13,27 @@ public class Harbor {
      */
     public enum HarborType{
         /** General harbor: 3:1 trade ratio for any resource */
-        GENERAL,
+        GENERAL(""),
         /** Kayu (Wood) specialized harbor: 2:1 trade ratio */
-        KAYU,
+        KAYU("tree-icon.png"),
         /** Batu Bata (Brick) specialized harbor: 2:1 trade ratio */
-        BATU_BATA,
+        BATU_BATA("brick-icon.png"),
         /** Gandum (Wheat) specialized harbor: 2:1 trade ratio */
-        GANDUM,
+        GANDUM("wheat-icon.png"),
         /** Bijih (Ore) specialized harbor: 2:1 trade ratio */
-        BIJIH,
+        BIJIH("ore-icon.png"),
         /** Pisang (Banana) specialized harbor: 2:1 trade ratio */
-        PISANG
+        PISANG("banana-icon.png");
+
+        private final String iconFile;
+
+        HarborType(String iconFile) {
+            this.iconFile = iconFile;
+        }
+
+        public String getIconFile() {
+            return iconFile;
+        }
     }
 
     /**
