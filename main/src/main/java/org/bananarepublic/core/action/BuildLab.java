@@ -54,7 +54,9 @@ public class BuildLab implements Action{
         player.useLab();
         vertex.placeLab(player);
 
-        return getIntegerActionResponseMap();
+        Map<Integer, ActionResponse> responses = getIntegerActionResponseMap();
+        org.bananarepublic.core.event.GameEventPublisher.getInstance().publishActionExecuted(this, responses);
+        return responses;
     }
 
     private Map<Integer, ActionResponse> getIntegerActionResponseMap() {

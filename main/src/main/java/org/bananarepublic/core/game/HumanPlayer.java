@@ -152,6 +152,7 @@ public class HumanPlayer implements Player {
     @Override
     public void addResource(ResourceType type, int amount){
         resources.merge(type, amount, Integer::sum);
+        org.bananarepublic.core.event.GameEventPublisher.getInstance().publishResourceChanged(this, type, getResources(type));
     }
 
     @Override
@@ -298,6 +299,7 @@ public class HumanPlayer implements Player {
     public void removeResource(ResourceType resource, int amount) {
         int current = resources.getOrDefault(resource, 0);
         resources.put(resource, Math.max(0, current - amount));
+        org.bananarepublic.core.event.GameEventPublisher.getInstance().publishResourceChanged(this, resource, getResources(resource));
     }
 
     /**

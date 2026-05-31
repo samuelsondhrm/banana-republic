@@ -4,6 +4,7 @@ import org.bananarepublic.core.board.Board;
 import org.bananarepublic.core.board.Edge;
 import org.bananarepublic.core.board.Vertex;
 import org.bananarepublic.core.game.*;
+import org.bananarepublic.core.event.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -25,9 +26,16 @@ public class ActionTest {
         player1 = new HumanPlayer("Player 1", 1, "red");
         player2 = new HumanPlayer("Player 2", 2, "blue");
         
-        // Setup initial player inventory/attributes to test build options
-        // HumanPlayer implements Player. Let's make sure they have items or can build.
-        // We'll stub or call set methods if available, or rely on Player class defaults.
+        // Add resources to allow building up to 2 posts
+        player1.addResource(ResourceType.BATU_BATA, 2);
+        player1.addResource(ResourceType.GANDUM, 2);
+        player1.addResource(ResourceType.KAYU, 2);
+        player1.addResource(ResourceType.PISANG, 2);
+
+        player2.addResource(ResourceType.BATU_BATA, 2);
+        player2.addResource(ResourceType.GANDUM, 2);
+        player2.addResource(ResourceType.KAYU, 2);
+        player2.addResource(ResourceType.PISANG, 2);
         
         mediator = new MockMediator(board, List.of(player1, player2));
     }
@@ -41,7 +49,7 @@ public class ActionTest {
 
         // Ensure player can build post (e.g., has posts, has resources, etc.)
         // By default, let's verify if build works
-        mediator.setStatus(Mediator.GameStatus.PROGRESS);
+        mediator.setGameStatus(Mediator.GameStatus.PROGRESS);
         mediator.setCurrentPlayer(player1);
 
         // Let's verify player has post resource eligibility and count
@@ -72,7 +80,7 @@ public class ActionTest {
     void testBuildPostTurnValidation() {
         String vertexID = board.getVertices().keySet().iterator().next();
 
-        mediator.setStatus(Mediator.GameStatus.PROGRESS);
+        mediator.setGameStatus(Mediator.GameStatus.PROGRESS);
         mediator.setCurrentPlayer(player2); // It's Player 2's turn
 
         // Player 1 tries to build post outside their turn
@@ -91,7 +99,7 @@ public class ActionTest {
     void testBuildLabTurnValidation() {
         String vertexID = board.getVertices().keySet().iterator().next();
 
-        mediator.setStatus(Mediator.GameStatus.PROGRESS);
+        mediator.setGameStatus(Mediator.GameStatus.PROGRESS);
         mediator.setCurrentPlayer(player2); // It's Player 2's turn
 
         // Player 1 tries to build lab outside their turn
@@ -114,7 +122,7 @@ public class ActionTest {
         String startID = start.getId();
         String endID = end.getId();
 
-        mediator.setStatus(Mediator.GameStatus.PROGRESS);
+        mediator.setGameStatus(Mediator.GameStatus.PROGRESS);
         mediator.setCurrentPlayer(player2); // It's Player 2's turn
 
         // Player 1 tries to build road outside their turn
@@ -126,6 +134,90 @@ public class ActionTest {
         assertNotNull(resp);
         assertFalse(resp.getSuccess());
         assertEquals("You cannot build outside your turn!", resp.getMessage());
+    }
+
+    @Test
+    @DisplayName("PlaceInitialPost should give adjacent tile resources on second post placement")
+    void testPlaceInitialPostSecondPostResources() {
+        // Find a valid vertex key
+        String vertexID = board.getVertices().keySet().iterator().next();
+        Vertex vertex = board.getVertices().get(vertexID);
+
+        // Make sure it has adjacent non-desert tiles
+        assertFalse(vertex.getAdjacentTiles().isEmpty());
+
+        // Place a road adjacent to this vertex to pass vertex.canPlacePost checks
+        Edge adjacentEdge = vertex.getAdjacentEdges().get(0);
+        new org.bananarepublic.core.board.Road().place(adjacentEdge, player1);
+
+        mediator.setGameStatus(Mediator.GameStatus.SETUP);
+        
+        // Player 1 places their second post
+        PlaceInitialPost action = new PlaceInitialPost(player1.getId(), 2);
+        action.setupAction(mediator, player1.getId());
+        action.setVertex(vertex);
+
+        int initialCards = player1.getNumResourceCards();
+        Map<Integer, ActionResponse> responses = action.execute();
+
+        assertNotNull(responses);
+        assertTrue(responses.get(player1.getId()).getSuccess());
+        
+        // Verify that the player got resources from adjacent non-desert tiles
+        long expectedResourceAdditions = vertex.getAdjacentTiles().stream()
+                .filter(t -> t.getType() != org.bananarepublic.core.board.TerrainType.GURUN)
+                .count();
+
+        assertEquals(initialCards + expectedResourceAdditions, player1.getNumResourceCards());
+    }
+
+    @Test
+    @DisplayName("GameEventPublisher should notify registered subscribers on resource change and action execution")
+    void testGameEventPublisherNotification() {
+        final List<String> receivedEvents = new ArrayList<>();
+        GameEventSubscriber subscriber = new GameEventSubscriber() {
+            @Override
+            public void onActionExecuted(Action action, Map<Integer, ActionResponse> responses) {
+                receivedEvents.add("action:" + responses.get(player1.getId()).getMessage());
+            }
+
+            @Override
+            public void onResourceChanged(Player player, ResourceType type, int newAmount) {
+                receivedEvents.add("resource:" + player.getName() + ":" + type + ":" + newAmount);
+            }
+
+            @Override
+            public void onGameStatusChanged(Mediator.GameStatus newStatus) {
+                receivedEvents.add("status:" + newStatus);
+            }
+        };
+
+        GameEventPublisher.getInstance().subscribe(subscriber);
+
+        try {
+            // Trigger resource change
+            player1.addResource(ResourceType.KAYU, 5);
+            assertTrue(receivedEvents.contains("resource:Player 1:Wood:8")); // 1 construct + 2 setup + 5 added
+
+            // Trigger action execution (BuildPost)
+            String vertexID = board.getVertices().keySet().iterator().next();
+            Vertex vertex = board.getVertices().get(vertexID);
+            Edge adjacentEdge = vertex.getAdjacentEdges().get(0);
+            new org.bananarepublic.core.board.Road().place(adjacentEdge, player1);
+            
+            mediator.setGameStatus(Mediator.GameStatus.PROGRESS);
+            mediator.setCurrentPlayer(player1);
+            
+            BuildPost action = new BuildPost(mediator, player1.getId(), vertexID);
+            action.execute();
+
+            // Verify action executed event broadcast
+            boolean hasActionMsg = receivedEvents.stream().anyMatch(e -> e.startsWith("action:"));
+            assertTrue(hasActionMsg);
+
+        } finally {
+            GameEventPublisher.getInstance().unsubscribe(subscriber);
+        }
     }
 
     @Test
@@ -155,8 +247,14 @@ public class ActionTest {
             }
         }
 
-        public void setStatus(GameStatus status) {
+        @Override
+        public void setGameStatus(GameStatus status) {
             this.status = status;
+        }
+
+        @Override
+        public Setup getSetup() {
+            return new Setup(new ArrayList<>());
         }
 
         public void setCurrentPlayer(Player p) {
@@ -223,7 +321,7 @@ public class ActionTest {
         public int getNumTotalPoints(int playerID) { return 0; }
 
         @Override
-        public Bank getBank() { return null; }
+        public Bank getBank() { return new FiniteBank(); }
 
         @Override
         public Player getWinner() { return null; }
@@ -243,6 +341,24 @@ public class ActionTest {
                 order.add(p.getId());
             }
             return order;
+        }
+
+        private final List<Collection<FollowUpAction>> followUps = new ArrayList<>();
+
+        @Override
+        public void addFollowUp(Collection<FollowUpAction> actions) {
+            followUps.add(new ArrayList<>(actions));
+        }
+
+        @Override
+        public void removeFollowUp(FollowUpAction action) {
+            if (!followUps.isEmpty()) {
+                Collection<FollowUpAction> curr = followUps.getFirst();
+                curr.remove(action);
+                if (curr.isEmpty()) {
+                    followUps.remove(curr);
+                }
+            }
         }
     }
 }

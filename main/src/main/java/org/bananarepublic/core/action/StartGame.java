@@ -26,6 +26,8 @@ public class StartGame implements Action{
         }
 
         mediator.setGameStatus(Mediator.GameStatus.SETUP);
+        org.bananarepublic.core.event.GameEventPublisher.getInstance().publishGameStatusChanged(Mediator.GameStatus.SETUP);
+        org.bananarepublic.core.event.GameEventPublisher.getInstance().publishActionExecuted(this, toReturn);
         return toReturn;
     }
 
