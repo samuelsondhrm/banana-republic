@@ -1,31 +1,32 @@
 package org.bananarepublic.core.board;
 
-import org.bananarepublic.core.game.Player;
-
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Board represents the board containing grids
  */
 public class Board {
 
-
     /**
      * Valid tile coordinates in the hex grid layout.
      * Each row shifts to form the hexagonal board shape.
      */
     private static final int[][] VALID_TILES = {
-            {0,2}, {1,2}, {2,2},           // Row 0 (y=2): 3 tiles
-            {0,1}, {1,1}, {2,1}, {3,1},       // Row 1 (y=1): 4 tiles
-            {0,0}, {1,0}, {2,0}, {3,0}, {4,0},   // Row 2 (y=0): 5 tiles
-            {1,-1}, {2,-1}, {3,-1}, {4,-1},   // Row 3 (y=-1): 4 tiles
-            {2,-2}, {3,-2}, {4,-2}         // Row 4 (y=-2): 3 tiles
+            { 0, 2 }, { 1, 2 }, { 2, 2 }, // Row 0 (y=2): 3 tiles
+            { 0, 1 }, { 1, 1 }, { 2, 1 }, { 3, 1 }, // Row 1 (y=1): 4 tiles
+            { 0, 0 }, { 1, 0 }, { 2, 0 }, { 3, 0 }, { 4, 0 }, // Row 2 (y=0): 5 tiles
+            { 1, -1 }, { 2, -1 }, { 3, -1 }, { 4, -1 }, // Row 3 (y=-1): 4 tiles
+            { 2, -2 }, { 3, -2 }, { 4, -2 } // Row 4 (y=-2): 3 tiles
     };
 
     /**
      * Map of tile keys to Tile objects
      */
-    private final Map<String, Tile>   tiles    = new HashMap<>();
+    private final Map<String, Tile> tiles = new HashMap<>();
 
     /**
      * Map of vertex keys to Vertex objects
@@ -35,7 +36,7 @@ public class Board {
     /**
      * Map of edge keys to Edge objects
      */
-    private final Map<String, Edge>   edges    = new HashMap<>();
+    private final Map<String, Edge> edges = new HashMap<>();
 
     /**
      * List of harbors on the board
@@ -52,10 +53,11 @@ public class Board {
     }
 
     /**
-     * Builds the hex graph by creating tiles, vertices, edges, and wiring their connections
+     * Builds the hex graph by creating tiles, vertices, edges, and wiring their
+     * connections
      */
-    public void buildGraph(){
-        for (int[] coord : VALID_TILES){
+    public void buildGraph() {
+        for (int[] coord : VALID_TILES) {
             int x = coord[0];
             int y = coord[1];
 
@@ -87,13 +89,13 @@ public class Board {
             vSouthWest.addAdjacentTile(tile);
             vSouthEast.addAdjacentTile(tile);
 
-            Edge eTopLeft  = getOrCreateEdge(x, y, Edge.Orientation.TOP_LEFT);
+            Edge eTopLeft = getOrCreateEdge(x, y, Edge.Orientation.TOP_LEFT);
             Edge eTopRight = getOrCreateEdge(x, y, Edge.Orientation.TOP_RIGHT);
-            Edge eRight    = getOrCreateEdge(x, y, Edge.Orientation.RIGHT);
+            Edge eRight = getOrCreateEdge(x, y, Edge.Orientation.RIGHT);
 
-            Edge eBottomLeft  = getOrCreateEdge(x - 1, y + 1, Edge.Orientation.TOP_RIGHT);
+            Edge eBottomLeft = getOrCreateEdge(x - 1, y + 1, Edge.Orientation.TOP_RIGHT);
             Edge eBottomRight = getOrCreateEdge(x, y + 1, Edge.Orientation.TOP_LEFT);
-            Edge eLeft        = getOrCreateEdge(x - 1, y, Edge.Orientation.RIGHT);
+            Edge eLeft = getOrCreateEdge(x - 1, y, Edge.Orientation.RIGHT);
 
             tile.addEdge(eTopLeft);
             tile.addEdge(eTopRight);
@@ -101,12 +103,12 @@ public class Board {
             tile.addEdge(eBottomLeft);
             tile.addEdge(eBottomRight);
             tile.addEdge(eLeft);
-            wireEdge(eTopLeft,     vNorthWest, vNorth);
-            wireEdge(eTopRight,    vNorth,     vNorthEast);
-            wireEdge(eRight,       vNorthEast, vSouthEast);
-            wireEdge(eBottomRight, vSouth,     vSouthEast);
-            wireEdge(eBottomLeft,  vSouthWest, vSouth);
-            wireEdge(eLeft,        vNorthWest, vSouthWest);
+            wireEdge(eTopLeft, vNorthWest, vNorth);
+            wireEdge(eTopRight, vNorth, vNorthEast);
+            wireEdge(eRight, vNorthEast, vSouthEast);
+            wireEdge(eBottomRight, vSouth, vSouthEast);
+            wireEdge(eBottomLeft, vSouthWest, vSouth);
+            wireEdge(eLeft, vNorthWest, vSouthWest);
         }
 
         for (Vertex v : vertices.values()) {
@@ -120,18 +122,24 @@ public class Board {
             }
         }
     }
+
     /**
      * Init terrain
      * Rules:
      * hutan: 4, bukit: 3, ladang: 4, gunung: 3, kebun pisang: 4, gurun: 1
      */
-    private void initTerrain(){
+    private void initTerrain() {
         List<TerrainType> terrainPool = new ArrayList<>();
-        for (int i = 0; i < 4; i++) terrainPool.add(TerrainType.HUTAN);
-        for (int i = 0; i < 4; i++) terrainPool.add(TerrainType.LADANG);
-        for (int i = 0; i < 4; i++) terrainPool.add(TerrainType.KEBUN_PISANG);
-        for (int i = 0; i < 3; i++) terrainPool.add(TerrainType.BUKIT);
-        for (int i = 0; i < 3; i++) terrainPool.add(TerrainType.GUNUNG);
+        for (int i = 0; i < 4; i++)
+            terrainPool.add(TerrainType.HUTAN);
+        for (int i = 0; i < 4; i++)
+            terrainPool.add(TerrainType.LADANG);
+        for (int i = 0; i < 4; i++)
+            terrainPool.add(TerrainType.KEBUN_PISANG);
+        for (int i = 0; i < 3; i++)
+            terrainPool.add(TerrainType.BUKIT);
+        for (int i = 0; i < 3; i++)
+            terrainPool.add(TerrainType.GUNUNG);
         // total: 18
         // remainder: 1
         terrainPool.add(TerrainType.GURUN);
@@ -142,7 +150,7 @@ public class Board {
          * 7 : none
          * 3-6, 8-11: 2
          */
-        int[] standardNumbers = {2, 3, 3, 4, 4, 5, 5, 6, 6, 8, 8, 9, 9, 10, 10, 11, 11, 12};
+        int[] standardNumbers = { 2, 3, 3, 4, 4, 5, 5, 6, 6, 8, 8, 9, 9, 10, 10, 11, 11, 12 };
         for (int num : standardNumbers) {
             numberPool.add(num);
         }
@@ -160,7 +168,6 @@ public class Board {
             if (tile != null) {
                 TerrainType assignedType = terrainPool.get(terrainIndex++);
                 tile.setType(assignedType);
-
 
                 if (assignedType == TerrainType.GURUN) {
                     tile.setNumber(0);
@@ -243,24 +250,29 @@ public class Board {
 
     /**
      * Links a tile to a vertex
+     * 
      * @param t tile to link
      * @param v vertex to link
      */
-    private void linkTileVertex(Tile t, Vertex v){
+    private void linkTileVertex(Tile t, Vertex v) {
         t.linkTileVertex(v);
     }
 
     /**
-     * Distributes resources to all Players with a Structure bordering Tiles with number roll
+     * Distributes resources to all Players with a Structure bordering Tiles with
+     * number roll
+     * 
      * @param roll the dice value to match
      */
-    public void processDiceRoll(int roll){
-        for (Tile tile : tiles.values()){
-            if (tile.getNumber() != roll) continue;
-            if (tile.hasNimonUngu()) continue;
+    public void processDiceRoll(int roll) {
+        for (Tile tile : tiles.values()) {
+            if (tile.getNumber() != roll)
+                continue;
+            if (tile.hasNimonUngu())
+                continue;
 
-            for (Vertex v : tile.getAdjacentVertices()){
-                if(!v.isEmpty()){
+            for (Vertex v : tile.getAdjacentVertices()) {
+                if (!v.isEmpty()) {
                     v.getStructure().giveResources(tile.getType());
                 }
             }
@@ -269,14 +281,15 @@ public class Board {
 
     /**
      * Moves Nimon Ungu from its current tile to a target tile
+     * 
      * @param targetTileKey key of the target tile
      * @return true if move was successful, false if target tile not found
      * @throws IllegalStateException if no tile currently has Nimon Ungu
      */
-    public boolean moveNimonUngu(String targetTileKey){
+    public boolean moveNimonUngu(String targetTileKey) {
         Tile originTile = null;
         for (Tile tile : tiles.values()) {
-            if (tile.hasNimonUngu()){
+            if (tile.hasNimonUngu()) {
                 originTile = tile;
                 break;
             }
@@ -296,48 +309,50 @@ public class Board {
         return false;
     }
 
-
-
-
-
     /**
      * Helpers
      */
 
     /**
      * Gets edge or create if null
+     * 
      * @param x coordX of vertex
      * @param y coordY of vertex
      * @param o orientation of vertex
      * @return
      */
-    private Vertex getOrCreateVertex(int x, int y, Vertex.Orientation o){
+    private Vertex getOrCreateVertex(int x, int y, Vertex.Orientation o) {
         return vertices.computeIfAbsent(vKey(x, y, o), k -> new Vertex(k, o));
     }
 
     /**
      * Gets edge or create if null
+     * 
      * @param x cordX of edge
      * @param y coordY of edge
      * @param o orientation of edge
      * @return
      */
-    private Edge getOrCreateEdge(int x, int y, Edge.Orientation o){
+    private Edge getOrCreateEdge(int x, int y, Edge.Orientation o) {
         return edges.computeIfAbsent(eKey(x, y, o), k -> new Edge(k, o));
     }
 
     /**
      * Adds vertex or edge if null
+     * 
      * @param list list of edge/vertex
      * @param item
      * @param <T>
      */
-    private <T> void addIfAbsent(List<T> list, T item){
-        if (item != null && !list.contains(item)) list.add(item);
+    @SuppressWarnings("unused")
+    private <T> void addIfAbsent(List<T> list, T item) {
+        if (item != null && !list.contains(item))
+            list.add(item);
     }
 
     /**
      * returns string key of a tile
+     * 
      * @param x coordX
      * @param y coordY
      * @return
@@ -348,60 +363,81 @@ public class Board {
 
     /**
      * returns string key of vertex
+     * 
      * @param x coordX
      * @param y coordY
      * @param o orientation
      * @return map string key
      */
-    private String vKey(int x, int y, Vertex.Orientation o){
+    private String vKey(int x, int y, Vertex.Orientation o) {
         return x + "," + y + "," + o.name();
     }
+
     /**
      * returns string key of edge
+     * 
      * @param x coordX
      * @param y coordY
      * @param o orientation
      * @return map string key
      */
-    private String eKey(int x, int y, Edge.Orientation o){
+    private String eKey(int x, int y, Edge.Orientation o) {
         return x + "," + y + "," + o.name();
     }
 
     /**
      * Getter for tile
+     * 
      * @param key map key
      * @return tile
      */
-    public Tile getTile(String key)   { return tiles.get(key); }
+    public Tile getTile(String key) {
+        return tiles.get(key);
+    }
 
     /**
      * Getter for vertex
+     * 
      * @param id vertex id
      * @return vertex
      */
 
-    public Vertex getVertex(String id)  { return vertices.get(id); }
+    public Vertex getVertex(String id) {
+        return vertices.get(id);
+    }
+
     /**
      * Getter for edge
+     * 
      * @param id edge id
      * @return edge
      */
-    public Edge getEdge(String id)    { return edges.get(id); }
+    public Edge getEdge(String id) {
+        return edges.get(id);
+    }
 
     /**
      * Getter for list of tile
+     * 
      * @return map of tile
      */
-    public Map<String, Tile>   getTiles()    { return Collections.unmodifiableMap(tiles); }
+    public Map<String, Tile> getTiles() {
+        return Collections.unmodifiableMap(tiles);
+    }
+
     /**
      * Getter for list of vertex
-     * @return  map of vertex
+     * 
+     * @return map of vertex
      */
 
-    public Map<String, Vertex> getVertices() { return Collections.unmodifiableMap(vertices); }
+    public Map<String, Vertex> getVertices() {
+        return Collections.unmodifiableMap(vertices);
+    }
 
     /**
      * Getter for list of edge
+     * 
      * @return map of edges
      */
     public Map<String, Edge>   getEdges()    { return Collections.unmodifiableMap(edges); }
@@ -416,13 +452,16 @@ public class Board {
 
     /**
      * Wires edges to its adjacent edge
-     * @param e edge
+     * 
+     * @param e  edge
      * @param v0 vertex 1 wiring source
      * @param v1 vertex 2 wiring target
      */
     private void wireEdge(Edge e, Vertex v0, Vertex v1) {
-        if (e.v0 == null) e.v0 = v0;
-        if (e.v1 == null) e.v1 = v1;
+        if (e.v0 == null)
+            e.v0 = v0;
+        if (e.v1 == null)
+            e.v1 = v1;
 
         // Wire vertex dependencies
         v0.addAdjacentEdge(e);
@@ -437,6 +476,7 @@ public class Board {
 
     /**
      * Finds the key of the first tile matching a given terrain type
+     * 
      * @param type terrain type to search for
      * @return tile key string, or null if not found
      */
@@ -450,7 +490,9 @@ public class Board {
     }
 
     /**
-     * Prints details of the board graph and harbors to verify structure correctness.
+     * Prints details of the board graph and harbors to verify structure
+     * correctness.
+     * 
      * @return Formatted string representation of the graph
      */
     public String printGraph() {

@@ -7,14 +7,14 @@ import org.bananarepublic.core.game.Player;
 import java.util.HashMap;
 import java.util.Map;
 
-public class BuildLab implements Action{
+public class BuildLab implements Action {
     private final Player player;
     private final Vertex vertex;
     private Mediator mediator;
     private static final String MESSAGE = "Lab is built!";
     public static final String ID = "buildLab";
 
-    public BuildLab(Mediator m, int playerID, String vertexID){
+    public BuildLab(Mediator m, int playerID, String vertexID) {
         this.mediator = m;
         this.player = mediator.getPlayerByID(playerID);
         if (player == null) {
@@ -28,7 +28,7 @@ public class BuildLab implements Action{
     }
 
     @Override
-    public Map<Integer, ActionResponse> execute(){
+    public Map<Integer, ActionResponse> execute() {
         if (mediator.getGameStatus() == Mediator.GameStatus.PROGRESS
                 && !mediator.currentPlayer().equals(player)) {
             ActionResponse resp = new ActionResponse(false, "You cannot build outside your turn!", null);
@@ -40,7 +40,7 @@ public class BuildLab implements Action{
             return Map.of(player.getId(), resp);
         }
 
-        if (player.numLabs() <= 0){
+        if (player.numLabs() <= 0) {
             ActionResponse resp = new ActionResponse(false, "You don't have cities left.", null);
             return Map.of(player.getId(), resp);
         }

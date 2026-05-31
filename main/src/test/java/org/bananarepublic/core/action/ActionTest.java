@@ -25,7 +25,7 @@ public class ActionTest {
         board = new Board();
         player1 = new HumanPlayer("Player 1", 1, "red");
         player2 = new HumanPlayer("Player 2", 2, "blue");
-        
+
         // Add resources to allow building up to 2 posts
         player1.addResource(ResourceType.BATU_BATA, 2);
         player1.addResource(ResourceType.GANDUM, 2);
@@ -36,7 +36,7 @@ public class ActionTest {
         player2.addResource(ResourceType.GANDUM, 2);
         player2.addResource(ResourceType.KAYU, 2);
         player2.addResource(ResourceType.PISANG, 2);
-        
+
         mediator = new MockMediator(board, List.of(player1, player2));
     }
 
@@ -55,7 +55,7 @@ public class ActionTest {
         // Let's verify player has post resource eligibility and count
         // Note: we can check current state or adjust values if Player allows.
         int initialPosts = player1.numPosts();
-        
+
         BuildPost action = new BuildPost(mediator, player1.getId(), vertexID);
         Map<Integer, ActionResponse> responses = action.execute();
 
@@ -69,7 +69,7 @@ public class ActionTest {
             assertSame(player1, vertex.getStructure().getOwner());
         } else {
             // If they can't build by default, we assert the failure reason is correct
-            assertTrue(resp.getMessage().contains("cannot afford") 
+            assertTrue(resp.getMessage().contains("cannot afford")
                     || resp.getMessage().contains("don't have cities left")
                     || resp.getMessage().contains("cannot place"));
         }
@@ -151,7 +151,7 @@ public class ActionTest {
         new org.bananarepublic.core.board.Road().place(adjacentEdge, player1);
 
         mediator.setGameStatus(Mediator.GameStatus.SETUP);
-        
+
         // Player 1 places their second post
         PlaceInitialPost action = new PlaceInitialPost(player1.getId(), 2);
         action.setupAction(mediator, player1.getId());
@@ -162,7 +162,7 @@ public class ActionTest {
 
         assertNotNull(responses);
         assertTrue(responses.get(player1.getId()).getSuccess());
-        
+
         // Verify that the player got resources from adjacent non-desert tiles
         long expectedResourceAdditions = vertex.getAdjacentTiles().stream()
                 .filter(t -> t.getType() != org.bananarepublic.core.board.TerrainType.GURUN)
@@ -204,10 +204,10 @@ public class ActionTest {
             Vertex vertex = board.getVertices().get(vertexID);
             Edge adjacentEdge = vertex.getAdjacentEdges().get(0);
             new org.bananarepublic.core.board.Road().place(adjacentEdge, player1);
-            
+
             mediator.setGameStatus(Mediator.GameStatus.PROGRESS);
             mediator.setCurrentPlayer(player1);
-            
+
             BuildPost action = new BuildPost(mediator, player1.getId(), vertexID);
             action.execute();
 
@@ -231,7 +231,8 @@ public class ActionTest {
         // Invalid vertex/edge IDs
         assertThrows(IllegalArgumentException.class, () -> new BuildPost(mediator, player1.getId(), "invalid_vertex"));
         assertThrows(IllegalArgumentException.class, () -> new BuildLab(mediator, player1.getId(), "invalid_vertex"));
-        assertThrows(IllegalArgumentException.class, () -> new BuildRoad(mediator, player1.getId(), "invalid_start", "invalid_end"));
+        assertThrows(IllegalArgumentException.class,
+                () -> new BuildRoad(mediator, player1.getId(), "invalid_start", "invalid_end"));
     }
 
     private static class MockMediator implements Mediator {
@@ -262,7 +263,8 @@ public class ActionTest {
         }
 
         @Override
-        public void startNextTurn() {}
+        public void startNextTurn() {
+        }
 
         @Override
         public Player currentPlayer() {
@@ -270,25 +272,38 @@ public class ActionTest {
         }
 
         @Override
-        public void playDevCard() {}
+        public void playDevCard() {
+        }
 
         @Override
-        public int addPlayer(String name) { return 0; }
+        public int addPlayer(String name) {
+            return 0;
+        }
 
         @Override
-        public int addPlayer(String name, String color) { return 0; }
+        public int addPlayer(String name, String color) {
+            return 0;
+        }
 
         @Override
-        public DevelopmentCard getDevCard() { return null; }
+        public DevelopmentCard getDevCard() {
+            return null;
+        }
 
         @Override
-        public boolean getDevCardDeckIsEmpty() { return false; }
+        public boolean getDevCardDeckIsEmpty() {
+            return false;
+        }
 
         @Override
-        public Settings getGameSettings() { return null; }
+        public Settings getGameSettings() {
+            return null;
+        }
 
         @Override
-        public Map<ResourceType, Double> getBankRates(int playerID) { return null; }
+        public Map<ResourceType, Double> getBankRates(int playerID) {
+            return null;
+        }
 
         @Override
         public Board getBoard() {
@@ -306,28 +321,44 @@ public class ActionTest {
         }
 
         @Override
-        public boolean hasLongestRoad(int playerID) { return false; }
+        public boolean hasLongestRoad(int playerID) {
+            return false;
+        }
 
         @Override
-        public boolean hasLargestArmy(int playerID) { return false; }
+        public boolean hasLargestArmy(int playerID) {
+            return false;
+        }
 
         @Override
-        public GameState getGameState() { return null; }
+        public GameState getGameState() {
+            return null;
+        }
 
         @Override
-        public int getNumPublicPoints(int playerID) { return 0; }
+        public int getNumPublicPoints(int playerID) {
+            return 0;
+        }
 
         @Override
-        public int getNumTotalPoints(int playerID) { return 0; }
+        public int getNumTotalPoints(int playerID) {
+            return 0;
+        }
 
         @Override
-        public Bank getBank() { return new FiniteBank(); }
+        public Bank getBank() {
+            return new FiniteBank();
+        }
 
         @Override
-        public Player getWinner() { return null; }
+        public Player getWinner() {
+            return null;
+        }
 
         @Override
-        public boolean removePlayer(int id) { return false; }
+        public boolean removePlayer(int id) {
+            return false;
+        }
 
         @Override
         public GameStatus getGameStatus() {

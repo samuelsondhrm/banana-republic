@@ -6,7 +6,6 @@ import java.util.Map;
 import java.util.HashSet;
 import java.util.Collections;
 
-
 public class Trade {
     private final int traderId;
     private final Map<ResourceType, Integer> offering;

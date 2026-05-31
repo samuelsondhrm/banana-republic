@@ -23,10 +23,11 @@ public class Road {
 
     /**
      * Places the road on an edge for a player
+     * 
      * @param e edge to place the road on
      * @param p player who owns the road
      */
-    public void place (Edge e, Player p){
+    public void place(Edge e, Player p) {
         this.edge = e;
         this.owner = p;
         e.setRoad(this);
@@ -34,14 +35,16 @@ public class Road {
 
     /**
      * Getter for owner of the road
+     * 
      * @return player who owns the road
      */
-    public Player getOwner(){
+    public Player getOwner() {
         return this.owner;
     }
 
     /**
      * Getter for location
+     * 
      * @return EdgeLocation
      */
     public Edge getLocation() {
@@ -50,23 +53,24 @@ public class Road {
 
     /**
      * Getter
+     * 
      * @return visited
      */
-    public boolean isVisited(){
+    public boolean isVisited() {
         return visited;
     }
 
     /**
      * Setter for visited to true
      */
-    public void visit(){
+    public void visit() {
         visited = true;
     }
 
     /**
      * Setter for visited to false
      */
-    public void resetVisited(){
+    public void resetVisited() {
         visited = false;
     }
 }

@@ -11,7 +11,7 @@ public class Turn {
     private List<Collection<FollowUpAction>> followUp;
     private Map<DevelopmentCard, Integer> initialDevCardHand;
 
-    public Turn(int turnNum, Map<DevelopmentCard, Integer> initialDevCardHand){
+    public Turn(int turnNum, Map<DevelopmentCard, Integer> initialDevCardHand) {
         this.timeStart = System.currentTimeMillis();
         this.devPlayed = false;
         this.turnNum = turnNum;
@@ -20,16 +20,17 @@ public class Turn {
     }
 
     private Turn(Turn turn) {
-    timeStart = turn.getTimeStart();
-    devPlayed = turn.getDevPlayed();
-    turnNum = turn.getTurnNum();
-    followUp = turn.getFollowUp();
-    initialDevCardHand = new HashMap<>(turn.getInitialDevCardHand());
-  }
+        timeStart = turn.getTimeStart();
+        devPlayed = turn.getDevPlayed();
+        turnNum = turn.getTurnNum();
+        followUp = turn.getFollowUp();
+        initialDevCardHand = new HashMap<>(turn.getInitialDevCardHand());
+    }
 
     public boolean waitingForFollowUp() {
         return !followUp.isEmpty();
     }
+
     void addFollowUp(Collection<FollowUpAction> actions) {
         List<FollowUpAction> actionsCopy = new ArrayList<>(actions);
         followUp.add(actionsCopy);
@@ -46,6 +47,7 @@ public class Turn {
         }
         return null;
     }
+
     public void removeFollowUp(FollowUpAction action) {
         Collection<FollowUpAction> curr = followUp.getFirst();
         curr.remove(action);
@@ -74,7 +76,7 @@ public class Turn {
         return initialDevCardHand;
     }
 
-    public boolean hadInitialDevCard(DevelopmentCard dev){
+    public boolean hadInitialDevCard(DevelopmentCard dev) {
         return initialDevCardHand.get(dev) > 0;
     }
 
@@ -82,7 +84,7 @@ public class Turn {
         return new Turn(this);
     }
 
-    public boolean getDevPlayed(){
+    public boolean getDevPlayed() {
         return this.devPlayed;
     }
 }

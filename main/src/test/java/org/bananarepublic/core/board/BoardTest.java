@@ -1,4 +1,3 @@
-/*
 package org.bananarepublic.core.board;
 
 import org.bananarepublic.core.game.Dice;
@@ -10,15 +9,13 @@ import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Method;
 import java.util.Map;
-import java.util.List;
-import java.util.ArrayList;
-import java.util.HashMap;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class BoardTest {
 
     private Board board;
+
     private void invokeProcessDiceRoll(int roll) {
         try {
             Method method = Board.class.getDeclaredMethod("processDiceRoll", int.class);
@@ -38,6 +35,7 @@ class BoardTest {
             fail("Failed to invoke private processDiceRoll: " + e.getMessage());
         }
     }
+
     @BeforeEach
     void setUp() {
         board = new Board();
@@ -126,8 +124,6 @@ class BoardTest {
         assertNotNull(shared, "Tiles (0,0) and (1,0) should share a vertex");
     }
 
-
-
     @Test
     @DisplayName("All non-desert tiles have a valid dice number (2-12, excluding 7)")
     void testTileNumbersAreValid() {
@@ -137,7 +133,8 @@ class BoardTest {
                         "Desert tile should have number 0");
             } else {
                 assertTrue(tile.getNumber() >= 2 && tile.getNumber() <= 12,
-                        "Tile (" + tile.getGridX() + "," + tile.getGridY() + ") has invalid number: " + tile.getNumber());
+                        "Tile (" + tile.getGridX() + "," + tile.getGridY() + ") has invalid number: "
+                                + tile.getNumber());
                 assertNotEquals(7, tile.getNumber(),
                         "No tile should have number 7");
             }
@@ -149,7 +146,8 @@ class BoardTest {
     void testExactlyOneDesert() {
         int desertCount = 0;
         for (Tile tile : board.getTiles().values()) {
-            if (tile.hasNimonUngu()) desertCount++;
+            if (tile.hasNimonUngu())
+                desertCount++;
         }
         assertEquals(1, desertCount, "Board should have exactly one desert tile");
     }
@@ -198,7 +196,7 @@ class BoardTest {
             if (!tile.hasNimonUngu()) {
                 targetRoll = tile.getNumber();
                 Vertex v = tile.getAdjacentVertices().get(0);
-                Lab lab = new Lab(v);
+                Lab lab = new Lab(v, player2);
                 lab.setOwner(player1);
                 v.setStructure(lab);
                 break;
@@ -219,7 +217,7 @@ class BoardTest {
         for (Tile tile : board.getTiles().values()) {
             if (!tile.hasNimonUngu()) {
                 Vertex v = tile.getAdjacentVertices().get(0);
-                Lab lab = new Lab(v);
+                Lab lab = new Lab(v, player);
                 lab.setOwner(player);
                 v.setStructure(lab);
                 break;
@@ -244,12 +242,12 @@ class BoardTest {
                 targetRoll = tile.getNumber();
 
                 Vertex v1 = tile.getAdjacentVertices().getFirst();
-                Lab lab = new Lab(v1);
+                Lab lab = new Lab(v1, labPlayer);
                 lab.setOwner(labPlayer);
                 v1.setStructure(lab);
 
                 Vertex v2 = tile.getAdjacentVertices().get(1);
-                Post post = new Post(v2);
+                Post post = new Post(v2, postPlayer);
                 post.setOwner(postPlayer);
                 v2.setStructure(post);
 
@@ -278,18 +276,19 @@ class BoardTest {
             if (!tile.hasNimonUngu() && targetRoll == -1) {
                 targetRoll = tile.getNumber();
                 Vertex v = tile.getAdjacentVertices().get(0);
-                Lab lab = new Lab(v);
+                Lab lab = new Lab(v, p1);
                 lab.setOwner(p1);
                 v.setStructure(lab);
                 p1Set = true;
             } else if (!tile.hasNimonUngu() && tile.getNumber() == targetRoll && !p2Set) {
                 Vertex v = tile.getAdjacentVertices().get(0);
-                Lab lab = new Lab(v);
+                Lab lab = new Lab(v, p2);
                 lab.setOwner(p2);
                 v.setStructure(lab);
                 p2Set = true;
             }
-            if (p1Set && p2Set) break;
+            if (p1Set && p2Set)
+                break;
         }
 
         invokeProcessDiceRoll(targetRoll);
@@ -297,7 +296,6 @@ class BoardTest {
         assertTrue(p1.getTotalResources() > 0, "P1 should receive resources");
         assertTrue(p2.getTotalResources() > 0, "P2 should receive resources");
     }
-
 
     @Test
     @DisplayName("Vertex coastal flag can be set and read")
@@ -325,7 +323,7 @@ class BoardTest {
 
     @Test
     @DisplayName("Dice roll finds a valid tile, roll 7 finds null")
-    void testDiceRollGetTile(){
+    void testDiceRollGetTile() {
         Dice dice = new Dice();
         int roll = dice.roll();
 
@@ -351,25 +349,25 @@ class BoardTest {
     @Test
     @DisplayName("Move NimonUngu to another Tile")
 
-        void moveNimonUngu() {
-            String originKey = board.getTileByTerrainType(TerrainType.GURUN);
-            Tile originTile = board.getTile(originKey);
+    void moveNimonUngu() {
+        String originKey = board.getTileByTerrainType(TerrainType.GURUN);
+        Tile originTile = board.getTile(originKey);
 
-            String targetKey = board.getTileByTerrainType(TerrainType.HUTAN);
-            Tile targetTile = board.getTile(targetKey);
+        String targetKey = board.getTileByTerrainType(TerrainType.HUTAN);
+        Tile targetTile = board.getTile(targetKey);
 
-            assertTrue(originTile.hasNimonUngu(), "Origin Gurun should start with Nimon Ungu");
-            assertFalse(targetTile.hasNimonUngu(), "Target tile should not have Nimon Ungu initially");
+        assertTrue(originTile.hasNimonUngu(), "Origin Gurun should start with Nimon Ungu");
+        assertFalse(targetTile.hasNimonUngu(), "Target tile should not have Nimon Ungu initially");
 
-            invokeMoveNimonUngu(targetKey);
+        invokeMoveNimonUngu(targetKey);
 
-            assertFalse(originTile.hasNimonUngu(), "Origin tile should be freed");
-            assertTrue(targetTile.hasNimonUngu(), "Target tile should now be blocked");
-        }
+        assertFalse(originTile.hasNimonUngu(), "Origin tile should be freed");
+        assertTrue(targetTile.hasNimonUngu(), "Target tile should now be blocked");
+    }
 
     @Test
     @DisplayName("Getting tile by its TerrainType")
-    void getTileByTerrainType(){
+    void getTileByTerrainType() {
         String target = board.getTileByTerrainType(TerrainType.GURUN);
         System.out.println("target found: " + target);
         assertNotNull(target, "Should find a tile by its key" + target);
@@ -393,4 +391,3 @@ class BoardTest {
         assertFalse(output.contains("Vertex1=null"));
     }
 }
-*/

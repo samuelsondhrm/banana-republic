@@ -5,7 +5,7 @@ import org.bananarepublic.core.game.ResourceType;
 /**
  * Enum representing the terrain types of tiles on the board
  */
-public enum TerrainType{
+public enum TerrainType {
     /** Hutan (Forest) terrain - produces Kayu */
     HUTAN (ResourceType.KAYU, "forest-tile.png"),
     /** Bukit (Hills) terrain - produces Batu Bata */
@@ -31,6 +31,7 @@ public enum TerrainType{
 
     /**
      * Constructor for TerrainType
+     * 
      * @param resource the resource type produced, null for desert
      * @param assetFile the image file name for the tile asset
      */
@@ -49,9 +50,10 @@ public enum TerrainType{
 
     /**
      * Converts this terrain type to the resource it produces
+     * 
      * @return the ResourceType produced, or null for desert
      */
-    public ResourceType toResource(){
+    public ResourceType toResource() {
         return resource;
     }
 }

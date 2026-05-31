@@ -5,8 +5,6 @@ import org.bananarepublic.core.game.Mediator;
 import org.bananarepublic.core.game.Player;
 import org.bananarepublic.core.game.ResourceType;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 
 public class PlaceInitialPost implements FollowUpAction, Action {
@@ -18,7 +16,7 @@ public class PlaceInitialPost implements FollowUpAction, Action {
     private Vertex vertex;
     private static final String MESSAGE = "place a post";
 
-    public PlaceInitialPost(int playerID, int postNum){
+    public PlaceInitialPost(int playerID, int postNum) {
         this.playerID = playerID;
         this.postNum = postNum;
         this.isSetup = false;
@@ -53,7 +51,7 @@ public class PlaceInitialPost implements FollowUpAction, Action {
     }
 
     @Override
-    public Map<Integer, ActionResponse> execute(){
+    public Map<Integer, ActionResponse> execute() {
         if (!isSetup) {
             throw new IllegalStateException("this action must be set up before running");
         }
@@ -77,7 +75,8 @@ public class PlaceInitialPost implements FollowUpAction, Action {
                 respToAll = new ActionResponse(true, msg1, null);
                 break;
             case 2:
-                respToPlayer = new ActionResponse(true, "You placed your second post and received your initial resources", null);
+                respToPlayer = new ActionResponse(true,
+                        "You placed your second post and received your initial resources", null);
                 String msg2 = String.format("%s placed their second settlement", player.getName());
                 respToAll = new ActionResponse(true, msg2, null);
 

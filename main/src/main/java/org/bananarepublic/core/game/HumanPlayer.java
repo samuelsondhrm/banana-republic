@@ -1,9 +1,10 @@
 package org.bananarepublic.core.game;
 
-import org.bananarepublic.core.board.Road;
-import org.bananarepublic.core.board.Structure;
+import org.bananarepublic.core.event.GameEventPublisher;
 
-import java.util.*;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * HumanPlayer represents a human-controlled player in the game
@@ -26,8 +27,7 @@ public class HumanPlayer implements Player {
 
     private boolean isActive = false;
 
-
-    public HumanPlayer(String name, int id, String colorId){
+    public HumanPlayer(String name, int id, String colorId) {
         this.name = name;
         this.colorId = colorId;
         this.id = id;
@@ -38,7 +38,7 @@ public class HumanPlayer implements Player {
         this.numSecretVictoryPoints = 0;
         // initialize resources
         this.resources = new HashMap<>();
-        for (ResourceType r : ResourceType.values()){
+        for (ResourceType r : ResourceType.values()) {
             resources.put(r, Settings.INITIAL_RESOURCES);
         }
         // initial devcards hand (deck)
@@ -54,30 +54,30 @@ public class HumanPlayer implements Player {
     }
 
     @Override
-    public int numRoads(){
+    public int numRoads() {
         return numRoads;
     }
 
     @Override
-    public int numPosts(){
+    public int numPosts() {
         return numPosts;
     }
 
     @Override
-    public int numLabs(){
+    public int numLabs() {
         return numLabs;
     }
 
     @Override
-    public void buildRoad(){
-        for (Map.Entry<ResourceType, Integer> price: Settings.ROAD_COST.entrySet()) {
-           removeResource(price.getKey(), price.getValue());
+    public void buildRoad() {
+        for (Map.Entry<ResourceType, Integer> price : Settings.ROAD_COST.entrySet()) {
+            removeResource(price.getKey(), price.getValue());
         }
     }
 
     @Override
-    public boolean canBuildRoad(){
-        for (Map.Entry<ResourceType, Integer> price:  Settings.ROAD_COST.entrySet()) {
+    public boolean canBuildRoad() {
+        for (Map.Entry<ResourceType, Integer> price : Settings.ROAD_COST.entrySet()) {
             double result = resources.get(price.getKey()) - price.getValue();
             if (result < 0) {
                 return false;
@@ -90,15 +90,15 @@ public class HumanPlayer implements Player {
     }
 
     @Override
-    public void buildPost(){
+    public void buildPost() {
         for (Map.Entry<ResourceType, Integer> price : Settings.POST_COST.entrySet()) {
             removeResource(price.getKey(), price.getValue());
         }
     }
 
     @Override
-    public boolean canBuildPost(){
-        for (Map.Entry<ResourceType, Integer> price: Settings.POST_COST.entrySet()) {
+    public boolean canBuildPost() {
+        for (Map.Entry<ResourceType, Integer> price : Settings.POST_COST.entrySet()) {
             double result = resources.get(price.getKey()) - price.getValue();
             if (result < 0) {
                 return false;
@@ -111,15 +111,15 @@ public class HumanPlayer implements Player {
     }
 
     @Override
-    public void buildLab(){
+    public void buildLab() {
         for (Map.Entry<ResourceType, Integer> price : Settings.LAB_COST.entrySet()) {
             removeResource(price.getKey(), price.getValue());
         }
     }
 
     @Override
-    public boolean canBuildLab(){
-        for (Map.Entry<ResourceType, Integer> price: Settings.LAB_COST.entrySet()) {
+    public boolean canBuildLab() {
+        for (Map.Entry<ResourceType, Integer> price : Settings.LAB_COST.entrySet()) {
             double result = resources.get(price.getKey()) - price.getValue();
             if (result < 0) {
                 return false;
@@ -132,15 +132,15 @@ public class HumanPlayer implements Player {
     }
 
     @Override
-    public void buyDevelopmentCard(){
+    public void buyDevelopmentCard() {
         for (Map.Entry<ResourceType, Integer> price : Settings.DEV_COST.entrySet()) {
             removeResource(price.getKey(), price.getValue());
         }
     }
 
     @Override
-    public boolean canBuyDevelopmentCard(){
-        for (Map.Entry<ResourceType, Integer> price: Settings.DEV_COST.entrySet()) {
+    public boolean canBuyDevelopmentCard() {
+        for (Map.Entry<ResourceType, Integer> price : Settings.DEV_COST.entrySet()) {
             double result = resources.get(price.getKey()) - price.getValue();
             if (result < 0) {
                 return false;
@@ -150,20 +150,21 @@ public class HumanPlayer implements Player {
     }
 
     @Override
-    public void addResource(ResourceType type, int amount){
+    public void addResource(ResourceType type, int amount) {
         resources.merge(type, amount, Integer::sum);
-        org.bananarepublic.core.event.GameEventPublisher.getInstance().publishResourceChanged(this, type, getResources(type));
+        org.bananarepublic.core.event.GameEventPublisher.getInstance().publishResourceChanged(this, type,
+                getResources(type));
     }
 
     @Override
-    public void addResource(ResourceType type, int amount, Bank bank){
+    public void addResource(ResourceType type, int amount, Bank bank) {
         bank.getResource(type, amount);
         addResource(type, amount);
     }
 
     @Override
     public int getResources(ResourceType type) {
-        return resources.getOrDefault(type,0);
+        return resources.getOrDefault(type, 0);
     }
 
     @Override
@@ -180,7 +181,7 @@ public class HumanPlayer implements Player {
     }
 
     @Override
-    public void useLab(){
+    public void useLab() {
         assert numLabs > 0;
         numLabs--;
         numPosts++;
@@ -195,12 +196,12 @@ public class HumanPlayer implements Player {
     }
 
     @Override
-    public int numPlayedKnights(){
+    public int numPlayedKnights() {
         return numPlayedKnights;
-   }
+    }
 
-   @Override
-    public void playDevelopmentCard(DevelopmentCard card){
+    @Override
+    public void playDevelopmentCard(DevelopmentCard card) {
         int numCards = devCards.get(card);
         if (numCards > 0) {
             if (card == DevelopmentCard.PENJAGA) {
@@ -209,11 +210,10 @@ public class HumanPlayer implements Player {
             devCards.put(card, --numCards);
         } else {
             String message = String.format(
-                    "The player doesn't have the development card %s", card.toString()
-            );
+                    "The player doesn't have the development card %s", card.toString());
             throw new IllegalArgumentException(message);
         }
-   }
+    }
 
     @Override
     public void addDevelopmentCard(DevelopmentCard card) {
@@ -231,10 +231,10 @@ public class HumanPlayer implements Player {
             count += entry.getValue();
         }
         return count;
-   }
+    }
 
     @Override
-    public int getNumDevelopmentCards(){
+    public int getNumDevelopmentCards() {
         int count = 0;
         for (Map.Entry<DevelopmentCard, Integer> entry : devCards.entrySet()) {
             count += entry.getValue();
@@ -243,12 +243,12 @@ public class HumanPlayer implements Player {
     }
 
     @Override
-    public String getName(){
+    public String getName() {
         return name;
     }
 
     @Override
-    public int getId(){
+    public int getId() {
         return id;
     }
 
@@ -268,7 +268,7 @@ public class HumanPlayer implements Player {
     }
 
     @Override
-    public boolean equals(Object obj){
+    public boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
@@ -299,11 +299,13 @@ public class HumanPlayer implements Player {
     public void removeResource(ResourceType resource, int amount) {
         int current = resources.getOrDefault(resource, 0);
         resources.put(resource, Math.max(0, current - amount));
-        org.bananarepublic.core.event.GameEventPublisher.getInstance().publishResourceChanged(this, resource, getResources(resource));
+        GameEventPublisher.getInstance().publishResourceChanged(this, resource,
+                getResources(resource));
     }
 
     /**
      * Needs to change, ImmutablePlayer has not been implemented
+     * 
      * @return
      */
     @Override
@@ -317,12 +319,12 @@ public class HumanPlayer implements Player {
     }
 
     @Override
-    public boolean isActive(){
+    public boolean isActive() {
         return isActive;
     }
 
     @Override
-    public void setActive(boolean b){
+    public void setActive(boolean b) {
         isActive = b;
     }
 }

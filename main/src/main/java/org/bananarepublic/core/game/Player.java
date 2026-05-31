@@ -8,7 +8,6 @@ import java.util.Map;
  */
 public interface Player {
 
-
     int numRoads();
 
     int numPosts();
@@ -35,16 +34,17 @@ public interface Player {
 
     void addResource(ResourceType type, int amount, Bank bank);
 
-
     /**
      * Adds a resource of a given type and amount to the player's inventory
-     * @param type the resource type to add
+     * 
+     * @param type   the resource type to add
      * @param amount the quantity to add
      */
     void addResource(ResourceType type, int amount);
 
     /**
      * Gets the quantity of a specific resource type
+     * 
      * @param type the resource type to query
      * @return the quantity of the resource, or 0 if not present
      */
@@ -52,6 +52,7 @@ public interface Player {
 
     /**
      * Gets the total number of all resources the player has
+     * 
      * @return sum of all resource quantities
      */
     int getTotalResources();
@@ -60,7 +61,7 @@ public interface Player {
 
     void removeResource(ResourceType resource, int amount);
 
-//    void removeResource(ResourceType resource, int amount, Bank bank);
+    // void removeResource(ResourceType resource, int amount, Bank bank);
 
     int getNumResourceCards();
 

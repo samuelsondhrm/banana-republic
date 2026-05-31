@@ -1,4 +1,5 @@
 package org.bananarepublic;
+
 import javafx.application.Application;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;

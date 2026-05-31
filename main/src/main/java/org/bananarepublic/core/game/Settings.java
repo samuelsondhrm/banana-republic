@@ -16,19 +16,10 @@ public class Settings {
 
     public final static int INITIAL_RESOURCES = 1;
 
-    public final static Map<ResourceType, Integer> LAB_COST = Map.of(
-            ResourceType.GANDUM, 2,
-            ResourceType.BIJIH, 3);
-    public final static Map<ResourceType, Integer> ROAD_COST = Map.of(
-            ResourceType.BATU_BATA, 1,
-            ResourceType.KAYU, 1);
-    public final static Map<ResourceType, Integer> DEV_COST = Map.of(
-            ResourceType.GANDUM, 1,
-            ResourceType.BIJIH, 1,
+    public final static Map<ResourceType, Integer> LAB_COST = Map.of(ResourceType.GANDUM, 2, ResourceType.BIJIH, 3);
+    public final static Map<ResourceType, Integer> ROAD_COST = Map.of(ResourceType.BATU_BATA, 1, ResourceType.KAYU, 1);
+    public final static Map<ResourceType, Integer> DEV_COST = Map.of(ResourceType.GANDUM, 1, ResourceType.BIJIH, 1,
             ResourceType.PISANG, 1);
-    public final static Map<ResourceType, Integer> POST_COST = Map.of(
-            ResourceType.BATU_BATA, 1,
-            ResourceType.GANDUM, 1,
-            ResourceType.KAYU, 1,
-            ResourceType.PISANG, 1);
+    public final static Map<ResourceType, Integer> POST_COST = Map.of(ResourceType.BATU_BATA, 1, ResourceType.GANDUM, 1,
+            ResourceType.KAYU, 1, ResourceType.PISANG, 1);
 }

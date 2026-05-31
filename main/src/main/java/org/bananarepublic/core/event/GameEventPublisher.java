@@ -18,7 +18,8 @@ public class GameEventPublisher {
     private static final GameEventPublisher INSTANCE = new GameEventPublisher();
     private final List<GameEventSubscriber> subscribers = new ArrayList<>();
 
-    private GameEventPublisher() {}
+    private GameEventPublisher() {
+    }
 
     public static GameEventPublisher getInstance() {
         return INSTANCE;
