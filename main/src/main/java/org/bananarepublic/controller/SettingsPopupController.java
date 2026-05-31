@@ -257,15 +257,15 @@ public class SettingsPopupController {
     // VOLUME TAB
 
     private void initVolumeTab() {
-        setupSlider(masterSlider, masterLabel);
-        setupSlider(musicSlider, musicLabel);
-        setupSlider(sfxSlider, sfxLabel);
+        org.bananarepublic.viewmodel.VolumeSettings settings = org.bananarepublic.viewmodel.VolumeSettings.getInstance();
+        setupSlider(masterSlider, masterLabel, settings.getMasterVolume() * 100.0);
+        setupSlider(musicSlider, musicLabel, settings.getMusicVolume() * 100.0);
+        setupSlider(sfxSlider, sfxLabel, settings.getSfxVolume() * 100.0);
     }
 
-    private void setupSlider(Slider slider, Label label) {
-        // Default to 50
-        slider.setValue(50);
-        label.setText("50%");
+    private void setupSlider(Slider slider, Label label, double initialValue) {
+        slider.setValue(initialValue);
+        label.setText(String.format("%.0f%%", initialValue));
         
         // Add listener for real-time label updates
         slider.valueProperty().addListener((obs, oldVal, newVal) -> {
@@ -289,9 +289,10 @@ public class SettingsPopupController {
 
     @FXML
     private void onCancelVolume() {
-        masterSlider.setValue(50);
-        musicSlider.setValue(50);
-        sfxSlider.setValue(50);
-        System.out.println("Volume settings reset to default 50%.");
+        org.bananarepublic.viewmodel.VolumeSettings settings = org.bananarepublic.viewmodel.VolumeSettings.getInstance();
+        masterSlider.setValue(settings.getMasterVolume() * 100.0);
+        musicSlider.setValue(settings.getMusicVolume() * 100.0);
+        sfxSlider.setValue(settings.getSfxVolume() * 100.0);
+        System.out.println("Volume settings reset to saved values.");
     }
 }

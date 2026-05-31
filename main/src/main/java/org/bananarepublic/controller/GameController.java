@@ -307,7 +307,11 @@ public class GameController {
                 }
                 @Override
                 public void onVolumeApplyRequested(double master, double music, double sfx) {
-                    System.out.println("Volume apply from game: " + master);
+                    org.bananarepublic.viewmodel.VolumeSettings settings = org.bananarepublic.viewmodel.VolumeSettings.getInstance();
+                    settings.setMasterVolume(master / 100.0);
+                    settings.setMusicVolume(music / 100.0);
+                    settings.setSfxVolume(sfx / 100.0);
+                    System.out.println("Volume applied and saved: Master=" + master + " Music=" + music + " SFX=" + sfx);
                     rootPane.getChildren().remove(popup);
                 }
             });

@@ -147,6 +147,7 @@ public class GameViewModel implements GameEventListener {
             diceResult1.set(d1);
             diceResult2.set(d2);
             logbookViewModel.addEntry("🎲 Rolled " + (d1 + d2) + " (" + d1 + "+" + d2 + ")");
+            AudioManager.getInstance().playSfx("/audio/dice-sfx.mp3");
             return;
         }
 
@@ -157,6 +158,7 @@ public class GameViewModel implements GameEventListener {
 
             ActionResponse myResponse = responses.get(playerId);
             if (myResponse != null && myResponse.getSuccess()) {
+                AudioManager.getInstance().playSfx("/audio/dice-sfx.mp3");
                 Dice dice = mediator.getGameState().getDice();
                 int d1 = dice.getD1();
                 int d2 = dice.getD2();
@@ -194,6 +196,7 @@ public class GameViewModel implements GameEventListener {
     public void buildPost(String vertexId) {
         if (isDummyMode) {
             logbookViewModel.addEntry("🏠 Post built at " + vertexId + " (dummy)");
+            AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
             return;
         }
 
@@ -203,6 +206,7 @@ public class GameViewModel implements GameEventListener {
 
             ActionResponse myResponse = responses.get(currentPlayerId.get());
             if (myResponse != null && myResponse.getSuccess()) {
+                AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
                 syncFromMediator();
                 logbookViewModel.addEntry("🏠 " + myResponse.getMessage());
             } else if (myResponse != null) {
@@ -218,6 +222,7 @@ public class GameViewModel implements GameEventListener {
     public void buildLab(String vertexId) {
         if (isDummyMode) {
             logbookViewModel.addEntry("🔬 Lab built at " + vertexId + " (dummy)");
+            AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
             return;
         }
 
@@ -227,6 +232,7 @@ public class GameViewModel implements GameEventListener {
 
             ActionResponse myResponse = responses.get(currentPlayerId.get());
             if (myResponse != null && myResponse.getSuccess()) {
+                AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
                 syncFromMediator();
                 logbookViewModel.addEntry("🔬 " + myResponse.getMessage());
             } else if (myResponse != null) {
@@ -242,6 +248,7 @@ public class GameViewModel implements GameEventListener {
     public void buildRoad(String startVertexId, String endVertexId) {
         if (isDummyMode) {
             logbookViewModel.addEntry("🛤 Road built (dummy)");
+            AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
             return;
         }
 
@@ -251,6 +258,7 @@ public class GameViewModel implements GameEventListener {
 
             ActionResponse myResponse = responses.get(currentPlayerId.get());
             if (myResponse != null && myResponse.getSuccess()) {
+                AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
                 syncFromMediator();
                 logbookViewModel.addEntry("🛤 " + myResponse.getMessage());
             } else if (myResponse != null) {
