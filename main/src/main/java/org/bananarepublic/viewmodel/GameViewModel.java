@@ -17,11 +17,12 @@ import java.util.Map;
  * 
  * All ObservableProperty mutations MUST happen on JavaFX Application Thread.
  */
-public class GameViewModel implements GameEventListener {
+public class GameViewModel implements GameEventListener, org.bananarepublic.view.BoardInteractionHandler {
 
     // === Core reference ===
     private final Mediator mediator;
     private final boolean isDummyMode;
+    private Board dummyBoard; // cached board for dummy mode
 
     // === Observable Properties (bound by GameController) ===
     private final IntegerProperty diceResult1 = new SimpleIntegerProperty(0);
@@ -55,6 +56,7 @@ public class GameViewModel implements GameEventListener {
         this.isDummyMode = true;
         this.timer = new TurnTimer(90);
         this.timer.setOnTimeUp(() -> Platform.runLater(this::endTurn));
+        this.dummyBoard = new Board();
         initDummyData();
     }
 
@@ -437,6 +439,6 @@ public class GameViewModel implements GameEventListener {
 
     public Board getBoard() {
         if (mediator != null) return mediator.getBoard();
-        return new Board();
+        return dummyBoard;
     }
 }
