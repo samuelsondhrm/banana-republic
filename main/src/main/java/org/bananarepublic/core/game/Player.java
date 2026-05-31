@@ -33,7 +33,7 @@ public interface Player {
 
     Map<DevelopmentCard, Integer> getDevCards();
 
-//    void addResource(ResourceType type, int amount, Bank bank);
+    void addResource(ResourceType type, int amount, Bank bank);
 
 
     /**
@@ -62,7 +62,7 @@ public interface Player {
 
 //    void removeResource(ResourceType resource, int amount, Bank bank);
 
-    double getNumResourceCards();
+    int getNumResourceCards();
 
     int getNumDevelopmentCards();
 
