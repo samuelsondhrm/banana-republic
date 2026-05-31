@@ -48,9 +48,14 @@ public interface Mediator {
     boolean removePlayer(int id);
 
     GameStatus getGameStatus();
-
+    Setup getSetup();
     void setGameStatus(GameStatus status);
     ArrayList<Integer> getTurnOrder();
+
+    void addFollowUp(Collection<org.bananarepublic.core.action.FollowUpAction> actions);
+
+    void removeFollowUp(org.bananarepublic.core.action.FollowUpAction action);
+
     public enum GameStatus {
         WAITING, // Waiting for players (pre-game)
         SETUP, // Placement of settlements
