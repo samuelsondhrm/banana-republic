@@ -130,7 +130,7 @@ public class Vertex {
 
     public boolean hasAdjacentPosts() {
         for (Vertex v : adjacentVertices) {
-            if (v.getStructure().getType().equals(StructureType.POS_PANTAU)) {
+            if (v.getStructure() != null && v.getStructure().getType() == StructureType.POS_PANTAU) {
                 return true;
             }
         }
@@ -139,7 +139,7 @@ public class Vertex {
 
     public boolean hasAdjacentLabs() {
         for (Vertex v : adjacentVertices) {
-            if (v.getStructure().getType().equals(StructureType.LABORATORIUM)) {
+            if (v.getStructure() != null && v.getStructure().getType() == StructureType.LABORATORIUM) {
                 return true;
             }
         }
@@ -255,7 +255,9 @@ public class Vertex {
     }
 
     public boolean canPlaceLab(int playerID) {
-        return getStructure().equals(StructureType.POS_PANTAU);
+        return structure != null
+            && structure.getType() == StructureType.POS_PANTAU
+            && structure.getOwner().getId() == playerID;
     }
 
     public void placePost(Player p) {

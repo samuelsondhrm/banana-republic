@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane styleClass="settings-root" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.controller.DicePopupController">
+    
+    <Pane style="-fx-background-color: rgba(0,0,0,0.5);" onMouseClicked="#onOverlayClicked" />
+
+    <VBox alignment="CENTER" maxWidth="450" maxHeight="250" styleClass="settings-window">
+        
+        <VBox alignment="CENTER" styleClass="settings-header" spacing="5">
+            <Label text="ROLL DICE" styleClass="settings-title"/>
+            <Label text="SET DICES VALUES OR ROLL DICES" style="-fx-text-fill: #3e2723; -fx-font-family: 'Cinzel'; -fx-font-size: 14px;"/>
+        </VBox>
+
+        <StackPane styleClass="dice-content-area" VBox.vgrow="ALWAYS">
+            <VBox spacing="35" alignment="CENTER">
+                <padding>
+                    <Insets top="30" bottom="20"/>
+                </padding>
+                
+                <HBox spacing="15" alignment="CENTER">
+                    <Label text="DICE 1" styleClass="volume-title-label" style="-fx-text-fill: white;"/>
+                    <ComboBox fx:id="d1Combo" prefWidth="70" styleClass="dice-dropdown" />
+                    
+                    <Region prefWidth="10" />
+                    
+                    <Label text="DICE 2" styleClass="volume-title-label" style="-fx-text-fill: white;"/>
+                    <ComboBox fx:id="d2Combo" prefWidth="70" styleClass="dice-dropdown" />
+                    
+                    <Region prefWidth="10" />
+                    
+                    <Button onAction="#onRandomRoll" styleClass="icon-button">
+                        <graphic>
+                            <javafx.scene.image.ImageView fitWidth="30" fitHeight="30" preserveRatio="true">
+                                <javafx.scene.image.Image url="@../../assets/roll-icon.png"/>
+                            </javafx.scene.image.ImageView>
+                        </graphic>
+                    </Button>
+                </HBox>
+                
+                <HBox spacing="50" alignment="CENTER">
+                    <Button text="CANCEL" styleClass="cancel-button" onAction="#onCancel" prefWidth="130"/>
+                    <Button text="SET VALUE" styleClass="apply-button" onAction="#onManualRoll" prefWidth="130"/>
+                </HBox>
+            </VBox>
+        </StackPane>
+    </VBox>
+</StackPane>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.control.Label?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.controller.PlayerSettingsController">
+    <ImageView fitHeight="80.0" preserveRatio="true">
+        <Image url="@../../assets/player-settings-header.png" />
+    </ImageView>
+    <Label text="Configure players and bots" styleClass="menu-subtitle" />
+
+    <VBox fx:id="playerRowsContainer" alignment="CENTER" spacing="15.0" styleClass="wood-panel" maxWidth="600.0">
+        <padding>
+            <Insets top="30.0" right="30.0" bottom="30.0" left="30.0"/>
+        </padding>
+        
+        <HBox fx:id="row1" alignment="CENTER_LEFT" spacing="15.0">
+            <Circle fx:id="color1" radius="20.0" stroke="#4e342e" strokeWidth="4.0" style="-fx-cursor: hand;" onMouseClicked="#handlePickColor1" />
+            <TextField fx:id="name1" promptText="ENTER NAME..." styleClass="player-input" prefWidth="250.0" />
+            <ComboBox fx:id="type1" styleClass="player-dropdown" prefWidth="200.0" />
+        </HBox>
+
+        <HBox fx:id="row2" alignment="CENTER_LEFT" spacing="15.0">
+            <Circle fx:id="color2" radius="20.0" stroke="#4e342e" strokeWidth="4.0" style="-fx-cursor: hand;" onMouseClicked="#handlePickColor2" />
+            <TextField fx:id="name2" promptText="ENTER NAME..." styleClass="player-input" prefWidth="250.0" />
+            <ComboBox fx:id="type2" styleClass="player-dropdown" prefWidth="200.0" />
+        </HBox>
+
+        <HBox fx:id="row3" alignment="CENTER_LEFT" spacing="15.0">
+            <Circle fx:id="color3" radius="20.0" stroke="#4e342e" strokeWidth="4.0" style="-fx-cursor: hand;" onMouseClicked="#handlePickColor3" />
+            <TextField fx:id="name3" promptText="ENTER NAME..." styleClass="player-input" prefWidth="250.0" />
+            <ComboBox fx:id="type3" styleClass="player-dropdown" prefWidth="200.0" />
+        </HBox>
+
+        <HBox fx:id="row4" alignment="CENTER_LEFT" spacing="15.0">
+            <Circle fx:id="color4" radius="20.0" stroke="#4e342e" strokeWidth="4.0" style="-fx-cursor: hand;" onMouseClicked="#handlePickColor4" />
+            <TextField fx:id="name4" promptText="ENTER NAME..." styleClass="player-input" prefWidth="250.0" />
+            <ComboBox fx:id="type4" styleClass="player-dropdown" prefWidth="200.0" />
+        </HBox>
+    </VBox>
+
+    <VBox alignment="CENTER" spacing="15.0" style="-fx-padding: 30 0 0 0;">
+        <Button fx:id="continueBtn" text="CONTINUE" styleClass="wood-button, plugin-action-btn" prefWidth="320.0" prefHeight="52.0" onAction="#handleContinue" disable="true" focusTraversable="false"/>
+        <Button fx:id="backBtn" text="BACK" styleClass="wood-button, plugin-action-btn" prefWidth="220.0" onAction="#handleBack" focusTraversable="false"/>
+    </VBox>
+</VBox>

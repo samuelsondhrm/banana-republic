@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="org.bananarepublic.controller.LoadGameController"
+            style="-fx-background-color: transparent;">
+
+    <VBox alignment="CENTER" spacing="30.0" style="-fx-padding: 30 0 40 0;"
+          AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" 
+          AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+          
+        <VBox alignment="CENTER" spacing="5.0">
+            <ImageView fitWidth="360.0" preserveRatio="true">
+                <image>
+                    <Image url="@../../assets/load-game-header.png" />
+                </image>
+            </ImageView>
+            <Label text="SELECT DATA TO LOAD" styleClass="menu-subtitle" />
+        </VBox>
+        
+        <VBox alignment="CENTER" spacing="15.0" styleClass="save-slots-box" maxWidth="600.0">
+            
+            <!-- Saved Game Slot 1 (Active) -->
+            <HBox alignment="CENTER" spacing="10.0" styleClass="save-slot-row">
+                <ImageView styleClass="menu-icon" fitHeight="20.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                    <Image url="@../../assets/finger-ptr.png" />
+                </ImageView>
+                <Button styleClass="save-card-btn" prefWidth="540.0" prefHeight="76.0" minHeight="76.0" maxHeight="76.0" maxWidth="-Infinity" focusTraversable="false" onAction="#handleLoadSave1">
+                    <graphic>
+                        <VBox alignment="CENTER_LEFT" spacing="4.0">
+                            <Label text="SAVED GAME 1" styleClass="save-card-title" />
+                            <Label text="29/05/2026 15:45:00 PM" styleClass="save-card-time" />
+                        </VBox>
+                    </graphic>
+                </Button>
+                <Pane prefWidth="30.0" minWidth="30.0" maxWidth="30.0" />
+            </HBox>
+
+            <!-- Saved Game Slot 2 (Active) -->
+            <HBox alignment="CENTER" spacing="10.0" styleClass="save-slot-row">
+                <ImageView styleClass="menu-icon" fitHeight="20.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                    <Image url="@../../assets/finger-ptr.png" />
+                </ImageView>
+                <Button styleClass="save-card-btn" prefWidth="540.0" prefHeight="76.0" minHeight="76.0" maxHeight="76.0" maxWidth="-Infinity" focusTraversable="false" onAction="#handleLoadSave2">
+                    <graphic>
+                        <VBox alignment="CENTER_LEFT" spacing="4.0">
+                            <Label text="SAVED GAME 2" styleClass="save-card-title" />
+                            <Label text="28/05/2026 10:30:15 AM" styleClass="save-card-time" />
+                        </VBox>
+                    </graphic>
+                </Button>
+                <Pane prefWidth="30.0" minWidth="30.0" maxWidth="30.0" />
+            </HBox>
+
+            <!-- Saved Game Slot 3 (Empty) -->
+            <HBox alignment="CENTER" spacing="10.0" styleClass="save-slot-row">
+                <Pane prefWidth="30.0" minWidth="30.0" maxWidth="30.0" />
+                <HBox styleClass="empty-save-card" prefWidth="540.0" prefHeight="76.0" minHeight="76.0" maxHeight="76.0" maxWidth="-Infinity" />
+                <Pane prefWidth="30.0" minWidth="30.0" maxWidth="30.0" />
+            </HBox>
+            
+        </VBox>
+        
+        <VBox alignment="CENTER">
+            <Button fx:id="backBtn" text="BACK" styleClass="wood-button, plugin-action-btn" focusTraversable="false" onAction="#handleBack" />
+        </VBox>
+        
+     </VBox>
+
+</AnchorPane>

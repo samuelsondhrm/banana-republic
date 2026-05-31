@@ -41,6 +41,14 @@ public class RollDice implements FollowUpAction, Action {
         this.playerID = playerID;
     }
 
+    private Integer manualD1 = null;
+    private Integer manualD2 = null;
+
+    public void setManualRoll(int d1, int d2) {
+        this.manualD1 = d1;
+        this.manualD2 = d2;
+    }
+
     @Override
     public Map<Integer, ActionResponse> execute() {
 
@@ -48,7 +56,7 @@ public class RollDice implements FollowUpAction, Action {
             throw new UnsupportedOperationException(
                     "A follow up action must be setup before executed");
         }
-        int diceRolled = this.dice.roll();
+        int diceRolled = (manualD1 != null && manualD2 != null) ? this.dice.rollDiceManual(manualD1, manualD2) : this.dice.roll();
         Map<Integer, Map<ResourceType, Integer>> playerResourceCount = new HashMap<>();
         Map<Integer, ActionResponse> toRet = new HashMap<>();
         if (diceRolled == 7) {

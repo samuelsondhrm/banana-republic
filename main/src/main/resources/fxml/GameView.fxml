@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane fx:id="rootPane" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.controller.GameController">
+
+    <Pane fx:id="oceanBackground" />
+
+    <AnchorPane style="-fx-background-color: transparent;">
+
+        <Button fx:id="settingsBtn" styleClass="icon-btn, settings-icon" onAction="#handleSettingsClick" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="20.0" />
+
+        <Pane fx:id="mapContainer" AnchorPane.bottomAnchor="140.0" AnchorPane.leftAnchor="60.0" AnchorPane.rightAnchor="340.0" AnchorPane.topAnchor="60.0" styleClass="map-container" />
+
+        <VBox spacing="10.0" prefWidth="280.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0" AnchorPane.bottomAnchor="20.0">
+
+            <VBox fx:id="playerCardsVBox" spacing="8.0" />
+
+            <fx:include source="components/BankPanel.fxml" fx:id="bankPanel" />
+
+            <fx:include source="components/LogbookPanel.fxml" fx:id="logbookPanel" />
+        </VBox>
+
+        <VBox spacing="8.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0">
+            <Button fx:id="revealSecretBtn" styleClass="wood-button, victory-btn" text="REVEAL SECRET &amp; DECLARE VICTORY" visible="true" onAction="#handleRevealSecret" />
+            <HBox fx:id="playerHandBox" spacing="10.0" styleClass="wood-panel, hand-panel">
+                <Pane prefWidth="50" prefHeight="75">
+                    <ImageView fitWidth="50" fitHeight="75" layoutX="-6"><Image url="@../assets/wood-card.png"/></ImageView>
+                    <ImageView fitWidth="50" fitHeight="75"><Image url="@../assets/wood-card.png"/></ImageView>
+                    <Label text="2" styleClass="card-badge" layoutX="26" layoutY="0" prefWidth="24" prefHeight="24" />
+                </Pane>
+                <Pane prefWidth="50" prefHeight="75">
+                    <ImageView fitWidth="50" fitHeight="75"><Image url="@../assets/brick-card.png"/></ImageView>
+                    <Label text="1" styleClass="card-badge" layoutX="26" layoutY="0" prefWidth="24" prefHeight="24" />
+                </Pane>
+                <Pane prefWidth="50" prefHeight="75">
+                    <ImageView fitWidth="50" fitHeight="75"><Image url="@../assets/banana-card.png"/></ImageView>
+                    <Label text="1" styleClass="card-badge" layoutX="26" layoutY="0" prefWidth="24" prefHeight="24" />
+                </Pane>
+                <Pane prefWidth="50" prefHeight="75">
+                    <ImageView fitWidth="50" fitHeight="75"><Image url="@../assets/wheat-card.png"/></ImageView>
+                    <Label text="1" styleClass="card-badge" layoutX="26" layoutY="0" prefWidth="24" prefHeight="24" />
+                </Pane>
+                <Pane prefWidth="50" prefHeight="75">
+                    <ImageView fitWidth="50" fitHeight="75"><Image url="@../assets/ore-card.png"/></ImageView>
+                    <Label text="1" styleClass="card-badge" layoutX="26" layoutY="0" prefWidth="24" prefHeight="24" />
+                </Pane>
+            </HBox>
+        </VBox>
+
+        <VBox alignment="BOTTOM_RIGHT" spacing="12.0" AnchorPane.bottomAnchor="20.0" AnchorPane.rightAnchor="320.0">
+
+            <fx:include source="components/DicePanel.fxml" fx:id="dicePanel" />
+
+            <HBox alignment="BOTTOM_RIGHT" spacing="15.0">
+                <Label styleClass="turn-label" text="Your Turn" />
+                <Label fx:id="timerLabel" styleClass="timer-label" text="MM:SS" />
+            </HBox>
+
+            <HBox styleClass="wood-panel, actions-panel" spacing="10.0">
+                <Button fx:id="tradeBtn" styleClass="action-square-btn, trade-icon" />
+                <StackPane fx:id="devCardWrapper"><Button fx:id="devCardBtn" styleClass="action-square-btn, devcard-icon" /></StackPane>
+                <StackPane fx:id="buildPipeWrapper"><Button fx:id="buildPipeBtn" styleClass="action-square-btn, pipe-icon" onAction="#handleBuildPipe"/></StackPane>
+                <StackPane fx:id="buildPosWrapper"><Button fx:id="buildPosBtn" styleClass="action-square-btn, pos-icon" onAction="#handleBuildPos"/></StackPane>
+                <StackPane fx:id="buildLabWrapper"><Button fx:id="buildLabBtn" styleClass="action-square-btn, lab-icon" onAction="#handleBuildLab"/></StackPane>
+                <Button fx:id="endTurnBtn" styleClass="action-square-btn, endturn-icon" onAction="#handleEndTurn"/>
+            </HBox>
+
+        </VBox>
+
+    </AnchorPane>
+</StackPane>
