@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.effect.DropShadow?>
+
+<StackPane fx:id="rootPane" 
+           xmlns="http://javafx.com/javafx/17" 
+           xmlns:fx="http://javafx.com/fxml/1" 
+           fx:controller="org.bananarepublic.controller.TradePopupController"
+           style="-fx-background-color: rgba(0,0,0,0.5);" 
+           stylesheets="@../../css/style.css">
+
+    <VBox alignment="CENTER" spacing="12.0" maxWidth="600.0" maxHeight="500.0">
+        <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+        </padding>
+
+        <!-- Close button at the top -->
+        <HBox alignment="CENTER_RIGHT" maxWidth="480.0">
+            <Button text="✕" onAction="#handleClose" 
+                    style="-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-family: 'Cinzel Bold'; -fx-font-size: 14px; -fx-background-radius: 20; -fx-min-width: 32px; -fx-min-height: 32px; -fx-pref-width: 32px; -fx-pref-height: 32px; -fx-cursor: hand; -fx-font-weight: bold; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 3, 0, 0, 2);" />
+        </HBox>
+
+        <!-- TOP DECK: WANT (PROPOSED) -->
+        <StackPane prefWidth="440.0" prefHeight="130.0" maxWidth="440.0">
+            <ImageView fitWidth="440.0" fitHeight="130.0" preserveRatio="false">
+                <image>
+                    <Image url="@../../assets/trade-card-deck.png" />
+                </image>
+            </ImageView>
+            <HBox alignment="CENTER" spacing="15.0">
+                <padding>
+                    <Insets bottom="5.0" />
+                </padding>
+                <!-- Wood Card -->
+                <VBox alignment="CENTER" spacing="4.0">
+                    <StackPane prefWidth="48.0" prefHeight="70.0">
+                        <ImageView fitWidth="48.0" fitHeight="70.0" preserveRatio="false">
+                            <Image url="@../../assets/wood-card.png"/>
+                        </ImageView>
+                    </StackPane>
+                    <HBox spacing="4.0" alignment="CENTER">
+                        <Button text="-" onAction="#wantKayuMinus" style="-fx-background-color: #3f2600; -fx-text-fill: #ffe8a1; -fx-font-weight: bold; -fx-font-size: 9px; -fx-padding: 1 5 1 5; -fx-background-radius: 3; -fx-cursor: hand;" />
+                        <Button text="+" onAction="#wantKayuPlus" style="-fx-background-color: #3f2600; -fx-text-fill: #ffe8a1; -fx-font-weight: bold; -fx-font-size: 9px; -fx-padding: 1 5 1 5; -fx-background-radius: 3; -fx-cursor: hand;" />
+                    </HBox>
+                </VBox>
+
+                <!-- Brick Card -->
+                <VBox alignment="CENTER" spacing="4.0">
+                    <StackPane prefWidth="48.0" prefHeight="70.0">
+                        <ImageView fitWidth="48.0" fitHeight="70.0" preserveRatio="false">
+                            <Image url="@../../assets/brick-card.png"/>
+                        </ImageView>
+                    </StackPane>
+                    <HBox spacing="4.0" alignment="CENTER">
+                        <Button text="-" onAction="#wantBatuMinus" style="-fx-background-color: #3f2600; -fx-text-fill: #ffe8a1; -fx-font-weight: bold; -fx-font-size: 9px; -fx-padding: 1 5 1 5; -fx-background-radius: 3; -fx-cursor: hand;" />
+                        <Button text="+" onAction="#wantBatuPlus" style="-fx-background-color: #3f2600; -fx-text-fill: #ffe8a1; -fx-font-weight: bold; -fx-font-size: 9px; -fx-padding: 1 5 1 5; -fx-background-radius: 3; -fx-cursor: hand;" />
+                    </HBox>
+                </VBox>
+
+                <!-- Wheat Card -->
+                <VBox alignment="CENTER" spacing="4.0">
+                    <StackPane prefWidth="48.0" prefHeight="70.0">
+                        <ImageView fitWidth="48.0" fitHeight="70.0" preserveRatio="false">
+                            <Image url="@../../assets/wheat-card.png"/>
+                        </ImageView>
+                    </StackPane>
+                    <HBox spacing="4.0" alignment="CENTER">
+                        <Button text="-" onAction="#wantGandumMinus" style="-fx-background-color: #3f2600; -fx-text-fill: #ffe8a1; -fx-font-weight: bold; -fx-font-size: 9px; -fx-padding: 1 5 1 5; -fx-background-radius: 3; -fx-cursor: hand;" />
+                        <Button text="+" onAction="#wantGandumPlus" style="-fx-background-color: #3f2600; -fx-text-fill: #ffe8a1; -fx-font-weight: bold; -fx-font-size: 9px; -fx-padding: 1 5 1 5; -fx-background-radius: 3; -fx-cursor: hand;" />
+                    </HBox>
+                </VBox>
+
+                <!-- Ore Card -->
+                <VBox alignment="CENTER" spacing="4.0">
+                    <StackPane prefWidth="48.0" prefHeight="70.0">
+                        <ImageView fitWidth="48.0" fitHeight="70.0" preserveRatio="false">
+                            <Image url="@../../assets/ore-card.png"/>
+                        </ImageView>
+                    </StackPane>
+                    <HBox spacing="4.0" alignment="CENTER">
+                        <Button text="-" onAction="#wantBijihMinus" style="-fx-background-color: #3f2600; -fx-text-fill: #ffe8a1; -fx-font-weight: bold; -fx-font-size: 9px; -fx-padding: 1 5 1 5; -fx-background-radius: 3; -fx-cursor: hand;" />
+                        <Button text="+" onAction="#wantBijihPlus" style="-fx-background-color: #3f2600; -fx-text-fill: #ffe8a1; -fx-font-weight: bold; -fx-font-size: 9px; -fx-padding: 1 5 1 5; -fx-background-radius: 3; -fx-cursor: hand;" />
+                    </HBox>
+                </VBox>
+
+                <!-- Banana Card -->
+                <VBox alignment="CENTER" spacing="4.0">
+                    <StackPane prefWidth="48.0" prefHeight="70.0">
+                        <ImageView fitWidth="48.0" fitHeight="70.0" preserveRatio="false">
+                            <Image url="@../../assets/banana-card.png"/>
+                        </ImageView>
+                    </StackPane>
+                    <HBox spacing="4.0" alignment="CENTER">
+                        <Button text="-" onAction="#wantPisangMinus" style="-fx-background-color: #3f2600; -fx-text-fill: #ffe8a1; -fx-font-weight: bold; -fx-font-size: 9px; -fx-padding: 1 5 1 5; -fx-background-radius: 3; -fx-cursor: hand;" />
+                        <Button text="+" onAction="#wantPisangPlus" style="-fx-background-color: #3f2600; -fx-text-fill: #ffe8a1; -fx-font-weight: bold; -fx-font-size: 9px; -fx-padding: 1 5 1 5; -fx-background-radius: 3; -fx-cursor: hand;" />
+                    </HBox>
+                </VBox>
+            </HBox>
+        </StackPane>
+
+        <!-- MIDDLE ROW: TRADE SPACE & ACTION BUTTONS -->
+        <HBox alignment="CENTER" spacing="15.0">
+            <!-- Trade Space Panel -->
+            <StackPane prefWidth="350.0" prefHeight="130.0">
+                <ImageView fitWidth="350.0" fitHeight="130.0" preserveRatio="false">
+                    <image>
+                        <Image url="@../../assets/trade-space.png" />
+                    </image>
+                </ImageView>
+                <VBox alignment="CENTER_LEFT" spacing="15.0">
+                    <padding>
+                        <Insets left="25.0" />
+                    </padding>
+                    <!-- Propose Row (GET/WANT) -->
+                    <HBox alignment="CENTER_LEFT" spacing="15.0">
+                        <ImageView fitWidth="32.0" fitHeight="32.0" preserveRatio="true">
+                            <image>
+                                <Image url="@../../assets/community-icon.png" />
+                            </image>
+                        </ImageView>
+                        <Label text="⬇" style="-fx-text-fill: #27ae60; -fx-font-size: 26px; -fx-font-weight: bold; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 3, 0, 0, 1);" />
+                        <HBox fx:id="wantCardsContainer" spacing="10.0" alignment="CENTER_LEFT" />
+                    </HBox>
+                    <!-- Active Player Row (GIVE/OFFER) -->
+                    <HBox alignment="CENTER_LEFT" spacing="15.0">
+                        <Circle fx:id="playerColorCircle" radius="16.0" stroke="WHITE" strokeWidth="2.5">
+                            <effect>
+                                <DropShadow color="#00000060" radius="5.0" />
+                            </effect>
+                        </Circle>
+                        <Label text="⬆" style="-fx-text-fill: #c0392b; -fx-font-size: 26px; -fx-font-weight: bold; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 3, 0, 0, 1);" />
+                        <HBox fx:id="offerCardsContainer" spacing="10.0" alignment="CENTER_LEFT" />
+                    </HBox>
+                </VBox>
+            </StackPane>
+
+            <!-- Vertical Actions buttons Stack -->
+            <VBox alignment="CENTER" spacing="10.0">
+                <Button fx:id="tradePlayerBtn" onAction="#handleTradePlayer" 
+                        style="-fx-background-color: transparent; -fx-padding: 0; -fx-cursor: hand;">
+                    <graphic>
+                        <ImageView fitWidth="55.0" fitHeight="55.0" preserveRatio="true">
+                            <Image url="@../../assets/trade-with-others-btn.png" />
+                        </ImageView>
+                    </graphic>
+                    <effect>
+                        <DropShadow color="#00000040" radius="4.0" offsetY="2.0" />
+                    </effect>
+                </Button>
+                <Button fx:id="tradeBankBtn" onAction="#handleTradeBank" 
+                        style="-fx-background-color: transparent; -fx-padding: 0; -fx-cursor: hand;">
+                    <graphic>
+                        <ImageView fitWidth="55.0" fitHeight="55.0" preserveRatio="true">
+                            <Image url="@../../assets/trade-with-bank-btn.png" />
+                        </ImageView>
+                    </graphic>
+                    <effect>
+                        <DropShadow color="#00000040" radius="4.0" offsetY="2.0" />
+                    </effect>
+                </Button>
+            </VBox>
+        </HBox>
+
+        <!-- BOTTOM DECK: OFFER (GIVE) -->
+        <StackPane prefWidth="440.0" prefHeight="130.0" maxWidth="440.0">
+            <ImageView fitWidth="440.0" fitHeight="130.0" preserveRatio="false">
+                <image>
+                    <Image url="@../../assets/trade-card-deck.png" />
+                </image>
+            </ImageView>
+            <HBox alignment="CENTER" spacing="15.0">
+                <padding>
+                    <Insets bottom="5.0" />
+                </padding>
+                <!-- Wood Card -->
+                <VBox alignment="CENTER" spacing="4.0">
+                    <StackPane prefWidth="48.0" prefHeight="70.0">
+                        <ImageView fitWidth="48.0" fitHeight="70.0" preserveRatio="false">
+                            <Image url="@../../assets/wood-card.png"/>
+                        </ImageView>
+                    </StackPane>
+                    <HBox spacing="4.0" alignment="CENTER">
+                        <Button text="-" onAction="#offerKayuMinus" style="-fx-background-color: #3f2600; -fx-text-fill: #ffe8a1; -fx-font-weight: bold; -fx-font-size: 9px; -fx-padding: 1 5 1 5; -fx-background-radius: 3; -fx-cursor: hand;" />
+                        <Button text="+" onAction="#offerKayuPlus" style="-fx-background-color: #3f2600; -fx-text-fill: #ffe8a1; -fx-font-weight: bold; -fx-font-size: 9px; -fx-padding: 1 5 1 5; -fx-background-radius: 3; -fx-cursor: hand;" />
+                    </HBox>
+                </VBox>
+
+                <!-- Brick Card -->
+                <VBox alignment="CENTER" spacing="4.0">
+                    <StackPane prefWidth="48.0" prefHeight="70.0">
+                        <ImageView fitWidth="48.0" fitHeight="70.0" preserveRatio="false">
+                            <Image url="@../../assets/brick-card.png"/>
+                        </ImageView>
+                    </StackPane>
+                    <HBox spacing="4.0" alignment="CENTER">
+                        <Button text="-" onAction="#offerBatuMinus" style="-fx-background-color: #3f2600; -fx-text-fill: #ffe8a1; -fx-font-weight: bold; -fx-font-size: 9px; -fx-padding: 1 5 1 5; -fx-background-radius: 3; -fx-cursor: hand;" />
+                        <Button text="+" onAction="#offerBatuPlus" style="-fx-background-color: #3f2600; -fx-text-fill: #ffe8a1; -fx-font-weight: bold; -fx-font-size: 9px; -fx-padding: 1 5 1 5; -fx-background-radius: 3; -fx-cursor: hand;" />
+                    </HBox>
+                </VBox>
+
+                <!-- Wheat Card -->
+                <VBox alignment="CENTER" spacing="4.0">
+                    <StackPane prefWidth="48.0" prefHeight="70.0">
+                        <ImageView fitWidth="48.0" fitHeight="70.0" preserveRatio="false">
+                            <Image url="@../../assets/wheat-card.png"/>
+                        </ImageView>
+                    </StackPane>
+                    <HBox spacing="4.0" alignment="CENTER">
+                        <Button text="-" onAction="#offerGandumMinus" style="-fx-background-color: #3f2600; -fx-text-fill: #ffe8a1; -fx-font-weight: bold; -fx-font-size: 9px; -fx-padding: 1 5 1 5; -fx-background-radius: 3; -fx-cursor: hand;" />
+                        <Button text="+" onAction="#offerGandumPlus" style="-fx-background-color: #3f2600; -fx-text-fill: #ffe8a1; -fx-font-weight: bold; -fx-font-size: 9px; -fx-padding: 1 5 1 5; -fx-background-radius: 3; -fx-cursor: hand;" />
+                    </HBox>
+                </VBox>
+
+                <!-- Ore Card -->
+                <VBox alignment="CENTER" spacing="4.0">
+                    <StackPane prefWidth="48.0" prefHeight="70.0">
+                        <ImageView fitWidth="48.0" fitHeight="70.0" preserveRatio="false">
+                            <Image url="@../../assets/ore-card.png"/>
+                        </ImageView>
+                    </StackPane>
+                    <HBox spacing="4.0" alignment="CENTER">
+                        <Button text="-" onAction="#offerBijihMinus" style="-fx-background-color: #3f2600; -fx-text-fill: #ffe8a1; -fx-font-weight: bold; -fx-font-size: 9px; -fx-padding: 1 5 1 5; -fx-background-radius: 3; -fx-cursor: hand;" />
+                        <Button text="+" onAction="#offerBijihPlus" style="-fx-background-color: #3f2600; -fx-text-fill: #ffe8a1; -fx-font-weight: bold; -fx-font-size: 9px; -fx-padding: 1 5 1 5; -fx-background-radius: 3; -fx-cursor: hand;" />
+                    </HBox>
+                </VBox>
+
+                <!-- Banana Card -->
+                <VBox alignment="CENTER" spacing="4.0">
+                    <StackPane prefWidth="48.0" prefHeight="70.0">
+                        <ImageView fitWidth="48.0" fitHeight="70.0" preserveRatio="false">
+                            <Image url="@../../assets/banana-card.png"/>
+                        </ImageView>
+                    </StackPane>
+                    <HBox spacing="4.0" alignment="CENTER">
+                        <Button text="-" onAction="#offerPisangMinus" style="-fx-background-color: #3f2600; -fx-text-fill: #ffe8a1; -fx-font-weight: bold; -fx-font-size: 9px; -fx-padding: 1 5 1 5; -fx-background-radius: 3; -fx-cursor: hand;" />
+                        <Button text="+" onAction="#offerPisangPlus" style="-fx-background-color: #3f2600; -fx-text-fill: #ffe8a1; -fx-font-weight: bold; -fx-font-size: 9px; -fx-padding: 1 5 1 5; -fx-background-radius: 3; -fx-cursor: hand;" />
+                    </HBox>
+                </VBox>
+            </HBox>
+        </StackPane>
+    </VBox>
+
+</StackPane>

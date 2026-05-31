@@ -16,7 +16,7 @@
            xmlns:fx="http://javafx.com/fxml/1" 
            fx:controller="org.bananarepublic.controller.TurnTransitionOverlayController">
            
-    <ImageView fx:id="bgImage" pickOnBounds="true" preserveRatio="false" fitWidth="${rootPane.width}" fitHeight="${rootPane.height}">
+    <ImageView fx:id="bgImage" pickOnBounds="true" preserveRatio="false">
         <image>
             <Image url="@../../assets/main-bg.png" />
         </image>

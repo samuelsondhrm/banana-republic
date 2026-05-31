@@ -45,31 +45,52 @@ public class GameController {
     private GameViewModel gameVM;
     private Board gameBoard;
 
-    @FXML private StackPane rootPane;
-    @FXML private Pane oceanBackground;
-    
-    @FXML private org.bananarepublic.controller.components.BankPanelController bankPanelController;
-    @FXML private org.bananarepublic.controller.components.LogbookPanelController logbookPanelController;
-    @FXML private org.bananarepublic.controller.components.DicePanelController dicePanelController;
-    
-    @FXML private Button settingsBtn;
-    @FXML private Pane mapContainer;
-    
-    @FXML private VBox playerCardsVBox; // container player cards
-    
-    @FXML private Button revealSecretBtn;
-    @FXML private HBox playerHandBox;
-    @FXML private Label timerLabel;
-    @FXML private Button tradeBtn;
-    @FXML private Button devCardBtn;
-    @FXML private StackPane devCardWrapper;
-    @FXML private Button buildPipeBtn;
-    @FXML private StackPane buildPipeWrapper;
-    @FXML private Button buildPosBtn;
-    @FXML private StackPane buildPosWrapper;
-    @FXML private Button buildLabBtn;
-    @FXML private StackPane buildLabWrapper;
-    @FXML private Button endTurnBtn;
+    @FXML
+    private StackPane rootPane;
+    @FXML
+    private Pane oceanBackground;
+
+    @FXML
+    private org.bananarepublic.controller.components.BankPanelController bankPanelController;
+    @FXML
+    private org.bananarepublic.controller.components.LogbookPanelController logbookPanelController;
+    @FXML
+    private org.bananarepublic.controller.components.DicePanelController dicePanelController;
+
+    @FXML
+    private Button settingsBtn;
+    @FXML
+    private Pane mapContainer;
+
+    @FXML
+    private VBox playerCardsVBox; // container player cards
+
+    @FXML
+    private Button revealSecretBtn;
+    @FXML
+    private HBox playerHandBox;
+    @FXML
+    private Label timerLabel;
+    @FXML
+    private Button tradeBtn;
+    @FXML
+    private Button devCardBtn;
+    @FXML
+    private StackPane devCardWrapper;
+    @FXML
+    private Button buildPipeBtn;
+    @FXML
+    private StackPane buildPipeWrapper;
+    @FXML
+    private Button buildPosBtn;
+    @FXML
+    private StackPane buildPosWrapper;
+    @FXML
+    private Button buildLabBtn;
+    @FXML
+    private StackPane buildLabWrapper;
+    @FXML
+    private Button endTurnBtn;
 
     @FXML
     public void initialize() {
@@ -90,7 +111,8 @@ public class GameController {
         buildPlayerCards();
 
         if (dicePanelController != null) {
-            gameVM.diceResult1Property().addListener((obs, o, n) -> dicePanelController.renderDiceFace(1, n.intValue()));
+            gameVM.diceResult1Property()
+                    .addListener((obs, o, n) -> dicePanelController.renderDiceFace(1, n.intValue()));
             gameVM.diceResult2Property().addListener((obs, o, n) -> {
                 dicePanelController.renderDiceFace(2, n.intValue());
                 if (gameVM.diceResult1Property().get() + n.intValue() == 7) {
@@ -137,7 +159,196 @@ public class GameController {
         org.bananarepublic.viewmodel.AudioManager.getInstance().playBgm("/audio/bgm.mp3");
     }
 
-    private void showTurnTransitionOverlay(String message, String playerName, String playerColorHex) {
+    @FXML
+    private void handleTrade() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/popups/TradePopup.fxml"));
+            Parent popup = loader.load();
+
+            TradePopupController controller = loader.getController();
+            controller.init(gameVM, new TradePopupController.TradeCallback() {
+                @Override
+                public void onTradeToBank(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want) {
+                    System.out.println("Bank trade selected: offer=" + offer + ", want=" + want);
+                    if (gameVM.isDummyMode()) {
+                        gameVM.getLogbookViewModel().addEntry("Trade with Bank successful (dummy)");
+                        showTradeResultPopup("TRADE SUCCESSFUL", "Your trade with the bank has been processed successfully.", () -> {});
+                    } else {
+                        // Real mode implementation
+                    }
+                    rootPane.getChildren().remove(popup);
+                }
+
+                @Override
+                public void onTradeToPlayer(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want) {
+                    System.out.println("Player trade selected: offer=" + offer + ", want=" + want);
+                    showPlayerSelectPopup(offer, want);
+                    rootPane.getChildren().remove(popup);
+                }
+
+                @Override
+                public void onClosed() {
+                    System.out.println("Trade popup closed");
+                }
+            });
+
+            rootPane.getChildren().add(popup);
+        } catch (IOException e) {
+            System.err.println("Error showing TradePopup: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    private void showPlayerSelectPopup(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/popups/PlayerSelectPopup.fxml"));
+            Parent popup = loader.load();
+
+            PlayerSelectPopupController controller = loader.getController();
+            
+            int activeId = gameVM.currentPlayerIdProperty().get();
+            List<PlayerViewModel> otherPlayers = new ArrayList<>();
+            for (PlayerViewModel pvm : gameVM.getPlayerViewModels()) {
+                if (pvm.getPlayerId() != activeId) {
+                    otherPlayers.add(pvm);
+                }
+            }
+
+            controller.setPlayers(otherPlayers);
+            controller.setSelectionCallback(targetPlayer -> {
+                showTradeIncomingPopup(
+                    gameVM.currentPlayerNameProperty().get(),
+                    targetPlayer.nameProperty().get(),
+                    targetPlayer.colorIdProperty().get(),
+                    offer, 
+                    want,
+                    targetPlayer
+                );
+            });
+            controller.setCloseCallback(() -> {});
+
+            rootPane.getChildren().add(popup);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void showTradeIncomingPopup(String proposerName, String responderName, String responderColorHex,
+                                        Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want,
+                                        PlayerViewModel targetPlayer) {
+        showTurnTransitionOverlay("Trade Handover", responderName, responderColorHex, () -> {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/popups/TradeIncomingPopup.fxml"));
+                Parent popup = loader.load();
+
+                TradeIncomingPopupController controller = loader.getController();
+                controller.init(proposerName, responderName, offer, want, new TradeIncomingPopupController.IncomingTradeCallback() {
+                    @Override
+                    public void onAccept() {
+                        if (gameVM.isDummyMode()) {
+                            gameVM.getLogbookViewModel().addEntry("Trade accepted between " + proposerName + " and " + responderName + " (dummy)");
+                            showTurnTransitionOverlay("Trade Outcome Handover", proposerName, null, () -> {
+                                showTradeResultPopup("TRADE ACCEPTED", "The trade proposal was accepted by " + responderName + "!", () -> {});
+                            });
+                        }
+                    }
+
+                    @Override
+                    public void onReject() {
+                        if (gameVM.isDummyMode()) {
+                            gameVM.getLogbookViewModel().addEntry("Trade rejected by " + responderName + " (dummy)");
+                            showTurnTransitionOverlay("Trade Outcome Handover", proposerName, null, () -> {
+                                showTradeResultPopup("TRADE REJECTED", "Your trade proposal was rejected by " + responderName + ".", () -> {});
+                            });
+                        }
+                    }
+
+                    @Override
+                    public void onCounterOffer() {
+                        showCounterOfferPopup(targetPlayer, offer, want, proposerName);
+                    }
+                });
+
+                rootPane.getChildren().add(popup);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        });
+    }
+
+    private void showCounterOfferPopup(PlayerViewModel counterPlayer, 
+                                       Map<ResourceType, Integer> initialWantByProposer, 
+                                       Map<ResourceType, Integer> initialOfferByProposer,
+                                       String proposerName) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/popups/CounterOfferPopup.fxml"));
+            Parent popup = loader.load();
+
+            CounterOfferPopupController controller = loader.getController();
+            controller.init(counterPlayer, initialWantByProposer, initialOfferByProposer, new CounterOfferPopupController.CounterOfferCallback() {
+                @Override
+                public void onSubmit(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want) {
+                    showTurnTransitionOverlay("Counter Offer Handover", proposerName, null, () -> {
+                        showTradeResultPopupWithCounterOffer(counterPlayer.nameProperty().get(), offer, want, proposerName, counterPlayer.nameProperty().get());
+                    });
+                }
+
+                @Override
+                public void onClosed() {}
+            });
+
+            rootPane.getChildren().add(popup);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void showTradeResultPopup(String title, String message, Runnable onOk) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/popups/TradeResultPopup.fxml"));
+            Parent popup = loader.load();
+
+            TradeResultPopupController controller = loader.getController();
+            controller.setupStatus(title, message, onOk);
+
+            rootPane.getChildren().add(popup);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void showTradeResultPopupWithCounterOffer(String counterPlayerName, 
+                                                      Map<ResourceType, Integer> offer, 
+                                                      Map<ResourceType, Integer> want,
+                                                      String proposerName,
+                                                      String responderName) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/popups/TradeResultPopup.fxml"));
+            Parent popup = loader.load();
+
+            TradeResultPopupController controller = loader.getController();
+            controller.setupCounterOffer(counterPlayerName, offer, want, 
+                () -> {
+                    gameVM.getLogbookViewModel().addEntry("Trade accepted with counter offer between " + proposerName + " and " + responderName + " (dummy)");
+                    showTurnTransitionOverlay("Trade Complete Handover", responderName, null, () -> {
+                        showTradeResultPopup("TRADE SUCCESSFUL", "The counter offer was accepted! Trade complete.", () -> {});
+                    });
+                }, 
+                () -> {
+                    gameVM.getLogbookViewModel().addEntry("Trade rejected (counter offer) between " + proposerName + " and " + responderName + " (dummy)");
+                    showTurnTransitionOverlay("Trade Canceled Handover", responderName, null, () -> {
+                        showTradeResultPopup("TRADE REJECTED", "The counter offer was rejected.", () -> {});
+                    });
+                }
+            );
+
+            rootPane.getChildren().add(popup);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void showTurnTransitionOverlay(String message, String playerName, String playerColorHex, Runnable customCallback) {
         try {
             if (playerHandBox != null) {
                 playerHandBox.setVisible(false);
@@ -150,6 +361,9 @@ public class GameController {
                 if (playerHandBox != null) {
                     playerHandBox.setVisible(true);
                 }
+                if (customCallback != null) {
+                    customCallback.run();
+                }
             });
 
             rootPane.getChildren().add(overlay);
@@ -157,6 +371,10 @@ public class GameController {
             System.err.println("Error showing TurnTransitionOverlay: " + e.getMessage());
             e.printStackTrace();
         }
+    }
+
+    private void showTurnTransitionOverlay(String message, String playerName, String playerColorHex) {
+        showTurnTransitionOverlay(message, playerName, playerColorHex, null);
     }
 
     private void bindToViewModel() {
@@ -182,16 +400,18 @@ public class GameController {
 
     private void setupTooltips() {
         installGraphicTooltip(buildPipeWrapper, buildPipeBtn, "wood-card.png", 1, "brick-card.png", 1);
-        installGraphicTooltip(buildPosWrapper, buildPosBtn, "wood-card.png", 1, "brick-card.png", 1, "wheat-card.png", 1, "banana-card.png", 1);
+        installGraphicTooltip(buildPosWrapper, buildPosBtn, "wood-card.png", 1, "brick-card.png", 1, "wheat-card.png",
+                1, "banana-card.png", 1);
         installGraphicTooltip(buildLabWrapper, buildLabBtn, "wheat-card.png", 2, "ore-card.png", 3);
         installGraphicTooltip(devCardWrapper, devCardBtn, "wheat-card.png", 1, "banana-card.png", 1, "ore-card.png", 1);
         installTooltip(tradeBtn, "Trade (3:1 atau 2:1 di Pelabuhan)");
     }
 
     private void installGraphicTooltip(Node wrapper, Node btn, Object... args) {
-        if (wrapper == null || btn == null) return;
+        if (wrapper == null || btn == null)
+            return;
         Tooltip tooltip = new Tooltip();
-        
+
         HBox hbox = new HBox(3);
         hbox.setAlignment(Pos.CENTER);
 
@@ -211,24 +431,27 @@ public class GameController {
                     imgView.setFitWidth(35);
                     imgView.setFitHeight(50);
                     imgView.setPreserveRatio(false);
-                } catch (Exception e) {}
+                } catch (Exception e) {
+                }
 
                 hbox.getChildren().add(imgView);
                 cardViews.add(imgView);
                 cardTypes.add(type);
             }
         }
-        
+
         tooltip.setGraphic(hbox);
         tooltip.setShowDelay(Duration.millis(100));
         tooltip.setStyle("-fx-background-color: transparent; -fx-padding: 0;");
-        
+
         tooltip.setOnShowing(e -> {
-            if (gameVM == null) return;
+            if (gameVM == null)
+                return;
             PlayerViewModel pvm = gameVM.getPlayerViewModels().stream()
-                .filter(p -> p.getPlayerId() == gameVM.currentPlayerIdProperty().get())
-                .findFirst().orElse(null);
-            if (pvm == null) return;
+                    .filter(p -> p.getPlayerId() == gameVM.currentPlayerIdProperty().get())
+                    .findFirst().orElse(null);
+            if (pvm == null)
+                return;
 
             Map<ResourceType, Integer> currentCounts = new HashMap<>();
             for (ResourceType t : ResourceType.values()) {
@@ -238,8 +461,9 @@ public class GameController {
             for (int i = 0; i < cardViews.size(); i++) {
                 ImageView view = cardViews.get(i);
                 ResourceType type = cardTypes.get(i);
-                if (type == null) continue;
-                
+                if (type == null)
+                    continue;
+
                 int remaining = currentCounts.get(type);
                 if (remaining > 0) {
                     view.setEffect(null); // Colored
@@ -257,19 +481,26 @@ public class GameController {
     }
 
     private ResourceType getResourceTypeByImage(String imageName) {
-        if (imageName.contains("wood")) return ResourceType.KAYU;
-        if (imageName.contains("brick")) return ResourceType.BATU_BATA;
-        if (imageName.contains("wheat")) return ResourceType.GANDUM;
-        if (imageName.contains("ore")) return ResourceType.BIJIH;
-        if (imageName.contains("banana")) return ResourceType.PISANG;
+        if (imageName.contains("wood"))
+            return ResourceType.KAYU;
+        if (imageName.contains("brick"))
+            return ResourceType.BATU_BATA;
+        if (imageName.contains("wheat"))
+            return ResourceType.GANDUM;
+        if (imageName.contains("ore"))
+            return ResourceType.BIJIH;
+        if (imageName.contains("banana"))
+            return ResourceType.PISANG;
         return null;
     }
 
     private void installTooltip(Node target, String text) {
-        if (target == null) return;
+        if (target == null)
+            return;
         Tooltip tooltip = new Tooltip(text);
         tooltip.setShowDelay(Duration.millis(200));
-        tooltip.setStyle("-fx-font-size: 14px; -fx-background-color: #3e2723; -fx-text-fill: #ffecb3; -fx-padding: 5px;");
+        tooltip.setStyle(
+                "-fx-font-size: 14px; -fx-background-color: #3e2723; -fx-text-fill: #ffecb3; -fx-padding: 5px;");
         Tooltip.install(target, tooltip);
     }
 
@@ -307,40 +538,55 @@ public class GameController {
             Image waterTile = new Image(stream);
             BackgroundFill fallbackFill = new BackgroundFill(Color.web("#2b5c8f"), CornerRadii.EMPTY, Insets.EMPTY);
             double customTileSize = 128.0;
-            BackgroundSize backgroundSize = new BackgroundSize(customTileSize, customTileSize, false, false, false, false);
-            BackgroundImage backgroundImage = new BackgroundImage(waterTile, BackgroundRepeat.REPEAT, BackgroundRepeat.REPEAT, BackgroundPosition.DEFAULT, backgroundSize);
-            oceanBackground.setBackground(new Background(new BackgroundFill[] { fallbackFill }, new BackgroundImage[] { backgroundImage }));
+            BackgroundSize backgroundSize = new BackgroundSize(customTileSize, customTileSize, false, false, false,
+                    false);
+            BackgroundImage backgroundImage = new BackgroundImage(waterTile, BackgroundRepeat.REPEAT,
+                    BackgroundRepeat.REPEAT, BackgroundPosition.DEFAULT, backgroundSize);
+            oceanBackground.setBackground(
+                    new Background(new BackgroundFill[] { fallbackFill }, new BackgroundImage[] { backgroundImage }));
         } catch (Exception e) {
             System.err.println("Gagal memuat asset background: " + e.getMessage());
             oceanBackground.setStyle("-fx-background-color: #2b5c8f;");
         }
     }
 
-    @FXML private void handleBuildPipe() { 
-        gameVM.enterBuildRoadMode(); 
+    @FXML
+    private void handleBuildPipe() {
+        gameVM.enterBuildRoadMode();
     }
-    @FXML private void handleBuildPos() { 
-        gameVM.enterBuildPostMode(); 
+
+    @FXML
+    private void handleBuildPos() {
+        gameVM.enterBuildPostMode();
     }
-    @FXML private void handleBuildLab() { 
-        gameVM.enterBuildLabMode(); 
+
+    @FXML
+    private void handleBuildLab() {
+        gameVM.enterBuildLabMode();
     }
-    @FXML private void handleEndTurn() { 
-        gameVM.endTurn(); 
+
+    @FXML
+    private void handleEndTurn() {
+        gameVM.endTurn();
     }
-    @FXML private void handleRevealSecret(){ 
-        gameVM.declareVictory(); 
+
+    @FXML
+    private void handleRevealSecret() {
+        gameVM.declareVictory();
     }
-    @FXML private void handleRollDice() { 
-        gameVM.rollDice(); 
+
+    @FXML
+    private void handleRollDice() {
+        gameVM.rollDice();
     }
 
     @FXML
     private void handleSettingsClick() {
         try {
-            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/fxml/screens/SettingsPopup.fxml"));
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
+                    getClass().getResource("/fxml/screens/SettingsPopup.fxml"));
             javafx.scene.Parent popup = loader.load();
-            
+
             SettingsPopupController controller = loader.getController();
             controller.setListener(new org.bananarepublic.controller.SettingsPopupListener() {
                 @Override
@@ -348,18 +594,22 @@ public class GameController {
                     System.out.println("Save requested from game: " + slotIndex);
                     rootPane.getChildren().remove(popup);
                 }
+
                 @Override
                 public void onPluginLoadRequested(java.io.File file) {
                     System.out.println("Plugin load from game: " + file);
                     rootPane.getChildren().remove(popup);
                 }
+
                 @Override
                 public void onVolumeApplyRequested(double master, double music, double sfx) {
-                    org.bananarepublic.viewmodel.VolumeSettings settings = org.bananarepublic.viewmodel.VolumeSettings.getInstance();
+                    org.bananarepublic.viewmodel.VolumeSettings settings = org.bananarepublic.viewmodel.VolumeSettings
+                            .getInstance();
                     settings.setMasterVolume(master / 100.0);
                     settings.setMusicVolume(music / 100.0);
                     settings.setSfxVolume(sfx / 100.0);
-                    System.out.println("Volume applied and saved: Master=" + master + " Music=" + music + " SFX=" + sfx);
+                    System.out
+                            .println("Volume applied and saved: Master=" + master + " Music=" + music + " SFX=" + sfx);
                     rootPane.getChildren().remove(popup);
                 }
             });
@@ -373,9 +623,10 @@ public class GameController {
 
     private void showDicePopup() {
         try {
-            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/fxml/screens/DicePopup.fxml"));
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
+                    getClass().getResource("/fxml/screens/DicePopup.fxml"));
             javafx.scene.Parent popup = loader.load();
-            
+
             org.bananarepublic.controller.DicePopupController controller = loader.getController();
             controller.setListener(new org.bananarepublic.controller.DicePopupController.DicePopupListener() {
                 @Override
@@ -398,9 +649,10 @@ public class GameController {
 
     private void showNimonUnguPopup() {
         try {
-            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/fxml/popups/NimonUnguPopup.fxml"));
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
+                    getClass().getResource("/fxml/popups/NimonUnguPopup.fxml"));
             javafx.scene.Parent popup = loader.load();
-            
+
             org.bananarepublic.controller.NimonUnguPopupController controller = loader.getController();
             controller.setOnOkCallback(() -> {
                 gameVM.interactionModeProperty().set(org.bananarepublic.viewmodel.BoardInteractionMode.MOVING_ROBBER);
@@ -415,9 +667,10 @@ public class GameController {
 
     private void showStealPopup(List<PlayerViewModel> targets) {
         try {
-            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/fxml/popups/StealPopup.fxml"));
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
+                    getClass().getResource("/fxml/popups/StealPopup.fxml"));
             javafx.scene.Parent popup = loader.load();
-            
+
             org.bananarepublic.controller.StealPopupController controller = loader.getController();
             controller.setPlayers(targets);
             controller.setSelectionCallback(player -> {
