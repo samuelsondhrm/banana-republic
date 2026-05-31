@@ -30,7 +30,6 @@ public class BankViewModel {
         return counts.get(type).get();
     }
 
-    // Property accessors for binding
     public IntegerProperty woodCountProperty()   { return counts.get(ResourceType.KAYU); }
     public IntegerProperty brickCountProperty()  { return counts.get(ResourceType.BATU_BATA); }
     public IntegerProperty wheatCountProperty()  { return counts.get(ResourceType.GANDUM); }

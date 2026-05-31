@@ -17,7 +17,7 @@ public class LogbookViewModel {
      * Must be called on JavaFX Application Thread.
      */
     public void addEntry(String message) {
-        entries.add(0, message); // newest first
+        entries.add(0, message);
     }
 
     public ObservableList<String> getEntries() {

@@ -20,7 +20,7 @@ import java.util.Map;
 public class GameViewModel implements GameEventListener {
 
     // === Core reference ===
-    private final Mediator mediator;     // null in dummy mode
+    private final Mediator mediator;
     private final boolean isDummyMode;
 
     // === Observable Properties (bound by GameController) ===
@@ -74,9 +74,8 @@ public class GameViewModel implements GameEventListener {
     // ========== DUMMY MODE INIT ==========
 
     private void initDummyData() {
-        // Create realistic dummy players
+        // Create dummy players
         HumanPlayer p1 = new HumanPlayer("Kebin", 0, "red");
-        // Note: HumanPlayer constructor already sets initial resources to 1 per resource type.
         p1.addResource(ResourceType.KAYU, 2);
         p1.addResource(ResourceType.BATU_BATA, 1);
         p1.addResource(ResourceType.PISANG, 1);
@@ -96,16 +95,13 @@ public class GameViewModel implements GameEventListener {
             new PlayerViewModel(p3)
         );
 
-        // Seed bank with defaults (19 each)
         for (ResourceType r : ResourceType.values()) {
             bankViewModel.setCount(r, 19);
         }
 
-        // Set active player
         currentPlayerName.set("Kebin");
         currentPlayerId.set(0);
 
-        // Update build permissions based on p1's resources
         updateBuildPermissions(p1);
 
         logbookViewModel.addEntry("Game started (dummy mode)");
@@ -117,12 +113,10 @@ public class GameViewModel implements GameEventListener {
     private void seedInitialState() {
         if (mediator == null) return;
 
-        // Populate PlayerViewModels from Mediator
         for (Player p : mediator.getPlayers()) {
             playerViewModels.add(new PlayerViewModel(p));
         }
 
-        // Seed bank
         Bank bank = mediator.getBank();
         if (bank instanceof FiniteBank) {
             FiniteBank fb = (FiniteBank) bank;
@@ -131,7 +125,6 @@ public class GameViewModel implements GameEventListener {
             }
         }
 
-        // Set initial active player
         Player current = mediator.currentPlayer();
         if (current != null) {
             currentPlayerName.set(current.getName());
@@ -145,11 +138,10 @@ public class GameViewModel implements GameEventListener {
         logbookViewModel.addEntry("Game started");
     }
 
-    // ========== COMMANDS (called by View) ==========
+    // ========== COMMANDS ==========
 
     public void rollDice() {
         if (isDummyMode) {
-            // Simulate dice roll
             int d1 = (int)(Math.random() * 6) + 1;
             int d2 = (int)(Math.random() * 6) + 1;
             diceResult1.set(d1);
@@ -165,12 +157,10 @@ public class GameViewModel implements GameEventListener {
 
             ActionResponse myResponse = responses.get(playerId);
             if (myResponse != null && myResponse.getSuccess()) {
-                // Read dice values from Mediator's GameState
                 Dice dice = mediator.getGameState().getDice();
                 int d1 = dice.getD1();
                 int d2 = dice.getD2();
                 
-                // Bug 2 Fix: If dice is uninitialized or 0, fallback to parsing from message
                 if (d1 <= 0 || d2 <= 0) {
                     int total = 7;
                     String msg = myResponse.getMessage();
@@ -329,7 +319,6 @@ public class GameViewModel implements GameEventListener {
                 currentPlayerId.set(current.getId());
                 updateBuildPermissions(current);
 
-                // Bug 3 Fix: Stop/Start timer on active thread safely on turn changes
                 if (isTurnChange || turnChanged) {
                     timer.stop();
                     if (mediator.getGameStatus() == Mediator.GameStatus.PROGRESS) {
@@ -339,10 +328,8 @@ public class GameViewModel implements GameEventListener {
                 }
             }
 
-            // Update PlayerViewModels
             for (PlayerViewModel pvm : playerViewModels) {
                 pvm.updateFromCore();
-                // Update special cards from Mediator
                 Player p = mediator.getPlayerByID(pvm.getPlayerId());
                 if (p != null) {
                     pvm.setHasLongestRoad(mediator.hasLongestRoad(p.getId()));
@@ -350,7 +337,6 @@ public class GameViewModel implements GameEventListener {
                 }
             }
 
-            // Update bank
             Bank bank = mediator.getBank();
             if (bank instanceof FiniteBank) {
                 FiniteBank fb = (FiniteBank) bank;
@@ -359,7 +345,6 @@ public class GameViewModel implements GameEventListener {
                 }
             }
 
-            // Check victory condition
             Player winner = mediator.getWinner();
             canDeclareVictory.set(winner != null && winner.getId() == currentPlayerId.get());
         });
@@ -408,9 +393,8 @@ public class GameViewModel implements GameEventListener {
     public TurnTimer getTimer() { return timer; }
     public boolean isDummyMode() { return isDummyMode; }
 
-    // Board access for renderer
     public Board getBoard() {
         if (mediator != null) return mediator.getBoard();
-        return new Board(); // dummy board
+        return new Board();
     }
 }

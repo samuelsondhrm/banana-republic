@@ -6,11 +6,6 @@ package org.bananarepublic.core.game;
  *
  * Uses flat signature as proposed by Core team — GameViewModel decides
  * what to update based on actionId.
- *
- * Koordinasi Core team: minta tambahkan ke Mediator.java:
- *   void registerListener(GameEventListener listener);
- *   void unregisterListener(GameEventListener listener);
- *   void notifyListeners(String actionId, int playerID, boolean success, String message);
  */
 public interface GameEventListener {
     /**

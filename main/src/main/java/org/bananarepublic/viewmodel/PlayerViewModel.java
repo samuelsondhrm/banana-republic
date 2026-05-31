@@ -26,7 +26,6 @@ public class PlayerViewModel {
     private final BooleanProperty hasLargestArmy = new SimpleBooleanProperty(false);
     private final BooleanProperty isActive;
 
-    // Only valid for "self" (active local player)
     private final IntegerProperty secretVp;
 
     public PlayerViewModel(Player player) {
@@ -39,8 +38,6 @@ public class PlayerViewModel {
         this.devCardCount = new SimpleIntegerProperty(player.getNumDevelopmentCards());
         this.isActive = new SimpleBooleanProperty(player.isActive());
 
-        // Compute built counts from Settings initial - remaining
-        // Settings: INITIAL_ROADS=15, INITIAL_POSTS=5, INITIAL_LABS=4
         this.roadsBuilt = new SimpleIntegerProperty(
             org.bananarepublic.core.game.Settings.INITIAL_ROADS - player.numRoads()
         );
@@ -67,15 +64,12 @@ public class PlayerViewModel {
         labsBuilt.set(org.bananarepublic.core.game.Settings.INITIAL_LABS - corePlayer.numLabs());
     }
 
-    // Special card setters (called from GameViewModel with Mediator data)
     public void setHasLongestRoad(boolean v) { hasLongestRoad.set(v); }
     public void setHasLargestArmy(boolean v) { hasLargestArmy.set(v); }
 
-    // Getters
     public int getPlayerId() { return corePlayer.getId(); }
     public Player getCorePlayer() { return corePlayer; }
 
-    // Property accessors for binding
     public StringProperty nameProperty() { return name; }
     public StringProperty colorIdProperty() { return colorId; }
     public IntegerProperty publicVpProperty() { return publicVp; }

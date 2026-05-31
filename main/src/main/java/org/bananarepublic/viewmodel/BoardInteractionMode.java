@@ -15,7 +15,7 @@ package org.bananarepublic.viewmodel;
  */
 public enum BoardInteractionMode {
     IDLE,           // Default, tidak ada aksi
-    PLACING_ROAD,   // Klik 2 vertex berurutan untuk bangun jalan
+    PLACING_ROAD,   // Klik 1 edge yang valid untuk bangun jalan
     PLACING_POST,   // Klik vertex untuk bangun pos pantau
     PLACING_LAB,    // Klik vertex (yang sudah ada pos) untuk upgrade
     MOVING_ROBBER   // Klik hex untuk pindahkan Nimon Ungu
