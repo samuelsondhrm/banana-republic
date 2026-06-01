@@ -14,7 +14,7 @@ import java.net.URL;
  * across various screens in the Banana Republic application.
  */
 public class SceneRouter {
-    private static SceneRouter instance;
+    private static final SceneRouter INSTANCE = new SceneRouter();
     private Stage primaryStage;
     private Parent startMenuRoot;
 
@@ -37,10 +37,7 @@ public class SceneRouter {
      * @return SceneRouter singleton instance
      */
     public static SceneRouter getInstance() {
-        if (instance == null) {
-            instance = new SceneRouter();
-        }
-        return instance;
+        return INSTANCE;
     }
 
     /**

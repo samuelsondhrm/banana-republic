@@ -1,16 +1,13 @@
 package org.bananarepublic.controller;
 
 public class GameSetupContext {
-    private static GameSetupContext instance;
+    private static final GameSetupContext INSTANCE = new GameSetupContext();
     private int playerCount = 0;
 
     private GameSetupContext() {}
 
     public static GameSetupContext getInstance() {
-        if (instance == null) {
-            instance = new GameSetupContext();
-        }
-        return instance;
+        return INSTANCE;
     }
 
     public int getPlayerCount() {
