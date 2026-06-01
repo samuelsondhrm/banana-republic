@@ -16,16 +16,15 @@ import org.bananarepublic.api.model.Response;
 import org.bananarepublic.api.model.Structure;
 import org.bananarepublic.core.board.ConcreteBoard;
 import org.bananarepublic.core.board.DefaultBoardGenerator;
-import org.bananarepublic.core.game.GameEventListener;
 import org.bananarepublic.core.model.ConcretePlayer;
 
 import java.util.List;
 
 /**
- * Central ViewModel bridging Core (GameState) and JavaFX View.
- * Implements GameEventListener to receive notifications after actions execute.
+ * Central ViewModel bridging Core (Mediator) and JavaFX View.
+ * All ObservableProperty mutations MUST happen on JavaFX Application Thread.
  */
-public class GameViewModel implements GameEventListener, org.bananarepublic.view.BoardInteractionHandler {
+public class GameViewModel implements org.bananarepublic.view.BoardInteractionHandler {
 
     private final GameState gameState;
     private final boolean isDummyMode;
@@ -339,7 +338,14 @@ public class GameViewModel implements GameEventListener, org.bananarepublic.view
 
     public void endTurn() {
         if (isDummyMode) {
-            logbookViewModel.addEntry("Turn ended (dummy)");
+            timer.stop();
+            int nextId = (currentPlayerId.get() + 1) % playerViewModels.size();
+            PlayerViewModel nextPlayer = playerViewModels.get(nextId);
+            currentPlayerId.set(nextId);
+            currentPlayerName.set(nextPlayer.nameProperty().get());
+            updateBuildPermissions(nextPlayer.getCorePlayer());
+            logbookViewModel.addEntry("⏭ " + nextPlayer.nameProperty().get() + "'s turn (dummy)");
+            timer.start();
             return;
         }
 
@@ -352,9 +358,14 @@ public class GameViewModel implements GameEventListener, org.bananarepublic.view
 
     public void declareVictory() {
         if (isDummyMode) {
-            logbookViewModel.addEntry("Victory declared (dummy)");
-            return;
+            logbookViewModel.addEntry("🏆 Victory declared (dummy)");
+        } else {
+            logbookViewModel.addEntry("🏆 Victory declared!");
         }
+        org.bananarepublic.viewmodel.AudioManager.getInstance().stopBgm();
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/victory-sfx.mp3");
+        javafx.application.Platform.runLater(() -> org.bananarepublic.view.SceneRouter.getInstance()
+                .navigateTo(org.bananarepublic.view.SceneRouter.Screen.END_GAME));
         gameState.getWinner().ifPresent(w -> logbookViewModel.addEntry(w.getName() + " wins!"));
     }
 
@@ -452,7 +463,6 @@ public class GameViewModel implements GameEventListener, org.bananarepublic.view
 
     // ========== GameEventListener ==========
 
-    @Override
     public void onNotify(String actionId, int playerID, boolean success, String message) {
         Platform.runLater(() -> {
             if (success) {

@@ -13,7 +13,7 @@ import java.io.File;
  * Controller for the UploadPluginPopup dialogue.
  * Handles dummy plugin addition in the UI layer.
  */
-public class UploadPluginPopupController {
+public class UploadPluginPopupController extends BaseController {
 
     @FXML
     private StackPane popupRoot;
@@ -44,8 +44,10 @@ public class UploadPluginPopupController {
         errorLabel.setManaged(false);
     }
 
+
     @FXML
     private void handleBrowse() {
+        playClickSfx();
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Select Bot Strategy JAR");
         fileChooser.getExtensionFilters().add(
@@ -62,11 +64,13 @@ public class UploadPluginPopupController {
 
     @FXML
     private void handleCancel() {
+        playClickSfx();
         closePopup();
     }
 
     @FXML
     private void handleSubmit() {
+        playClickSfx();
         String name = nameField.getText();
         if (name == null || name.trim().isEmpty()) {
             showError("Plugin name is required!");

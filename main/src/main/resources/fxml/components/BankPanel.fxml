@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 
-<HBox styleClass="wood-panel, panel-small-padding" spacing="15.0" alignment="CENTER_LEFT" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.controller.components.BankPanelController">
+<HBox styleClass="wood-panel, panel-small-padding" style="-fx-background-image: url('/assets/player-wood-texture.png'); -fx-background-size: 100% 100%; -fx-background-color: transparent; -fx-background-insets: 0; -fx-border-color: transparent;" spacing="15.0" alignment="CENTER_LEFT" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.controller.components.BankPanelController">
     <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
         <image>
             <Image url="@../../assets/bank-icon.png" />

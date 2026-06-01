@@ -10,44 +10,41 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
 
-<StackPane styleClass="root" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.controller.EndGameController">
+<StackPane style="-fx-background-color: transparent;" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.controller.EndGameController">
     
-    <ImageView fitWidth="1920" fitHeight="1080" preserveRatio="false">
-        <Image url="@../../assets/main-bg.png" />
-    </ImageView>
 
-    <VBox alignment="CENTER" spacing="5.0">
+    <VBox alignment="CENTER" spacing="15.0">
         <padding>
-            <Insets top="5" bottom="5" />
+            <Insets top="15" bottom="15" />
         </padding>
 
-        <ImageView fitHeight="55.0" preserveRatio="true">
+        <ImageView fitWidth="560.0" preserveRatio="true">
             <Image url="@../../assets/main-logo.png" />
         </ImageView>
 
         <Label text="WINNER" styleClass="winner-title" />
 
-        <VBox alignment="CENTER" spacing="0.0">
+        <VBox alignment="CENTER" spacing="-8.0">
             <ImageView fx:id="crownImage" fitHeight="30.0" preserveRatio="true" styleClass="crown-image">
                 <Image url="@../../assets/crown.png" />
             </ImageView>
             
-            <Circle fx:id="winnerCircle" radius="35.0" styleClass="winner-circle" stroke="WHITE" strokeWidth="2.0" />
+            <Circle fx:id="winnerCircle" radius="38.0" styleClass="winner-circle" stroke="WHITE" strokeWidth="2.0" />
             
-            <Label fx:id="winnerNameLabel" text="NAME" styleClass="winner-name" style="-fx-font-size: 20px;" />
+            <Label fx:id="winnerNameLabel" text="NAME" styleClass="winner-name" />
         </VBox>
 
         <VBox alignment="CENTER_LEFT" spacing="5.0" maxWidth="850.0">
-            <Label text="FINAL POINT BREAKDOWN" styleClass="breakdown-title" />
+            <Label text="Final Point Breakdown" styleClass="breakdown-title" />
             
             <VBox alignment="CENTER" spacing="5.0" styleClass="breakdown-panel">
                 <padding>
                     <Insets top="10" right="20" bottom="10" left="20" />
                 </padding>
             
-            <TableView fx:id="scoreboardTable" styleClass="scoreboard-table" prefHeight="170.0">
+            <TableView fx:id="scoreboardTable" styleClass="scoreboard-table" prefHeight="200.0">
                 <columns>
-                    <TableColumn fx:id="colPlayer" text="PLAYER" prefWidth="180.0" style="-fx-alignment: CENTER;" />
+                    <TableColumn fx:id="colPlayer" text="PLAYER" prefWidth="180.0" style="-fx-alignment: CENTER-LEFT; -fx-padding: 0 0 0 15;" />
                     <TableColumn fx:id="colPosPantau" text="POS PANTAU" prefWidth="130.0" style="-fx-alignment: CENTER;" />
                     <TableColumn fx:id="colLaboratorium" text="LABORATORIUM" prefWidth="130.0" style="-fx-alignment: CENTER;" />
                     <TableColumn fx:id="colKartuSpesial" text="KARTU SPESIAL" prefWidth="130.0" style="-fx-alignment: CENTER;" />
@@ -63,7 +60,7 @@
         </VBox>
 
         <Label text="POS PANTAU: 1 VP | LABORATORIUM: 2 VP | KARTU SPESIAL: 2 VP | POIN RAHASIA: 1 VP" styleClass="vp-legend" />
-        <Button text="MAIN MENU" styleClass="wood-button" onAction="#onMainMenuClicked" prefWidth="200.0" prefHeight="40.0" style="-fx-font-size: 16px;" />
+        <Button text="MAIN MENU" styleClass="wood-button" onAction="#onMainMenuClicked" prefWidth="240.0" prefHeight="48.0" style="-fx-font-size: 18px;" />
 
     </VBox>
 </StackPane>

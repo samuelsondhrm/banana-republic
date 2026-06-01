@@ -28,7 +28,7 @@ public class PlayerCardController {
     public void bind(PlayerViewModel pvm) {
         colorIndicator.setStyle(
                 "-fx-background-color: " + pvm.colorIdProperty().get() + "; " +
-                        "-fx-min-width: 16; -fx-min-height: 16; -fx-background-radius: 50;");
+                        "-fx-min-width: 16; -fx-min-height: 16; -fx-pref-width: 16; -fx-pref-height: 16; -fx-max-width: 16; -fx-max-height: 16; -fx-background-radius: 50%;");
         nameLabel.textProperty().bind(pvm.nameProperty());
         vpLabel.textProperty().bind(pvm.publicVpProperty().asString("%d VP"));
         roadsLabel.textProperty().bind(pvm.roadsPlacedProperty().asString("%d/15"));

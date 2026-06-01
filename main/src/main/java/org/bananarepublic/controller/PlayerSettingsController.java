@@ -19,7 +19,7 @@ import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
 
-public class PlayerSettingsController {
+public class PlayerSettingsController extends BaseController {
 
     @FXML
     private HBox row1, row2, row3, row4;
@@ -139,26 +139,31 @@ public class PlayerSettingsController {
 
     @FXML
     private void handlePickColor1() {
+        playClickSfx();
         showColorPicker(color1);
     }
 
     @FXML
     private void handlePickColor2() {
+        playClickSfx();
         showColorPicker(color2);
     }
 
     @FXML
     private void handlePickColor3() {
+        playClickSfx();
         showColorPicker(color3);
     }
 
     @FXML
     private void handlePickColor4() {
+        playClickSfx();
         showColorPicker(color4);
     }
 
     @FXML
     private void handleContinue() {
+        playClickSfx();
         // GameViewModel dummy mode for now
         GameViewModel gvm = new GameViewModel();
         AppSession.getInstance().setGameViewModel(gvm);
@@ -168,6 +173,7 @@ public class PlayerSettingsController {
 
     @FXML
     private void handleBack() {
+        playClickSfx();
         SceneRouter.getInstance().navigateTo(SceneRouter.Screen.NEW_GAME);
     }
 

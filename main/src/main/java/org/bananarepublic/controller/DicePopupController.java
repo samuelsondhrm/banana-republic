@@ -39,6 +39,7 @@ public class DicePopupController {
 
     @FXML
     private void onCancel() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         if (closeCallback != null) closeCallback.run();
     }
 

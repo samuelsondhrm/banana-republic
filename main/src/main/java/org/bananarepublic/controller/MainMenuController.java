@@ -10,7 +10,7 @@ import org.bananarepublic.view.SceneRouter;
  * Routes action events to the SceneRouter singleton and handles application
  * exit.
  */
-public class MainMenuController {
+public class MainMenuController extends BaseController {
 
     @FXML
     private Button newGameBtn;
@@ -29,23 +29,28 @@ public class MainMenuController {
         // Statically resolved via FXML and CSS for robust Maven compilation
     }
 
+
     @FXML
     private void handleNewGame() {
+        playClickSfx();
         SceneRouter.getInstance().navigateTo(SceneRouter.Screen.NEW_GAME);
     }
 
     @FXML
     private void handleLoadGame() {
+        playClickSfx();
         SceneRouter.getInstance().navigateTo(SceneRouter.Screen.LOAD_GAME);
     }
 
     @FXML
     private void handleManagePlugins() {
+        playClickSfx();
         SceneRouter.getInstance().navigateTo(SceneRouter.Screen.MANAGE_PLUGINS);
     }
 
     @FXML
     private void handleExit() {
+        playClickSfx();
         Platform.exit();
     }
 }

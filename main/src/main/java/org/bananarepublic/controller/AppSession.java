@@ -1,6 +1,7 @@
 package org.bananarepublic.controller;
 
 import org.bananarepublic.viewmodel.GameViewModel;
+import org.bananarepublic.api.model.PlayerStrategy;
 
 /**
  * Application-level singleton holding the current GameViewModel.
@@ -23,5 +24,15 @@ public class AppSession {
 
     public void setGameViewModel(GameViewModel gameViewModel) {
         this.gameViewModel = gameViewModel;
+    }
+
+    private PlayerStrategy loadedBotStrategy;
+
+    public void setLoadedBotStrategy(PlayerStrategy strategy) {
+        this.loadedBotStrategy = strategy;
+    }
+
+    public PlayerStrategy getLoadedBotStrategy() {
+        return loadedBotStrategy;
     }
 }

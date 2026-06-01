@@ -19,7 +19,7 @@ import java.util.Optional;
  * Uses dummy data and relies on SettingsPopupListener to communicate with the backend.
  * Conforms to Single Responsibility Principle (only UI logic) and Dependency Inversion (depends on interface).
  */
-public class SettingsPopupController {
+public class SettingsPopupController extends BaseController {
 
     // --- TAB NAVIGATION ---
     @FXML private ToggleButton tabSaveGame;
@@ -84,16 +84,17 @@ public class SettingsPopupController {
         initVolumeTab();
     }
 
+
     // TAB SWITCHING LOGIC
 
     @FXML
-    private void showSaveGameTab() { switchTab(saveGameContent, tabSaveGame); }
+    private void showSaveGameTab() { playClickSfx(); switchTab(saveGameContent, tabSaveGame); }
 
     @FXML
-    private void showLoadPluginTab() { switchTab(loadPluginContent, tabLoadPlugin); }
+    private void showLoadPluginTab() { playClickSfx(); switchTab(loadPluginContent, tabLoadPlugin); }
 
     @FXML
-    private void showVolumeTab() { switchTab(volumeContent, tabVolume); }
+    private void showVolumeTab() { playClickSfx(); switchTab(volumeContent, tabVolume); }
 
     private void switchTab(VBox content, ToggleButton activeTabButton) {
         saveGameContent.setVisible(false);
@@ -140,9 +141,9 @@ public class SettingsPopupController {
                         Label timeLbl = new Label(item.timestamp);
                         timeLbl.setStyle("-fx-font-family: 'Cinzel'; -fx-font-size: 12px; -fx-text-fill: #5d3f1c;");
                         box.getChildren().add(timeLbl);
-                        box.setStyle("-fx-background-color: #dcb381; -fx-background-radius: 8; -fx-padding: 10; -fx-cursor: hand;");
+                        box.setStyle("-fx-background-image: url('/assets/save-item-wood-texture.png'); -fx-background-size: 100% 100%; -fx-background-color: transparent; -fx-background-radius: 8; -fx-padding: 10; -fx-cursor: hand;");
                     } else {
-                        box.setStyle("-fx-background-color: #8b5a2b; -fx-background-radius: 8; -fx-border-color: #5d3f1c; -fx-border-style: dashed; -fx-border-radius: 8; -fx-padding: 15; -fx-alignment: center; -fx-cursor: hand;");
+                        box.setStyle("-fx-background-color: rgba(0, 0, 0, 0.2); -fx-background-radius: 8; -fx-border-color: #5d3f1c; -fx-border-style: dashed; -fx-border-radius: 8; -fx-padding: 15; -fx-alignment: center; -fx-cursor: hand;");
                     }
                     
                     setGraphic(box);
@@ -154,6 +155,7 @@ public class SettingsPopupController {
         saveSlotList.setOnMouseClicked(e -> {
             int idx = saveSlotList.getSelectionModel().getSelectedIndex();
             if (idx >= 0) {
+                playClickSfx();
                 SaveSlot slot = saveSlotList.getItems().get(idx);
                 if (slot.timestamp.isEmpty()) {
                     // Empty slot -> Save directly
@@ -194,6 +196,7 @@ public class SettingsPopupController {
 
     @FXML
     private void onBrowseFile() {
+        playClickSfx();
         FileChooser fileChooser = new FileChooser();
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JAR Files", "*.jar"));
         File file = fileChooser.showOpenDialog(saveSlotList.getScene().getWindow());
@@ -238,6 +241,7 @@ public class SettingsPopupController {
 
     @FXML
     private void onApplyPlugin() {
+        playClickSfx();
         if (selectedPluginFile != null) {
             System.out.println("Plugin load requested: " + selectedPluginFile.getAbsolutePath());
             if (listener != null) listener.onPluginLoadRequested(selectedPluginFile);
@@ -248,6 +252,7 @@ public class SettingsPopupController {
 
     @FXML
     private void onCancelPlugin() {
+        playClickSfx();
         selectedPluginFile = null;
         selectedPluginLabel.setText("No file selected");
         pluginErrorLabel.setText("");
@@ -275,6 +280,7 @@ public class SettingsPopupController {
 
     @FXML
     private void onApplyVolume() {
+        playClickSfx();
         System.out.println("Volume applied: Master=" + masterSlider.getValue() + 
                            ", Music=" + musicSlider.getValue() + 
                            ", SFX=" + sfxSlider.getValue());
@@ -289,6 +295,7 @@ public class SettingsPopupController {
 
     @FXML
     private void onCancelVolume() {
+        playClickSfx();
         org.bananarepublic.viewmodel.VolumeSettings settings = org.bananarepublic.viewmodel.VolumeSettings.getInstance();
         masterSlider.setValue(settings.getMasterVolume() * 100.0);
         musicSlider.setValue(settings.getMusicVolume() * 100.0);

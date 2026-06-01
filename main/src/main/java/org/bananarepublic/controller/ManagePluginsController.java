@@ -22,7 +22,7 @@ import java.io.IOException;
 /**
  * Controller for the ManagePlugins pre-game screen.
  */
-public class ManagePluginsController {
+public class ManagePluginsController extends BaseController {
 
     // Dummy list of plugins
     public static final ObservableList<String> dummyPlugins = FXCollections.observableArrayList(
@@ -79,7 +79,10 @@ public class ManagePluginsController {
                     setText(null);
                 } else {
                     nameLabel.setText(item.toUpperCase());                    
-                    trashBtn.setOnAction(e -> showDeleteConfirmation(item));
+                    trashBtn.setOnAction(e -> {
+                        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
+                        showDeleteConfirmation(item);
+                    });
                     setGraphic(cellLayout);
                 }
             }
@@ -107,8 +110,10 @@ public class ManagePluginsController {
         }
     }
 
+
     @FXML
     private void handleUpload() {
+        playClickSfx();
         try {
             StackPane root = (StackPane) uploadBtn.getScene().getRoot();
             Parent popup = javafx.fxml.FXMLLoader.load(getClass().getResource("/fxml/popups/UploadPluginPopup.fxml"));
@@ -121,6 +126,7 @@ public class ManagePluginsController {
 
     @FXML
     private void handleBack() {
+        playClickSfx();
         SceneRouter.getInstance().navigateTo(SceneRouter.Screen.MAIN_MENU);
     }
 }

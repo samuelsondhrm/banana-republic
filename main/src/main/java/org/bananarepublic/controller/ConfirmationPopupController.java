@@ -9,7 +9,7 @@ import javafx.scene.layout.StackPane;
  * Generic Controller for dynamic ConfirmationPopup dialogue.
  * Supports custom message setup and lambda function executions.
  */
-public class ConfirmationPopupController {
+public class ConfirmationPopupController extends BaseController {
 
     @FXML
     private StackPane popupRoot;
@@ -35,8 +35,10 @@ public class ConfirmationPopupController {
         this.onConfirm = onConfirm;
     }
 
+
     @FXML
     private void handleYes() {
+        playClickSfx();
         if (onConfirm != null) {
             onConfirm.run();
         }
@@ -45,6 +47,7 @@ public class ConfirmationPopupController {
 
     @FXML
     private void handleNo() {
+        playClickSfx();
         closePopup();
     }
 

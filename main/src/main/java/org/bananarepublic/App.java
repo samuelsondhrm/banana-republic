@@ -26,11 +26,14 @@ public class App extends Application {
         Scene scene = new Scene(new StackPane(), width, height);
         primaryStage.setScene(scene);
 
-        // Navigate dynamically using the router
-        router.navigateTo(SceneRouter.Screen.MAIN_MENU);
-
         primaryStage.centerOnScreen();
         primaryStage.show();
+
+        // Navigate immediately to the Splash Loading screen.
+        // The SplashLoading screen handles safe transition delays and initializes BGM.
+        javafx.application.Platform.runLater(() -> {
+            router.navigateTo(SceneRouter.Screen.SPLASH_LOADING);
+        });
     }
 
     public static void main(String[] args) {

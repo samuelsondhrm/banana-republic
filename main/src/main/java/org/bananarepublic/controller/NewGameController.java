@@ -4,7 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import org.bananarepublic.view.SceneRouter;
 
-public class NewGameController {
+public class NewGameController extends BaseController {
 
     @FXML
     private Button btn3P;
@@ -20,14 +20,17 @@ public class NewGameController {
         updateSelectionState();
     }
 
+
     @FXML
     private void handleSelect3P() {
+        playClickSfx();
         GameSetupContext.getInstance().setPlayerCount(3);
         updateSelectionState();
     }
 
     @FXML
     private void handleSelect4P() {
+        playClickSfx();
         GameSetupContext.getInstance().setPlayerCount(4);
         updateSelectionState();
     }
@@ -49,11 +52,13 @@ public class NewGameController {
 
     @FXML
     private void handleContinue() {
+        playClickSfx();
         SceneRouter.getInstance().navigateTo(SceneRouter.Screen.PLAYER_SETTINGS);
     }
 
     @FXML
     private void handleBack() {
+        playClickSfx();
         SceneRouter.getInstance().navigateTo(SceneRouter.Screen.MAIN_MENU);
     }
 }

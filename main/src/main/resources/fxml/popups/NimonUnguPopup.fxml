@@ -11,7 +11,7 @@
 <?import javafx.scene.effect.DropShadow?>
 
 <StackPane fx:id="rootPane" alignment="BOTTOM_LEFT" prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: rgba(0,0,0,0.4);" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.controller.NimonUnguPopupController">
-    <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="170.0" prefWidth="330.0" spacing="10.0" style="-fx-background-color: #cda87a; -fx-background-radius: 15; -fx-border-color: #8c6035; -fx-border-radius: 15; -fx-border-width: 4;" StackPane.alignment="BOTTOM_LEFT">
+    <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="170.0" prefWidth="330.0" spacing="10.0" style="-fx-background-image: url('/assets/trade-space.png'); -fx-background-size: 100% 100%; -fx-background-color: transparent; -fx-background-radius: 15; -fx-border-color: transparent; -fx-border-radius: 15; -fx-border-width: 4;" StackPane.alignment="BOTTOM_LEFT">
         <StackPane.margin>
             <Insets bottom="160.0" left="20.0" />
         </StackPane.margin>

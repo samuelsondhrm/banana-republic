@@ -45,6 +45,7 @@ public class ColorPickerOverlayController {
     private void handlePickGreen() { pickColor(Color.web("#27AE60")); }
 
     private void pickColor(Color color) {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         if (onColorPicked != null) {
             onColorPicked.accept(color);
         }

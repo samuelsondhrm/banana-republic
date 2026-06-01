@@ -19,6 +19,7 @@ public class SceneRouter {
     private Parent startMenuRoot;
 
     public enum Screen {
+        SPLASH_LOADING,
         MAIN_MENU,
         MANAGE_PLUGINS,
         LOAD_GAME,
@@ -66,6 +67,10 @@ public class SceneRouter {
         if (primaryStage == null) {
             System.err.println("Kritis: primaryStage belum di-set di SceneRouter!");
             return;
+        }
+
+        if (screen == Screen.MAIN_MENU) {
+            org.bananarepublic.viewmodel.AudioManager.getInstance().playBgm("/audio/menu-bgm.mp3");
         }
 
         if (screen == Screen.GAME) {
@@ -151,6 +156,7 @@ public class SceneRouter {
      */
     private String getFXMLPathForScreen(Screen screen) {
         switch (screen) {
+            case SPLASH_LOADING: return "/fxml/screens/SplashLoading.fxml";
             case MAIN_MENU: return "/fxml/screens/MainMenu.fxml";
             case MANAGE_PLUGINS: return "/fxml/screens/ManagePlugins.fxml";
             case LOAD_GAME: return "/fxml/screens/LoadGame.fxml";

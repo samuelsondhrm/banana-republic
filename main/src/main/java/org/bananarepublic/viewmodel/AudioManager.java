@@ -20,6 +20,7 @@ public class AudioManager {
     private MediaPlayer bgmPlayer;
     private final Map<String, AudioClip> sfxCache = new HashMap<>();
     private final Map<String, Media> bgmCache = new HashMap<>();
+    private String currentBgmPath;
     private final DoubleBinding bgmVolumeBinding;
 
     private AudioManager() {
@@ -46,31 +47,66 @@ public class AudioManager {
      * @param resourcePath path to the audio file (e.g. "/audio/bgm.mp3")
      */
     public void playBgm(String resourcePath) {
+        System.out.println("[AudioManager] Request to play BGM: " + resourcePath);
         Platform.runLater(() -> {
+            if (resourcePath.equals(currentBgmPath) && bgmPlayer != null) {
+                System.out.println("[AudioManager] BGM path matches current. Status: " + bgmPlayer.getStatus());
+                if (bgmPlayer.getStatus() == MediaPlayer.Status.PLAYING) {
+                    return;
+                }
+                bgmPlayer.play();
+                return;
+            }
+            currentBgmPath = resourcePath;
+
             if (bgmPlayer != null) {
+                System.out.println("[AudioManager] Stopping and disposing old BGM player");
                 bgmPlayer.stop();
                 bgmPlayer.volumeProperty().unbind();
                 bgmPlayer.dispose();
+                bgmPlayer = null;
             }
             
             try {
-                Media media = bgmCache.computeIfAbsent(resourcePath, path -> {
-                    URL url = getClass().getResource(path);
-                    if (url == null) {
-                        System.err.println("BGM file not found: " + path);
-                        return null;
-                    }
-                    return new Media(url.toExternalForm());
-                });
-                
-                if (media != null) {
-                    bgmPlayer = new MediaPlayer(media);
-                    bgmPlayer.setCycleCount(MediaPlayer.INDEFINITE); // Loop forever
-                    bgmPlayer.volumeProperty().bind(bgmVolumeBinding);
-                    bgmPlayer.play();
+                URL url = getClass().getResource(resourcePath);
+                System.out.println("[AudioManager] Resource URL: " + url);
+                if (url == null) {
+                    System.err.println("[AudioManager] BGM file not found on classpath: " + resourcePath);
+                    return;
                 }
+
+                Media media = bgmCache.computeIfAbsent(resourcePath, path -> new Media(url.toExternalForm()));
+                
+                bgmPlayer = new MediaPlayer(media);
+                bgmPlayer.setCycleCount(MediaPlayer.INDEFINITE); // Loop forever
+                bgmPlayer.volumeProperty().bind(bgmVolumeBinding);
+                
+                bgmPlayer.setOnError(() -> {
+                    System.err.println("[AudioManager] MediaPlayer error: " + bgmPlayer.getError());
+                    if (bgmPlayer.getError() != null) {
+                        bgmPlayer.getError().printStackTrace();
+                    }
+                    
+                    // Fallback to /audio/bgm.mp3 if /audio/menu-bgm.mp3 or /audio/endgame-bgm.mp3 fails to play
+                    if ("/audio/menu-bgm.mp3".equals(resourcePath) || "/audio/endgame-bgm.mp3".equals(resourcePath)) {
+                        System.out.println("[AudioManager] Failed to play " + resourcePath + ". Falling back to /audio/bgm.mp3");
+                        Platform.runLater(() -> playBgm("/audio/bgm.mp3"));
+                    }
+                });
+
+                bgmPlayer.setOnPlaying(() -> {
+                    System.out.println("[AudioManager] BGM playback started successfully: " + resourcePath);
+                });
+
+                bgmPlayer.setOnReady(() -> {
+                    System.out.println("[AudioManager] MediaPlayer is ready for: " + resourcePath);
+                });
+
+                System.out.println("[AudioManager] Calling play() on MediaPlayer");
+                bgmPlayer.play();
             } catch (Exception e) {
-                System.err.println("Failed to play BGM: " + e.getMessage());
+                System.err.println("[AudioManager] Failed to play BGM: " + e.getMessage());
+                e.printStackTrace();
             }
         });
     }
@@ -83,6 +119,7 @@ public class AudioManager {
             if (bgmPlayer != null) {
                 bgmPlayer.stop();
             }
+            currentBgmPath = null;
         });
     }
 
