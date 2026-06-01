@@ -261,61 +261,40 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
     // ========== TRADE ACTIONS ==========
 
     public Bank getBank() {
-        if (isDummyMode) {
-            return new org.bananarepublic.core.model.ConcreteBank();
-        }
         return gameState.getBank();
     }
 
     public Response<Void> offerTrade(Player proposer, TradeOffer trade) {
-        if (isDummyMode) {
-            return Response.ok("Trade offered (dummy)");
-        }
         Response<Void> res = gameState.offerTrade(proposer, trade);
         syncFromState();
         return res;
     }
 
     public Response<Void> offerTrade(Player proposer, TradeOffer trade, Bank bank) {
-        if (isDummyMode) {
-            return Response.ok("Trade offered to Bank (dummy)");
-        }
         Response<Void> res = gameState.offerTrade(proposer, trade, bank);
         syncFromState();
         return res;
     }
 
     public Response<Void> counterTrade(Player originalProposer, TradeOffer counter, Player proposer) {
-        if (isDummyMode) {
-            return Response.ok("Counter trade offered (dummy)");
-        }
         Response<Void> res = gameState.counterTrade(originalProposer, counter, proposer);
         syncFromState();
         return res;
     }
 
     public Response<Void> acceptTrade(Player acceptor, TradeOffer trade) {
-        if (isDummyMode) {
-            return Response.ok("Trade accepted (dummy)");
-        }
         Response<Void> res = gameState.acceptTrade(acceptor, trade);
         syncFromState();
         return res;
     }
 
     public Response<Void> acceptTrade(Bank acceptor, TradeOffer trade) {
-        if (isDummyMode) {
-            return Response.ok("Trade accepted by Bank (dummy)");
-        }
         Response<Void> res = gameState.acceptTrade(acceptor, trade);
         syncFromState();
         return res;
     }
 
     public Response<Void> rejectTrade(Player proposer, TradeOffer trade) {
-        if (isDummyMode) {
-            return Response.ok("Trade rejected (dummy)");
-        }
         Response<Void> res = gameState.rejectTrade(proposer, trade);
         syncFromState();
         return res;

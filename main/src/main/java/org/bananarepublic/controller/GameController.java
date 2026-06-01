@@ -28,6 +28,9 @@ import javafx.geometry.Pos;
 import java.io.IOException;
 import javafx.scene.effect.ColorAdjust;
 import org.bananarepublic.api.model.ResourceType;
+import org.bananarepublic.api.model.Player;
+import org.bananarepublic.api.model.TradeOffer;
+import org.bananarepublic.api.model.Response;
 import org.bananarepublic.viewmodel.PlayerViewModel;
 import java.util.List;
 import java.util.ArrayList;
@@ -183,34 +186,15 @@ public class GameController extends BaseController {
                 @Override
                 public void onTradeToBank(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want) {
                     System.out.println("Bank trade selected: offer=" + offer + ", want=" + want);
-                    if (gameVM.isDummyMode()) {
-                        gameVM.getLogbookViewModel().addEntry("Trade with Bank successful (dummy)");
+                    TradeOffer tradeOffer = new TradeOffer(offer, want);
+                    Response<Void> res = gameVM.acceptTrade(gameVM.getBank(), tradeOffer);
+                    if (res.isSuccess()) {
                         org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/trade-sfx.mp3");
-                        // Execute bank trade
-                        for (Map.Entry<ResourceType, Integer> entry : offer.entrySet()) {
-                            ResourceType type = entry.getKey();
-                            int amount = entry.getValue();
-                            if (amount > 0) {
-                                // TODO: The method getActivePlayer() is undefined for the type GameViewModel
-                                // gameVM.getActivePlayer().getCorePlayer().removeResource(type, amount);
-                            }
-                        }
-                        for (Map.Entry<ResourceType, Integer> entry : want.entrySet()) {
-                            ResourceType type = entry.getKey();
-                            int amount = entry.getValue();
-                            if (amount > 0) {
-                                // TODO: The method getActivePlayer() is undefined for the type GameViewModel
-                                // gameVM.getActivePlayer().getCorePlayer().addResource(type, amount);
-                            }
-                        }
-                        // TODO: The method getActivePlayer() is undefined for the type GameViewModel
-                        // gameVM.getActivePlayer().updateFromCore();
-                        gameVM.getPlayerViewModels().forEach(PlayerViewModel::updateFromCore);
                         showTradeResultPopup("TRADE SUCCESSFUL",
                                 "Your trade with the bank has been processed successfully.", () -> {
                                 });
                     } else {
-                        // Real mode implementation
+                        showTradeResultPopup("TRADE FAILED", res.message(), () -> {});
                     }
                     rootPane.getChildren().remove(popup);
                 }
@@ -231,17 +215,36 @@ public class GameController extends BaseController {
                         showTradeResultPopup("TRADE IMPOSSIBLE", "No other players have the resources you requested.",
                                 () -> {
                                 });
-                    } else if (capablePlayers.size() == 1) {
-                        PlayerViewModel targetPlayer = capablePlayers.get(0);
-                        showTradeIncomingPopup(
-                                gameVM.currentPlayerNameProperty().get(),
-                                targetPlayer.nameProperty().get(),
-                                targetPlayer.colorIdProperty().get(),
-                                offer,
-                                want,
-                                targetPlayer);
                     } else {
-                        showPlayerSelectPopup(offer, want, capablePlayers);
+                        boolean ok = true;
+                        PlayerViewModel activePlayerVM = gameVM.getPlayerViewModels().stream()
+                                .filter(p -> p.getPlayerId() == activeId)
+                                .findFirst().orElse(null);
+                        if (activePlayerVM != null) {
+                            TradeOffer trade = new TradeOffer(offer, want);
+                            Response<Void> res = gameVM.offerTrade(activePlayerVM.getCorePlayer(), trade);
+                            if (!res.isSuccess()) {
+                                showTradeResultPopup("TRADE FAILED", res.message(), () -> {});
+                                ok = false;
+                            }
+                        } else {
+                            ok = false;
+                        }
+
+                        if (ok) {
+                            if (capablePlayers.size() == 1) {
+                                PlayerViewModel targetPlayer = capablePlayers.get(0);
+                                showTradeIncomingPopup(
+                                        gameVM.currentPlayerNameProperty().get(),
+                                        targetPlayer.nameProperty().get(),
+                                        targetPlayer.colorIdProperty().get(),
+                                        offer,
+                                        want,
+                                        targetPlayer);
+                            } else {
+                                showPlayerSelectPopup(offer, want, capablePlayers);
+                            }
+                        }
                     }
 
                     rootPane.getChildren().remove(popup);
@@ -309,25 +312,11 @@ public class GameController extends BaseController {
                 .findFirst().orElse(null);
 
         if (p1 != null && p2 != null) {
-            for (Map.Entry<ResourceType, Integer> entry : player1Give.entrySet()) {
-                ResourceType type = entry.getKey();
-                int amount = entry.getValue();
-                if (amount > 0) {
-                    p1.getCorePlayer().removeResource(type, amount);
-                    p2.getCorePlayer().addResource(type, amount);
-                }
+            TradeOffer trade = new TradeOffer(player1Give, player1Want);
+            Response<Void> res = gameVM.acceptTrade(p2.getCorePlayer(), trade);
+            if (!res.isSuccess()) {
+                System.err.println("Trade accept failed in GameContext: " + res.message());
             }
-            for (Map.Entry<ResourceType, Integer> entry : player1Want.entrySet()) {
-                ResourceType type = entry.getKey();
-                int amount = entry.getValue();
-                if (amount > 0) {
-                    p2.getCorePlayer().removeResource(type, amount);
-                    p1.getCorePlayer().addResource(type, amount);
-                }
-            }
-            p1.updateFromCore();
-            p2.updateFromCore();
-            gameVM.getPlayerViewModels().forEach(PlayerViewModel::updateFromCore);
         }
     }
 
@@ -349,11 +338,6 @@ public class GameController extends BaseController {
                         new TradeIncomingPopupController.IncomingTradeCallback() {
                             @Override
                             public void onAccept() {
-                                if (gameVM.isDummyMode()) {
-                                    gameVM.getLogbookViewModel().addEntry("Trade accepted between " + proposerName
-                                            + " and " + responderName + " (dummy)");
-                                }
-
                                 // Execute trade
                                 executePlayerTrade(proposerName, responderName, offer, want);
 
@@ -367,9 +351,11 @@ public class GameController extends BaseController {
 
                             @Override
                             public void onReject() {
-                                if (gameVM.isDummyMode()) {
-                                    gameVM.getLogbookViewModel()
-                                            .addEntry("Trade rejected by " + responderName + " (dummy)");
+                                PlayerViewModel proposerPlayer = gameVM.getPlayerViewModels().stream()
+                                        .filter(p -> p.nameProperty().get().equals(proposerName))
+                                        .findFirst().orElse(null);
+                                if (proposerPlayer != null) {
+                                    gameVM.rejectTrade(proposerPlayer.getCorePlayer(), new TradeOffer(offer, want));
                                 }
                                 showTurnTransitionOverlay("Trade Outcome Handover", proposerName, proposerColorHex,
                                         () -> {
@@ -459,11 +445,6 @@ public class GameController extends BaseController {
             controller.setupCounterOffer(counterPlayerName, counterPlayerColorHex, myPlayerColorHex, offer, want,
                     () -> {
                         String otherPlayerName = counterPlayerName.equals(proposerName) ? responderName : proposerName;
-                        if (gameVM.isDummyMode()) {
-                            gameVM.getLogbookViewModel().addEntry("Trade accepted with counter offer between "
-                                    + proposerName + " and " + responderName + " (dummy)");
-                        }
-
                         executePlayerTrade(counterPlayerName, otherPlayerName, offer, want);
 
                         showTurnTransitionOverlay("Trade Complete Handover", counterPlayerName, counterPlayerColorHex,
@@ -474,9 +455,11 @@ public class GameController extends BaseController {
                                 });
                     },
                     () -> {
-                        if (gameVM.isDummyMode()) {
-                            gameVM.getLogbookViewModel().addEntry("Trade rejected (counter offer) between "
-                                    + proposerName + " and " + responderName + " (dummy)");
+                        PlayerViewModel proposerPlayer = gameVM.getPlayerViewModels().stream()
+                                .filter(p -> p.nameProperty().get().equals(counterPlayerName))
+                                .findFirst().orElse(null);
+                        if (proposerPlayer != null) {
+                            gameVM.rejectTrade(proposerPlayer.getCorePlayer(), new TradeOffer(offer, want));
                         }
                         showTurnTransitionOverlay("Trade Canceled Handover", counterPlayerName, counterPlayerColorHex,
                                 () -> {
@@ -486,10 +469,6 @@ public class GameController extends BaseController {
                     },
                     () -> {
                         String otherPlayerName = counterPlayerName.equals(proposerName) ? responderName : proposerName;
-                        if (gameVM.isDummyMode()) {
-                            gameVM.getLogbookViewModel()
-                                    .addEntry("Trade counter offer replied with another counter (dummy)");
-                        }
 
                         PlayerViewModel otherPlayerVM = gameVM.getPlayerViewModels().stream()
                                 .filter(p -> p.nameProperty().get().equals(otherPlayerName))
@@ -542,11 +521,7 @@ public class GameController extends BaseController {
         buildPosBtn.disableProperty().bind(gameVM.canBuildPostProperty().not());
         buildLabBtn.disableProperty().bind(gameVM.canBuildLabProperty().not());
         devCardBtn.disableProperty().bind(gameVM.canBuyDevCardProperty().not());
-        if (gameVM.isDummyMode()) {
-            revealSecretBtn.setDisable(false);
-        } else {
-            revealSecretBtn.disableProperty().bind(gameVM.canDeclareVictoryProperty().not());
-        }
+        revealSecretBtn.disableProperty().bind(gameVM.canDeclareVictoryProperty().not());
 
         timerLabel.textProperty().bind(Bindings.createStringBinding(() -> {
             int totalSeconds = gameVM.getTimer().secondsRemainingProperty().get();
