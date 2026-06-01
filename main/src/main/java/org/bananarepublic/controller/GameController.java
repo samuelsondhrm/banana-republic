@@ -76,7 +76,27 @@ public class GameController extends BaseController {
     @FXML
     private HBox playerHandBox;
     @FXML
+    private Label woodCountLabel;
+    @FXML
+    private Label brickCountLabel;
+    @FXML
+    private Label bananaCountLabel;
+    @FXML
+    private Label wheatCountLabel;
+    @FXML
+    private Label oreCountLabel;
+    @FXML
+    private Pane devCardHandPane;
+    @FXML
+    private Label devCardHandLabel;
+    @FXML
+    private Pane longestRoadHandPane;
+    @FXML
+    private Pane largestArmyHandPane;
+    @FXML
     private Label timerLabel;
+    @FXML
+    private Label turnLabel;
     @FXML
     private Button tradeBtn;
     @FXML
@@ -103,7 +123,12 @@ public class GameController extends BaseController {
         // Ambil GameViewModel dari context
         gameVM = AppSession.getInstance().getGameViewModel();
         if (gameVM == null) {
-            gameVM = new GameViewModel();
+            List<org.bananarepublic.core.game.DefaultGameSetup.PlayerConfig> configs = new ArrayList<>();
+            configs.add(new org.bananarepublic.core.game.DefaultGameSetup.PlayerConfig(0, "Kebin", "#C0392B", "Red"));
+            configs.add(new org.bananarepublic.core.game.DefaultGameSetup.PlayerConfig(1, "Gro", "#2980B9", "Blue"));
+            configs.add(new org.bananarepublic.core.game.DefaultGameSetup.PlayerConfig(2, "Stewart", "#E67E22", "Orange"));
+            org.bananarepublic.api.model.GameState defaultState = new org.bananarepublic.core.game.GameContext(new org.bananarepublic.core.game.DefaultGameSetup(configs, 42L));
+            gameVM = new GameViewModel(defaultState);
         }
 
         renderOceanBackground();
@@ -523,6 +548,15 @@ public class GameController extends BaseController {
         devCardBtn.disableProperty().bind(gameVM.canBuyDevCardProperty().not());
         revealSecretBtn.disableProperty().bind(gameVM.canDeclareVictoryProperty().not());
 
+        gameVM.boardUpdatedProperty().addListener((obs, oldVal, newVal) -> {
+            BoardRenderer renderer = new BoardRenderer(gameVM);
+            renderer.render(gameVM.getBoard(), mapContainer);
+        });
+
+        gameVM.gameOverProperty().addListener((obs, oldV, newV) -> {
+            if (newV) SceneRouter.getInstance().navigateTo(SceneRouter.Screen.END_GAME);
+        });
+
         timerLabel.textProperty().bind(Bindings.createStringBinding(() -> {
             int totalSeconds = gameVM.getTimer().secondsRemainingProperty().get();
             return String.format("%02d:%02d", totalSeconds / 60, totalSeconds % 60);
@@ -535,6 +569,75 @@ public class GameController extends BaseController {
         if (bankPanelController != null) {
             bankPanelController.bind(gameVM.getBankViewModel());
         }
+
+        bindHandDisplay();
+    }
+
+    private void bindHandDisplay() {
+        Runnable refreshHand = () -> {
+            PlayerViewModel active = gameVM.getPlayerViewModels().stream()
+                .filter(p -> p.getPlayerId() == gameVM.currentPlayerIdProperty().get())
+                .findFirst().orElse(null);
+            if (active == null) return;
+
+            // Unbind previous active bindings to prevent leakage or overlaying binds
+            woodCountLabel.textProperty().unbind();
+            brickCountLabel.textProperty().unbind();
+            bananaCountLabel.textProperty().unbind();
+            wheatCountLabel.textProperty().unbind();
+            oreCountLabel.textProperty().unbind();
+            devCardHandLabel.textProperty().unbind();
+            devCardHandPane.visibleProperty().unbind();
+            devCardHandPane.managedProperty().unbind();
+            longestRoadHandPane.visibleProperty().unbind();
+            longestRoadHandPane.managedProperty().unbind();
+            largestArmyHandPane.visibleProperty().unbind();
+            largestArmyHandPane.managedProperty().unbind();
+            turnLabel.textProperty().unbind();
+
+            // Set badge background color to active player color
+            String colorHex = active.colorIdProperty().get();
+            String badgeStyle = "-fx-background-color: " + colorHex + "; -fx-background-radius: 0 4 0 24;";
+            woodCountLabel.setStyle(badgeStyle);
+            brickCountLabel.setStyle(badgeStyle);
+            bananaCountLabel.setStyle(badgeStyle);
+            wheatCountLabel.setStyle(badgeStyle);
+            oreCountLabel.setStyle(badgeStyle);
+            devCardHandLabel.setStyle(badgeStyle);
+
+            // Bind turn label text to active player's turn
+            turnLabel.textProperty().bind(active.nameProperty().concat(" Turn"));
+
+            // Bind resource counts
+            woodCountLabel.textProperty().bind(Bindings.createStringBinding(
+                () -> String.valueOf(active.getResourceCount(ResourceType.WOOD)),
+                active.resourceCountProperty()));
+            brickCountLabel.textProperty().bind(Bindings.createStringBinding(
+                () -> String.valueOf(active.getResourceCount(ResourceType.BRICK)),
+                active.resourceCountProperty()));
+            bananaCountLabel.textProperty().bind(Bindings.createStringBinding(
+                () -> String.valueOf(active.getResourceCount(ResourceType.BANANA)),
+                active.resourceCountProperty()));
+            wheatCountLabel.textProperty().bind(Bindings.createStringBinding(
+                () -> String.valueOf(active.getResourceCount(ResourceType.GRAIN)),
+                active.resourceCountProperty()));
+            oreCountLabel.textProperty().bind(Bindings.createStringBinding(
+                () -> String.valueOf(active.getResourceCount(ResourceType.ORE)),
+                active.resourceCountProperty()));
+
+            // Dev card & Special cards bindings
+            devCardHandLabel.textProperty().bind(active.devCardCountProperty().asString());
+            devCardHandPane.visibleProperty().bind(active.devCardCountProperty().greaterThan(0));
+            devCardHandPane.managedProperty().bind(active.devCardCountProperty().greaterThan(0));
+
+            longestRoadHandPane.visibleProperty().bind(active.hasLongestRoadProperty());
+            longestRoadHandPane.managedProperty().bind(active.hasLongestRoadProperty());
+            largestArmyHandPane.visibleProperty().bind(active.hasLargestArmyProperty());
+            largestArmyHandPane.managedProperty().bind(active.hasLargestArmyProperty());
+        };
+
+        refreshHand.run();
+        gameVM.currentPlayerIdProperty().addListener((obs, o, n) -> refreshHand.run());
     }
 
     private void setupTooltips() {
@@ -651,7 +754,7 @@ public class GameController extends BaseController {
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/components/PlayerCard.fxml"));
                     Parent card = loader.load();
                     PlayerCardController pcc = loader.getController();
-                    pcc.bind(pvm);
+                    pcc.bind(pvm, gameVM.currentPlayerIdProperty());
                     playerCardsVBox.getChildren().add(card);
                 } catch (IOException e) {
                     e.printStackTrace();

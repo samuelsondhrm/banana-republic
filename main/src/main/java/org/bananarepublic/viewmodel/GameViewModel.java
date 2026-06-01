@@ -42,10 +42,13 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
     private final BooleanProperty canBuyDevCard = new SimpleBooleanProperty(false);
     private final BooleanProperty isTradePhase = new SimpleBooleanProperty(false);
     private final BooleanProperty canDeclareVictory = new SimpleBooleanProperty(false);
+    private final BooleanProperty boardUpdated = new SimpleBooleanProperty(false);
     private final ObjectProperty<BoardInteractionMode> interactionMode = new SimpleObjectProperty<>(
             BoardInteractionMode.IDLE);
     private final StringProperty currentPlayerName = new SimpleStringProperty("");
     private final IntegerProperty currentPlayerId = new SimpleIntegerProperty(-1);
+    private final BooleanProperty gameOver = new SimpleBooleanProperty(false);
+    private final BooleanProperty boardChanged = new SimpleBooleanProperty(false);
 
     private final ObservableList<PlayerViewModel> playerViewModels = FXCollections.observableArrayList();
     private final BankViewModel bankViewModel = new BankViewModel();
@@ -66,18 +69,6 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
     }
 
     // ========== CONSTRUCTORS ==========
-
-    /**
-     * Dummy mode — uses hardcoded test data without a real GameState.
-     */
-    public GameViewModel() {
-        this.gameState = null;
-        this.initializer = new DummyInitializer();
-        this.timer = new TurnTimer(90);
-        this.timer.setOnTimeUp(() -> Platform.runLater(this::endTurn));
-        this.board = new ConcreteBoard(new DefaultBoardGenerator(42L));
-        initializer.initialize(this);
-    }
 
     /**
      * Real mode — wraps a live GameState.
@@ -365,6 +356,7 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
             }
 
             gameState.getWinner().ifPresent(winner -> canDeclareVictory.set(winner.getId() == currentPlayerId.get()));
+            boardUpdated.set(!boardUpdated.get());
         });
     }
 
@@ -373,13 +365,25 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
     }
 
     void updateBuildPermissions(Player player) {
-        canBuildRoad.set(player.canBuildRoad() && player.numRoads() > 0);
-        canBuildPost.set(player.canBuildPost() && player.numPosts() > 0);
-        canBuildLab.set(player.canBuildLab() && player.numLabs() > 0);
-        canBuyDevCard.set(player.canBuyDevelopmentCard());
+        if (gameState != null && gameState.isSetupPhase()) {
+            org.bananarepublic.core.game.Setup setupObj = ((org.bananarepublic.core.game.GameContext) gameState).getSetup();
+            boolean hasPlacedPost = setupObj.getLastBuiltPost() != null;
+            canBuildPost.set(player.numPosts() > 0 && !hasPlacedPost);
+            canBuildRoad.set(player.numRoads() > 0 && hasPlacedPost);
+            canBuildLab.set(false);
+        }else {
+            canBuildRoad.set(player.canBuildRoad() && player.numRoads() > 0);
+            canBuildPost.set(player.canBuildPost() && player.numPosts() > 0);
+            canBuildLab.set(player.canBuildLab() && player.numLabs() > 0);
+            canBuyDevCard.set(player.canBuyDevelopmentCard());
+        }
     }
 
     // ========== PROPERTY GETTERS ==========
+
+    public BooleanProperty boardUpdatedProperty() {
+        return boardUpdated;
+    }
 
     public IntegerProperty diceResult1Property() {
         return diceResult1;
@@ -413,6 +417,18 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
         return canDeclareVictory;
     }
 
+    public BooleanProperty gameOverProperty() {
+        return gameOver;
+    }
+
+    public BooleanProperty boardChangedProperty() {
+        return boardChanged;
+    }
+
+    public void notifyBoardChanged() {
+        boardChanged.set(!boardChanged.get());
+    }
+
     public ObjectProperty<BoardInteractionMode> interactionModeProperty() {
         return interactionMode;
     }
@@ -440,9 +456,6 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
     public TurnTimer getTimer() {
         return timer;
     }
-
-
-
     public ConcreteBoard getBoard() {
         return board;
     }

@@ -16,6 +16,8 @@ import org.bananarepublic.viewmodel.BoardInteractionMode;
 public interface BoardInteractionHandler {
     ObjectProperty<BoardInteractionMode> interactionModeProperty();
 
+    void cancelInteraction();
+
     IntegerProperty currentPlayerIdProperty();
 
     boolean canPlacePostAt(Vertex vertex);
