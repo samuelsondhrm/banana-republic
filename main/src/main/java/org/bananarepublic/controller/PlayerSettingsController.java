@@ -16,8 +16,12 @@ import org.bananarepublic.view.SceneRouter;
 import org.bananarepublic.viewmodel.GameViewModel;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
+import org.bananarepublic.api.model.GameState;
+import org.bananarepublic.core.game.GameContext;
 
 public class PlayerSettingsController extends BaseController {
 
@@ -164,8 +168,25 @@ public class PlayerSettingsController extends BaseController {
     @FXML
     private void handleContinue() {
         playClickSfx();
-        // GameViewModel dummy mode for now
-        GameViewModel gvm = new GameViewModel();
+        int playerCount = GameSetupContext.getInstance().getPlayerCount();
+
+        String[] names  = {name1.getText().trim(), name2.getText().trim(),
+                           name3.getText().trim(), name4.getText().trim()};
+        Color[]  fxColors = {(Color)color1.getFill(), (Color)color2.getFill(),
+                             (Color)color3.getFill(), (Color)color4.getFill()};
+
+        List<DefaultGameSetup.PlayerConfig> configs = new ArrayList<>();
+        for (int i = 0; i < playerCount; i++) {
+            String hex = String.format("#%02X%02X%02X",
+                (int)(fxColors[i].getRed()*255),
+                (int)(fxColors[i].getGreen()*255),
+                (int)(fxColors[i].getBlue()*255));
+            String colorName = CardUIHelper.getColorName(hex);
+            configs.add(new DefaultGameSetup.PlayerConfig(names[i], hex, colorName));
+        }
+
+        GameState gameState = new GameContext(new DefaultGameSetup(configs));
+        GameViewModel gvm = new GameViewModel(gameState);
         AppSession.getInstance().setGameViewModel(gvm);
 
         SceneRouter.getInstance().navigateTo(SceneRouter.Screen.GAME);
