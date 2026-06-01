@@ -22,7 +22,7 @@ import org.bananarepublic.api.model.Harbor;
 /**
  * Board represents the board containing grids.
  * 
- * <h4>Coordinate conventions (pointy-top hexagons)</h4>
+ * Coordinate conventions (pointy-top hexagons)
  * 
  * <pre>
  *       NORTH(q,r,s)
