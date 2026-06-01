@@ -46,6 +46,8 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
             BoardInteractionMode.IDLE);
     private final StringProperty currentPlayerName = new SimpleStringProperty("");
     private final IntegerProperty currentPlayerId = new SimpleIntegerProperty(-1);
+    private final BooleanProperty gameOver = new SimpleBooleanProperty(false);
+    private final BooleanProperty boardChanged = new SimpleBooleanProperty(false);
 
     private final ObservableList<PlayerViewModel> playerViewModels = FXCollections.observableArrayList();
     private final BankViewModel bankViewModel = new BankViewModel();
@@ -66,18 +68,6 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
     }
 
     // ========== CONSTRUCTORS ==========
-
-    /**
-     * Dummy mode — uses hardcoded test data without a real GameState.
-     */
-    public GameViewModel() {
-        this.gameState = null;
-        this.initializer = new DummyInitializer();
-        this.timer = new TurnTimer(90);
-        this.timer.setOnTimeUp(() -> Platform.runLater(this::endTurn));
-        this.board = new ConcreteBoard(new DefaultBoardGenerator(42L));
-        initializer.initialize(this);
-    }
 
     /**
      * Real mode — wraps a live GameState.
@@ -411,6 +401,18 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
 
     public BooleanProperty canDeclareVictoryProperty() {
         return canDeclareVictory;
+    }
+
+    public BooleanProperty gameOverProperty() {
+        return gameOver;
+    }
+
+    public BooleanProperty boardChangedProperty() {
+        return boardChanged;
+    }
+
+    public void notifyBoardChanged() {
+        boardChanged.set(!boardChanged.get());
     }
 
     public ObjectProperty<BoardInteractionMode> interactionModeProperty() {

@@ -50,6 +50,8 @@ public class GameController extends BaseController {
     private GameViewModel gameVM;
 
     private ConcreteBoard gameBoard;
+    private PopupManager popupManager;
+    private BoardRenderer boardRenderer;
 
     @FXML
     private StackPane rootPane;
@@ -102,15 +104,14 @@ public class GameController extends BaseController {
     public void initialize() {
         // Ambil GameViewModel dari context
         gameVM = AppSession.getInstance().getGameViewModel();
-        if (gameVM == null) {
-            gameVM = new GameViewModel();
-        }
+
+        popupManager = new PopupManager(rootPane, gameVM, playerHandBox);
+        boardRenderer = new BoardRenderer(gameVM);
 
         renderOceanBackground();
         javafx.beans.value.ChangeListener<Number> resizeListener = (obs, oldVal, newVal) -> {
             if (mapContainer.getWidth() > 0 && mapContainer.getHeight() > 0) {
-                BoardRenderer renderer = new BoardRenderer(gameVM);
-                renderer.render(gameVM.getBoard(), mapContainer);
+                boardRenderer.render(gameVM.getBoard(), mapContainer);
             }
         };
         mapContainer.widthProperty().addListener(resizeListener);
@@ -118,8 +119,7 @@ public class GameController extends BaseController {
         
         // Fallback initial render
         javafx.application.Platform.runLater(() -> {
-            BoardRenderer renderer = new BoardRenderer(gameVM);
-            renderer.render(gameVM.getBoard(), mapContainer);
+            boardRenderer.render(gameVM.getBoard(), mapContainer);
         });
 
         bindToViewModel();
@@ -522,6 +522,14 @@ public class GameController extends BaseController {
         buildLabBtn.disableProperty().bind(gameVM.canBuildLabProperty().not());
         devCardBtn.disableProperty().bind(gameVM.canBuyDevCardProperty().not());
         revealSecretBtn.disableProperty().bind(gameVM.canDeclareVictoryProperty().not());
+
+        gameVM.gameOverProperty().addListener((obs, oldV, newV) -> {
+            if (newV) SceneRouter.getInstance().navigateTo(SceneRouter.Screen.END_GAME);
+        });
+
+        gameVM.boardChangedProperty().addListener((obs, o, n) ->
+            javafx.application.Platform.runLater(() -> boardRenderer.render(gameVM.getBoard(), mapContainer))
+        );
 
         timerLabel.textProperty().bind(Bindings.createStringBinding(() -> {
             int totalSeconds = gameVM.getTimer().secondsRemainingProperty().get();

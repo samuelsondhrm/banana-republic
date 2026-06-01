@@ -12,6 +12,10 @@ import org.bananarepublic.viewmodel.GameViewModel;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import org.bananarepublic.api.model.GameState;
+import org.bananarepublic.core.game.GameContext;
 
 /**
  * Controller for the LoadGame pre-game screen.
@@ -55,8 +59,14 @@ public class LoadGameController extends BaseController {
                         try {
                             GameSnapshot snapshot = GameSnapshotLoader.load(savePath);
 
-                            // Create GameViewModel and seed display data
-                            GameViewModel gvm = new GameViewModel(); // dummy mode for now
+                            List<DefaultGameSetup.PlayerConfig> configs = new ArrayList<>();
+                            for (GameSnapshot.Player p : snapshot.players()) {
+                                String colorName = CardUIHelper.getColorName(p.colorId());
+                                configs.add(new DefaultGameSetup.PlayerConfig(p.name(), p.colorId(), colorName));
+                            }
+                            GameState gameState = new GameContext(new DefaultGameSetup(configs));
+                            GameViewModel gvm = new GameViewModel(gameState);
+
                             seedViewModelFromSnapshot(gvm, snapshot);
                             AppSession.getInstance().setGameViewModel(gvm);
 

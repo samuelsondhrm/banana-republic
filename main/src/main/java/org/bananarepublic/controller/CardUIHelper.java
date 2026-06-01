@@ -61,4 +61,17 @@ public final class CardUIHelper {
         }
         return stack;
     }
+
+    public static String getColorName(String colorHex) {
+        if (colorHex == null) {
+            return "red";
+        }
+        java.util.Map<String, String> map = java.util.Map.of(
+            "#C0392B", "red",  "#c0392b", "red",
+            "#2980B9", "blue", "#2980b9", "blue",
+            "#E67E22", "orange","#e67e22", "orange",
+            "#27AE60", "green", "#27ae60", "green"
+        );
+        return map.getOrDefault(colorHex, "red"); // fallback to red
+    }
 }
