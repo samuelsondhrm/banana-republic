@@ -116,7 +116,7 @@ public class GameController {
             gameVM.diceResult2Property().addListener((obs, o, n) -> {
                 dicePanelController.renderDiceFace(2, n.intValue());
                 if (gameVM.diceResult1Property().get() + n.intValue() == 7) {
-                    showNimonUnguPopup();
+                    handleSevenRolled();
                 }
             });
             dicePanelController.renderDiceFace(1, 6);
@@ -678,6 +678,119 @@ public class GameController {
             rootPane.getChildren().add(popup);
         } catch (java.io.IOException e) {
             e.printStackTrace();
+        }
+    }
+
+    private void handleSevenRolled() {
+        List<PlayerViewModel> discardQueue = new java.util.ArrayList<>();
+        int activeId = gameVM.currentPlayerIdProperty().get();
+        PlayerViewModel activePlayer = null;
+
+        for (PlayerViewModel p : gameVM.getPlayerViewModels()) {
+            if (p.resourceCountProperty().get() > 7) {
+                if (p.getPlayerId() == activeId) {
+                    activePlayer = p;
+                } else {
+                    discardQueue.add(p);
+                }
+            }
+        }
+
+        // Put active player first in queue to minimize device handover
+        if (activePlayer != null) {
+            discardQueue.add(0, activePlayer);
+        }
+
+        if (!discardQueue.isEmpty()) {
+            processDiscardQueue(discardQueue, 0, () -> {
+                // Return device to active player if they were not the last one to discard
+                PlayerViewModel currentActive = gameVM.getPlayerViewModels().stream()
+                    .filter(p -> p.getPlayerId() == activeId)
+                    .findFirst().orElse(null);
+                
+                PlayerViewModel lastDiscarder = discardQueue.get(discardQueue.size() - 1);
+                if (currentActive != null && lastDiscarder.getPlayerId() != activeId) {
+                    showTurnTransitionOverlay(
+                        "Robber Movement Handover", 
+                        currentActive.nameProperty().get(), 
+                        currentActive.colorIdProperty().get(), 
+                        () -> {
+                            showNimonUnguPopup();
+                        }
+                    );
+                } else {
+                    showNimonUnguPopup();
+                }
+            });
+        } else {
+            showNimonUnguPopup();
+        }
+    }
+
+    private void processDiscardQueue(List<PlayerViewModel> queue, int index, Runnable onComplete) {
+        if (index >= queue.size()) {
+            if (onComplete != null) {
+                onComplete.run();
+            }
+            return;
+        }
+
+        PlayerViewModel player = queue.get(index);
+        int activeId = gameVM.currentPlayerIdProperty().get();
+        
+        if (player.getPlayerId() == activeId) {
+            // Active player is already holding the device, show discard directly
+            showDiscardPopup(player, () -> {
+                processDiscardQueue(queue, index + 1, onComplete);
+            });
+        } else {
+            // Show handover overlay to keep hands secret during hotseat play
+            showTurnTransitionOverlay(
+                "Discard Handover", 
+                player.nameProperty().get(), 
+                player.colorIdProperty().get(), 
+                () -> {
+                    showDiscardPopup(player, () -> {
+                        // After this player finishes discarding, process the next player
+                        processDiscardQueue(queue, index + 1, onComplete);
+                    });
+                }
+            );
+        }
+    }
+
+    private void showDiscardPopup(PlayerViewModel player, Runnable onDiscardDone) {
+        try {
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
+                    getClass().getResource("/fxml/popups/DiscardPopup.fxml"));
+            Parent popup = loader.load();
+
+            DiscardPopupController controller = loader.getController();
+            controller.init(player, selection -> {
+                // Apply discard selection to the player's resources
+                for (Map.Entry<ResourceType, Integer> entry : selection.entrySet()) {
+                    ResourceType type = entry.getKey();
+                    int amount = entry.getValue();
+                    if (amount > 0) {
+                        player.getCorePlayer().removeResource(type, amount);
+                    }
+                }
+                
+                // Refresh views
+                player.updateFromCore();
+                gameVM.getPlayers().forEach(PlayerViewModel::updateFromCore);
+                
+                if (onDiscardDone != null) {
+                    onDiscardDone.run();
+                }
+            });
+
+            rootPane.getChildren().add(popup);
+        } catch (java.io.IOException e) {
+            e.printStackTrace();
+            if (onDiscardDone != null) {
+                onDiscardDone.run();
+            }
         }
     }
 

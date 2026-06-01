@@ -127,7 +127,11 @@
                                 <Image url="@../../assets/community-icon.png" />
                             </image>
                         </ImageView>
-                        <Label text="⬇" style="-fx-text-fill: #27ae60; -fx-font-size: 26px; -fx-font-weight: bold; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 3, 0, 0, 1);" />
+                        <ImageView fitWidth="28.0" fitHeight="28.0" preserveRatio="true">
+                            <image>
+                                <Image url="@../../assets/green-arrow-down.png" />
+                            </image>
+                        </ImageView>
                         <HBox fx:id="wantCardsContainer" spacing="10.0" alignment="CENTER_LEFT" />
                     </HBox>
                     <!-- Active Player Row (GIVE/OFFER) -->
@@ -137,7 +141,11 @@
                                 <DropShadow color="#00000060" radius="5.0" />
                             </effect>
                         </Circle>
-                        <Label text="⬆" style="-fx-text-fill: #c0392b; -fx-font-size: 26px; -fx-font-weight: bold; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 3, 0, 0, 1);" />
+                        <ImageView fitWidth="28.0" fitHeight="28.0" preserveRatio="true">
+                            <image>
+                                <Image url="@../../assets/red-arrow-up.png" />
+                            </image>
+                        </ImageView>
                         <HBox fx:id="offerCardsContainer" spacing="10.0" alignment="CENTER_LEFT" />
                     </HBox>
                 </VBox>

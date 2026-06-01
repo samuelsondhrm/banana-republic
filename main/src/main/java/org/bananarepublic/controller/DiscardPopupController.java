@@ -1,13 +1,17 @@
 package org.bananarepublic.controller;
 
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import org.bananarepublic.core.game.ResourceType;
 import org.bananarepublic.viewmodel.PlayerViewModel;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class DiscardPopupController {
@@ -19,36 +23,10 @@ public class DiscardPopupController {
     private Label messageLabel;
 
     @FXML
-    private Label kayuCountLabel;
-    @FXML
-    private Label batuCountLabel;
-    @FXML
-    private Label gandumCountLabel;
-    @FXML
-    private Label bijihCountLabel;
-    @FXML
-    private Label pisangCountLabel;
+    private HBox slotsContainer;
 
     @FXML
-    private Button kayuMinusBtn;
-    @FXML
-    private Button kayuPlusBtn;
-    @FXML
-    private Button batuMinusBtn;
-    @FXML
-    private Button batuPlusBtn;
-    @FXML
-    private Button gandumMinusBtn;
-    @FXML
-    private Button gandumPlusBtn;
-    @FXML
-    private Button bijihMinusBtn;
-    @FXML
-    private Button bijihPlusBtn;
-    @FXML
-    private Button pisangMinusBtn;
-    @FXML
-    private Button pisangPlusBtn;
+    private HBox handCardsContainer;
 
     @FXML
     private Button discardBtn;
@@ -56,6 +34,8 @@ public class DiscardPopupController {
     private PlayerViewModel player;
     private int targetDiscardCount;
     private final Map<ResourceType, Integer> currentSelection = new HashMap<>();
+    private final Map<ResourceType, Integer> handCounts = new HashMap<>();
+    private final List<ResourceType> discardedCardsList = new ArrayList<>();
     private DiscardCallback callback;
 
     public interface DiscardCallback {
@@ -72,102 +52,142 @@ public class DiscardPopupController {
         messageLabel.setText(String.format("YOU ROLLED A 7! YOU HAVE %d CARDS, YOU MUST DISCARD %d CARDS!", 
                 totalCards, targetDiscardCount));
 
+        // Initialize maps and selection list
+        discardedCardsList.clear();
+        currentSelection.clear();
+        handCounts.clear();
         for (ResourceType type : ResourceType.values()) {
             currentSelection.put(type, 0);
+            handCounts.put(type, player.getResourceCount(type));
         }
 
-        updateUI();
+        renderUI();
     }
 
-    private void updateUI() {
-        kayuCountLabel.setText(String.valueOf(currentSelection.get(ResourceType.KAYU)));
-        batuCountLabel.setText(String.valueOf(currentSelection.get(ResourceType.BATU_BATA)));
-        gandumCountLabel.setText(String.valueOf(currentSelection.get(ResourceType.GANDUM)));
-        bijihCountLabel.setText(String.valueOf(currentSelection.get(ResourceType.BIJIH)));
-        pisangCountLabel.setText(String.valueOf(currentSelection.get(ResourceType.PISANG)));
+    private void renderUI() {
+        renderSlots();
+        renderHandDeck();
 
-        // Disable buttons appropriately
-        kayuMinusBtn.setDisable(currentSelection.get(ResourceType.KAYU) == 0);
-        kayuPlusBtn.setDisable(currentSelection.get(ResourceType.KAYU) >= player.getResourceCount(ResourceType.KAYU));
-
-        batuMinusBtn.setDisable(currentSelection.get(ResourceType.BATU_BATA) == 0);
-        batuPlusBtn.setDisable(currentSelection.get(ResourceType.BATU_BATA) >= player.getResourceCount(ResourceType.BATU_BATA));
-
-        gandumMinusBtn.setDisable(currentSelection.get(ResourceType.GANDUM) == 0);
-        gandumPlusBtn.setDisable(currentSelection.get(ResourceType.GANDUM) >= player.getResourceCount(ResourceType.GANDUM));
-
-        bijihMinusBtn.setDisable(currentSelection.get(ResourceType.BIJIH) == 0);
-        bijihPlusBtn.setDisable(currentSelection.get(ResourceType.BIJIH) >= player.getResourceCount(ResourceType.BIJIH));
-
-        pisangMinusBtn.setDisable(currentSelection.get(ResourceType.PISANG) == 0);
-        pisangPlusBtn.setDisable(currentSelection.get(ResourceType.PISANG) >= player.getResourceCount(ResourceType.PISANG));
-
-        int selectedTotal = getSelectedTotal();
-        discardBtn.setDisable(selectedTotal != targetDiscardCount);
+        // Discard button is only enabled when exactly targetDiscardCount cards are selected
+        discardBtn.setDisable(discardedCardsList.size() != targetDiscardCount);
     }
 
-    private int getSelectedTotal() {
-        int sum = 0;
-        for (int count : currentSelection.values()) {
-            sum += count;
+    private void renderSlots() {
+        slotsContainer.getChildren().clear();
+        for (int i = 0; i < targetDiscardCount; i++) {
+            if (i < discardedCardsList.size()) {
+                ResourceType type = discardedCardsList.get(i);
+                Node cardNode = createCardNode(type, false, 0);
+                
+                int slotIndex = i;
+                cardNode.setOnMouseClicked(e -> handleSlotCardClick(slotIndex));
+                
+                slotsContainer.getChildren().add(cardNode);
+            } else {
+                slotsContainer.getChildren().add(createEmptySlot());
+            }
         }
-        return sum;
     }
 
-    @FXML
-    private void handleKayuMinus() {
-        adjustSelection(ResourceType.KAYU, -1);
+    private void renderHandDeck() {
+        handCardsContainer.getChildren().clear();
+        for (ResourceType type : ResourceType.values()) {
+            int originalCount = player.getResourceCount(type);
+            if (originalCount > 0) {
+                int countInHand = handCounts.getOrDefault(type, 0);
+                Node cardNode = createCardNode(type, true, countInHand);
+                
+                if (countInHand == 0) {
+                    cardNode.setOpacity(0.4);
+                    cardNode.setDisable(true);
+                }
+                
+                handCardsContainer.getChildren().add(cardNode);
+            }
+        }
     }
 
-    @FXML
-    private void handleKayuPlus() {
-        adjustSelection(ResourceType.KAYU, 1);
+    private StackPane createEmptySlot() {
+        StackPane slot = new StackPane();
+        slot.setPrefSize(50, 75);
+        slot.setMaxSize(50, 75);
+        slot.setMinSize(50, 75);
+        slot.setStyle("-fx-border-color: rgba(90, 60, 30, 0.5); -fx-border-style: dashed; -fx-border-width: 2; -fx-border-radius: 4; -fx-background-color: rgba(60, 40, 20, 0.15); -fx-background-radius: 4;");
+        return slot;
     }
 
-    @FXML
-    private void handleBatuMinus() {
-        adjustSelection(ResourceType.BATU_BATA, -1);
+    private Node createCardNode(ResourceType type, boolean isHandDeck, int count) {
+        StackPane cardPane = new StackPane();
+        cardPane.setPrefSize(50, 75);
+        cardPane.setMaxSize(50, 75);
+        cardPane.setMinSize(50, 75);
+        cardPane.setStyle("-fx-cursor: hand;");
+
+        String assetName = getAssetForType(type);
+        try {
+            javafx.scene.image.ImageView imgView = new javafx.scene.image.ImageView(
+                new javafx.scene.image.Image(getClass().getResourceAsStream("/assets/" + assetName))
+            );
+            imgView.setFitWidth(50);
+            imgView.setFitHeight(75);
+            cardPane.getChildren().add(imgView);
+        } catch (Exception e) {
+            Label fallbackLabel = new Label(type.name());
+            fallbackLabel.setStyle("-fx-text-fill: white; -fx-font-size: 10px;");
+            cardPane.getChildren().add(fallbackLabel);
+        }
+
+        if (isHandDeck) {
+            // Count badge at the top right
+            Label badge = new Label(String.valueOf(count));
+            badge.setPrefSize(20, 20);
+            badge.setMinSize(20, 20);
+            badge.setMaxSize(20, 20);
+            badge.setAlignment(javafx.geometry.Pos.CENTER);
+            badge.setStyle("-fx-background-color: #2b5c8f; -fx-text-fill: white; -fx-background-radius: 10; -fx-font-size: 11px; -fx-font-weight: bold; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 1, 0, 0, 1);");
+            
+            StackPane.setAlignment(badge, javafx.geometry.Pos.TOP_RIGHT);
+            StackPane.setMargin(badge, new javafx.geometry.Insets(-6, -6, 0, 0));
+            cardPane.getChildren().add(badge);
+
+            cardPane.setOnMouseClicked(e -> handleHandCardClick(type));
+        }
+
+        return cardPane;
     }
 
-    @FXML
-    private void handleBatuPlus() {
-        adjustSelection(ResourceType.BATU_BATA, 1);
+    private void handleHandCardClick(ResourceType type) {
+        if (discardedCardsList.size() >= targetDiscardCount) {
+            return;
+        }
+
+        int count = handCounts.getOrDefault(type, 0);
+        if (count > 0) {
+            handCounts.put(type, count - 1);
+            currentSelection.put(type, currentSelection.getOrDefault(type, 0) + 1);
+            discardedCardsList.add(type);
+            renderUI();
+        }
     }
 
-    @FXML
-    private void handleGandumMinus() {
-        adjustSelection(ResourceType.GANDUM, -1);
+    private void handleSlotCardClick(int index) {
+        if (index >= 0 && index < discardedCardsList.size()) {
+            ResourceType type = discardedCardsList.remove(index);
+            handCounts.put(type, handCounts.getOrDefault(type, 0) + 1);
+            currentSelection.put(type, currentSelection.getOrDefault(type, 0) - 1);
+            renderUI();
+        }
     }
 
-    @FXML
-    private void handleGandumPlus() {
-        adjustSelection(ResourceType.GANDUM, 1);
-    }
-
-    @FXML
-    private void handleBijihMinus() {
-        adjustSelection(ResourceType.BIJIH, -1);
-    }
-
-    @FXML
-    private void handleBijihPlus() {
-        adjustSelection(ResourceType.BIJIH, 1);
-    }
-
-    @FXML
-    private void handlePisangMinus() {
-        adjustSelection(ResourceType.PISANG, -1);
-    }
-
-    @FXML
-    private void handlePisangPlus() {
-        adjustSelection(ResourceType.PISANG, 1);
-    }
-
-    private void adjustSelection(ResourceType type, int delta) {
-        int current = currentSelection.get(type);
-        currentSelection.put(type, current + delta);
-        updateUI();
+    private String getAssetForType(ResourceType type) {
+        switch (type) {
+            case KAYU: return "wood-card.png";
+            case BATU_BATA: return "brick-card.png";
+            case GANDUM: return "wheat-card.png";
+            case BIJIH: return "ore-card.png";
+            case PISANG: return "banana-card.png";
+            default: return "";
+        }
     }
 
     @FXML
