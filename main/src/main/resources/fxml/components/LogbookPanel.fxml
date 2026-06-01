@@ -4,7 +4,7 @@
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox styleClass="wood-panel" VBox.vgrow="ALWAYS" spacing="5.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.controller.components.LogbookPanelController">
+<VBox styleClass="wood-panel" style="-fx-background-image: url('/assets/log-texture.png'); -fx-background-size: 100% 100%; -fx-background-color: transparent; -fx-background-insets: 0; -fx-border-color: transparent;" VBox.vgrow="ALWAYS" spacing="5.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.controller.components.LogbookPanelController">
     <Label styleClass="log-title" text="LOG" />
     <ListView fx:id="logbookList" styleClass="log-list" VBox.vgrow="ALWAYS" />
 </VBox>

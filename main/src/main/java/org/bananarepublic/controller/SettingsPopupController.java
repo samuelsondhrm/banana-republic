@@ -140,9 +140,9 @@ public class SettingsPopupController {
                         Label timeLbl = new Label(item.timestamp);
                         timeLbl.setStyle("-fx-font-family: 'Cinzel'; -fx-font-size: 12px; -fx-text-fill: #5d3f1c;");
                         box.getChildren().add(timeLbl);
-                        box.setStyle("-fx-background-color: #dcb381; -fx-background-radius: 8; -fx-padding: 10; -fx-cursor: hand;");
+                        box.setStyle("-fx-background-image: url('/assets/save-item-wood-texture.png'); -fx-background-size: 100% 100%; -fx-background-color: transparent; -fx-background-radius: 8; -fx-padding: 10; -fx-cursor: hand;");
                     } else {
-                        box.setStyle("-fx-background-color: #8b5a2b; -fx-background-radius: 8; -fx-border-color: #5d3f1c; -fx-border-style: dashed; -fx-border-radius: 8; -fx-padding: 15; -fx-alignment: center; -fx-cursor: hand;");
+                        box.setStyle("-fx-background-image: url('/assets/save-item-wood-texture.png'); -fx-background-size: 100% 100%; -fx-background-color: transparent; -fx-background-radius: 8; -fx-border-color: #5d3f1c; -fx-border-style: dashed; -fx-border-radius: 8; -fx-padding: 15; -fx-alignment: center; -fx-cursor: hand;");
                     }
                     
                     setGraphic(box);
