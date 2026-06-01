@@ -50,8 +50,6 @@ public class GameController extends BaseController {
     private GameViewModel gameVM;
 
     private ConcreteBoard gameBoard;
-    private PopupManager popupManager;
-    private BoardRenderer boardRenderer;
 
     @FXML
     private StackPane rootPane;
@@ -104,14 +102,20 @@ public class GameController extends BaseController {
     public void initialize() {
         // Ambil GameViewModel dari context
         gameVM = AppSession.getInstance().getGameViewModel();
-
-        popupManager = new PopupManager(rootPane, gameVM, playerHandBox);
-        boardRenderer = new BoardRenderer(gameVM);
+        if (gameVM == null) {
+            List<org.bananarepublic.core.game.DefaultGameSetup.PlayerConfig> configs = new ArrayList<>();
+            configs.add(new org.bananarepublic.core.game.DefaultGameSetup.PlayerConfig(0, "Kebin", "#C0392B", "Red"));
+            configs.add(new org.bananarepublic.core.game.DefaultGameSetup.PlayerConfig(1, "Gro", "#2980B9", "Blue"));
+            configs.add(new org.bananarepublic.core.game.DefaultGameSetup.PlayerConfig(2, "Stewart", "#E67E22", "Orange"));
+            org.bananarepublic.api.model.GameState defaultState = new org.bananarepublic.core.game.GameContext(new org.bananarepublic.core.game.DefaultGameSetup(configs, 42L));
+            gameVM = new GameViewModel(defaultState);
+        }
 
         renderOceanBackground();
         javafx.beans.value.ChangeListener<Number> resizeListener = (obs, oldVal, newVal) -> {
             if (mapContainer.getWidth() > 0 && mapContainer.getHeight() > 0) {
-                boardRenderer.render(gameVM.getBoard(), mapContainer);
+                BoardRenderer renderer = new BoardRenderer(gameVM);
+                renderer.render(gameVM.getBoard(), mapContainer);
             }
         };
         mapContainer.widthProperty().addListener(resizeListener);
@@ -119,7 +123,8 @@ public class GameController extends BaseController {
         
         // Fallback initial render
         javafx.application.Platform.runLater(() -> {
-            boardRenderer.render(gameVM.getBoard(), mapContainer);
+            BoardRenderer renderer = new BoardRenderer(gameVM);
+            renderer.render(gameVM.getBoard(), mapContainer);
         });
 
         bindToViewModel();
@@ -523,13 +528,14 @@ public class GameController extends BaseController {
         devCardBtn.disableProperty().bind(gameVM.canBuyDevCardProperty().not());
         revealSecretBtn.disableProperty().bind(gameVM.canDeclareVictoryProperty().not());
 
+        gameVM.boardUpdatedProperty().addListener((obs, oldVal, newVal) -> {
+            BoardRenderer renderer = new BoardRenderer(gameVM);
+            renderer.render(gameVM.getBoard(), mapContainer);
+        });
+
         gameVM.gameOverProperty().addListener((obs, oldV, newV) -> {
             if (newV) SceneRouter.getInstance().navigateTo(SceneRouter.Screen.END_GAME);
         });
-
-        gameVM.boardChangedProperty().addListener((obs, o, n) ->
-            javafx.application.Platform.runLater(() -> boardRenderer.render(gameVM.getBoard(), mapContainer))
-        );
 
         timerLabel.textProperty().bind(Bindings.createStringBinding(() -> {
             int totalSeconds = gameVM.getTimer().secondsRemainingProperty().get();

@@ -298,10 +298,44 @@ public class BoardRenderer {
 
         if (mode == BoardInteractionMode.PLACING_POST && interactionHandler.canPlacePostAt(vertex)) {
             interactionHandler.buildPost(vId);
+            interactionHandler.cancelInteraction();
+            updateVertexNodeVisual(vId, vertex);
         } else if (mode == BoardInteractionMode.PLACING_LAB && interactionHandler.canPlaceLabAt(vertex)) {
             interactionHandler.buildLab(vId);
+            interactionHandler.cancelInteraction();
+            updateVertexNodeVisual(vId, vertex);
         }
     }
+   private void updateVertexNodeVisual(String vId, Vertex vertex) {
+        for (Node node : vertexLayer) {
+            if (node instanceof Circle && vId.equals(node.getId())) {
+                Circle circle = (Circle) node;
+                Structure s = vertex.getStructure();
+                if (s != null) {
+                    circle.setFill(Color.web(s.getOwner().getColor()));
+                    circle.setStroke(Color.WHITE);
+                    circle.setStrokeWidth(2);
+                    boolean isLab = s.type() == Structure.Type.LABORATORY;
+                    circle.setRadius(isLab ? 14 : VERTEX_RADIUS_ACTIVE);
+                }
+                break;
+            }
+        }
+    }
+    private void updateEdgeNodeVisual(org.bananarepublic.api.board.EdgePos pos, Edge edge) {
+        String eId = ConcreteBoard.edgePosToId(pos);
+        for (Node node : edgeLayer) {
+            if (node instanceof Line && eId.equals(node.getId())) {
+                Line line = (Line) node;
+                if (edge.getRoadOwner() != null) {
+                    line.setStroke(Color.web(edge.getRoadOwner().getColor()));
+                    line.setOpacity(1.0);
+                }
+                break;
+            }
+        }
+    }
+
 
     private void renderEdges(ConcreteBoard board) {
         int currentPlayerId = interactionHandler.currentPlayerIdProperty().get();
@@ -340,6 +374,8 @@ public class BoardRenderer {
 
         if (mode == BoardInteractionMode.PLACING_ROAD && interactionHandler.canPlaceRoadAt(edge)) {
             interactionHandler.buildRoad(v0Id, v1Id);
+            interactionHandler.cancelInteraction();
+            updateEdgeNodeVisual(edge.position(), edge);
         }
     }
 

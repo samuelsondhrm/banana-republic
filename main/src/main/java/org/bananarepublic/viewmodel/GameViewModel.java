@@ -42,6 +42,7 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
     private final BooleanProperty canBuyDevCard = new SimpleBooleanProperty(false);
     private final BooleanProperty isTradePhase = new SimpleBooleanProperty(false);
     private final BooleanProperty canDeclareVictory = new SimpleBooleanProperty(false);
+    private final BooleanProperty boardUpdated = new SimpleBooleanProperty(false);
     private final ObjectProperty<BoardInteractionMode> interactionMode = new SimpleObjectProperty<>(
             BoardInteractionMode.IDLE);
     private final StringProperty currentPlayerName = new SimpleStringProperty("");
@@ -355,6 +356,7 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
             }
 
             gameState.getWinner().ifPresent(winner -> canDeclareVictory.set(winner.getId() == currentPlayerId.get()));
+            boardUpdated.set(!boardUpdated.get());
         });
     }
 
@@ -363,13 +365,25 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
     }
 
     void updateBuildPermissions(Player player) {
-        canBuildRoad.set(player.canBuildRoad() && player.numRoads() > 0);
-        canBuildPost.set(player.canBuildPost() && player.numPosts() > 0);
-        canBuildLab.set(player.canBuildLab() && player.numLabs() > 0);
-        canBuyDevCard.set(player.canBuyDevelopmentCard());
+        if (gameState != null && gameState.isSetupPhase()) {
+            org.bananarepublic.core.game.Setup setupObj = ((org.bananarepublic.core.game.GameContext) gameState).getSetup();
+            boolean hasPlacedPost = setupObj.getLastBuiltPost() != null;
+            canBuildPost.set(player.numPosts() > 0 && !hasPlacedPost);
+            canBuildRoad.set(player.numRoads() > 0 && hasPlacedPost);
+            canBuildLab.set(false);
+        }else {
+            canBuildRoad.set(player.canBuildRoad() && player.numRoads() > 0);
+            canBuildPost.set(player.canBuildPost() && player.numPosts() > 0);
+            canBuildLab.set(player.canBuildLab() && player.numLabs() > 0);
+            canBuyDevCard.set(player.canBuyDevelopmentCard());
+        }
     }
 
     // ========== PROPERTY GETTERS ==========
+
+    public BooleanProperty boardUpdatedProperty() {
+        return boardUpdated;
+    }
 
     public IntegerProperty diceResult1Property() {
         return diceResult1;
@@ -442,9 +456,6 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
     public TurnTimer getTimer() {
         return timer;
     }
-
-
-
     public ConcreteBoard getBoard() {
         return board;
     }
