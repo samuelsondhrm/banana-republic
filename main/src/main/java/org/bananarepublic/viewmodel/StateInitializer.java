@@ -117,6 +117,7 @@ public class StateInitializer implements GameViewModelInitializer {
                 AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
                 vm.syncFromState();
                 vm.getLogbookViewModel().addEntry(response.message());
+                vm.notifyBoardChanged();
             } else {
                 vm.getLogbookViewModel().addEntry(response.message());
             }
@@ -140,6 +141,7 @@ public class StateInitializer implements GameViewModelInitializer {
                 AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
                 vm.syncFromState();
                 vm.getLogbookViewModel().addEntry(response.message());
+                vm.notifyBoardChanged();
             } else {
                 vm.getLogbookViewModel().addEntry(response.message());
             }
@@ -176,6 +178,7 @@ public class StateInitializer implements GameViewModelInitializer {
                 AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
                 vm.syncFromState();
                 vm.getLogbookViewModel().addEntry(response.message());
+                vm.notifyBoardChanged();
             } else {
                 vm.getLogbookViewModel().addEntry(response.message());
             }
