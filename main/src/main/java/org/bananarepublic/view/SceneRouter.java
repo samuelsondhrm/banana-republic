@@ -19,6 +19,7 @@ public class SceneRouter {
     private Parent startMenuRoot;
 
     public enum Screen {
+        SPLASH_LOADING,
         MAIN_MENU,
         MANAGE_PLUGINS,
         LOAD_GAME,
@@ -155,6 +156,7 @@ public class SceneRouter {
      */
     private String getFXMLPathForScreen(Screen screen) {
         switch (screen) {
+            case SPLASH_LOADING: return "/fxml/screens/SplashLoading.fxml";
             case MAIN_MENU: return "/fxml/screens/MainMenu.fxml";
             case MANAGE_PLUGINS: return "/fxml/screens/ManagePlugins.fxml";
             case LOAD_GAME: return "/fxml/screens/LoadGame.fxml";

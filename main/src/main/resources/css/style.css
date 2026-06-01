@@ -969,3 +969,24 @@
   -fx-shape: null;
   -fx-padding: 8;
 }
+
+/* Splash loading screen progress bar customization */
+.splash-progress-bar {
+  -fx-pref-width: 320px;
+  -fx-pref-height: 18px;
+}
+
+.splash-progress-bar > .track {
+  -fx-background-color: #0b0c10;
+  -fx-background-radius: 10px;
+  -fx-border-color: #888888;
+  -fx-border-width: 1.5px;
+  -fx-border-radius: 10px;
+}
+
+.splash-progress-bar > .bar {
+  -fx-background-color: linear-gradient(to right, #a4764b, #d19f68, #ffe8a1, #d19f68, #a4764b);
+  -fx-background-radius: 8px;
+  -fx-effect: dropshadow(three-pass-box, rgba(209, 159, 104, 0.8), 10, 0.4, 0, 0);
+}
+

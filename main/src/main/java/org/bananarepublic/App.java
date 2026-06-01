@@ -29,14 +29,11 @@ public class App extends Application {
         primaryStage.centerOnScreen();
         primaryStage.show();
 
-        // Navigasi secara dinamis setelah stage ditampilkan dengan jeda aman
-        javafx.animation.PauseTransition startupDelay = new javafx.animation.PauseTransition(
-            javafx.util.Duration.millis(300)
-        );
-        startupDelay.setOnFinished(event -> {
-            router.navigateTo(SceneRouter.Screen.MAIN_MENU);
+        // Navigate immediately to the Splash Loading screen.
+        // The SplashLoading screen handles safe transition delays and initializes BGM.
+        javafx.application.Platform.runLater(() -> {
+            router.navigateTo(SceneRouter.Screen.SPLASH_LOADING);
         });
-        startupDelay.play();
     }
 
     public static void main(String[] args) {
