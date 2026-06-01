@@ -49,8 +49,7 @@ public class DummyInitializer implements GameViewModelInitializer {
         vm.getLogbookViewModel().addEntry("🏆 Victory declared (dummy)");
         org.bananarepublic.viewmodel.AudioManager.getInstance().stopBgm();
         org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/victory-sfx.mp3");
-        javafx.application.Platform.runLater(() -> org.bananarepublic.view.SceneRouter.getInstance()
-                .navigateTo(org.bananarepublic.view.SceneRouter.Screen.END_GAME));
+        javafx.application.Platform.runLater(() -> vm.gameOverProperty().set(true));
     }
 
     @Override

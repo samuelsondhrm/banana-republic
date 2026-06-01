@@ -195,6 +195,10 @@ public class GameController extends BaseController {
         devCardBtn.disableProperty().bind(gameVM.canBuyDevCardProperty().not());
         revealSecretBtn.disableProperty().bind(gameVM.canDeclareVictoryProperty().not());
 
+        gameVM.gameOverProperty().addListener((obs, oldV, newV) -> {
+            if (newV) SceneRouter.getInstance().navigateTo(SceneRouter.Screen.END_GAME);
+        });
+
         timerLabel.textProperty().bind(Bindings.createStringBinding(() -> {
             int totalSeconds = gameVM.getTimer().secondsRemainingProperty().get();
             return String.format("%02d:%02d", totalSeconds / 60, totalSeconds % 60);

@@ -40,8 +40,7 @@ public class StateInitializer implements GameViewModelInitializer {
         vm.getLogbookViewModel().addEntry("🏆 Victory declared!");
         org.bananarepublic.viewmodel.AudioManager.getInstance().stopBgm();
         org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/victory-sfx.mp3");
-        javafx.application.Platform.runLater(() -> org.bananarepublic.view.SceneRouter.getInstance()
-                .navigateTo(org.bananarepublic.view.SceneRouter.Screen.END_GAME));
+        javafx.application.Platform.runLater(() -> vm.gameOverProperty().set(true));
         if (vm.getGameState() != null) {
             vm.getGameState().getWinner().ifPresent(w -> vm.getLogbookViewModel().addEntry(w.getName() + " wins!"));
         }

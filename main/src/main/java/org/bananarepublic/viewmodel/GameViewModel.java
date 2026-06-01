@@ -44,6 +44,7 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
             BoardInteractionMode.IDLE);
     private final StringProperty currentPlayerName = new SimpleStringProperty("");
     private final IntegerProperty currentPlayerId = new SimpleIntegerProperty(-1);
+    private final BooleanProperty gameOver = new SimpleBooleanProperty(false);
 
     private final ObservableList<PlayerViewModel> playerViewModels = FXCollections.observableArrayList();
     private final BankViewModel bankViewModel = new BankViewModel();
@@ -367,6 +368,10 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
 
     public BooleanProperty canDeclareVictoryProperty() {
         return canDeclareVictory;
+    }
+
+    public BooleanProperty gameOverProperty() {
+        return gameOver;
     }
 
     public ObjectProperty<BoardInteractionMode> interactionModeProperty() {
