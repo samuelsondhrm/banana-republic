@@ -260,7 +260,7 @@ public class BoardRenderer {
                 String colorName = CardUIHelper.getColorName(s.getOwner().getColor());
                 boolean isLab = s.type() == Structure.Type.LABORATORY;
                 String assetName = (isLab ? "Lab-" : "Pos-") + colorName + ".png";
-                double size = isLab ? 30.0 : 24.0;
+                double size = isLab ? 48.0 : 38.0;
 
                 try {
                     ImageView iv = new ImageView(
@@ -316,7 +316,7 @@ public class BoardRenderer {
                     circle.setStroke(Color.WHITE);
                     circle.setStrokeWidth(2);
                     boolean isLab = s.type() == Structure.Type.LABORATORY;
-                    circle.setRadius(isLab ? 14 : VERTEX_RADIUS_ACTIVE);
+                    circle.setRadius(isLab ? 24.0 : 19.0);
                 }
                 break;
             }
