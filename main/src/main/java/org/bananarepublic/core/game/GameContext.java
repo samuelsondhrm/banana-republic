@@ -468,25 +468,113 @@ public class GameContext implements GameState {
 
     @Override
     public Response<Player> checkStatus() {
-        for (Player player : players) {
-            if (player.getRoadLength() >= 5
-                    && (longestRoadHolder == null
-                            || player.getRoadLength() > longestRoadHolder.getRoadLength())) {
+        Player newRoadHolder = longestRoadHolder;
+        int maxRoadLength = 0;
+        for (Player p : players) {
+            if (p.getRoadLength() > maxRoadLength) {
+                maxRoadLength = p.getRoadLength();
+            }
+        }
+
+        if (maxRoadLength < 5) {
+            if (longestRoadHolder != null) {
+                longestRoadHolder.removeCard(longestRoadCard);
+                longestRoadHolder = null;
+            }
+        } else {
+            List<Player> leaders = new ArrayList<>();
+            for (Player p : players) {
+                if (p.getRoadLength() == maxRoadLength) {
+                    leaders.add(p);
+                }
+            }
+
+            if (longestRoadHolder == null) {
+                if (leaders.size() == 1) {
+                    newRoadHolder = leaders.getFirst();
+                }
+            } else {
+                int currentHolderLength = longestRoadHolder.getRoadLength();
+                if (currentHolderLength < 5) {
+                    if (leaders.size() == 1) {
+                        newRoadHolder = leaders.getFirst();
+                    } else {
+                        newRoadHolder = null;
+                    }
+                } else if (maxRoadLength > currentHolderLength) {
+                    if (leaders.size() == 1) {
+                        newRoadHolder = leaders.getFirst();
+                    } else {
+                        newRoadHolder = null;
+                    }
+                } else {
+                    newRoadHolder = longestRoadHolder;
+                }
+            }
+
+            if (newRoadHolder != longestRoadHolder) {
                 if (longestRoadHolder != null) {
                     longestRoadHolder.removeCard(longestRoadCard);
                 }
-                longestRoadHolder = player;
-                player.addCard(longestRoadCard);
+                longestRoadHolder = newRoadHolder;
+                if (longestRoadHolder != null) {
+                    longestRoadHolder.addCard(longestRoadCard);
+                }
+            }
+        }
+
+        Player newArmyHolder = largestArmyHolder;
+        int maxArmyCount = 0;
+        for (Player p : players) {
+            if (p.getArmyCount() > maxArmyCount) {
+                maxArmyCount = p.getArmyCount();
+            }
+        }
+
+        if (maxArmyCount < 3) {
+            if (largestArmyHolder != null) {
+                largestArmyHolder.removeCard(largestArmyCard);
+                largestArmyHolder = null;
+            }
+        } else {
+            List<Player> leaders = new ArrayList<>();
+            for (Player p : players) {
+                if (p.getArmyCount() == maxArmyCount) {
+                    leaders.add(p);
+                }
             }
 
-            if (player.getArmyCount() >= 3
-                    && (largestArmyHolder == null
-                            || player.getArmyCount() > largestArmyHolder.getArmyCount())) {
+            if (largestArmyHolder == null) {
+                if (leaders.size() == 1) {
+                    newArmyHolder = leaders.getFirst();
+                }
+            } else {
+                int currentHolderArmy = largestArmyHolder.getArmyCount();
+                if (currentHolderArmy < 3) {
+                    if (leaders.size() == 1) {
+                        newArmyHolder = leaders.getFirst();
+                    } else {
+                        newArmyHolder = null;
+                    }
+                } else if (maxArmyCount > currentHolderArmy) {
+                    if (leaders.size() == 1) {
+                        newArmyHolder = leaders.getFirst();
+                    } else {
+                        newArmyHolder = null;
+                    }
+                } else {
+                    newArmyHolder = largestArmyHolder;
+                }
+            }
+
+            if (newArmyHolder != largestArmyHolder) {
                 if (largestArmyHolder != null) {
                     largestArmyHolder.removeCard(largestArmyCard);
                 }
-                largestArmyHolder = player;
-                player.addCard(largestArmyCard);
+                largestArmyHolder = newArmyHolder;
+                if (largestArmyHolder != null) {
+                    largestArmyHolder.addCard(largestArmyCard);
+                }
             }
         }
 

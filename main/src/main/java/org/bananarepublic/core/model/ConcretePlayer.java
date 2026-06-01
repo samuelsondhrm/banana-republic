@@ -211,7 +211,7 @@ public class ConcretePlayer implements Player {
 
     @Override
     public int getRoadLength() {
-        return roads.getDiameter(this);
+        return roads.getRoadLength(this);
     }
 
     @Override
