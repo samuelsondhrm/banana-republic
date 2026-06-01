@@ -34,7 +34,7 @@
                 <ImageView styleClass="menu-icon" fitHeight="20.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                     <Image url="@../../assets/finger-ptr.png" />
                 </ImageView>
-                <Button styleClass="save-card-btn" prefWidth="540.0" prefHeight="76.0" minHeight="76.0" maxHeight="76.0" maxWidth="-Infinity" focusTraversable="false" onAction="#handleLoadSave1">
+                <Button styleClass="save-card-btn" style="-fx-background-image: url('/assets/save-item-wood-texture.png'); -fx-background-size: 100% 100%; -fx-background-color: transparent; -fx-border-color: transparent;" prefWidth="540.0" prefHeight="76.0" minHeight="76.0" maxHeight="76.0" maxWidth="-Infinity" focusTraversable="false" onAction="#handleLoadSave1">
                     <graphic>
                         <VBox alignment="CENTER_LEFT" spacing="4.0">
                             <Label text="SAVED GAME 1" styleClass="save-card-title" />
@@ -50,7 +50,7 @@
                 <ImageView styleClass="menu-icon" fitHeight="20.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                     <Image url="@../../assets/finger-ptr.png" />
                 </ImageView>
-                <Button styleClass="save-card-btn" prefWidth="540.0" prefHeight="76.0" minHeight="76.0" maxHeight="76.0" maxWidth="-Infinity" focusTraversable="false" onAction="#handleLoadSave2">
+                <Button styleClass="save-card-btn" style="-fx-background-image: url('/assets/save-item-wood-texture.png'); -fx-background-size: 100% 100%; -fx-background-color: transparent; -fx-border-color: transparent;" prefWidth="540.0" prefHeight="76.0" minHeight="76.0" maxHeight="76.0" maxWidth="-Infinity" focusTraversable="false" onAction="#handleLoadSave2">
                     <graphic>
                         <VBox alignment="CENTER_LEFT" spacing="4.0">
                             <Label text="SAVED GAME 2" styleClass="save-card-title" />
