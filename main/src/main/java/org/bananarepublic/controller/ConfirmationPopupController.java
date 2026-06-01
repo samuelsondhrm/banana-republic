@@ -35,8 +35,13 @@ public class ConfirmationPopupController {
         this.onConfirm = onConfirm;
     }
 
+    private void playClickSfx() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
+    }
+
     @FXML
     private void handleYes() {
+        playClickSfx();
         if (onConfirm != null) {
             onConfirm.run();
         }
@@ -45,6 +50,7 @@ public class ConfirmationPopupController {
 
     @FXML
     private void handleNo() {
+        playClickSfx();
         closePopup();
     }
 

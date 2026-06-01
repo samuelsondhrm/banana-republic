@@ -84,16 +84,20 @@ public class SettingsPopupController {
         initVolumeTab();
     }
 
+    private void playClickSfx() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
+    }
+
     // TAB SWITCHING LOGIC
 
     @FXML
-    private void showSaveGameTab() { switchTab(saveGameContent, tabSaveGame); }
+    private void showSaveGameTab() { playClickSfx(); switchTab(saveGameContent, tabSaveGame); }
 
     @FXML
-    private void showLoadPluginTab() { switchTab(loadPluginContent, tabLoadPlugin); }
+    private void showLoadPluginTab() { playClickSfx(); switchTab(loadPluginContent, tabLoadPlugin); }
 
     @FXML
-    private void showVolumeTab() { switchTab(volumeContent, tabVolume); }
+    private void showVolumeTab() { playClickSfx(); switchTab(volumeContent, tabVolume); }
 
     private void switchTab(VBox content, ToggleButton activeTabButton) {
         saveGameContent.setVisible(false);
@@ -154,6 +158,7 @@ public class SettingsPopupController {
         saveSlotList.setOnMouseClicked(e -> {
             int idx = saveSlotList.getSelectionModel().getSelectedIndex();
             if (idx >= 0) {
+                playClickSfx();
                 SaveSlot slot = saveSlotList.getItems().get(idx);
                 if (slot.timestamp.isEmpty()) {
                     // Empty slot -> Save directly
@@ -194,6 +199,7 @@ public class SettingsPopupController {
 
     @FXML
     private void onBrowseFile() {
+        playClickSfx();
         FileChooser fileChooser = new FileChooser();
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JAR Files", "*.jar"));
         File file = fileChooser.showOpenDialog(saveSlotList.getScene().getWindow());
@@ -238,6 +244,7 @@ public class SettingsPopupController {
 
     @FXML
     private void onApplyPlugin() {
+        playClickSfx();
         if (selectedPluginFile != null) {
             System.out.println("Plugin load requested: " + selectedPluginFile.getAbsolutePath());
             if (listener != null) listener.onPluginLoadRequested(selectedPluginFile);
@@ -248,6 +255,7 @@ public class SettingsPopupController {
 
     @FXML
     private void onCancelPlugin() {
+        playClickSfx();
         selectedPluginFile = null;
         selectedPluginLabel.setText("No file selected");
         pluginErrorLabel.setText("");
@@ -275,6 +283,7 @@ public class SettingsPopupController {
 
     @FXML
     private void onApplyVolume() {
+        playClickSfx();
         System.out.println("Volume applied: Master=" + masterSlider.getValue() + 
                            ", Music=" + musicSlider.getValue() + 
                            ", SFX=" + sfxSlider.getValue());
@@ -289,6 +298,7 @@ public class SettingsPopupController {
 
     @FXML
     private void onCancelVolume() {
+        playClickSfx();
         org.bananarepublic.viewmodel.VolumeSettings settings = org.bananarepublic.viewmodel.VolumeSettings.getInstance();
         masterSlider.setValue(settings.getMasterVolume() * 100.0);
         musicSlider.setValue(settings.getMusicVolume() * 100.0);

@@ -22,13 +22,19 @@ public class LoadGameController {
     @FXML
     private Button backBtn;
 
+    private void playClickSfx() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
+    }
+
     @FXML
     private void handleLoadSave1() {
+        playClickSfx();
         showLoadConfirmation("slot_0.json");
     }
 
     @FXML
     private void handleLoadSave2() {
+        playClickSfx();
         showLoadConfirmation("slot_1.json");
     }
 
@@ -90,6 +96,7 @@ public class LoadGameController {
 
     @FXML
     private void handleBack() {
+        playClickSfx();
         SceneRouter.getInstance().navigateTo(SceneRouter.Screen.MAIN_MENU);
     }
 }

@@ -20,14 +20,20 @@ public class NewGameController {
         updateSelectionState();
     }
 
+    private void playClickSfx() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
+    }
+
     @FXML
     private void handleSelect3P() {
+        playClickSfx();
         GameSetupContext.getInstance().setPlayerCount(3);
         updateSelectionState();
     }
 
     @FXML
     private void handleSelect4P() {
+        playClickSfx();
         GameSetupContext.getInstance().setPlayerCount(4);
         updateSelectionState();
     }
@@ -49,11 +55,13 @@ public class NewGameController {
 
     @FXML
     private void handleContinue() {
+        playClickSfx();
         SceneRouter.getInstance().navigateTo(SceneRouter.Screen.PLAYER_SETTINGS);
     }
 
     @FXML
     private void handleBack() {
+        playClickSfx();
         SceneRouter.getInstance().navigateTo(SceneRouter.Screen.MAIN_MENU);
     }
 }

@@ -131,13 +131,18 @@ public class PlayerSettingsController {
         colorPickerPopup.show(sourceCircle.getScene().getWindow(), pt.getX() + 30, pt.getY() - 30);
     }
 
-    @FXML private void handlePickColor1() { showColorPicker(color1); }
-    @FXML private void handlePickColor2() { showColorPicker(color2); }
-    @FXML private void handlePickColor3() { showColorPicker(color3); }
-    @FXML private void handlePickColor4() { showColorPicker(color4); }
+    private void playClickSfx() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
+    }
+
+    @FXML private void handlePickColor1() { playClickSfx(); showColorPicker(color1); }
+    @FXML private void handlePickColor2() { playClickSfx(); showColorPicker(color2); }
+    @FXML private void handlePickColor3() { playClickSfx(); showColorPicker(color3); }
+    @FXML private void handlePickColor4() { playClickSfx(); showColorPicker(color4); }
 
     @FXML
     private void handleContinue() {
+        playClickSfx();
         // GameViewModel dummy mode for now
         GameViewModel gvm = new GameViewModel();
         GameContext.getInstance().setGameViewModel(gvm);
@@ -147,6 +152,7 @@ public class PlayerSettingsController {
 
     @FXML
     private void handleBack() {
+        playClickSfx();
         SceneRouter.getInstance().navigateTo(SceneRouter.Screen.NEW_GAME);
     }
 
