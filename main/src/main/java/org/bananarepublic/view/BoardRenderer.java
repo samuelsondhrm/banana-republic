@@ -14,6 +14,7 @@ import javafx.scene.shape.Line;
 import javafx.scene.shape.Polygon;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+import org.bananarepublic.controller.CardUIHelper;
 
 import org.bananarepublic.api.board.Edge;
 import org.bananarepublic.api.board.Tile;
@@ -39,6 +40,7 @@ public class BoardRenderer {
     private final BoardInteractionHandler interactionHandler;
     private double centerOffsetX, centerOffsetY;
     private ConcreteBoard board;
+    private javafx.beans.value.ChangeListener<BoardInteractionMode> modeListener;
 
     private final List<Node> bgLayer = new ArrayList<>();
     private final List<Node> harborLayer = new ArrayList<>();
@@ -86,8 +88,11 @@ public class BoardRenderer {
         container.getChildren().addAll(structLayer);
         container.getChildren().addAll(tileClickLayer);
 
-        interactionHandler.interactionModeProperty()
-                .addListener((obs, oldMode, newMode) -> updateInteractionHighlights(board, container, newMode));
+        if (modeListener != null) {
+            interactionHandler.interactionModeProperty().removeListener(modeListener);
+        }
+        modeListener = (obs, oldMode, newMode) -> updateInteractionHighlights(board, container, newMode);
+        interactionHandler.interactionModeProperty().addListener(modeListener);
     }
 
     private void renderTilesAndHarbors(ConcreteBoard board) {
@@ -252,12 +257,34 @@ public class BoardRenderer {
                 circle.setStroke(Color.TRANSPARENT);
             } else {
                 Structure s = vertex.getStructure();
-                Color playerColor = Color.web(s.getOwner().getColor());
+                String colorName = CardUIHelper.getColorName(s.getOwner().getColor());
                 boolean isLab = s.type() == Structure.Type.LABORATORY;
-                circle.setRadius(isLab ? 14 : VERTEX_RADIUS_ACTIVE);
-                circle.setFill(playerColor);
-                circle.setStroke(Color.WHITE);
-                circle.setStrokeWidth(2);
+                String assetName = (isLab ? "Lab-" : "Pos-") + colorName + ".png";
+                double size = isLab ? 30.0 : 24.0;
+
+                try {
+                    ImageView iv = new ImageView(
+                            new Image(getClass().getResourceAsStream("/assets/" + assetName)));
+                    iv.setFitWidth(size);
+                    iv.setFitHeight(size);
+                    iv.setPreserveRatio(true);
+                    iv.setLayoutX(px[0] - size / 2.0);
+                    iv.setLayoutY(px[1] - size / 2.0);
+                    iv.setMouseTransparent(true);
+                    structLayer.add(iv);
+                } catch (Exception e) {
+                    // fallback: circle berwarna jika asset tidak ada
+                    circle.setRadius(isLab ? 14 : VERTEX_RADIUS_ACTIVE);
+                    Color playerColor = Color.web(s.getOwner().getColor());
+                    circle.setFill(playerColor);
+                    circle.setStroke(Color.WHITE);
+                    circle.setStrokeWidth(2);
+                }
+
+                // Circle tetap ada tapi transparan (untuk interaksi klik)
+                circle.setFill(Color.TRANSPARENT);
+                circle.setStroke(Color.TRANSPARENT);
+                circle.setRadius(size / 2.0);
             }
 
             circle.setOnMouseClicked(e -> handleVertexClick(vId, vertex, currentPlayerId));
