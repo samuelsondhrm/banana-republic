@@ -34,6 +34,15 @@ public class PlayerSelectPopupController {
         void onPlayerSelected(PlayerViewModel player);
     }
 
+    @FXML
+    public void initialize() {
+        // Change checkmark button opacity to look disabled when disable = true
+        confirmButton.disableProperty().addListener((obs, old, newVal) -> {
+            confirmButton.setOpacity(newVal ? 0.5 : 1.0);
+        });
+        confirmButton.setOpacity(0.5); // Initial state
+    }
+
     public void setCloseCallback(Runnable callback) {
         this.closeCallback = callback;
     }
@@ -48,21 +57,22 @@ public class PlayerSelectPopupController {
         confirmButton.setDisable(true);
         
         for (PlayerViewModel player : players) {
-            VBox playerBox = new VBox(10);
-            playerBox.setAlignment(Pos.TOP_CENTER);
+            VBox playerBox = new VBox(8);
+            playerBox.setAlignment(Pos.CENTER);
             playerBox.setCursor(Cursor.HAND);
             
-            Circle avatar = new Circle(25);
+            Circle avatar = new Circle(24);
             try {
                 avatar.setFill(Color.web(player.colorIdProperty().get()));
             } catch (Exception e) {
                 avatar.setFill(Color.GRAY);
             }
-            avatar.setStroke(Color.BLACK);
-            avatar.setStrokeWidth(2);
+            avatar.setStroke(Color.web("#3d2b1f"));
+            avatar.setStrokeWidth(2.5);
+            avatar.setEffect(new DropShadow(javafx.scene.effect.BlurType.THREE_PASS_BOX, Color.web("rgba(0,0,0,0.35)"), 4.0, 0.0, 0.0, 2.0));
             
             Label nameLabel = new Label(player.nameProperty().get());
-            nameLabel.setStyle("-fx-font-family: 'Cinzel'; -fx-font-size: 16px; -fx-text-fill: #3d2b1f; -fx-font-weight: bold;");
+            nameLabel.setStyle("-fx-font-family: 'Cinzel Bold', 'Cinzel'; -fx-font-size: 13px; -fx-text-fill: #3d2b1f; -fx-font-weight: bold;");
             
             playerBox.getChildren().addAll(avatar, nameLabel);
             
@@ -78,23 +88,26 @@ public class PlayerSelectPopupController {
         this.selectedPlayer = player;
         confirmButton.setDisable(false);
         
+        // Reset stroke/effects for all avatars in container
         for (javafx.scene.Node node : playersContainer.getChildren()) {
             if (node instanceof VBox) {
                 VBox box = (VBox) node;
                 if (!box.getChildren().isEmpty() && box.getChildren().get(0) instanceof Circle) {
                     Circle c = (Circle) box.getChildren().get(0);
-                    c.setStroke(Color.BLACK);
-                    c.setStrokeWidth(2);
-                    c.setEffect(null);
+                    c.setStroke(Color.web("#3d2b1f"));
+                    c.setStrokeWidth(2.5);
+                    c.setEffect(new DropShadow(javafx.scene.effect.BlurType.THREE_PASS_BOX, Color.web("rgba(0,0,0,0.35)"), 4.0, 0.0, 0.0, 2.0));
                 }
             }
         }
         
+        // Highlight selected avatar with thick white stroke and glow
         avatar.setStroke(Color.WHITE);
-        avatar.setStrokeWidth(4);
+        avatar.setStrokeWidth(4.0);
+        
         DropShadow glow = new DropShadow();
         glow.setColor(Color.WHITE);
-        glow.setRadius(10);
+        glow.setRadius(12);
         avatar.setEffect(glow);
     }
 
