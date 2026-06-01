@@ -3,11 +3,13 @@ package org.bananarepublic.core.board;
 import org.bananarepublic.core.game.Player;
 import org.bananarepublic.core.game.ResourceType;
 
+import java.util.Map;
+
 /**
  * Abstract class representing a structure built on a vertex
  * Has owner (Player), location (Vertex), and type (StructureType)
  */
-public abstract class Structure{
+public abstract class Structure implements Building{
     /**
      * Player who owns this structure
      */
@@ -82,4 +84,6 @@ public abstract class Structure{
     public void setType(StructureType t){
         this.type = t;
     }
+
+    public abstract Map<Integer, Map<ResourceType, Integer>> collectResource(ResourceType type);
 }

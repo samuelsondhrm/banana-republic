@@ -177,70 +177,68 @@ public class Board {
      * Initializes harbors on coastal vertices
      */
     private void initHarbor(){
-        /**
-         *     private static final int[][] VALID_TILES = {
-         *             {0,2}, {1,2}, {2,2},           // Row 0 (y=2): 3 tiles
-         *             {0,1}, {1,1}, {2,1}, {3,1},       // Row 1 (y=1): 4 tiles
-         *             {0,0}, {1,0}, {2,0}, {3,0}, {4,0},   // Row 2 (y=0): 5 tiles
-         *             {1,-1}, {2,-1}, {3,-1}, {4,-1},   // Row 3 (y=-1): 4 tiles
-         *             {2,-2}, {3,-2}, {4,-2}         // Row 4 (y=-2): 3 tiles
-         *     };
-         */
+        // Harbor 1 (GENERAL 3:1) - Top-Left
         harbors.add(new Harbor(
                 Harbor.HarborType.GENERAL,
-                vertices.get("0,1,BOTTOM"),
-                vertices.get("0,2,TOP")
+                vertices.get("-1,3,TOP"),
+                vertices.get("0,2,BOTTOM")
         ));
 
-        harbors.add(new Harbor(
-                Harbor.HarborType.GANDUM,
-                vertices.get("1,2,TOP"),
-                vertices.get("2,1,BOTTOM")
-        ));
-
-        harbors.add(new Harbor(
-                Harbor.HarborType.BIJIH,
-                vertices.get("3,1,BOTTOM"),
-                vertices.get("2,3,TOP")
-        ));
-
-        harbors.add(new Harbor(
-                Harbor.HarborType.BATU_BATA,
-                vertices.get("4,0,TOP"),
-                vertices.get("4,-1,BOTTOM")
-        ));
-
+        // Harbor 2 (GENERAL 3:1) - Top-Right
         harbors.add(new Harbor(
                 Harbor.HarborType.GENERAL,
-                vertices.get("0,0,TOP"),
-                vertices.get("1,-2,BOTTOM")
+                vertices.get("1,3,TOP"),
+                vertices.get("2,2,BOTTOM")
         ));
 
-        harbors.add(new Harbor(
-                Harbor.HarborType.KAYU,
-                vertices.get("-1,2,TOP"),
-                vertices.get("0,0,BOTTOM")
-        ));
-
-
+        // Harbor 3 (PISANG 2:1) - Upper-Right (Sheep equivalent)
         harbors.add(new Harbor(
                 Harbor.HarborType.PISANG,
-                vertices.get("1,-1,TOP"),
-                vertices.get("2,-2,BOTTOM")
+                vertices.get("2,3,TOP"),
+                vertices.get("3,1,BOTTOM")
         ));
 
+        // Harbor 4 (BIJIH 2:1) - Middle-Right (Ore equivalent)
         harbors.add(new Harbor(
-                Harbor.HarborType.GENERAL,
+                Harbor.HarborType.BIJIH,
                 vertices.get("4,1,TOP"),
                 vertices.get("5,-1,BOTTOM")
         ));
 
+        // Harbor 5 (BATU_BATA 2:1) - Bottom-Right (Brick equivalent)
         harbors.add(new Harbor(
-                Harbor.HarborType.GENERAL,
-                vertices.get("3,-1,TOP"),
-                vertices.get("4,-2,BOTTOM")
+                Harbor.HarborType.BATU_BATA,
+                vertices.get("4,-1,TOP"),
+                vertices.get("5,-3,BOTTOM")
         ));
 
+        // Harbor 6 (GENERAL 3:1) - Bottom
+        harbors.add(new Harbor(
+                Harbor.HarborType.GENERAL,
+                vertices.get("3,-2,TOP"),
+                vertices.get("3,-3,BOTTOM")
+        ));
+
+        // Harbor 7 (GANDUM 2:1) - Bottom-Left (Wheat equivalent)
+        harbors.add(new Harbor(
+                Harbor.HarborType.GANDUM,
+                vertices.get("2,-3,BOTTOM"),
+                vertices.get("1,-1,TOP")
+        ));
+
+        // Harbor 8 (KAYU 2:1) - Middle-Left (Wood equivalent)
+        harbors.add(new Harbor(
+                Harbor.HarborType.KAYU,
+                vertices.get("0,0,TOP"),
+                vertices.get("0,-1,BOTTOM")
+        ));
+
+        // Harbor 9 (GENERAL 3:1) - Far-Left
+        harbors.add(new Harbor(
+                Harbor.HarborType.GENERAL,
+                vertices.get("0,0,BOTTOM"),
+                vertices.get("-1,2,TOP")
+        ));
     }
 
     /**
@@ -256,7 +254,7 @@ public class Board {
      * Distributes resources to all Players with a Structure bordering Tiles with number roll
      * @param roll the dice value to match
      */
-    private void processDiceRoll(int roll){
+    public void processDiceRoll(int roll){
         for (Tile tile : tiles.values()){
             if (tile.getNumber() != roll) continue;
             if (tile.hasNimonUngu()) continue;
@@ -275,7 +273,7 @@ public class Board {
      * @return true if move was successful, false if target tile not found
      * @throws IllegalStateException if no tile currently has Nimon Ungu
      */
-    private boolean moveNimonUngu(String targetTileKey){
+    public boolean moveNimonUngu(String targetTileKey){
         Tile originTile = null;
         for (Tile tile : tiles.values()) {
             if (tile.hasNimonUngu()){
@@ -441,5 +439,66 @@ public class Board {
             }
         }
         return null;
+    }
+
+    /**
+     * Prints details of the board graph and harbors to verify structure correctness.
+     * @return Formatted string representation of the graph
+     */
+    public String printGraph() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("=== TILES ===\n");
+        List<String> sortedTileKeys = new ArrayList<>(tiles.keySet());
+        Collections.sort(sortedTileKeys);
+        for (String key : sortedTileKeys) {
+            Tile tile = tiles.get(key);
+            sb.append(String.format("Tile [%s]: Type=%s, Number=%d, NimonUngu=%b\n",
+                    key, tile.getType(), tile.getNumber(), tile.hasNimonUngu()));
+        }
+
+        sb.append("\n=== HARBORS ===\n");
+        for (int i = 0; i < harbors.size(); i++) {
+            Harbor harbor = harbors.get(i);
+            Vertex v0 = harbor.getV0();
+            Vertex v1 = harbor.getV1();
+            sb.append(String.format("Harbor %d: Type=%s, Vertex0=%s (isCoastal=%b), Vertex1=%s (isCoastal=%b)\n",
+                    i + 1,
+                    harbor.getType(),
+                    v0 != null ? v0.getId() : "null",
+                    v0 != null && v0.isCoastal(),
+                    v1 != null ? v1.getId() : "null",
+                    v1 != null && v1.isCoastal()));
+        }
+
+        sb.append("\n=== VERTICES ===\n");
+        List<String> sortedVertexKeys = new ArrayList<>(vertices.keySet());
+        Collections.sort(sortedVertexKeys);
+        for (String key : sortedVertexKeys) {
+            Vertex v = vertices.get(key);
+            List<String> adjTileKeys = new ArrayList<>();
+            for (Tile t : v.getAdjacentTiles()) {
+                adjTileKeys.add(t.getGridX() + "," + t.getGridY());
+            }
+            Collections.sort(adjTileKeys);
+
+            List<String> adjVertexKeys = new ArrayList<>();
+            for (Vertex av : v.getAdjacentVertices()) {
+                adjVertexKeys.add(av.getId());
+            }
+            Collections.sort(adjVertexKeys);
+
+            List<String> adjEdgeKeys = new ArrayList<>();
+            for (Edge ae : v.getAdjacentEdges()) {
+                adjEdgeKeys.add(ae.getId());
+            }
+            Collections.sort(adjEdgeKeys);
+
+            sb.append(String.format("Vertex [%s]: isCoastal=%b, Tiles=%s, AdjVertices=%s, AdjEdges=%s\n",
+                    key, v.isCoastal(), adjTileKeys, adjVertexKeys, adjEdgeKeys));
+        }
+
+        String output = sb.toString();
+        System.out.print(output);
+        return output;
     }
 }

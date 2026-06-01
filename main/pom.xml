@@ -4,6 +4,13 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+    <parent>
+        <groupId>org.bananarepublic</groupId>
+        <artifactId>banana-republic-root</artifactId>
+        <version>1.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
     <groupId>org.bananarepublic</groupId>
     <artifactId>if2010-oop2526-tubes2</artifactId>
     <version>1.0-SNAPSHOT</version>
@@ -21,6 +28,12 @@
     </properties>
 
     <dependencies>
+        <dependency>
+            <groupId>org.bananarepublic</groupId>
+            <artifactId>plugin-api</artifactId>
+            <version>1.0-SNAPSHOT</version>
+        </dependency>
+
         <!-- JavaFX for GUI -->
         <dependency>
             <groupId>org.openjfx</groupId>
