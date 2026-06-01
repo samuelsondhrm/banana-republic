@@ -14,11 +14,9 @@ import java.util.Map;
 
 /**
  * Central ViewModel bridging Core (Mediator) and JavaFX View.
- * Implements GameEventListener to receive notifications after Actions execute.
- * 
  * All ObservableProperty mutations MUST happen on JavaFX Application Thread.
  */
-public class GameViewModel implements GameEventListener, org.bananarepublic.view.BoardInteractionHandler {
+public class GameViewModel implements org.bananarepublic.view.BoardInteractionHandler {
 
     // === Core reference ===
     private final Mediator mediator;
@@ -480,17 +478,6 @@ public class GameViewModel implements GameEventListener, org.bananarepublic.view
         canBuyDevCard.set(player.canBuyDevelopmentCard());
     }
 
-    // ========== GameEventListener ==========
-
-    @Override
-    public void onNotify(String actionId, int playerID, boolean success, String message) {
-        Platform.runLater(() -> {
-            if (success) {
-                syncFromMediator(actionId.equals("rollDice") || actionId.equals("endTurn"));
-            }
-            logbookViewModel.addEntry(message);
-        });
-    }
 
     // ========== PROPERTY GETTERS (for View binding) ==========
 
