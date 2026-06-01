@@ -73,6 +73,7 @@ public class StealPopupController {
     }
 
     private void selectPlayer(VBox playerBox, Circle avatar, PlayerViewModel player) {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         this.selectedPlayer = player;
         confirmButton.setDisable(false);
         
@@ -98,6 +99,7 @@ public class StealPopupController {
 
     @FXML
     private void handleConfirmClick() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         if (selectedPlayer != null && selectionCallback != null) {
             selectionCallback.onPlayerSelected(selectedPlayer);
         }

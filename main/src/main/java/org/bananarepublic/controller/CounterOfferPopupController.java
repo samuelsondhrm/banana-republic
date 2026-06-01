@@ -194,6 +194,7 @@ public class CounterOfferPopupController {
 
     @FXML
     private void handleSubmit() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         if (callback != null) {
             callback.onSubmit(offerSelection, wantSelection);
         }
@@ -202,6 +203,7 @@ public class CounterOfferPopupController {
 
     @FXML
     private void handleClose() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         if (callback != null) {
             callback.onClosed();
         }

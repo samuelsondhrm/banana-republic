@@ -168,6 +168,7 @@ public class TradeResultPopupController {
 
     @FXML
     private void handleOk() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         if (onOk != null) {
             onOk.run();
         }
@@ -176,6 +177,7 @@ public class TradeResultPopupController {
 
     @FXML
     private void handleAccept() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         if (onAccept != null) {
             onAccept.run();
         }
@@ -184,6 +186,7 @@ public class TradeResultPopupController {
 
     @FXML
     private void handleReject() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         if (onReject != null) {
             onReject.run();
         }
@@ -192,6 +195,7 @@ public class TradeResultPopupController {
 
     @FXML
     private void handleCounter() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         if (onCounter != null) {
             onCounter.run();
         }

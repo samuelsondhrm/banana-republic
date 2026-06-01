@@ -97,18 +97,21 @@ public class TradeIncomingPopupController {
 
     @FXML
     private void handleAccept() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         if (callback != null) callback.onAccept();
         closePopup();
     }
 
     @FXML
     private void handleReject() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         if (callback != null) callback.onReject();
         closePopup();
     }
 
     @FXML
     private void handleCounterOffer() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         if (callback != null) callback.onCounterOffer();
         closePopup();
     }

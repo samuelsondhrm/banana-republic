@@ -85,6 +85,7 @@ public class PlayerSelectPopupController {
     }
 
     private void selectPlayer(VBox playerBox, Circle avatar, PlayerViewModel player) {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         this.selectedPlayer = player;
         confirmButton.setDisable(false);
         
@@ -113,6 +114,7 @@ public class PlayerSelectPopupController {
 
     @FXML
     private void handleConfirmClick() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         if (selectedPlayer != null && selectionCallback != null) {
             selectionCallback.onPlayerSelected(selectedPlayer);
         }
@@ -121,6 +123,7 @@ public class PlayerSelectPopupController {
 
     @FXML
     private void handleClose() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         if (closeCallback != null) {
             closeCallback.run();
         }

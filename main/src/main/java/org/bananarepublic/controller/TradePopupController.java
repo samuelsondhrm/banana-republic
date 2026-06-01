@@ -231,6 +231,7 @@ public class TradePopupController {
 
     @FXML
     private void handleTradeBank() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         if (callback != null) {
             callback.onTradeToBank(offerSelection, wantSelection);
         }
@@ -238,6 +239,7 @@ public class TradePopupController {
 
     @FXML
     private void handleTradePlayer() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         if (callback != null) {
             callback.onTradeToPlayer(offerSelection, wantSelection);
         }
@@ -245,6 +247,7 @@ public class TradePopupController {
 
     @FXML
     private void handleClose() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         if (callback != null) {
             callback.onClosed();
         }

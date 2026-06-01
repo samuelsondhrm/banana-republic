@@ -57,6 +57,7 @@ public class TurnTransitionOverlayController {
 
     @FXML
     private void handleReady() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         if (readyCallback != null) {
             readyCallback.run();
         }

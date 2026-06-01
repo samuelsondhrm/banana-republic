@@ -25,6 +25,7 @@ public class NimonUnguPopupController {
 
     @FXML
     private void handleOkClick() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         if (onOkCallback != null) {
             onOkCallback.run();
         }

@@ -192,6 +192,7 @@ public class DiscardPopupController {
 
     @FXML
     private void handleDiscard() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         if (callback != null) {
             callback.onDiscardSelected(currentSelection);
         }
