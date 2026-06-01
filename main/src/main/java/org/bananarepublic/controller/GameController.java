@@ -592,6 +592,16 @@ public class GameController extends BaseController {
             largestArmyHandPane.visibleProperty().unbind();
             largestArmyHandPane.managedProperty().unbind();
 
+            // Set badge background color to active player color
+            String colorHex = active.colorIdProperty().get();
+            String badgeStyle = "-fx-background-color: " + colorHex + "; -fx-background-radius: 0 4 0 24;";
+            woodCountLabel.setStyle(badgeStyle);
+            brickCountLabel.setStyle(badgeStyle);
+            bananaCountLabel.setStyle(badgeStyle);
+            wheatCountLabel.setStyle(badgeStyle);
+            oreCountLabel.setStyle(badgeStyle);
+            devCardHandLabel.setStyle(badgeStyle);
+
             // Bind resource counts
             woodCountLabel.textProperty().bind(Bindings.createStringBinding(
                 () -> String.valueOf(active.getResourceCount(ResourceType.WOOD)),
