@@ -113,8 +113,8 @@ public class BoardRenderer {
                 dy /= len;
             }
 
-            double hx = mx + dx * 35;
-            double hy = my + dy * 35;
+            double hx = mx + dx * 60;
+            double hy = my + dy * 60;
 
             System.out.println("[DEBUG Render Harbor] Index: " + i +
                                " | p1: (" + p1[0] + "," + p1[1] + ")" +
