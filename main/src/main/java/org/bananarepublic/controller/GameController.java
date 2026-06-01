@@ -76,6 +76,24 @@ public class GameController extends BaseController {
     @FXML
     private HBox playerHandBox;
     @FXML
+    private Label woodCountLabel;
+    @FXML
+    private Label brickCountLabel;
+    @FXML
+    private Label bananaCountLabel;
+    @FXML
+    private Label wheatCountLabel;
+    @FXML
+    private Label oreCountLabel;
+    @FXML
+    private Pane devCardHandPane;
+    @FXML
+    private Label devCardHandLabel;
+    @FXML
+    private Pane longestRoadHandPane;
+    @FXML
+    private Pane largestArmyHandPane;
+    @FXML
     private Label timerLabel;
     @FXML
     private Button tradeBtn;
@@ -549,6 +567,61 @@ public class GameController extends BaseController {
         if (bankPanelController != null) {
             bankPanelController.bind(gameVM.getBankViewModel());
         }
+
+        bindHandDisplay();
+    }
+
+    private void bindHandDisplay() {
+        Runnable refreshHand = () -> {
+            PlayerViewModel active = gameVM.getPlayerViewModels().stream()
+                .filter(p -> p.getPlayerId() == gameVM.currentPlayerIdProperty().get())
+                .findFirst().orElse(null);
+            if (active == null) return;
+
+            // Unbind previous active bindings to prevent leakage or overlaying binds
+            woodCountLabel.textProperty().unbind();
+            brickCountLabel.textProperty().unbind();
+            bananaCountLabel.textProperty().unbind();
+            wheatCountLabel.textProperty().unbind();
+            oreCountLabel.textProperty().unbind();
+            devCardHandLabel.textProperty().unbind();
+            devCardHandPane.visibleProperty().unbind();
+            devCardHandPane.managedProperty().unbind();
+            longestRoadHandPane.visibleProperty().unbind();
+            longestRoadHandPane.managedProperty().unbind();
+            largestArmyHandPane.visibleProperty().unbind();
+            largestArmyHandPane.managedProperty().unbind();
+
+            // Bind resource counts
+            woodCountLabel.textProperty().bind(Bindings.createStringBinding(
+                () -> String.valueOf(active.getResourceCount(ResourceType.WOOD)),
+                active.resourceCountProperty()));
+            brickCountLabel.textProperty().bind(Bindings.createStringBinding(
+                () -> String.valueOf(active.getResourceCount(ResourceType.BRICK)),
+                active.resourceCountProperty()));
+            bananaCountLabel.textProperty().bind(Bindings.createStringBinding(
+                () -> String.valueOf(active.getResourceCount(ResourceType.BANANA)),
+                active.resourceCountProperty()));
+            wheatCountLabel.textProperty().bind(Bindings.createStringBinding(
+                () -> String.valueOf(active.getResourceCount(ResourceType.GRAIN)),
+                active.resourceCountProperty()));
+            oreCountLabel.textProperty().bind(Bindings.createStringBinding(
+                () -> String.valueOf(active.getResourceCount(ResourceType.ORE)),
+                active.resourceCountProperty()));
+
+            // Dev card & Special cards bindings
+            devCardHandLabel.textProperty().bind(active.devCardCountProperty().asString());
+            devCardHandPane.visibleProperty().bind(active.devCardCountProperty().greaterThan(0));
+            devCardHandPane.managedProperty().bind(active.devCardCountProperty().greaterThan(0));
+
+            longestRoadHandPane.visibleProperty().bind(active.hasLongestRoadProperty());
+            longestRoadHandPane.managedProperty().bind(active.hasLongestRoadProperty());
+            largestArmyHandPane.visibleProperty().bind(active.hasLargestArmyProperty());
+            largestArmyHandPane.managedProperty().bind(active.hasLargestArmyProperty());
+        };
+
+        refreshHand.run();
+        gameVM.currentPlayerIdProperty().addListener((obs, o, n) -> refreshHand.run());
     }
 
     private void setupTooltips() {

@@ -37,25 +37,49 @@
             <Button fx:id="revealSecretBtn" styleClass="wood-button, victory-btn" text="REVEAL SECRET &amp; DECLARE VICTORY" visible="true" onAction="#handleRevealSecret" />
             <HBox fx:id="playerHandBox" spacing="10.0" styleClass="wood-panel, hand-panel" style="-fx-background-image: url('/assets/trade-card-deck.png'); -fx-background-size: 100% 100%; -fx-background-color: transparent; -fx-background-insets: 0; -fx-border-color: transparent;">
                 <Pane prefWidth="50" prefHeight="75">
-                    <ImageView fitWidth="50" fitHeight="75" layoutX="-6"><Image url="@../assets/wood-card.png"/></ImageView>
                     <ImageView fitWidth="50" fitHeight="75"><Image url="@../assets/wood-card.png"/></ImageView>
-                    <Label text="2" styleClass="card-badge" layoutX="26" layoutY="0" prefWidth="24" prefHeight="24" />
+                    <Label fx:id="woodCountLabel" text="0" styleClass="card-badge" layoutX="26" layoutY="0" prefWidth="24" prefHeight="24" />
                 </Pane>
                 <Pane prefWidth="50" prefHeight="75">
                     <ImageView fitWidth="50" fitHeight="75"><Image url="@../assets/brick-card.png"/></ImageView>
-                    <Label text="1" styleClass="card-badge" layoutX="26" layoutY="0" prefWidth="24" prefHeight="24" />
+                    <Label fx:id="brickCountLabel" text="0" styleClass="card-badge" layoutX="26" layoutY="0" prefWidth="24" prefHeight="24" />
                 </Pane>
                 <Pane prefWidth="50" prefHeight="75">
                     <ImageView fitWidth="50" fitHeight="75"><Image url="@../assets/banana-card.png"/></ImageView>
-                    <Label text="1" styleClass="card-badge" layoutX="26" layoutY="0" prefWidth="24" prefHeight="24" />
+                    <Label fx:id="bananaCountLabel" text="0" styleClass="card-badge" layoutX="26" layoutY="0" prefWidth="24" prefHeight="24" />
                 </Pane>
                 <Pane prefWidth="50" prefHeight="75">
                     <ImageView fitWidth="50" fitHeight="75"><Image url="@../assets/wheat-card.png"/></ImageView>
-                    <Label text="1" styleClass="card-badge" layoutX="26" layoutY="0" prefWidth="24" prefHeight="24" />
+                    <Label fx:id="wheatCountLabel" text="0" styleClass="card-badge" layoutX="26" layoutY="0" prefWidth="24" prefHeight="24" />
                 </Pane>
                 <Pane prefWidth="50" prefHeight="75">
                     <ImageView fitWidth="50" fitHeight="75"><Image url="@../assets/ore-card.png"/></ImageView>
-                    <Label text="1" styleClass="card-badge" layoutX="26" layoutY="0" prefWidth="24" prefHeight="24" />
+                    <Label fx:id="oreCountLabel" text="0" styleClass="card-badge" layoutX="26" layoutY="0" prefWidth="24" prefHeight="24" />
+                </Pane>
+
+                <!-- Dev Card counter -->
+                <Pane fx:id="devCardHandPane" prefWidth="50" prefHeight="75">
+                    <ImageView fitWidth="50" fitHeight="75">
+                        <Image url="@../assets/devcard-icon.png"/>
+                    </ImageView>
+                    <Label fx:id="devCardHandLabel" text="0" styleClass="card-badge"
+                           layoutX="26" layoutY="0" prefWidth="24" prefHeight="24"/>
+                </Pane>
+
+                <!-- Longest Road — hanya muncul jika pemain punya -->
+                <Pane fx:id="longestRoadHandPane" prefWidth="50" prefHeight="75"
+                      visible="false" managed="false">
+                    <ImageView fitWidth="50" fitHeight="75">
+                        <Image url="@../assets/longest-road-card.png"/>
+                    </ImageView>
+                </Pane>
+
+                <!-- Largest Army — hanya muncul jika pemain punya -->
+                <Pane fx:id="largestArmyHandPane" prefWidth="50" prefHeight="75"
+                      visible="false" managed="false">
+                    <ImageView fitWidth="50" fitHeight="75">
+                        <Image url="@../assets/largest-army-card.png"/>
+                    </ImageView>
                 </Pane>
             </HBox>
         </VBox>
