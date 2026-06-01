@@ -500,7 +500,11 @@ public class GameController {
         buildPosBtn.disableProperty().bind(gameVM.canBuildPostProperty().not());
         buildLabBtn.disableProperty().bind(gameVM.canBuildLabProperty().not());
         devCardBtn.disableProperty().bind(gameVM.canBuyDevCardProperty().not());
-        revealSecretBtn.disableProperty().bind(gameVM.canDeclareVictoryProperty().not());
+        if (gameVM.isDummyMode()) {
+            revealSecretBtn.setDisable(false);
+        } else {
+            revealSecretBtn.disableProperty().bind(gameVM.canDeclareVictoryProperty().not());
+        }
 
         timerLabel.textProperty().bind(Bindings.createStringBinding(() -> {
             int totalSeconds = gameVM.getTimer().secondsRemainingProperty().get();

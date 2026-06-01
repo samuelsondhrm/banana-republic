@@ -87,9 +87,9 @@ public class AudioManager {
                         bgmPlayer.getError().printStackTrace();
                     }
                     
-                    // Fallback to /audio/bgm.mp3 if /audio/menu-bgm.mp3 fails to play
-                    if ("/audio/menu-bgm.mp3".equals(resourcePath)) {
-                        System.out.println("[AudioManager] Failed to play /audio/menu-bgm.mp3. Falling back to /audio/bgm.mp3");
+                    // Fallback to /audio/bgm.mp3 if /audio/menu-bgm.mp3 or /audio/endgame-bgm.mp3 fails to play
+                    if ("/audio/menu-bgm.mp3".equals(resourcePath) || "/audio/endgame-bgm.mp3".equals(resourcePath)) {
+                        System.out.println("[AudioManager] Failed to play " + resourcePath + ". Falling back to /audio/bgm.mp3");
                         Platform.runLater(() -> playBgm("/audio/bgm.mp3"));
                     }
                 });
