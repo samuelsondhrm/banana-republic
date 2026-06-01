@@ -1,0 +1,514 @@
+package org.bananarepublic.core.game;
+
+import org.bananarepublic.api.board.Board;
+import org.bananarepublic.api.board.Edge;
+import org.bananarepublic.api.board.Hex;
+import org.bananarepublic.api.board.Tile;
+import org.bananarepublic.api.board.Vertex;
+import org.bananarepublic.api.model.Bank;
+import org.bananarepublic.api.model.DevelopmentCard;
+import org.bananarepublic.api.model.DiceResult;
+import org.bananarepublic.api.model.GameSetup;
+import org.bananarepublic.api.model.GameState;
+import org.bananarepublic.api.model.Harbor;
+import org.bananarepublic.api.model.Player;
+import org.bananarepublic.api.model.ResourceType;
+import org.bananarepublic.api.model.Response;
+import org.bananarepublic.api.model.Structure;
+import org.bananarepublic.api.model.TradeOffer;
+import org.bananarepublic.core.board.ConcreteBoard;
+import org.bananarepublic.core.model.ConcreteBank;
+import org.bananarepublic.core.model.SpecialCard;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Random;
+import java.util.stream.Collectors;
+
+/**
+ * Central game engine implementing GameState.
+ */
+public class GameContext implements GameState {
+    private final ConcreteBoard board;
+    private final List<Player> players;
+    private final Bank bank;
+    private final List<DevelopmentCard> cardDeck;
+    private final Random random = new Random();
+
+    private SpecialCard longestRoadCard = new SpecialCard(SpecialCard.Type.LONGEST_ROAD);
+    private SpecialCard largestArmyCard = new SpecialCard(SpecialCard.Type.LARGEST_ARMY);
+    private Player longestRoadHolder = null;
+    private Player largestArmyHolder = null;
+
+    private int currentPlayerIndex = 0;
+    private int turnCounter = 0;
+    private boolean gameOver = false;
+    private DiceResult lastDiceResult = new DiceResult(0, 0);
+
+    public GameContext(GameSetup initializer) {
+        this.board = new ConcreteBoard(initializer.setupBoardGenerator());
+        this.players = initializer.setupPlayers(this.board);
+        this.bank = new ConcreteBank();
+        this.cardDeck = initializer.setupDevelopmentCards();
+    }
+
+    // CardEffectContext
+
+    @Override
+    public List<Player> getAllPlayers() {
+        return players;
+    }
+
+    @Override
+    public Bank getBank() {
+        return bank;
+    }
+
+    @Override
+    public Board getBoard() {
+        return board;
+    }
+
+    // Query
+
+    @Override
+    public Player getCurrentPlayer() {
+        return players.get(currentPlayerIndex);
+    }
+
+    @Override
+    public Optional<Player> getPlayerById(int id) {
+        return players.stream().filter(p -> p.getId() == id).findFirst();
+    }
+
+    @Override
+    public DiceResult getDiceResult() {
+        return lastDiceResult;
+    }
+
+    @Override
+    public boolean isSetupPhase() {
+        return false;
+    }
+
+    @Override
+    public Optional<Player> getWinner() {
+        for (Player player : players) {
+            if (player.getSecretPoints() >= 10) {
+                return Optional.of(player);
+            }
+        }
+        return Optional.empty();
+    }
+
+    @Override
+    public Optional<Player> getLongestRoadHolder() {
+        return Optional.ofNullable(longestRoadHolder);
+    }
+
+    @Override
+    public Optional<Player> getLargestArmyHolder() {
+        return Optional.ofNullable(largestArmyHolder);
+    }
+
+    // ── Valid-placement queries ────────────────────────────────────────────
+
+    @Override
+    public Collection<Vertex> getValidPostPlacements(Player player) {
+        return board.getVertices().stream()
+                .filter(Vertex::isEmpty)
+                .filter(v -> board.getAdjacentVertices(v).stream().allMatch(Vertex::isEmpty))
+                .filter(v -> board.getAdjacentEdges(v).stream()
+                        .anyMatch(e -> player.equals(e.getRoadOwner())))
+                .toList();
+    }
+
+    @Override
+    public Collection<Edge> getValidRoadPlacements(Player player) {
+        return board.getEdges().stream()
+                .filter(e -> !e.hasRoad())
+                .filter(e -> {
+                    boolean adjToStructure = board.getEndpoints(e).stream()
+                            .anyMatch(v -> v.getStructure() != null
+                                    && player.equals(v.getStructure().getOwner()));
+                    boolean adjToRoad = board.getEndpoints(e).stream()
+                            .anyMatch(v -> board.getAdjacentEdges(v).stream()
+                                    .anyMatch(adj -> !adj.equals(e)
+                                            && player.equals(adj.getRoadOwner())));
+                    return adjToStructure || adjToRoad;
+                })
+                .toList();
+    }
+
+    @Override
+    public Collection<Vertex> getValidLabPlacements(Player player) {
+        return board.getVertices().stream()
+                .filter(v -> v.getStructure() != null
+                        && v.getStructure().getType() == Structure.Type.WATCH_TOWER
+                        && player.equals(v.getStructure().getOwner()))
+                .toList();
+    }
+
+    @Override
+    public Collection<Vertex> getValidInitialPlacements() {
+        return board.getVertices().stream()
+                .filter(Vertex::isEmpty)
+                .filter(v -> board.getAdjacentVertices(v).stream().allMatch(Vertex::isEmpty))
+                .toList();
+    }
+
+    // ── Actions ────────────────────────────────────────────────────────────
+
+    @Override
+    public Response<DiceResult> rollDice() {
+        int d1 = random.nextInt(6) + 1;
+        int d2 = random.nextInt(6) + 1;
+        lastDiceResult = new DiceResult(d1, d2);
+        return Response.ok(lastDiceResult,
+                "Rolled dice: " + d1 + " and " + d2 + " (Total: " + lastDiceResult.total() + ")");
+    }
+
+    @Override
+    public Response<DiceResult> rollDice(int d1, int d2) {
+        lastDiceResult = new DiceResult(d1, d2);
+        return Response.ok(lastDiceResult,
+                "Rolled dice: " + d1 + " and " + d2 + " (Total: " + lastDiceResult.total() + ")");
+    }
+
+    @Override
+    public Response<Void> gatherResource(int diceNumber, Board board) {
+        List<Tile> tiles = board.getTiles().stream()
+                .filter(tile -> tile.number() == diceNumber && !tile.hasPurpleNimon())
+                .toList();
+
+        Map<ResourceType, Integer> resourcesToGive = new HashMap<>();
+        for (Tile tile : tiles) {
+            ResourceType resourceType = tile.type().toResource();
+            if (resourceType == null)
+                continue;
+
+            for (Vertex vertex : board.getVertices(tile)) {
+                if (vertex.getStructure() != null) {
+                    int amount = vertex.getStructure().getPoint();
+                    resourcesToGive.merge(resourceType, amount, Integer::sum);
+                }
+            }
+        }
+
+        // Handle bank shortage
+        for (Map.Entry<ResourceType, Integer> entry : resourcesToGive.entrySet()) {
+            if (!bank.hasResource(entry.getKey(), entry.getValue())) {
+                List<Player> affectedPlayers = tiles.stream()
+                        .flatMap(tile -> board.getVertices(tile).stream())
+                        .filter(vertex -> vertex.getStructure() != null)
+                        .map(vertex -> vertex.getStructure().getOwner())
+                        .distinct()
+                        .collect(Collectors.toList());
+
+                if (affectedPlayers.size() > 1) {
+                    return Response.err("Bank does not have enough resources to distribute");
+                }
+
+                // Give as much as bank has
+                for (Map.Entry<ResourceType, Integer> resourceEntry : resourcesToGive.entrySet()) {
+                    int available = bank.getResourceCount(resourceEntry.getKey());
+                    resourceEntry.setValue(Math.max(available, 0));
+                }
+                break;
+            }
+        }
+
+        // Take resources from bank and give to players (single pass)
+        for (Tile tile : tiles) {
+            ResourceType resourceType = tile.type().toResource();
+            if (resourceType == null)
+                continue;
+
+            for (Vertex vertex : board.getVertices(tile)) {
+                if (vertex.getStructure() != null) {
+                    int amount = vertex.getStructure().getPoint();
+                    int available = resourcesToGive.getOrDefault(resourceType, 0);
+                    int toGive = Math.min(amount, available);
+                    if (toGive > 0 && bank.hasResource(resourceType, toGive)) {
+                        bank.takeResource(resourceType, toGive);
+                        vertex.getStructure().getOwner().addResource(resourceType, toGive);
+                        resourcesToGive.put(resourceType, available - toGive);
+                    }
+                }
+            }
+        }
+
+        return Response.ok("Resources gathered successfully");
+    }
+
+    // ── TradeState (not yet implemented) ──────────────────────────────────
+
+    @Override
+    public Response<Void> offerTrade(Player proposer, TradeOffer trade) {
+        throw new UnsupportedOperationException("Trade not yet implemented");
+    }
+
+    @Override
+    public Response<Void> offerTrade(Player proposer, TradeOffer trade, Bank bank) {
+        throw new UnsupportedOperationException("Trade not yet implemented");
+    }
+
+    @Override
+    public Response<Void> counterTrade(Player originalProposer, TradeOffer counter, Player proposer) {
+        throw new UnsupportedOperationException("Trade not yet implemented");
+    }
+
+    @Override
+    public Response<Void> acceptTrade(Player acceptor, TradeOffer trade) {
+        throw new UnsupportedOperationException("Trade not yet implemented");
+    }
+
+    @Override
+    public Response<Void> acceptTrade(Bank acceptor, TradeOffer trade) {
+        throw new UnsupportedOperationException("Trade not yet implemented");
+    }
+
+    @Override
+    public Response<Void> rejectTrade(Player proposer, TradeOffer trade) {
+        throw new UnsupportedOperationException("Trade not yet implemented");
+    }
+
+    // ── Build actions ──────────────────────────────────────────────────────
+
+    @Override
+    public Response<Void> buildRoad(Player builder, Board b, Edge e, Bank bank) {
+        if (builder.numRoads() <= 0) {
+            return Response.err("You have reached the maximum number of roads");
+        }
+        if (!builder.canBuildRoad()) {
+            return Response.err("Not enough resources to build a road");
+        }
+        if (e.getRoadOwner() != null) {
+            return Response.err("There is already a road in that location");
+        }
+
+        boolean hasAdjacentEdge = board.getAdjacentEdges(e).stream()
+                .anyMatch(edge -> edge.getRoadOwner() != null && edge.getRoadOwner().equals(builder));
+        boolean hasAdjacentStructure = board.getEndpoints(e).stream()
+                .anyMatch(vertex -> vertex.getStructure() != null
+                        && vertex.getStructure().getOwner().equals(builder));
+        if (!hasAdjacentEdge && !hasAdjacentStructure) {
+            return Response.err("The road must be adjacent to your own road or structure");
+        }
+
+        builder.removeResource(ResourceType.BRICK, 1);
+        builder.removeResource(ResourceType.WOOD, 1);
+        bank.returnResource(ResourceType.BRICK, 1);
+        bank.returnResource(ResourceType.WOOD, 1);
+
+        e.setRoad(builder);
+        builder.addRoad(e);
+
+        return Response.ok("Road built successfully");
+    }
+
+    @Override
+    public Response<Void> buildWatchTower(Player builder, Board b, Vertex v, Bank bank) {
+        if (builder.numPosts() <= 0) {
+            return Response.err("You have reached the maximum number of watch towers");
+        }
+        if (!builder.canBuildPost()) {
+            return Response.err("Not enough resources to build a watch tower");
+        }
+        if (v.getStructure() != null) {
+            return Response.err("There is already a structure in that location");
+        }
+
+        boolean adjacentHasStructure = board.getAdjacentVertices(v).stream()
+                .anyMatch(Vertex::hasStructure);
+        if (adjacentHasStructure) {
+            return Response.err("Watch tower must be placed at least 2 vertices away from other structures");
+        }
+
+        boolean hasAdjacentRoad = board.getAdjacentEdges(v).stream()
+                .anyMatch(edge -> edge.getRoadOwner() != null && edge.getRoadOwner().equals(builder));
+        if (!hasAdjacentRoad) {
+            return Response.err("The watch tower must be adjacent to your own road");
+        }
+
+        builder.removeResource(ResourceType.BRICK, 1);
+        builder.removeResource(ResourceType.WOOD, 1);
+        builder.removeResource(ResourceType.GRAIN, 1);
+        builder.removeResource(ResourceType.BANANA, 1);
+        bank.returnResource(ResourceType.BRICK, 1);
+        bank.returnResource(ResourceType.WOOD, 1);
+        bank.returnResource(ResourceType.GRAIN, 1);
+        bank.returnResource(ResourceType.BANANA, 1);
+
+        Harbor harbor = board.getHarbors().stream()
+                .filter(h -> h.getV0().equals(v.position()) || h.getV1().equals(v.position()))
+                .findFirst()
+                .orElse(null);
+
+        Structure watchTower = new Structure(Structure.Type.WATCH_TOWER, builder, harbor);
+        v.setStructure(watchTower);
+        builder.addStructure(watchTower);
+
+        return Response.ok("Watch tower built successfully");
+    }
+
+    @Override
+    public Response<Void> upgradeLab(Player builder, Board b, Vertex v) {
+        if (builder.numLabs() <= 0) {
+            return Response.err("You have reached the maximum number of laboratories");
+        }
+        if (!builder.canBuildLab()) {
+            return Response.err("Not enough resources to upgrade to a laboratory");
+        }
+        if (v.getStructure() == null || v.getStructure().getType() != Structure.Type.WATCH_TOWER
+                || !v.getStructure().getOwner().equals(builder)) {
+            return Response.err("You can only upgrade your own watch tower");
+        }
+
+        builder.removeResource(ResourceType.ORE, 3);
+        builder.removeResource(ResourceType.GRAIN, 2);
+        bank.returnResource(ResourceType.ORE, 3);
+        bank.returnResource(ResourceType.GRAIN, 2);
+
+        v.getStructure().upgrade();
+
+        return Response.ok("Laboratory upgraded successfully");
+    }
+
+    @Override
+    public Response<DevelopmentCard> buyDevelopmentCard(Player user) {
+        if (!user.canBuyDevelopmentCard()) {
+            return Response.err("Not enough resources to buy a development card");
+        }
+        if (cardDeck.isEmpty()) {
+            return Response.err("No development cards available");
+        }
+
+        user.removeResource(ResourceType.ORE, 1);
+        user.removeResource(ResourceType.GRAIN, 1);
+        user.removeResource(ResourceType.BANANA, 1);
+        bank.returnResource(ResourceType.ORE, 1);
+        bank.returnResource(ResourceType.GRAIN, 1);
+        bank.returnResource(ResourceType.BANANA, 1);
+
+        DevelopmentCard card = cardDeck.remove(cardDeck.size() - 1);
+        user.addCard(card);
+
+        return Response.ok(card, "Development card bought successfully");
+    }
+
+    @Override
+    public Response<Void> useDevelopmentCard(Player user, DevelopmentCard card) {
+        if (!user.getCards().contains(card)) {
+            return Response.err("You do not have that development card");
+        }
+
+        user.removeCard(card);
+        card.applyEffect(this, user);
+
+        return Response.ok("Development card used successfully");
+    }
+
+    // ── CardEffectContext — robber mechanics ───────────────────────────────
+
+    @Override
+    public Response<Void> movePurpleNimon(Player player, Board b, Hex target) {
+        Tile targetTile = b.getTile(target).orElse(null);
+        if (targetTile == null) {
+            return Response.err("Target tile does not exist");
+        }
+
+        Hex currentPosition = b.getPurpleNimonPosition();
+        if (currentPosition != null && currentPosition.equals(target)) {
+            return Response.err("Purple Nimon is already in that position");
+        }
+
+        if (currentPosition != null) {
+            b.getTile(currentPosition).ifPresent(tile -> tile.setPurpleNimon(false));
+        }
+        targetTile.setPurpleNimon(true);
+
+        return Response.ok("Purple Nimon moved successfully");
+    }
+
+    @Override
+    public Response<ResourceType> robPurpleNimon(Player robber, Player robbed) {
+        if (robber.equals(robbed)) {
+            return Response.err("You cannot rob yourself");
+        }
+
+        int totalResources = robbed.getTotalResourceCount();
+        if (totalResources == 0) {
+            return Response.err("The player you are trying to rob has no resources");
+        }
+
+        List<ResourceType> availableResources = robbed.getAllResources().entrySet().stream()
+                .filter(entry -> entry.getValue() > 0)
+                .map(Map.Entry::getKey)
+                .toList();
+        ResourceType stolenResource = availableResources.get(random.nextInt(availableResources.size()));
+        robbed.removeResource(stolenResource, 1);
+        robber.addResource(stolenResource, 1);
+
+        return Response.ok(stolenResource, "Robbed " + stolenResource + " from " + robbed.getName());
+    }
+
+    // ── Turn flow ──────────────────────────────────────────────────────────
+
+    @Override
+    public Response<Void> endTurn() {
+        currentPlayerIndex = (currentPlayerIndex + 1) % players.size();
+        turnCounter++;
+        return Response.ok("Turn ended. It is now " + players.get(currentPlayerIndex).getName() + "'s turn.");
+    }
+
+    @Override
+    public Response<Player> checkStatus() {
+        for (Player player : players) {
+            if (player.getRoadLength() >= 5
+                    && (longestRoadHolder == null
+                            || player.getRoadLength() > longestRoadHolder.getRoadLength())) {
+                if (longestRoadHolder != null) {
+                    longestRoadHolder.removeCard(longestRoadCard);
+                }
+                longestRoadHolder = player;
+                player.addCard(longestRoadCard);
+            }
+
+            if (player.getArmyCount() >= 3
+                    && (largestArmyHolder == null
+                            || player.getArmyCount() > largestArmyHolder.getArmyCount())) {
+                if (largestArmyHolder != null) {
+                    largestArmyHolder.removeCard(largestArmyCard);
+                }
+                largestArmyHolder = player;
+                player.addCard(largestArmyCard);
+            }
+        }
+
+        Optional<Player> winner = getWinner();
+        if (winner.isPresent()) {
+            gameOver = true;
+            return Response.ok(winner.get(), winner.get().getName() + " wins the game!");
+        }
+
+        return Response.ok("Status checked");
+    }
+
+    @Override
+    public boolean isGameOver() {
+        return gameOver;
+    }
+
+    public int getTurnCounter() {
+        return turnCounter;
+    }
+
+    public ConcreteBoard getConcreteBoard() {
+        return board;
+    }
+}
