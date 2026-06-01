@@ -69,7 +69,7 @@ public class BoardRenderer {
 
         double paneWidth = container.getWidth() > 0 ? container.getWidth() : 800;
         double paneHeight = container.getHeight() > 0 ? container.getHeight() : 600;
-        centerOffsetX = paneWidth / 2.0 - LAYOUT_SIZE * Math.sqrt(3) * 2 + 40.0;
+        centerOffsetX = paneWidth / 2.0;
         centerOffsetY = paneHeight / 2.0;
 
         renderTilesAndHarbors(board);
@@ -217,6 +217,7 @@ public class BoardRenderer {
         VertexPos.Orientation orientation = vertex.position().orientation();
 
         double cx = LAYOUT_SIZE * Math.sqrt(3) * (q + r / 2.0) + offsetX;
+        // real hex coordinate to javafx coordinate
         double cy = -(LAYOUT_SIZE * 3.0 / 2.0 * r) + offsetY;
 
         if (orientation == VertexPos.Orientation.NORTH)

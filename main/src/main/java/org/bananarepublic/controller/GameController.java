@@ -104,6 +104,16 @@ public class GameController extends BaseController {
         }
 
         renderOceanBackground();
+        javafx.beans.value.ChangeListener<Number> resizeListener = (obs, oldVal, newVal) -> {
+            if (mapContainer.getWidth() > 0 && mapContainer.getHeight() > 0) {
+                BoardRenderer renderer = new BoardRenderer(gameVM);
+                renderer.render(gameVM.getBoard(), mapContainer);
+            }
+        };
+        mapContainer.widthProperty().addListener(resizeListener);
+        mapContainer.heightProperty().addListener(resizeListener);
+        
+        // Fallback initial render
         javafx.application.Platform.runLater(() -> {
             BoardRenderer renderer = new BoardRenderer(gameVM);
             renderer.render(gameVM.getBoard(), mapContainer);
