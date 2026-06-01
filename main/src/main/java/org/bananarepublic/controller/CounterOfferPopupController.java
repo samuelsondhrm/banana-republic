@@ -74,7 +74,15 @@ public class CounterOfferPopupController {
         int wantTotal = getSum(wantSelection);
         int offerTotal = getSum(offerSelection);
 
-        submitBtn.setDisable(wantTotal == 0 && offerTotal == 0); // Allow counter if at least 1 card is exchanged
+        boolean hasSameResourceTrade = false;
+        for (ResourceType type : ResourceType.values()) {
+            if (offerSelection.getOrDefault(type, 0) > 0 && wantSelection.getOrDefault(type, 0) > 0) {
+                hasSameResourceTrade = true;
+                break;
+            }
+        }
+
+        submitBtn.setDisable(wantTotal == 0 || offerTotal == 0 || hasSameResourceTrade);
         
         updateCardsDisplay(wantCardsContainer, wantSelection);
         updateCardsDisplay(offerCardsContainer, offerSelection);

@@ -99,8 +99,16 @@ public class TradePopupController {
         int wantTotal = getSum(wantSelection);
         int offerTotal = getSum(offerSelection);
 
-        tradeBankBtn.setDisable(wantTotal == 0 || offerTotal == 0);
-        tradePlayerBtn.setDisable(wantTotal == 0 || offerTotal == 0);
+        boolean hasSameResourceTrade = false;
+        for (ResourceType type : ResourceType.values()) {
+            if (offerSelection.getOrDefault(type, 0) > 0 && wantSelection.getOrDefault(type, 0) > 0) {
+                hasSameResourceTrade = true;
+                break;
+            }
+        }
+
+        tradeBankBtn.setDisable(wantTotal == 0 || offerTotal == 0 || hasSameResourceTrade);
+        tradePlayerBtn.setDisable(wantTotal == 0 || offerTotal == 0 || hasSameResourceTrade);
     }
 
     private StackPane createCardStack(ResourceType type, int count) {

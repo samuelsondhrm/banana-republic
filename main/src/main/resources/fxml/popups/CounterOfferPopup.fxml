@@ -146,7 +146,7 @@
                     <graphic>
                         <ImageView fitWidth="55.0" fitHeight="55.0" preserveRatio="true">
                             <image>
-                                <Image url="@../../assets/accept-btn.png" />
+                                <Image url="@../../assets/change-req-btn.png" />
                             </image>
                         </ImageView>
                     </graphic>
