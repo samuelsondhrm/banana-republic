@@ -26,11 +26,17 @@ public class App extends Application {
         Scene scene = new Scene(new StackPane(), width, height);
         primaryStage.setScene(scene);
 
-        // Navigate dynamically using the router
-        router.navigateTo(SceneRouter.Screen.MAIN_MENU);
-
         primaryStage.centerOnScreen();
         primaryStage.show();
+
+        // Navigasi secara dinamis setelah stage ditampilkan dengan jeda aman
+        javafx.animation.PauseTransition startupDelay = new javafx.animation.PauseTransition(
+            javafx.util.Duration.millis(300)
+        );
+        startupDelay.setOnFinished(event -> {
+            router.navigateTo(SceneRouter.Screen.MAIN_MENU);
+        });
+        startupDelay.play();
     }
 
     public static void main(String[] args) {

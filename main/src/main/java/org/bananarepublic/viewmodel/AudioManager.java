@@ -20,6 +20,7 @@ public class AudioManager {
     private MediaPlayer bgmPlayer;
     private final Map<String, AudioClip> sfxCache = new HashMap<>();
     private final Map<String, Media> bgmCache = new HashMap<>();
+    private String currentBgmPath;
     private final DoubleBinding bgmVolumeBinding;
 
     private AudioManager() {
@@ -47,6 +48,15 @@ public class AudioManager {
      */
     public void playBgm(String resourcePath) {
         Platform.runLater(() -> {
+            if (resourcePath.equals(currentBgmPath) && bgmPlayer != null) {
+                if (bgmPlayer.getStatus() == MediaPlayer.Status.PLAYING) {
+                    return;
+                }
+                bgmPlayer.play();
+                return;
+            }
+            currentBgmPath = resourcePath;
+
             if (bgmPlayer != null) {
                 bgmPlayer.stop();
                 bgmPlayer.volumeProperty().unbind();
@@ -83,6 +93,7 @@ public class AudioManager {
             if (bgmPlayer != null) {
                 bgmPlayer.stop();
             }
+            currentBgmPath = null;
         });
     }
 

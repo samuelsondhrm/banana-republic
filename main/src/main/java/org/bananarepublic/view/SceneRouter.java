@@ -68,6 +68,10 @@ public class SceneRouter {
             return;
         }
 
+        if (screen == Screen.MAIN_MENU) {
+            org.bananarepublic.viewmodel.AudioManager.getInstance().playBgm("/audio/menu-bgm.mp3");
+        }
+
         if (screen == Screen.GAME) {
             // Untuk GAME: Load GameView langsung ke scene utama
             Parent gameRoot = loadFXML("/fxml/GameView.fxml");

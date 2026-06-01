@@ -12,6 +12,8 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
 import org.bananarepublic.view.SceneRouter;
+import org.bananarepublic.viewmodel.GameViewModel;
+import org.bananarepublic.viewmodel.PlayerViewModel;
 
 import java.util.Comparator;
 
@@ -58,7 +60,46 @@ public class EndGameController {
     @FXML
     public void initialize() {
         setupTableColumns();
-        loadDummyData();
+
+        GameViewModel gameVM = GameContext.getInstance().getGameViewModel();
+        if (gameVM != null) {
+            loadRealData(gameVM);
+        } else {
+            loadDummyData();
+        }
+
+        // Play endgame bgm after 4 seconds to let the victory sfx finish
+        javafx.animation.PauseTransition delay = new javafx.animation.PauseTransition(javafx.util.Duration.seconds(4));
+        delay.setOnFinished(event -> org.bananarepublic.viewmodel.AudioManager.getInstance().playBgm("/audio/endgame-bgm.mp3"));
+        delay.play();
+    }
+
+    private void loadRealData(GameViewModel gameVM) {
+        ObservableList<PlayerScore> scores = FXCollections.observableArrayList();
+
+        for (PlayerViewModel pvm : gameVM.getPlayerViewModels()) {
+            int kartuSpesial = (pvm.hasLongestRoadProperty().get() ? 1 : 0)
+                             + (pvm.hasLargestArmyProperty().get() ? 1 : 0);
+
+            scores.add(new PlayerScore(
+                pvm.nameProperty().get(),
+                pvm.colorIdProperty().get(),
+                pvm.postsBuiltProperty().get(),
+                pvm.labsBuiltProperty().get(),
+                kartuSpesial,
+                pvm.secretVpProperty().get()
+            ));
+        }
+
+        // Sort descending based on total score
+        scores.sort(Comparator.comparingInt(PlayerScore::getTotal).reversed());
+
+        scoreboardTable.setItems(scores);
+
+        if (!scores.isEmpty()) {
+            PlayerScore winner = scores.get(0);
+            updateWinnerUI(winner);
+        }
     }
 
     /**

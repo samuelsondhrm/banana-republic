@@ -161,6 +161,7 @@ public class GameController {
 
     @FXML
     private void handleTrade() {
+        playClickSfx();
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/popups/TradePopup.fxml"));
             Parent popup = loader.load();
@@ -172,6 +173,24 @@ public class GameController {
                     System.out.println("Bank trade selected: offer=" + offer + ", want=" + want);
                     if (gameVM.isDummyMode()) {
                         gameVM.getLogbookViewModel().addEntry("Trade with Bank successful (dummy)");
+                        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/trade-sfx.mp3");
+                        // Execute bank trade
+                        for (Map.Entry<ResourceType, Integer> entry : offer.entrySet()) {
+                            ResourceType type = entry.getKey();
+                            int amount = entry.getValue();
+                            if (amount > 0) {
+                                gameVM.getActivePlayer().getCorePlayer().removeResource(type, amount);
+                            }
+                        }
+                        for (Map.Entry<ResourceType, Integer> entry : want.entrySet()) {
+                            ResourceType type = entry.getKey();
+                            int amount = entry.getValue();
+                            if (amount > 0) {
+                                gameVM.getActivePlayer().getCorePlayer().addResource(type, amount);
+                            }
+                        }
+                        gameVM.getActivePlayer().updateFromCore();
+                        gameVM.getPlayerViewModels().forEach(PlayerViewModel::updateFromCore);
                         showTradeResultPopup("TRADE SUCCESSFUL", "Your trade with the bank has been processed successfully.", () -> {});
                     } else {
                         // Real mode implementation
@@ -465,6 +484,7 @@ public class GameController {
             });
 
             rootPane.getChildren().add(overlay);
+            org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/turn-sfx.mp3");
         } catch (IOException e) {
             System.err.println("Error showing TurnTransitionOverlay: " + e.getMessage());
             e.printStackTrace();
@@ -648,38 +668,49 @@ public class GameController {
         }
     }
 
+    private void playClickSfx() {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
+    }
+
     @FXML
     private void handleBuildPipe() {
+        playClickSfx();
         gameVM.enterBuildRoadMode();
     }
 
     @FXML
     private void handleBuildPos() {
+        playClickSfx();
         gameVM.enterBuildPostMode();
     }
 
     @FXML
     private void handleBuildLab() {
+        playClickSfx();
         gameVM.enterBuildLabMode();
     }
 
     @FXML
     private void handleEndTurn() {
+        playClickSfx();
         gameVM.endTurn();
     }
 
     @FXML
     private void handleRevealSecret() {
+        playClickSfx();
         gameVM.declareVictory();
     }
 
     @FXML
     private void handleRollDice() {
+        playClickSfx();
         gameVM.rollDice();
     }
 
     @FXML
     private void handleSettingsClick() {
+        playClickSfx();
         try {
             javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
                     getClass().getResource("/fxml/screens/SettingsPopup.fxml"));
@@ -689,13 +720,33 @@ public class GameController {
             controller.setListener(new org.bananarepublic.controller.SettingsPopupListener() {
                 @Override
                 public void onSaveRequested(int slotIndex) {
-                    System.out.println("Save requested from game: " + slotIndex);
+                    // TODO: Blocked — waiting for GameSnapshotJsonMapper.toJson() from data team.
+                    // When available: GameSnapshotSaver.save(slotIndex, gameVM) → call toJson()
+                    gameVM.getLogbookViewModel().addEntry("Save: not yet implemented (pending data team)");
                     rootPane.getChildren().remove(popup);
                 }
 
                 @Override
                 public void onPluginLoadRequested(java.io.File file) {
-                    System.out.println("Plugin load from game: " + file);
+                    javafx.scene.control.TextInputDialog dialog = new javafx.scene.control.TextInputDialog("org.bananarepublic.plugin.bot.ExampleBot");
+                    dialog.setTitle("Load Bot Strategy");
+                    dialog.setHeaderText("Enter the bot class name:");
+                    dialog.setContentText("Fully-qualified class name:");
+
+                    dialog.showAndWait().ifPresent(className -> {
+                        try {
+                            org.bananarepublic.api.PlayerStrategy strategy = org.bananarepublic.loader.PluginLoader.loadPlugin(
+                                file, className, org.bananarepublic.api.PlayerStrategy.class
+                            );
+                            
+                            GameContext.getInstance().setLoadedBotStrategy(strategy);
+                            gameVM.getLogbookViewModel().addEntry("Bot plugin loaded: " + className);
+                        } catch (ClassCastException e) {
+                            gameVM.getLogbookViewModel().addEntry("❌ Plugin does not implement PlayerStrategy: " + className);
+                        } catch (Exception e) {
+                            gameVM.getLogbookViewModel().addEntry("❌ Plugin load failed: " + e.getMessage());
+                        }
+                    });
                     rootPane.getChildren().remove(popup);
                 }
 

@@ -19,4 +19,14 @@ public class GameContext {
     public void setGameViewModel(GameViewModel gameViewModel) {
         this.gameViewModel = gameViewModel;
     }
+
+    private org.bananarepublic.api.PlayerStrategy loadedBotStrategy;
+
+    public void setLoadedBotStrategy(org.bananarepublic.api.PlayerStrategy strategy) {
+        this.loadedBotStrategy = strategy;
+    }
+
+    public org.bananarepublic.api.PlayerStrategy getLoadedBotStrategy() {
+        return loadedBotStrategy;
+    }
 }

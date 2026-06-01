@@ -187,6 +187,7 @@ public class CounterOfferPopupController {
         int next = current + delta;
         if (next >= 0 && next <= maxVal) {
             map.put(type, next);
+            org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/trade-sfx.mp3");
             updateUI();
         }
     }

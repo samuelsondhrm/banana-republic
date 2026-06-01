@@ -359,9 +359,14 @@ public class GameViewModel implements GameEventListener, org.bananarepublic.view
     public void declareVictory() {
         if (isDummyMode) {
             logbookViewModel.addEntry("🏆 Victory declared (dummy)");
-            return;
+        } else {
+            logbookViewModel.addEntry("🏆 Victory declared!");
         }
-        logbookViewModel.addEntry("🏆 Victory declared!");
+        org.bananarepublic.viewmodel.AudioManager.getInstance().stopBgm();
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/victory-sfx.mp3");
+        javafx.application.Platform.runLater(() ->
+            org.bananarepublic.view.SceneRouter.getInstance().navigateTo(org.bananarepublic.view.SceneRouter.Screen.END_GAME)
+        );
     }
 
     // ========== INTERACTION MODE ==========
