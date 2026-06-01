@@ -182,7 +182,31 @@ public class GameController {
                 @Override
                 public void onTradeToPlayer(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want) {
                     System.out.println("Player trade selected: offer=" + offer + ", want=" + want);
-                    showPlayerSelectPopup(offer, want);
+                    
+                    int activeId = gameVM.currentPlayerIdProperty().get();
+                    List<PlayerViewModel> capablePlayers = new ArrayList<>();
+                    for (PlayerViewModel pvm : gameVM.getPlayerViewModels()) {
+                        if (pvm.getPlayerId() != activeId && isPlayerCapableOfTrading(pvm, want)) {
+                            capablePlayers.add(pvm);
+                        }
+                    }
+
+                    if (capablePlayers.isEmpty()) {
+                        showTradeResultPopup("TRADE IMPOSSIBLE", "No other players have the resources you requested.", () -> {});
+                    } else if (capablePlayers.size() == 1) {
+                        PlayerViewModel targetPlayer = capablePlayers.get(0);
+                        showTradeIncomingPopup(
+                            gameVM.currentPlayerNameProperty().get(),
+                            targetPlayer.nameProperty().get(),
+                            targetPlayer.colorIdProperty().get(),
+                            offer, 
+                            want,
+                            targetPlayer
+                        );
+                    } else {
+                        showPlayerSelectPopup(offer, want, capablePlayers);
+                    }
+                    
                     rootPane.getChildren().remove(popup);
                 }
 
@@ -199,22 +223,26 @@ public class GameController {
         }
     }
 
-    private void showPlayerSelectPopup(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want) {
+    private boolean isPlayerCapableOfTrading(PlayerViewModel player, Map<ResourceType, Integer> want) {
+        for (Map.Entry<ResourceType, Integer> entry : want.entrySet()) {
+            ResourceType type = entry.getKey();
+            int countNeeded = entry.getValue();
+            if (countNeeded > 0) {
+                if (player.getResourceCount(type) < countNeeded) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    private void showPlayerSelectPopup(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want, List<PlayerViewModel> capablePlayers) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/popups/PlayerSelectPopup.fxml"));
             Parent popup = loader.load();
 
             PlayerSelectPopupController controller = loader.getController();
-            
-            int activeId = gameVM.currentPlayerIdProperty().get();
-            List<PlayerViewModel> otherPlayers = new ArrayList<>();
-            for (PlayerViewModel pvm : gameVM.getPlayerViewModels()) {
-                if (pvm.getPlayerId() != activeId) {
-                    otherPlayers.add(pvm);
-                }
-            }
-
-            controller.setPlayers(otherPlayers);
+            controller.setPlayers(capablePlayers);
             controller.setSelectionCallback(targetPlayer -> {
                 showTradeIncomingPopup(
                     gameVM.currentPlayerNameProperty().get(),
