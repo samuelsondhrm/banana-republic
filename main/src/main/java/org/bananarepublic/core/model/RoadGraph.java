@@ -5,9 +5,11 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
+import java.util.Set;
 
 import org.bananarepublic.api.board.Board;
 import org.bananarepublic.api.board.Edge;
@@ -35,58 +37,54 @@ public class RoadGraph {
     }
 
     /**
-     * Computes the diameter of the road graph for the given player using BFS.
+     * Computes the longest road length for the given player using DFS.
      * Vertices that have a structure owned by another player act as blockers
      * (the traversal does not pass through them).
      *
      * @param owner the player whose road network is being measured
-     * @return the diameter (longest shortest path) of the connected road network
+     * @return the longest continuous road path of unique edges
      */
-    public int getDiameter(Player owner) {
-        int diameter = 0;
+    public int getRoadLength(Player owner) {
+        int maxLength = 0;
+        for (Vertex startVertex : board.getVertices()) {
+            boolean hasPlayerRoad = false;
+            for (Edge edge : board.getAdjacentEdges(startVertex)) {
+                if (owner.equals(edge.getRoadOwner())) {
+                    hasPlayerRoad = true;
+                    break;
+                }
+            }
+            if (!hasPlayerRoad) continue;
 
-        for (Vertex source : adjacencyList.keySet()) {
-            if (isBlockedByOther(source, owner))
-                continue;
-
-            Map<Vertex, Integer> dist = bfs(source, owner);
-
-            for (int d : dist.values()) {
-                if (d > diameter)
-                    diameter = d;
+            int length = dfsMaxRoadLength(startVertex, owner, new HashSet<>());
+            if (length > maxLength) {
+                maxLength = length;
             }
         }
-        return diameter;
+        return maxLength;
     }
 
-    /**
-     * BFS from source, skipping vertices whose structure is owned by another
-     * player.
-     */
-    private Map<Vertex, Integer> bfs(Vertex source, Player owner) {
-        Map<Vertex, Integer> dist = new HashMap<>();
-        Queue<Vertex> queue = new ArrayDeque<>();
+    private int dfsMaxRoadLength(Vertex current, Player owner, Set<Edge> visitedEdges) {
+        if (isBlockedByOther(current, owner)) {
+            return 0;
+        }
 
-        dist.put(source, 0);
-        queue.add(source);
+        int maxBranchLength = 0;
+        for (Edge edge : board.getAdjacentEdges(current)) {
+            if (owner.equals(edge.getRoadOwner()) && !visitedEdges.contains(edge)) {
+                List<Vertex> endpoints = board.getEndpoints(edge);
+                Vertex neighbor = endpoints.get(0).equals(current) ? endpoints.get(1) : endpoints.get(0);
 
-        while (!queue.isEmpty()) {
-            Vertex current = queue.poll();
-            int currentDist = dist.get(current);
-
-            List<Vertex> neighbors = adjacencyList.getOrDefault(current, List.of());
-            for (Vertex neighbor : neighbors) {
-                if (dist.containsKey(neighbor))
-                    continue;
-                if (isBlockedByOther(neighbor, owner))
-                    continue;
-
-                dist.put(neighbor, currentDist + 1);
-                queue.add(neighbor);
+                visitedEdges.add(edge);
+                int branchLength = 1 + dfsMaxRoadLength(neighbor, owner, visitedEdges);
+                if (branchLength > maxBranchLength) {
+                    maxBranchLength = branchLength;
+                }
+                visitedEdges.remove(edge);
             }
         }
 
-        return dist;
+        return maxBranchLength;
     }
 
     /**

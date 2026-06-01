@@ -14,6 +14,8 @@ import org.bananarepublic.api.model.Player;
 import org.bananarepublic.api.model.ResourceType;
 import org.bananarepublic.api.model.Response;
 import org.bananarepublic.api.model.Structure;
+import org.bananarepublic.api.model.TradeOffer;
+import org.bananarepublic.api.model.Bank;
 import org.bananarepublic.core.board.ConcreteBoard;
 import org.bananarepublic.core.board.DefaultBoardGenerator;
 import org.bananarepublic.core.model.ConcretePlayer;
@@ -254,6 +256,48 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
                 }
             );
         }
+    }
+
+    // ========== TRADE ACTIONS ==========
+
+    public Bank getBank() {
+        return gameState.getBank();
+    }
+
+    public Response<Void> offerTrade(Player proposer, TradeOffer trade) {
+        Response<Void> res = gameState.offerTrade(proposer, trade);
+        syncFromState();
+        return res;
+    }
+
+    public Response<Void> offerTrade(Player proposer, TradeOffer trade, Bank bank) {
+        Response<Void> res = gameState.offerTrade(proposer, trade, bank);
+        syncFromState();
+        return res;
+    }
+
+    public Response<Void> counterTrade(Player originalProposer, TradeOffer counter, Player proposer) {
+        Response<Void> res = gameState.counterTrade(originalProposer, counter, proposer);
+        syncFromState();
+        return res;
+    }
+
+    public Response<Void> acceptTrade(Player acceptor, TradeOffer trade) {
+        Response<Void> res = gameState.acceptTrade(acceptor, trade);
+        syncFromState();
+        return res;
+    }
+
+    public Response<Void> acceptTrade(Bank acceptor, TradeOffer trade) {
+        Response<Void> res = gameState.acceptTrade(acceptor, trade);
+        syncFromState();
+        return res;
+    }
+
+    public Response<Void> rejectTrade(Player proposer, TradeOffer trade) {
+        Response<Void> res = gameState.rejectTrade(proposer, trade);
+        syncFromState();
+        return res;
     }
 
     // ========== INTERACTION MODE ==========
