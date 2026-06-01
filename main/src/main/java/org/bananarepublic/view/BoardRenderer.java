@@ -69,7 +69,7 @@ public class BoardRenderer {
 
         double paneWidth = container.getWidth() > 0 ? container.getWidth() : 800;
         double paneHeight = container.getHeight() > 0 ? container.getHeight() : 600;
-        centerOffsetX = paneWidth / 2.0 - LAYOUT_SIZE * Math.sqrt(3) * 2 + 40.0;
+        centerOffsetX = paneWidth / 2.0;
         centerOffsetY = paneHeight / 2.0;
 
         renderTilesAndHarbors(board);
@@ -94,12 +94,11 @@ public class BoardRenderer {
         List<Harbor> boardHarbors = board.getHarbors();
         for (int i = 0; i < boardHarbors.size(); i++) {
             Harbor harbor = boardHarbors.get(i);
-            double[][] points = getVisualHarborPoints(i, centerOffsetX, centerOffsetY);
-            double[] p1 = points[0];
-            double[] p2 = points[1];
+            double[] p1 = vertexPosToPixel(harbor.getV0(), centerOffsetX, centerOffsetY);
+            double[] p2 = vertexPosToPixel(harbor.getV1(), centerOffsetX, centerOffsetY);
             double mx = (p1[0] + p2[0]) / 2.0;
             double my = (p1[1] + p2[1]) / 2.0;
-            double cx = LAYOUT_SIZE * Math.sqrt(3) * 2 + centerOffsetX;
+            double cx = centerOffsetX;
             double cy = centerOffsetY;
             double dx = mx - cx;
             double dy = my - cy;
@@ -109,8 +108,13 @@ public class BoardRenderer {
                 dy /= len;
             }
 
-            double hx = mx + dx * 40;
-            double hy = my + dy * 40;
+            double hx = mx + dx * 35;
+            double hy = my + dy * 35;
+
+            System.out.println("[DEBUG Render Harbor] Index: " + i +
+                               " | p1: (" + p1[0] + "," + p1[1] + ")" +
+                               " | p2: (" + p2[0] + "," + p2[1] + ")" +
+                               " | Ship Center: (" + hx + "," + hy + ")");
 
             Line l1 = new Line(p1[0], p1[1], hx, hy);
             l1.setStroke(Color.web("#8b5a2b"));
@@ -138,6 +142,9 @@ public class BoardRenderer {
             y = -y;
             x += centerOffsetX;
             y += centerOffsetY;
+
+            System.out.println("[DEBUG Render Tile] Coordinate: " + q + "," + r +
+                               " | Center pixel: (" + x + "," + y + ")");
 
             Polygon hexBg = new Polygon();
             double w = Math.sqrt(3) / 2 * LAYOUT_SIZE;
@@ -212,17 +219,22 @@ public class BoardRenderer {
     }
 
     private double[] vertexToPixel(Vertex vertex, double offsetX, double offsetY) {
-        int q = vertex.position().coordinate().q();
-        int r = vertex.position().coordinate().r();
-        VertexPos.Orientation orientation = vertex.position().orientation();
+        return vertexPosToPixel(vertex.position(), offsetX, offsetY);
+    }
+
+    private double[] vertexPosToPixel(VertexPos position, double offsetX, double offsetY) {
+        int q = position.coordinate().q();
+        int r = position.coordinate().r();
+        VertexPos.Orientation orientation = position.orientation();
 
         double cx = LAYOUT_SIZE * Math.sqrt(3) * (q + r / 2.0) + offsetX;
         double cy = -(LAYOUT_SIZE * 3.0 / 2.0 * r) + offsetY;
 
+        // Flipped orientation offset to match negated cy coordinate
         if (orientation == VertexPos.Orientation.NORTH)
-            return new double[] { cx, cy - LAYOUT_SIZE };
-        else
             return new double[] { cx, cy + LAYOUT_SIZE };
+        else
+            return new double[] { cx, cy - LAYOUT_SIZE };
     }
 
     private void renderVertices(ConcreteBoard board) {

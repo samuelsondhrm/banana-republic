@@ -79,23 +79,72 @@ public class DefaultBoardGenerator implements BoardGenerator {
             }
         }
 
-        // For each canonical edge orientation, check if the neighboring hex is outside
-        // the grid
-        // Direction mapping: NW edge → NW neighbor (0,-1,+1), W edge → W neighbor
-        // (-1,0,+1), SW edge → SW neighbor (-1,+1,0)
         List<EdgePos> coastEdges = new ArrayList<>();
         for (Hex hex : hexList) {
+            int q = hex.q();
+            int r = hex.r();
+            int s = hex.s();
+
+            // NORTH_WEST
             if (!hexSet.contains(hex.getNeighbor(Hex.Direction.NORTH_WEST))) {
                 coastEdges.add(new EdgePos(hex, EdgePos.Orientation.NORTH_WEST));
             }
+            // WEST
             if (!hexSet.contains(hex.getNeighbor(Hex.Direction.WEST))) {
                 coastEdges.add(new EdgePos(hex, EdgePos.Orientation.WEST));
             }
+            // SOUTH_WEST
             if (!hexSet.contains(hex.getNeighbor(Hex.Direction.SOUTH_WEST))) {
                 coastEdges.add(new EdgePos(hex, EdgePos.Orientation.SOUTH_WEST));
             }
+            // NORTH_EAST (canonical: neighbor (q+1, r-1)'s SOUTH_WEST)
+            if (!hexSet.contains(hex.getNeighbor(Hex.Direction.NORTH_EAST))) {
+                coastEdges.add(new EdgePos(new Hex(q + 1, r - 1, s), EdgePos.Orientation.SOUTH_WEST));
+            }
+            // EAST (canonical: neighbor (q+1, r)'s WEST)
+            if (!hexSet.contains(hex.getNeighbor(Hex.Direction.EAST))) {
+                coastEdges.add(new EdgePos(new Hex(q + 1, r, s - 1), EdgePos.Orientation.WEST));
+            }
+            // SOUTH_EAST (canonical: neighbor (q, r+1)'s NORTH_WEST)
+            if (!hexSet.contains(hex.getNeighbor(Hex.Direction.SOUTH_EAST))) {
+                coastEdges.add(new EdgePos(new Hex(q, r + 1, s - 1), EdgePos.Orientation.NORTH_WEST));
+            }
         }
-        return coastEdges; // Should be exactly 18 for hexRadius=2
+
+        // Sort by polar angle around center (0,0) to get circular order
+        coastEdges.sort((e1, e2) -> {
+            VertexPos[] v1 = getVerticesForEdge(e1);
+            VertexPos[] v2 = getVerticesForEdge(e2);
+            
+            double[] p1a = getVertexCoords(v1[0]);
+            double[] p1b = getVertexCoords(v1[1]);
+            double[] p2a = getVertexCoords(v2[0]);
+            double[] p2b = getVertexCoords(v2[1]);
+            
+            double m1x = (p1a[0] + p1b[0]) / 2.0;
+            double m1y = (p1a[1] + p1b[1]) / 2.0;
+            double m2x = (p2a[0] + p2b[0]) / 2.0;
+            double m2y = (p2a[1] + p2b[1]) / 2.0;
+            
+            double a1 = Math.atan2(m1y, m1x);
+            double a2 = Math.atan2(m2y, m2x);
+            return Double.compare(a1, a2);
+        });
+
+        return coastEdges;
+    }
+
+    private double[] getVertexCoords(VertexPos position) {
+        int q = position.coordinate().q();
+        int r = position.coordinate().r();
+        double cx = Math.sqrt(3) * (q + r / 2.0);
+        double cy = -1.5 * r;
+        if (position.orientation() == VertexPos.Orientation.NORTH) {
+            cy -= 1.0;
+        } else {
+            cy += 1.0;
+        }
+        return new double[] { cx, cy };
     }
 
     private VertexPos[] getVerticesForEdge(EdgePos edge) {
@@ -142,6 +191,11 @@ public class DefaultBoardGenerator implements BoardGenerator {
         List<Harbor> harbors = new ArrayList<>();
         for (int i = 0; i < selectedEdges.size(); i++) {
             VertexPos[] vertices = getVerticesForEdge(selectedEdges.get(i));
+            System.out.println("[DEBUG Harbor Init] Index: " + i + 
+                               " | Type: " + harborTypes.get(i) +
+                               " | Edge: " + selectedEdges.get(i).coordinate().q() + "," + selectedEdges.get(i).coordinate().r() + " " + selectedEdges.get(i).orientation() +
+                               " | v0: " + vertices[0].coordinate().q() + "," + vertices[0].coordinate().r() + " " + vertices[0].orientation() +
+                               " | v1: " + vertices[1].coordinate().q() + "," + vertices[1].coordinate().r() + " " + vertices[1].orientation());
             harbors.add(new Harbor(harborTypes.get(i), vertices[0], vertices[1]));
         }
         return harbors;
