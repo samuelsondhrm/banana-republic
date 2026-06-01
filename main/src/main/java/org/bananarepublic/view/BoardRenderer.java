@@ -260,7 +260,7 @@ public class BoardRenderer {
                 String colorName = CardUIHelper.getColorName(s.getOwner().getColor());
                 boolean isLab = s.type() == Structure.Type.LABORATORY;
                 String assetName = (isLab ? "Lab-" : "Pos-") + colorName + ".png";
-                double size = isLab ? 48.0 : 38.0;
+                double size = isLab ? 60.0 : 50.0; // Ukuran asset post dan lab
 
                 try {
                     ImageView iv = new ImageView(

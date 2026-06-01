@@ -96,6 +96,8 @@ public class GameController extends BaseController {
     @FXML
     private Label timerLabel;
     @FXML
+    private Label turnLabel;
+    @FXML
     private Button tradeBtn;
     @FXML
     private Button devCardBtn;
@@ -591,6 +593,7 @@ public class GameController extends BaseController {
             longestRoadHandPane.managedProperty().unbind();
             largestArmyHandPane.visibleProperty().unbind();
             largestArmyHandPane.managedProperty().unbind();
+            turnLabel.textProperty().unbind();
 
             // Set badge background color to active player color
             String colorHex = active.colorIdProperty().get();
@@ -601,6 +604,9 @@ public class GameController extends BaseController {
             wheatCountLabel.setStyle(badgeStyle);
             oreCountLabel.setStyle(badgeStyle);
             devCardHandLabel.setStyle(badgeStyle);
+
+            // Bind turn label text to active player's turn
+            turnLabel.textProperty().bind(active.nameProperty().concat(" Turn"));
 
             // Bind resource counts
             woodCountLabel.textProperty().bind(Bindings.createStringBinding(
@@ -748,7 +754,7 @@ public class GameController extends BaseController {
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/components/PlayerCard.fxml"));
                     Parent card = loader.load();
                     PlayerCardController pcc = loader.getController();
-                    pcc.bind(pvm);
+                    pcc.bind(pvm, gameVM.currentPlayerIdProperty());
                     playerCardsVBox.getChildren().add(card);
                 } catch (IOException e) {
                     e.printStackTrace();

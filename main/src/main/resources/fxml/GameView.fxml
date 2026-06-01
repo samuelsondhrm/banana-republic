@@ -89,7 +89,7 @@
             <fx:include source="components/DicePanel.fxml" fx:id="dicePanel" />
 
             <HBox alignment="BOTTOM_RIGHT" spacing="15.0">
-                <Label styleClass="turn-label" text="Your Turn" />
+                <Label fx:id="turnLabel" styleClass="turn-label" text="Your Turn" />
                 <Label fx:id="timerLabel" styleClass="timer-label" text="MM:SS" />
             </HBox>
 
