@@ -112,9 +112,11 @@
 }
 
 .wood-button {
-  -fx-background-color: #8b5a2b, #d19f68;
-  -fx-background-insets: 0, 2;
-  -fx-background-radius: 8, 6;
+  -fx-background-image: url("../assets/wood-texture-btn.png");
+  -fx-background-size: 100% 100%;
+  -fx-background-color: transparent;
+  -fx-background-insets: 0;
+  -fx-background-radius: 6;
   -fx-text-fill: #3e2723;
   -fx-font-family: "Cinzel Bold", "Cinzel", serif;
   -fx-font-weight: bold;
@@ -125,7 +127,7 @@
 
 .wood-button:hover,
 .wood-button:focused {
-  -fx-background-color: #724921, #b78853;
+  -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.4), 5, 0, 0, 3);
 }
 
 .turn-label {
