@@ -1,93 +1,127 @@
 package org.bananarepublic.viewmodel;
 
 import javafx.beans.property.*;
-import org.bananarepublic.core.game.Player;
-import org.bananarepublic.core.game.ResourceType;
-import org.bananarepublic.core.game.DevelopmentCard;
+import org.bananarepublic.api.model.Player;
+import org.bananarepublic.api.model.ResourceType;
 
 /**
- * Wraps a single Player from Core in observable properties for JavaFX binding.
- * Uses identical code path for dummy and real.
+ * Wraps a Player from Core in observable properties for JavaFX binding.
  */
 public class PlayerViewModel {
 
     private final Player corePlayer;
 
-    // Always visible to all
     private final StringProperty name;
     private final StringProperty colorId;
     private final IntegerProperty publicVp;
-    private final IntegerProperty roadsBuilt;
-    private final IntegerProperty postsBuilt;
-    private final IntegerProperty labsBuilt;
+    private final IntegerProperty secretVp;
+    private final IntegerProperty roadsPlaced;
+    private final IntegerProperty postsPlaced;
+    private final IntegerProperty labsPlaced;
     private final IntegerProperty resourceCount;
     private final IntegerProperty devCardCount;
     private final BooleanProperty hasLongestRoad = new SimpleBooleanProperty(false);
     private final BooleanProperty hasLargestArmy = new SimpleBooleanProperty(false);
     private final BooleanProperty isActive;
 
-    private final IntegerProperty secretVp;
-
     public PlayerViewModel(Player player) {
         this.corePlayer = player;
         this.name = new SimpleStringProperty(player.getName());
         this.colorId = new SimpleStringProperty(player.getColor());
-        this.publicVp = new SimpleIntegerProperty(player.getPublicVictoryPoints());
-        this.secretVp = new SimpleIntegerProperty(player.getSecretVictoryPoints());
-        this.resourceCount = new SimpleIntegerProperty(player.getNumResourceCards());
-        this.devCardCount = new SimpleIntegerProperty(player.getNumDevelopmentCards());
+        this.publicVp = new SimpleIntegerProperty(player.getPublicPoints());
+        this.secretVp = new SimpleIntegerProperty(player.getSecretPoints());
+        this.resourceCount = new SimpleIntegerProperty(player.getTotalResourceCount());
+        this.devCardCount = new SimpleIntegerProperty(player.getDevCardCount());
         this.isActive = new SimpleBooleanProperty(player.isActive());
-
-        this.roadsBuilt = new SimpleIntegerProperty(
-            org.bananarepublic.core.game.Settings.INITIAL_ROADS - player.numRoads()
-        );
-        this.postsBuilt = new SimpleIntegerProperty(
-            org.bananarepublic.core.game.Settings.INITIAL_POSTS - player.numPosts()
-        );
-        this.labsBuilt = new SimpleIntegerProperty(
-            org.bananarepublic.core.game.Settings.INITIAL_LABS - player.numLabs()
-        );
+        this.roadsPlaced = new SimpleIntegerProperty(15 - player.numRoads());
+        this.postsPlaced = new SimpleIntegerProperty(5 - player.numPosts());
+        this.labsPlaced = new SimpleIntegerProperty(4 - player.numLabs());
     }
 
     /**
-     * Called by GameViewModel.syncFromMediator() after each Action.
      * Re-reads all mutable state from the wrapped Core Player.
+     * Called by GameViewModel after each action.
      */
     public void updateFromCore() {
-        publicVp.set(corePlayer.getPublicVictoryPoints());
-        secretVp.set(corePlayer.getSecretVictoryPoints());
-        resourceCount.set(corePlayer.getNumResourceCards());
-        devCardCount.set(corePlayer.getNumDevelopmentCards());
+        publicVp.set(corePlayer.getPublicPoints());
+        secretVp.set(corePlayer.getSecretPoints());
+        resourceCount.set(corePlayer.getTotalResourceCount());
+        devCardCount.set(corePlayer.getDevCardCount());
         isActive.set(corePlayer.isActive());
-        roadsBuilt.set(org.bananarepublic.core.game.Settings.INITIAL_ROADS - corePlayer.numRoads());
-        postsBuilt.set(org.bananarepublic.core.game.Settings.INITIAL_POSTS - corePlayer.numPosts());
-        labsBuilt.set(org.bananarepublic.core.game.Settings.INITIAL_LABS - corePlayer.numLabs());
+        roadsPlaced.set(15 - corePlayer.numRoads());
+        postsPlaced.set(5 - corePlayer.numPosts());
+        labsPlaced.set(4 - corePlayer.numLabs());
     }
 
     public int getResourceCount(ResourceType type) {
-        return corePlayer.getResources(type);
+        return corePlayer.getResourceCount(type);
     }
 
-    public void setHasLongestRoad(boolean v) { hasLongestRoad.set(v); }
-    public void setHasLargestArmy(boolean v) { hasLargestArmy.set(v); }
+    public void setHasLongestRoad(boolean v) {
+        hasLongestRoad.set(v);
+    }
 
-    public int getPlayerId() { return corePlayer.getId(); }
-    public Player getCorePlayer() { return corePlayer; }
+    public void setHasLargestArmy(boolean v) {
+        hasLargestArmy.set(v);
+    }
 
-    public StringProperty nameProperty() { return name; }
-    public StringProperty colorIdProperty() { return colorId; }
-    public IntegerProperty publicVpProperty() { return publicVp; }
-    public IntegerProperty secretVpProperty() { return secretVp; }
-    public IntegerProperty roadsBuiltProperty() { return roadsBuilt; }
-    public IntegerProperty postsBuiltProperty() { return postsBuilt; }
-    public IntegerProperty labsBuiltProperty() { return labsBuilt; }
-    public IntegerProperty resourceCountProperty() { return resourceCount; }
-    public IntegerProperty devCardCountProperty() { return devCardCount; }
-    public BooleanProperty hasLongestRoadProperty() { return hasLongestRoad; }
-    public BooleanProperty hasLargestArmyProperty() { return hasLargestArmy; }
-    public BooleanProperty isActiveProperty() { return isActive; }
+    public int getPlayerId() {
+        return corePlayer.getId();
+    }
+
+    public Player getCorePlayer() {
+        return corePlayer;
+    }
+
+    public StringProperty nameProperty() {
+        return name;
+    }
+
+    public StringProperty colorIdProperty() {
+        return colorId;
+    }
+
+    public IntegerProperty publicVpProperty() {
+        return publicVp;
+    }
+
+    public IntegerProperty secretVpProperty() {
+        return secretVp;
+    }
+
+    public IntegerProperty roadsPlacedProperty() {
+        return roadsPlaced;
+    }
+
+    public IntegerProperty postsPlacedProperty() {
+        return postsPlaced;
+    }
+
+    public IntegerProperty labsPlacedProperty() {
+        return labsPlaced;
+    }
+
+    public IntegerProperty resourceCountProperty() {
+        return resourceCount;
+    }
+
+    public IntegerProperty devCardCountProperty() {
+        return devCardCount;
+    }
+
+    public BooleanProperty hasLongestRoadProperty() {
+        return hasLongestRoad;
+    }
+
+    public BooleanProperty hasLargestArmyProperty() {
+        return hasLargestArmy;
+    }
+
+    public BooleanProperty isActiveProperty() {
+        return isActive;
+    }
 
     public int getTotalVp() {
-        return corePlayer.getPublicVictoryPoints() + corePlayer.getSecretVictoryPoints();
+        return corePlayer.getSecretPoints();
     }
 }
