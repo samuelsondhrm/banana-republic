@@ -153,9 +153,15 @@
 
             <!-- Vertical Actions buttons Stack -->
             <VBox alignment="CENTER" spacing="10.0">
-                <Button fx:id="submitBtn" text="✔" onAction="#handleSubmit" 
-                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-family: 'Segoe UI Emoji', 'sans-serif'; -fx-font-size: 24px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand; -fx-padding: 0;" 
-                        prefWidth="55.0" prefHeight="55.0">
+                <Button fx:id="submitBtn" onAction="#handleSubmit" 
+                        style="-fx-background-color: transparent; -fx-padding: 0; -fx-cursor: hand;">
+                    <graphic>
+                        <ImageView fitWidth="55.0" fitHeight="55.0" preserveRatio="true">
+                            <image>
+                                <Image url="@../../assets/accept-btn.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
                     <effect>
                         <DropShadow color="#00000040" radius="4.0" offsetY="2.0" />
                     </effect>

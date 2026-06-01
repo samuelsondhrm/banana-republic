@@ -74,28 +74,37 @@
 
                     <!-- Buttons -->
                     <HBox spacing="10.0" alignment="CENTER_RIGHT">
+                        <!-- Counter Button -->
                         <Button fx:id="counterBtn" onAction="#handleCounter" prefWidth="55" prefHeight="55" minWidth="55" minHeight="55"
-                                style="-fx-background-color: #317bbd; -fx-background-radius: 10; -fx-border-color: black; -fx-border-radius: 10; -fx-border-width: 1; -fx-cursor: hand;">
+                                style="-fx-background-color: transparent; -fx-padding: 0; -fx-cursor: hand;">
                             <graphic>
-                                <ImageView fitWidth="28" fitHeight="28" preserveRatio="true">
+                                <ImageView fitWidth="55.0" fitHeight="55.0" preserveRatio="true">
                                     <image>
-                                        <Image url="@../../assets/counter-icon.png"/>
+                                        <Image url="@../../assets/change-req-btn.png"/>
                                     </image>
                                 </ImageView>
                             </graphic>
                         </Button>
-                        <!-- Red Reject Button -->
+                        <!-- Reject Button -->
                         <Button fx:id="rejectBtn" onAction="#handleReject" prefWidth="55" prefHeight="55" minWidth="55" minHeight="55"
-                                style="-fx-background-color: #c00000; -fx-background-radius: 10; -fx-border-color: black; -fx-border-radius: 10; -fx-border-width: 1; -fx-cursor: hand;">
+                                style="-fx-background-color: transparent; -fx-padding: 0; -fx-cursor: hand;">
                             <graphic>
-                                <Label text="✕" style="-fx-text-fill: white; -fx-font-size: 32px; -fx-font-family: Arial; -fx-font-weight: bold;"/>
+                                <ImageView fitWidth="55.0" fitHeight="55.0" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../../assets/reject-btn.png"/>
+                                    </image>
+                                </ImageView>
                             </graphic>
                         </Button>
-                        <!-- Green Accept Button -->
+                        <!-- Accept Button -->
                         <Button fx:id="acceptBtn" onAction="#handleAccept" prefWidth="55" prefHeight="55" minWidth="55" minHeight="55"
-                                style="-fx-background-color: #3f892c; -fx-background-radius: 10; -fx-border-color: black; -fx-border-radius: 10; -fx-border-width: 1; -fx-cursor: hand;">
+                                style="-fx-background-color: transparent; -fx-padding: 0; -fx-cursor: hand;">
                             <graphic>
-                                <Label text="✓" style="-fx-text-fill: white; -fx-font-size: 32px; -fx-font-family: Arial; -fx-font-weight: bold;"/>
+                                <ImageView fitWidth="55.0" fitHeight="55.0" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../../assets/accept-btn.png"/>
+                                    </image>
+                                </ImageView>
                             </graphic>
                         </Button>
                     </HBox>
