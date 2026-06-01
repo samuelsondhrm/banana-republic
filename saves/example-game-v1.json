@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "timestamp": "2026-05-28T12:00:00Z",
+  "mapConfig": {
+    "tiles": [
+      { "key": "0,2", "terrain": "HUTAN", "number": 9 },
+      { "key": "1,2", "terrain": "LADANG", "number": 4 },
+      { "key": "2,2", "terrain": "KEBUN_PISANG", "number": 10 },
+      { "key": "0,1", "terrain": "BUKIT", "number": 5 },
+      { "key": "1,1", "terrain": "GUNUNG", "number": 8 },
+      { "key": "2,1", "terrain": "HUTAN", "number": 6 },
+      { "key": "3,1", "terrain": "LADANG", "number": 11 },
+      { "key": "0,0", "terrain": "KEBUN_PISANG", "number": 3 },
+      { "key": "1,0", "terrain": "BUKIT", "number": 12 },
+      { "key": "2,0", "terrain": "GURUN", "number": 0 },
+      { "key": "3,0", "terrain": "GUNUNG", "number": 9 },
+      { "key": "4,0", "terrain": "HUTAN", "number": 5 },
+      { "key": "1,-1", "terrain": "LADANG", "number": 2 },
+      { "key": "2,-1", "terrain": "KEBUN_PISANG", "number": 10 },
+      { "key": "3,-1", "terrain": "BUKIT", "number": 4 },
+      { "key": "4,-1", "terrain": "GUNUNG", "number": 6 },
+      { "key": "2,-2", "terrain": "HUTAN", "number": 8 },
+      { "key": "3,-2", "terrain": "LADANG", "number": 11 },
+      { "key": "4,-2", "terrain": "KEBUN_PISANG", "number": 3 }
+    ],
+    "robberTileKey": "2,0",
+    "harbors": []
+  },
+  "players": [
+    {
+      "id": 0,
+      "name": "Alice",
+      "colorId": "red",
+      "resources": {
+        "KAYU": 2,
+        "BATU_BATA": 1,
+        "GANDUM": 3,
+        "BIJIH": 0,
+        "PISANG": 1
+      },
+      "devCardsInHand": {
+        "PENJAGA": 1,
+        "PROGRESS": 0,
+        "PRESTASI": 0,
+        "JALUR_TERPANJANG": 0,
+        "PASUKAN_TERBESAR": 0
+      },
+      "roadsLeft": 13,
+      "postsLeft": 4,
+      "labsLeft": 4,
+      "playedKnights": 0,
+      "victoryPoints": 2,
+      "isActive": true
+    },
+    {
+      "id": 1,
+      "name": "Bob",
+      "colorId": "blue",
+      "resources": {
+        "KAYU": 1,
+        "BATU_BATA": 2,
+        "GANDUM": 1,
+        "BIJIH": 1,
+        "PISANG": 0
+      },
+      "devCardsInHand": {
+        "PENJAGA": 0,
+        "PROGRESS": 1,
+        "PRESTASI": 0,
+        "JALUR_TERPANJANG": 0,
+        "PASUKAN_TERBESAR": 0
+      },
+      "roadsLeft": 14,
+      "postsLeft": 5,
+      "labsLeft": 4,
+      "playedKnights": 1,
+      "victoryPoints": 1,
+      "isActive": false
+    }
+  ],
+  "placements": {
+    "structures": [
+      { "vertexId": "1,0,TOP", "ownerId": 0, "type": "POS_PANTAU" },
+      { "vertexId": "2,1,BOTTOM", "ownerId": 1, "type": "POS_PANTAU" }
+    ],
+    "roads": [
+      { "edgeId": "1,0,RIGHT", "ownerId": 0 },
+      { "edgeId": "2,1,TOP_LEFT", "ownerId": 1 }
+    ]
+  },
+  "specialAwards": {
+    "longestRoadHolderId": null,
+    "largestArmyHolderId": null
+  },
+  "turn": {
+    "currentPlayerIndex": 0,
+    "phase": "TRADE_BUILD",
+    "timerSecondsLeft": 72,
+    "lastDice": { "d1": 4, "d2": 5 },
+    "devCardBoughtThisTurn": false,
+    "robberPhaseComplete": true
+  },
+  "bank": {
+    "KAYU": 17,
+    "BATU_BATA": 18,
+    "GANDUM": 16,
+    "BIJIH": 19,
+    "PISANG": 18
+  },
+  "deckRemaining": {
+    "PENJAGA": 12,
+    "PROGRESS": 5,
+    "PRESTASI": 4
+  },
+  "meta": {
+    "mapGeneratorId": "standard",
+    "savePolicy": "MID_TURN"
+  }
+}

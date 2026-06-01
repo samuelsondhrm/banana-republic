@@ -1,11 +1,11 @@
 package org.bananarepublic.plugin.card;
 
-import org.bananarepublic.api.ExperimentCard;
-import org.bananarepublic.api.model.GameState;
+import org.bananarepublic.api.model.CardEffectContext;
+import org.bananarepublic.api.model.DevelopmentCard;
 import org.bananarepublic.api.model.Player;
 import org.bananarepublic.api.model.ResourceType;
 
-public class ExampleCard implements ExperimentCard {
+public class ExampleCard implements DevelopmentCard {
 
     @Override
     public String getCardName() {
@@ -18,7 +18,7 @@ public class ExampleCard implements ExperimentCard {
     }
 
     @Override
-    public void applyEffect(GameState state, Player target) {
+    public void applyEffect(CardEffectContext ctx, Player target) {
         if (target.getResourceCount(ResourceType.BANANA) > 0) {
             target.removeResource(ResourceType.BANANA, 1);
         }

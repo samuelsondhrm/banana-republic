@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<StackPane styleClass="settings-root" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.controller.SettingsPopupController">
+    
+    <Pane style="-fx-background-color: rgba(0,0,0,0.5);" onMouseClicked="#onOverlayClicked" />
+
+    <VBox alignment="CENTER" maxWidth="550" maxHeight="500" styleClass="settings-window">
+        
+        <VBox alignment="CENTER" styleClass="settings-header">
+            <Label text="SETTINGS" styleClass="settings-title"/>
+        </VBox>
+
+        <HBox styleClass="settings-tab-bar" alignment="BOTTOM_LEFT" spacing="2">
+            <ToggleButton fx:id="tabSaveGame" text="SAVE GAME" styleClass="settings-tab-button" onAction="#showSaveGameTab"/>
+            <ToggleButton fx:id="tabLoadPlugin" text="LOAD CARD PLUGIN" styleClass="settings-tab-button" onAction="#showLoadPluginTab"/>
+            <ToggleButton fx:id="tabVolume" text="VOLUME" styleClass="settings-tab-button" onAction="#showVolumeTab"/>
+        </HBox>
+
+        <!-- Main Content Area -->
+        <StackPane styleClass="settings-content-area" VBox.vgrow="ALWAYS">
+            
+            <!-- TAB 1: SAVE GAME -->
+            <VBox fx:id="saveGameContent" spacing="10" visible="true" managed="true">
+                <ListView fx:id="saveSlotList" styleClass="save-slot-list" VBox.vgrow="ALWAYS" prefHeight="300" />
+            </VBox>
+
+            <VBox fx:id="loadPluginContent" spacing="15" alignment="CENTER" visible="false" managed="false">
+                <VBox fx:id="pluginDropZone" styleClass="plugin-dropzone" alignment="CENTER" spacing="10" prefHeight="180" prefWidth="400" onDragOver="#onDragOver" onDragDropped="#onDragDropped">
+                    <ImageView fitHeight="40.0" preserveRatio="true">
+                        <Image url="@../../assets/upload-icon.png" />
+                    </ImageView>
+                    <Label text="CHOOSE A FILE OR DRAG &amp; DROP IT HERE" styleClass="plugin-file-label"/>
+                    <Label text=".JAR" styleClass="plugin-file-label"/>
+                    <Button text="BROWSE FILE" styleClass="wood-button" onAction="#onBrowseFile"/>
+                </VBox>
+                
+                <Label fx:id="selectedPluginLabel" text="No file selected" styleClass="plugin-file-label" style="-fx-text-fill: #ffedc3;"/>
+                <Label fx:id="pluginErrorLabel" text="" style="-fx-text-fill: #e74c3c; -fx-font-family: 'Cinzel Bold';"/>
+                
+                <Region VBox.vgrow="ALWAYS"/>
+                <HBox spacing="20" alignment="CENTER">
+                    <Button text="CANCEL" styleClass="cancel-button" onAction="#onCancelPlugin"/>
+                    <Button text="APPLY CHANGES" styleClass="apply-button" onAction="#onApplyPlugin"/>
+                </HBox>
+            </VBox>
+
+            <VBox fx:id="volumeContent" spacing="25" alignment="CENTER" visible="false" managed="false">
+                <padding>
+                    <Insets top="30" bottom="20"/>
+                </padding>
+                
+                <HBox spacing="20" alignment="CENTER">
+                    <Label text="MASTER" prefWidth="80" styleClass="volume-title-label"/>
+                    <Slider fx:id="masterSlider" min="0" max="100" value="50" prefWidth="250" styleClass="volume-slider"/>
+                    <Label fx:id="masterLabel" text="50%" prefWidth="40" styleClass="volume-value-label"/>
+                </HBox>
+                
+                <HBox spacing="20" alignment="CENTER">
+                    <Label text="MUSIC" prefWidth="80" styleClass="volume-title-label"/>
+                    <Slider fx:id="musicSlider" min="0" max="100" value="50" prefWidth="250" styleClass="volume-slider"/>
+                    <Label fx:id="musicLabel" text="50%" prefWidth="40" styleClass="volume-value-label"/>
+                </HBox>
+                
+                <HBox spacing="20" alignment="CENTER">
+                    <Label text="SFX" prefWidth="80" styleClass="volume-title-label"/>
+                    <Slider fx:id="sfxSlider" min="0" max="100" value="50" prefWidth="250" styleClass="volume-slider"/>
+                    <Label fx:id="sfxLabel" text="50%" prefWidth="40" styleClass="volume-value-label"/>
+                </HBox>
+                
+                <Region VBox.vgrow="ALWAYS"/>
+                
+                <HBox spacing="20" alignment="CENTER">
+                    <Button text="CANCEL" styleClass="cancel-button" onAction="#onCancelVolume"/>
+                    <Button text="APPLY CHANGES" styleClass="apply-button" onAction="#onApplyVolume"/>
+                </HBox>
+            </VBox>
+
+        </StackPane>
+    </VBox>
+</StackPane>

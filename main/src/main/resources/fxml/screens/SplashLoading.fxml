@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="rootPane" 
+      alignment="CENTER" 
+      spacing="25.0" 
+      xmlns="http://javafx.com/javafx/17" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="org.bananarepublic.controller.SplashLoadingController"
+      style="-fx-background-color: transparent;">
+
+    <!-- Logo Section -->
+    <ImageView fitWidth="560.0" preserveRatio="true">
+        <image>
+            <Image url="@../../assets/main-logo.png" />
+        </image>
+    </ImageView>
+
+    <!-- Progress Container Box -->
+    <VBox alignment="CENTER" spacing="15.0" maxWidth="400.0" 
+          style="-fx-background-color: transparent; -fx-padding: 30px 40px 20px 40px;">
+        
+        <ProgressBar fx:id="progressBar" styleClass="splash-progress-bar" progress="0.0" />
+        
+        <Label fx:id="statusLabel" text="LOADING..." 
+               style="-fx-text-fill: #ffe8a1; -fx-font-family: 'Cinzel Bold', 'Cinzel'; -fx-font-size: 14px; -fx-font-weight: bold; -fx-alignment: center; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.85), 4, 0, 0, 2);" />
+    </VBox>
+
+</VBox>
