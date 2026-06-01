@@ -270,7 +270,8 @@ public class GameController {
                 Parent popup = loader.load();
 
                 TradeIncomingPopupController controller = loader.getController();
-                controller.init(proposerName, responderName, offer, want, new TradeIncomingPopupController.IncomingTradeCallback() {
+                String proposerColorHex = gameVM.getActivePlayer().colorIdProperty().get();
+                controller.init(proposerColorHex, responderColorHex, offer, want, new TradeIncomingPopupController.IncomingTradeCallback() {
                     @Override
                     public void onAccept() {
                         if (gameVM.isDummyMode()) {

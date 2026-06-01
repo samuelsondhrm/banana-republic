@@ -537,6 +537,15 @@ public class GameViewModel implements GameEventListener, org.bananarepublic.view
         return playerViewModels;
     }
 
+    public PlayerViewModel getActivePlayer() {
+        for (PlayerViewModel pvm : playerViewModels) {
+            if (pvm.getPlayerId() == currentPlayerId.get()) {
+                return pvm;
+            }
+        }
+        return null;
+    }
+
     public BankViewModel getBankViewModel() {
         return bankViewModel;
     }

@@ -23,13 +23,11 @@
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
         </padding>
 
-        <!-- Close button at the top -->
         <HBox alignment="CENTER_RIGHT" maxWidth="480.0">
             <Button text="X" onAction="#handleClose" 
                     style="-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-family: 'Cinzel Bold'; -fx-font-size: 14px; -fx-background-radius: 20; -fx-min-width: 32px; -fx-min-height: 32px; -fx-pref-width: 32px; -fx-pref-height: 32px; -fx-cursor: hand; -fx-font-weight: bold; -fx-padding: 0; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 3, 0, 0, 2);" />
         </HBox>
 
-        <!-- TOP DECK: WANT (PROPOSED) -->
         <StackPane prefWidth="440.0" prefHeight="130.0" maxWidth="440.0">
             <ImageView fitWidth="440.0" fitHeight="130.0" preserveRatio="false">
                 <image>
@@ -40,7 +38,6 @@
                 <padding>
                     <Insets bottom="5.0" />
                 </padding>
-                <!-- Wood Card -->
                 <VBox alignment="CENTER" spacing="4.0">
                     <StackPane prefWidth="48.0" prefHeight="70.0">
                         <ImageView fitWidth="48.0" fitHeight="70.0" preserveRatio="false">
@@ -53,7 +50,6 @@
                     </HBox>
                 </VBox>
 
-                <!-- Brick Card -->
                 <VBox alignment="CENTER" spacing="4.0">
                     <StackPane prefWidth="48.0" prefHeight="70.0">
                         <ImageView fitWidth="48.0" fitHeight="70.0" preserveRatio="false">
@@ -66,7 +62,6 @@
                     </HBox>
                 </VBox>
 
-                <!-- Wheat Card -->
                 <VBox alignment="CENTER" spacing="4.0">
                     <StackPane prefWidth="48.0" prefHeight="70.0">
                         <ImageView fitWidth="48.0" fitHeight="70.0" preserveRatio="false">
@@ -79,7 +74,6 @@
                     </HBox>
                 </VBox>
 
-                <!-- Ore Card -->
                 <VBox alignment="CENTER" spacing="4.0">
                     <StackPane prefWidth="48.0" prefHeight="70.0">
                         <ImageView fitWidth="48.0" fitHeight="70.0" preserveRatio="false">
@@ -92,7 +86,6 @@
                     </HBox>
                 </VBox>
 
-                <!-- Banana Card -->
                 <VBox alignment="CENTER" spacing="4.0">
                     <StackPane prefWidth="48.0" prefHeight="70.0">
                         <ImageView fitWidth="48.0" fitHeight="70.0" preserveRatio="false">
@@ -107,11 +100,9 @@
             </HBox>
         </StackPane>
 
-        <!-- MIDDLE ROW: TRADE SPACE & ACTION BUTTONS -->
         <HBox alignment="CENTER" spacing="15.0">
-            <!-- Trade Space Panel -->
-            <StackPane prefWidth="350.0" prefHeight="130.0">
-                <ImageView fitWidth="350.0" fitHeight="130.0" preserveRatio="false">
+            <StackPane prefWidth="450.0" prefHeight="130.0">
+                <ImageView fitWidth="450.0" fitHeight="130.0" preserveRatio="false">
                     <image>
                         <Image url="@../../assets/trade-space.png" />
                     </image>
@@ -120,7 +111,6 @@
                     <padding>
                         <Insets left="25.0" />
                     </padding>
-                    <!-- Propose Row (GET/WANT) - Counter Player -->
                     <HBox alignment="CENTER_LEFT" spacing="15.0">
                         <Circle fx:id="counterPlayerCircle" radius="16.0" stroke="WHITE" strokeWidth="2.5">
                             <effect>
@@ -134,7 +124,6 @@
                         </ImageView>
                         <HBox fx:id="offerCardsContainer" spacing="10.0" alignment="CENTER_LEFT" />
                     </HBox>
-                    <!-- Active Player Row (GIVE/OFFER) - Original Proposer -->
                     <HBox alignment="CENTER_LEFT" spacing="15.0">
                         <Circle fx:id="proposerPlayerCircle" radius="16.0" stroke="WHITE" strokeWidth="2.5">
                             <effect>
@@ -151,7 +140,6 @@
                 </VBox>
             </StackPane>
 
-            <!-- Vertical Actions buttons Stack -->
             <VBox alignment="CENTER" spacing="10.0">
                 <Button fx:id="submitBtn" onAction="#handleSubmit" 
                         style="-fx-background-color: transparent; -fx-padding: 0; -fx-cursor: hand;">
@@ -169,7 +157,6 @@
             </VBox>
         </HBox>
 
-        <!-- BOTTOM DECK: OFFER (GIVE) -->
         <StackPane prefWidth="440.0" prefHeight="130.0" maxWidth="440.0">
             <ImageView fitWidth="440.0" fitHeight="130.0" preserveRatio="false">
                 <image>
@@ -180,7 +167,6 @@
                 <padding>
                     <Insets bottom="5.0" />
                 </padding>
-                <!-- Wood Card -->
                 <VBox alignment="CENTER" spacing="4.0">
                     <StackPane prefWidth="48.0" prefHeight="70.0">
                         <ImageView fitWidth="48.0" fitHeight="70.0" preserveRatio="false">
@@ -193,7 +179,6 @@
                     </HBox>
                 </VBox>
 
-                <!-- Brick Card -->
                 <VBox alignment="CENTER" spacing="4.0">
                     <StackPane prefWidth="48.0" prefHeight="70.0">
                         <ImageView fitWidth="48.0" fitHeight="70.0" preserveRatio="false">
@@ -206,7 +191,6 @@
                     </HBox>
                 </VBox>
 
-                <!-- Wheat Card -->
                 <VBox alignment="CENTER" spacing="4.0">
                     <StackPane prefWidth="48.0" prefHeight="70.0">
                         <ImageView fitWidth="48.0" fitHeight="70.0" preserveRatio="false">
@@ -219,7 +203,6 @@
                     </HBox>
                 </VBox>
 
-                <!-- Ore Card -->
                 <VBox alignment="CENTER" spacing="4.0">
                     <StackPane prefWidth="48.0" prefHeight="70.0">
                         <ImageView fitWidth="48.0" fitHeight="70.0" preserveRatio="false">
@@ -232,7 +215,6 @@
                     </HBox>
                 </VBox>
 
-                <!-- Banana Card -->
                 <VBox alignment="CENTER" spacing="4.0">
                     <StackPane prefWidth="48.0" prefHeight="70.0">
                         <ImageView fitWidth="48.0" fitHeight="70.0" preserveRatio="false">
