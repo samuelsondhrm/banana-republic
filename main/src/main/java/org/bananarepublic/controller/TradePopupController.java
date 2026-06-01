@@ -18,7 +18,7 @@ import org.bananarepublic.viewmodel.PlayerViewModel;
 import java.util.HashMap;
 import java.util.Map;
 
-public class TradePopupController {
+public class TradePopupController extends BaseController {
 
     @FXML
     private StackPane rootPane;
@@ -80,7 +80,7 @@ public class TradePopupController {
                 ResourceType type = entry.getKey();
                 int count = entry.getValue();
                 if (count > 0) {
-                    wantCardsContainer.getChildren().add(createCardStack(type, count));
+                    wantCardsContainer.getChildren().add(CardUIHelper.buildCardStack(type, count, 35, 50));
                 }
             }
         }
@@ -91,7 +91,7 @@ public class TradePopupController {
                 ResourceType type = entry.getKey();
                 int count = entry.getValue();
                 if (count > 0) {
-                    offerCardsContainer.getChildren().add(createCardStack(type, count));
+                    offerCardsContainer.getChildren().add(CardUIHelper.buildCardStack(type, count, 35, 50));
                 }
             }
         }
@@ -111,76 +111,6 @@ public class TradePopupController {
         tradePlayerBtn.setDisable(wantTotal == 0 || offerTotal == 0 || hasSameResourceTrade);
     }
 
-    private StackPane createCardStack(ResourceType type, int count) {
-        StackPane stack = new StackPane();
-        stack.setAlignment(Pos.CENTER_LEFT);
-        
-        int visualCardsCount = Math.min(count, 4);
-        double step = 6.0;
-        for (int i = 0; i < visualCardsCount; i++) {
-            ImageView cardImg = createCardImageView(type);
-            double leftMargin = i * step;
-            double rightMargin = (visualCardsCount - 1 - i) * step;
-            
-            StackPane.setMargin(cardImg, new Insets(0, rightMargin, 0, leftMargin));
-            stack.getChildren().add(cardImg);
-        }
-
-        if (count > 0) {
-            Label badgeLabel = new Label(String.valueOf(count));
-            badgeLabel.setStyle("-fx-background-color: #2962bd; " +
-                                "-fx-text-fill: white; " +
-                                "-fx-font-family: 'Cinzel Bold', 'Cinzel'; " +
-                                "-fx-font-size: 10px; " +
-                                "-fx-font-weight: bold; " +
-                                "-fx-background-radius: 10; " +
-                                "-fx-min-width: 18px; " +
-                                "-fx-min-height: 18px; " +
-                                "-fx-max-width: 18px; " +
-                                "-fx-max-height: 18px; " +
-                                "-fx-alignment: center; " +
-                                "-fx-padding: 0;");
-            StackPane.setAlignment(badgeLabel, Pos.TOP_RIGHT);
-            StackPane.setMargin(badgeLabel, new Insets(-5, -5, 0, 0));
-            stack.getChildren().add(badgeLabel);
-        }
-
-        return stack;
-    }
-
-    private ImageView createCardImageView(ResourceType type) {
-        ImageView imgView = new ImageView();
-        String path = "";
-        switch (type) {
-            case KAYU: path = "/assets/wood-card.png"; break;
-            case BATU_BATA: path = "/assets/brick-card.png"; break;
-            case GANDUM: path = "/assets/wheat-card.png"; break;
-            case BIJIH: path = "/assets/ore-card.png"; break;
-            case PISANG: path = "/assets/banana-card.png"; break;
-        }
-        try {
-            Image img = new Image(getClass().getResourceAsStream(path));
-            imgView.setImage(img);
-            imgView.setFitWidth(30.0);
-            imgView.setFitHeight(45.0);
-            imgView.setPreserveRatio(false);
-        } catch (Exception e) {
-            System.err.println("Error loading card asset in TradePopup: " + e.getMessage());
-        }
-        return imgView;
-    }
-
-
-    private String getCardImagePath(ResourceType type) {
-        switch (type) {
-            case KAYU: return "/assets/wood-card.png";
-            case BATU_BATA: return "/assets/brick-card.png";
-            case GANDUM: return "/assets/wheat-card.png";
-            case BIJIH: return "/assets/ore-card.png";
-            case PISANG: return "/assets/banana-card.png";
-            default: return "";
-        }
-    }
 
     private int getSum(Map<ResourceType, Integer> map) {
         int sum = 0;
@@ -231,7 +161,7 @@ public class TradePopupController {
 
     @FXML
     private void handleTradeBank() {
-        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
+        playClickSfx();
         if (callback != null) {
             callback.onTradeToBank(offerSelection, wantSelection);
         }
@@ -239,7 +169,7 @@ public class TradePopupController {
 
     @FXML
     private void handleTradePlayer() {
-        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
+        playClickSfx();
         if (callback != null) {
             callback.onTradeToPlayer(offerSelection, wantSelection);
         }
@@ -247,7 +177,7 @@ public class TradePopupController {
 
     @FXML
     private void handleClose() {
-        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
+        playClickSfx();
         if (callback != null) {
             callback.onClosed();
         }

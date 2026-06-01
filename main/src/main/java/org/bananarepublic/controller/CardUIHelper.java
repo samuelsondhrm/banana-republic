@@ -1,0 +1,56 @@
+package org.bananarepublic.controller;
+
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
+import org.bananarepublic.core.game.ResourceType;
+
+public final class CardUIHelper {
+
+    private CardUIHelper() {}   // utility class, no instantiation
+
+    public static String getCardImagePath(ResourceType type) {
+        switch (type) {
+            case KAYU:      return "/assets/wood-card.png";
+            case BATU_BATA: return "/assets/brick-card.png";
+            case GANDUM:    return "/assets/wheat-card.png";
+            case BIJIH:     return "/assets/ore-card.png";
+            case PISANG:    return "/assets/banana-card.png";
+            default:        return "";
+        }
+    }
+
+    public static StackPane buildCardStack(ResourceType type, int count,
+                                           double cardW, double cardH) {
+        StackPane stack = new StackPane();
+        stack.setAlignment(Pos.CENTER_LEFT);
+        int visual = Math.min(count, 4);
+        double step = 6.0;
+        try {
+            Image img = new Image(CardUIHelper.class.getResourceAsStream(getCardImagePath(type)));
+            for (int i = 0; i < visual; i++) {
+                ImageView iv = new ImageView(img);
+                iv.setFitWidth(cardW);
+                iv.setFitHeight(cardH);
+                iv.setPreserveRatio(false);
+                StackPane.setMargin(iv, new Insets(0, (visual - 1 - i) * step, 0, i * step));
+                stack.getChildren().add(iv);
+            }
+        } catch (Exception ignored) {}
+
+        if (count > 1) {
+            Label badge = new Label(String.valueOf(count));
+            badge.setStyle("-fx-background-color:#2962bd;-fx-text-fill:white;" +
+                           "-fx-font-family:'Cinzel Bold','Cinzel';-fx-font-size:10px;" +
+                           "-fx-background-radius:10;-fx-min-width:18px;-fx-min-height:18px;" +
+                           "-fx-max-width:18px;-fx-max-height:18px;-fx-alignment:center;");
+            StackPane.setAlignment(badge, Pos.TOP_RIGHT);
+            StackPane.setMargin(badge, new Insets(-5, -5, 0, 0));
+            stack.getChildren().add(badge);
+        }
+        return stack;
+    }
+}

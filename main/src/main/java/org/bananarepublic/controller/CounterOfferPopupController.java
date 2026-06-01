@@ -14,7 +14,7 @@ import org.bananarepublic.viewmodel.PlayerViewModel;
 import java.util.HashMap;
 import java.util.Map;
 
-public class CounterOfferPopupController {
+public class CounterOfferPopupController extends BaseController {
 
     @FXML
     private StackPane rootPane;
@@ -84,61 +84,26 @@ public class CounterOfferPopupController {
 
         submitBtn.setDisable(wantTotal == 0 || offerTotal == 0 || hasSameResourceTrade);
         
-        updateCardsDisplay(wantCardsContainer, wantSelection);
-        updateCardsDisplay(offerCardsContainer, offerSelection);
-    }
-
-    private void updateCardsDisplay(HBox container, Map<ResourceType, Integer> selection) {
-        if (container == null) return;
-        container.getChildren().clear();
-        for (ResourceType type : ResourceType.values()) {
-            int count = selection.getOrDefault(type, 0);
-            if (count > 0) {
-                try {
-                    javafx.scene.image.Image img = new javafx.scene.image.Image(getClass().getResourceAsStream(getCardImagePath(type)));
-                    javafx.scene.layout.StackPane cardStack = new javafx.scene.layout.StackPane();
-                    cardStack.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
-                    
-                    int visualCardsCount = Math.min(count, 4);
-                    double step = 6.0;
-                    for (int i = 0; i < visualCardsCount; i++) {
-                        javafx.scene.image.ImageView cardImg = new javafx.scene.image.ImageView(img);
-                        cardImg.setFitWidth(35);
-                        cardImg.setFitHeight(50);
-                        cardImg.setPreserveRatio(false);
-                        
-                        double leftMargin = i * step;
-                        double rightMargin = (visualCardsCount - 1 - i) * step;
-                        javafx.scene.layout.StackPane.setMargin(cardImg, new javafx.geometry.Insets(0, rightMargin, 0, leftMargin));
-                        cardStack.getChildren().add(cardImg);
-                    }
-                    
-                    if (count > 1) {
-                        javafx.scene.control.Label badge = new javafx.scene.control.Label(String.valueOf(count));
-                        badge.setStyle("-fx-background-color: #2962bd; -fx-text-fill: white; -fx-font-family: 'Cinzel Bold', 'Cinzel'; -fx-font-size: 10px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-min-width: 18px; -fx-min-height: 18px; -fx-max-width: 18px; -fx-max-height: 18px; -fx-alignment: center; -fx-padding: 0;");
-                        javafx.scene.layout.StackPane.setAlignment(badge, javafx.geometry.Pos.TOP_RIGHT);
-                        javafx.scene.layout.StackPane.setMargin(badge, new javafx.geometry.Insets(-5, -5, 0, 0));
-                        cardStack.getChildren().add(badge);
-                    }
-                    
-                    container.getChildren().add(cardStack);
-                } catch (Exception e) {
-                    e.printStackTrace();
+        if (wantCardsContainer != null) {
+            wantCardsContainer.getChildren().clear();
+            for (ResourceType type : ResourceType.values()) {
+                int count = wantSelection.getOrDefault(type, 0);
+                if (count > 0) {
+                    wantCardsContainer.getChildren().add(CardUIHelper.buildCardStack(type, count, 35, 50));
+                }
+            }
+        }
+        if (offerCardsContainer != null) {
+            offerCardsContainer.getChildren().clear();
+            for (ResourceType type : ResourceType.values()) {
+                int count = offerSelection.getOrDefault(type, 0);
+                if (count > 0) {
+                    offerCardsContainer.getChildren().add(CardUIHelper.buildCardStack(type, count, 35, 50));
                 }
             }
         }
     }
 
-    private String getCardImagePath(ResourceType type) {
-        switch (type) {
-            case KAYU: return "/assets/wood-card.png";
-            case BATU_BATA: return "/assets/brick-card.png";
-            case GANDUM: return "/assets/wheat-card.png";
-            case BIJIH: return "/assets/ore-card.png";
-            case PISANG: return "/assets/banana-card.png";
-            default: return "";
-        }
-    }
 
     private int getSum(Map<ResourceType, Integer> map) {
         int sum = 0;
@@ -194,7 +159,7 @@ public class CounterOfferPopupController {
 
     @FXML
     private void handleSubmit() {
-        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
+        playClickSfx();
         if (callback != null) {
             callback.onSubmit(offerSelection, wantSelection);
         }
@@ -203,7 +168,7 @@ public class CounterOfferPopupController {
 
     @FXML
     private void handleClose() {
-        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
+        playClickSfx();
         if (callback != null) {
             callback.onClosed();
         }
