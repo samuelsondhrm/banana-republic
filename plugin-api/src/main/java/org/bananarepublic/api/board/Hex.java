@@ -155,4 +155,17 @@ public class Hex {
     public Hex subtract(Hex x) {
         return new Hex(q - x.q, r - x.r, s - x.s);
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Hex hex = (Hex) o;
+        return q == hex.q && r == hex.r && s == hex.s;
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(q, r, s);
+    }
 }
