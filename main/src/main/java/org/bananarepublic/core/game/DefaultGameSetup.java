@@ -8,7 +8,8 @@ import org.bananarepublic.api.model.Player;
 import org.bananarepublic.core.board.DefaultBoardGenerator;
 import org.bananarepublic.core.model.ConcretePlayer;
 import org.bananarepublic.core.model.KnightCard;
-import org.bananarepublic.core.model.ProgressCard;
+import org.bananarepublic.core.model.MonopolyCard;
+import org.bananarepublic.core.model.RoadBuildingCard;
 import org.bananarepublic.core.model.VictoryPointCard;
 
 import java.util.ArrayList;
@@ -48,9 +49,13 @@ public class DefaultGameSetup implements GameSetup {
         for (int i = 0; i < 14; i++) {
             deck.add(KnightCard.INSTANCE);
         }
-        // Add 6 Progress
-        for (int i = 0; i < 6; i++) {
-            deck.add(ProgressCard.INSTANCE);
+        // Add 3 Monopoly (Monopoli)
+        for (int i = 0; i < 3; i++) {
+            deck.add(MonopolyCard.INSTANCE);
+        }
+        // Add 3 Road Building (Pembangunan Jalan)
+        for (int i = 0; i < 3; i++) {
+            deck.add(RoadBuildingCard.INSTANCE);
         }
         // Add 5 Victory Points (Prestasi)
         for (int i = 0; i < 5; i++) {

@@ -263,8 +263,10 @@ public final class GameSnapshotJsonMapper {
             org.bananarepublic.api.model.DevelopmentCard card = null;
             if (entry.getKey().equalsIgnoreCase("PENJAGA")) {
                 card = org.bananarepublic.core.model.KnightCard.INSTANCE;
-            } else if (entry.getKey().equalsIgnoreCase("PROGRESS")) {
-                card = org.bananarepublic.core.model.ProgressCard.INSTANCE;
+            } else if (entry.getKey().equalsIgnoreCase("PROGRESS") || entry.getKey().equalsIgnoreCase("ROAD_BUILDING") || entry.getKey().equalsIgnoreCase("ROADBUILDING") || entry.getKey().equalsIgnoreCase("PEMBANGUNAN JALAN")) {
+                card = org.bananarepublic.core.model.RoadBuildingCard.INSTANCE;
+            } else if (entry.getKey().equalsIgnoreCase("MONOPOLY") || entry.getKey().equalsIgnoreCase("MONOPOLI")) {
+                card = org.bananarepublic.core.model.MonopolyCard.INSTANCE;
             } else if (entry.getKey().equalsIgnoreCase("PRESTASI")) {
                 card = org.bananarepublic.core.model.VictoryPointCard.INSTANCE;
             }
