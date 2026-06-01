@@ -6,7 +6,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
-import org.bananarepublic.core.game.ResourceType;
+import org.bananarepublic.api.model.ResourceType;
 import org.bananarepublic.viewmodel.PlayerViewModel;
 
 import java.util.ArrayList;
@@ -49,7 +49,7 @@ public class DiscardPopupController {
         int totalCards = player.resourceCountProperty().get();
         this.targetDiscardCount = totalCards / 2;
 
-        messageLabel.setText(String.format("YOU ROLLED A 7! YOU HAVE %d CARDS, YOU MUST DISCARD %d CARDS!", 
+        messageLabel.setText(String.format("YOU ROLLED A 7! YOU HAVE %d CARDS, YOU MUST DISCARD %d CARDS!",
                 totalCards, targetDiscardCount));
 
         // Initialize maps and selection list
@@ -68,7 +68,8 @@ public class DiscardPopupController {
         renderSlots();
         renderHandDeck();
 
-        // Discard button is only enabled when exactly targetDiscardCount cards are selected
+        // Discard button is only enabled when exactly targetDiscardCount cards are
+        // selected
         discardBtn.setDisable(discardedCardsList.size() != targetDiscardCount);
     }
 
@@ -78,10 +79,10 @@ public class DiscardPopupController {
             if (i < discardedCardsList.size()) {
                 ResourceType type = discardedCardsList.get(i);
                 Node cardNode = createCardNode(type, false, 0);
-                
+
                 int slotIndex = i;
                 cardNode.setOnMouseClicked(e -> handleSlotCardClick(slotIndex));
-                
+
                 slotsContainer.getChildren().add(cardNode);
             } else {
                 slotsContainer.getChildren().add(createEmptySlot());
@@ -96,12 +97,12 @@ public class DiscardPopupController {
             if (originalCount > 0) {
                 int countInHand = handCounts.getOrDefault(type, 0);
                 Node cardNode = createCardNode(type, true, countInHand);
-                
+
                 if (countInHand == 0) {
                     cardNode.setOpacity(0.4);
                     cardNode.setDisable(true);
                 }
-                
+
                 handCardsContainer.getChildren().add(cardNode);
             }
         }
@@ -112,7 +113,8 @@ public class DiscardPopupController {
         slot.setPrefSize(50, 75);
         slot.setMaxSize(50, 75);
         slot.setMinSize(50, 75);
-        slot.setStyle("-fx-border-color: rgba(90, 60, 30, 0.5); -fx-border-style: dashed; -fx-border-width: 2; -fx-border-radius: 4; -fx-background-color: rgba(60, 40, 20, 0.15); -fx-background-radius: 4;");
+        slot.setStyle(
+                "-fx-border-color: rgba(90, 60, 30, 0.5); -fx-border-style: dashed; -fx-border-width: 2; -fx-border-radius: 4; -fx-background-color: rgba(60, 40, 20, 0.15); -fx-background-radius: 4;");
         return slot;
     }
 
@@ -126,8 +128,7 @@ public class DiscardPopupController {
         String assetName = getAssetForType(type);
         try {
             javafx.scene.image.ImageView imgView = new javafx.scene.image.ImageView(
-                new javafx.scene.image.Image(getClass().getResourceAsStream("/assets/" + assetName))
-            );
+                    new javafx.scene.image.Image(getClass().getResourceAsStream("/assets/" + assetName)));
             imgView.setFitWidth(50);
             imgView.setFitHeight(75);
             cardPane.getChildren().add(imgView);
@@ -144,8 +145,9 @@ public class DiscardPopupController {
             badge.setMinSize(20, 20);
             badge.setMaxSize(20, 20);
             badge.setAlignment(javafx.geometry.Pos.CENTER);
-            badge.setStyle("-fx-background-color: #2b5c8f; -fx-text-fill: white; -fx-background-radius: 10; -fx-font-size: 11px; -fx-font-weight: bold; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 1, 0, 0, 1);");
-            
+            badge.setStyle(
+                    "-fx-background-color: #2b5c8f; -fx-text-fill: white; -fx-background-radius: 10; -fx-font-size: 11px; -fx-font-weight: bold; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 1, 0, 0, 1);");
+
             StackPane.setAlignment(badge, javafx.geometry.Pos.TOP_RIGHT);
             StackPane.setMargin(badge, new javafx.geometry.Insets(-6, -6, 0, 0));
             cardPane.getChildren().add(badge);
@@ -181,12 +183,18 @@ public class DiscardPopupController {
 
     private String getAssetForType(ResourceType type) {
         switch (type) {
-            case KAYU: return "wood-card.png";
-            case BATU_BATA: return "brick-card.png";
-            case GANDUM: return "wheat-card.png";
-            case BIJIH: return "ore-card.png";
-            case PISANG: return "banana-card.png";
-            default: return "";
+            case WOOD:
+                return "wood-card.png";
+            case BRICK:
+                return "brick-card.png";
+            case GRAIN:
+                return "wheat-card.png";
+            case ORE:
+                return "ore-card.png";
+            case BANANA:
+                return "banana-card.png";
+            default:
+                return "";
         }
     }
 

@@ -1,5 +1,5 @@
 package org.bananarepublic.api.model;
 
-public enum Action {
-    PASS,
+public interface Action {
+    Response execute();
 }

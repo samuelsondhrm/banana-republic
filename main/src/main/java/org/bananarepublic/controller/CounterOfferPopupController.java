@@ -6,9 +6,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Circle;
 import javafx.scene.paint.Color;
-import javafx.scene.image.ImageView;
-import javafx.scene.image.Image;
-import org.bananarepublic.core.game.ResourceType;
+import org.bananarepublic.api.model.ResourceType;
 import org.bananarepublic.viewmodel.PlayerViewModel;
 
 import java.util.HashMap;
@@ -42,14 +40,17 @@ public class CounterOfferPopupController extends BaseController {
 
     public interface CounterOfferCallback {
         void onSubmit(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want);
+
         void onClosed();
     }
 
-    public void init(PlayerViewModel counterPlayer, 
-                     PlayerViewModel proposerPlayer,
-                     Map<ResourceType, Integer> initialWantByProposer, // proposer's want is what counterPlayer is asked to GIVE (offer)
-                     Map<ResourceType, Integer> initialOfferByProposer, // proposer's offer is what counterPlayer will RECEIVE (want)
-                     CounterOfferCallback callback) {
+    public void init(PlayerViewModel counterPlayer,
+            PlayerViewModel proposerPlayer,
+            Map<ResourceType, Integer> initialWantByProposer, // proposer's want is what counterPlayer is asked to GIVE
+                                                              // (offer)
+            Map<ResourceType, Integer> initialOfferByProposer, // proposer's offer is what counterPlayer will RECEIVE
+                                                               // (want)
+            CounterOfferCallback callback) {
         this.counterPlayer = counterPlayer;
         this.proposerPlayer = proposerPlayer;
         this.callback = callback;
@@ -83,7 +84,7 @@ public class CounterOfferPopupController extends BaseController {
         }
 
         submitBtn.setDisable(wantTotal == 0 || offerTotal == 0 || hasSameResourceTrade);
-        
+
         if (wantCardsContainer != null) {
             wantCardsContainer.getChildren().clear();
             for (ResourceType type : ResourceType.values()) {
@@ -104,7 +105,6 @@ public class CounterOfferPopupController extends BaseController {
         }
     }
 
-
     private int getSum(Map<ResourceType, Integer> map) {
         int sum = 0;
         for (int count : map.values()) {
@@ -114,36 +114,118 @@ public class CounterOfferPopupController extends BaseController {
     }
 
     // --- WANT Adjustments (Proposer's Give, what CounterPlayer wants) ---
-    @FXML private void wantKayuMinus() { adjustSelection(wantSelection, ResourceType.KAYU, -1, 99); }
-    @FXML private void wantKayuPlus() { adjustSelection(wantSelection, ResourceType.KAYU, 1, 99); }
-    @FXML private void wantBatuMinus() { adjustSelection(wantSelection, ResourceType.BATU_BATA, -1, 99); }
-    @FXML private void wantBatuPlus() { adjustSelection(wantSelection, ResourceType.BATU_BATA, 1, 99); }
-    @FXML private void wantGandumMinus() { adjustSelection(wantSelection, ResourceType.GANDUM, -1, 99); }
-    @FXML private void wantGandumPlus() { adjustSelection(wantSelection, ResourceType.GANDUM, 1, 99); }
-    @FXML private void wantBijihMinus() { adjustSelection(wantSelection, ResourceType.BIJIH, -1, 99); }
-    @FXML private void wantBijihPlus() { adjustSelection(wantSelection, ResourceType.BIJIH, 1, 99); }
-    @FXML private void wantPisangMinus() { adjustSelection(wantSelection, ResourceType.PISANG, -1, 99); }
-    @FXML private void wantPisangPlus() { adjustSelection(wantSelection, ResourceType.PISANG, 1, 99); }
+    @FXML
+    private void wantKayuMinus() {
+        adjustSelection(wantSelection, ResourceType.WOOD, -1, 99);
+    }
 
-    // --- OFFER Adjustments (CounterPlayer's Give, so limited by CounterPlayer's resources) ---
-    @FXML private void offerKayuMinus() { adjustSelection(offerSelection, ResourceType.KAYU, -1, getMaxResourceCounterPlayer(ResourceType.KAYU)); }
-    @FXML private void offerKayuPlus() { adjustSelection(offerSelection, ResourceType.KAYU, 1, getMaxResourceCounterPlayer(ResourceType.KAYU)); }
-    @FXML private void offerBatuMinus() { adjustSelection(offerSelection, ResourceType.BATU_BATA, -1, getMaxResourceCounterPlayer(ResourceType.BATU_BATA)); }
-    @FXML private void offerBatuPlus() { adjustSelection(offerSelection, ResourceType.BATU_BATA, 1, getMaxResourceCounterPlayer(ResourceType.BATU_BATA)); }
-    @FXML private void offerGandumMinus() { adjustSelection(offerSelection, ResourceType.GANDUM, -1, getMaxResourceCounterPlayer(ResourceType.GANDUM)); }
-    @FXML private void offerGandumPlus() { adjustSelection(offerSelection, ResourceType.GANDUM, 1, getMaxResourceCounterPlayer(ResourceType.GANDUM)); }
-    @FXML private void offerBijihMinus() { adjustSelection(offerSelection, ResourceType.BIJIH, -1, getMaxResourceCounterPlayer(ResourceType.BIJIH)); }
-    @FXML private void offerBijihPlus() { adjustSelection(offerSelection, ResourceType.BIJIH, 1, getMaxResourceCounterPlayer(ResourceType.BIJIH)); }
-    @FXML private void offerPisangMinus() { adjustSelection(offerSelection, ResourceType.PISANG, -1, getMaxResourceCounterPlayer(ResourceType.PISANG)); }
-    @FXML private void offerPisangPlus() { adjustSelection(offerSelection, ResourceType.PISANG, 1, getMaxResourceCounterPlayer(ResourceType.PISANG)); }
+    @FXML
+    private void wantKayuPlus() {
+        adjustSelection(wantSelection, ResourceType.WOOD, 1, 99);
+    }
+
+    @FXML
+    private void wantBatuMinus() {
+        adjustSelection(wantSelection, ResourceType.BRICK, -1, 99);
+    }
+
+    @FXML
+    private void wantBatuPlus() {
+        adjustSelection(wantSelection, ResourceType.BRICK, 1, 99);
+    }
+
+    @FXML
+    private void wantGandumMinus() {
+        adjustSelection(wantSelection, ResourceType.GRAIN, -1, 99);
+    }
+
+    @FXML
+    private void wantGandumPlus() {
+        adjustSelection(wantSelection, ResourceType.GRAIN, 1, 99);
+    }
+
+    @FXML
+    private void wantBijihMinus() {
+        adjustSelection(wantSelection, ResourceType.ORE, -1, 99);
+    }
+
+    @FXML
+    private void wantBijihPlus() {
+        adjustSelection(wantSelection, ResourceType.ORE, 1, 99);
+    }
+
+    @FXML
+    private void wantPisangMinus() {
+        adjustSelection(wantSelection, ResourceType.BANANA, -1, 99);
+    }
+
+    @FXML
+    private void wantPisangPlus() {
+        adjustSelection(wantSelection, ResourceType.BANANA, 1, 99);
+    }
+
+    // --- OFFER Adjustments (CounterPlayer's Give, so limited by CounterPlayer's
+    // resources) ---
+    @FXML
+    private void offerKayuMinus() {
+        adjustSelection(offerSelection, ResourceType.WOOD, -1, getMaxResourceCounterPlayer(ResourceType.WOOD));
+    }
+
+    @FXML
+    private void offerKayuPlus() {
+        adjustSelection(offerSelection, ResourceType.WOOD, 1, getMaxResourceCounterPlayer(ResourceType.WOOD));
+    }
+
+    @FXML
+    private void offerBatuMinus() {
+        adjustSelection(offerSelection, ResourceType.BRICK, -1,
+                getMaxResourceCounterPlayer(ResourceType.BRICK));
+    }
+
+    @FXML
+    private void offerBatuPlus() {
+        adjustSelection(offerSelection, ResourceType.BRICK, 1, getMaxResourceCounterPlayer(ResourceType.BRICK));
+    }
+
+    @FXML
+    private void offerGandumMinus() {
+        adjustSelection(offerSelection, ResourceType.GRAIN, -1, getMaxResourceCounterPlayer(ResourceType.GRAIN));
+    }
+
+    @FXML
+    private void offerGandumPlus() {
+        adjustSelection(offerSelection, ResourceType.GRAIN, 1, getMaxResourceCounterPlayer(ResourceType.GRAIN));
+    }
+
+    @FXML
+    private void offerBijihMinus() {
+        adjustSelection(offerSelection, ResourceType.ORE, -1, getMaxResourceCounterPlayer(ResourceType.ORE));
+    }
+
+    @FXML
+    private void offerBijihPlus() {
+        adjustSelection(offerSelection, ResourceType.ORE, 1, getMaxResourceCounterPlayer(ResourceType.ORE));
+    }
+
+    @FXML
+    private void offerPisangMinus() {
+        adjustSelection(offerSelection, ResourceType.BANANA, -1, getMaxResourceCounterPlayer(ResourceType.BANANA));
+    }
+
+    @FXML
+    private void offerPisangPlus() {
+        adjustSelection(offerSelection, ResourceType.BANANA, 1, getMaxResourceCounterPlayer(ResourceType.BANANA));
+    }
 
     private int getMaxResourceCounterPlayer(ResourceType type) {
-        if (counterPlayer == null) return 0;
+        if (counterPlayer == null)
+            return 0;
         return counterPlayer.getResourceCount(type);
     }
 
     private int getMaxResourceProposer(ResourceType type) {
-        if (proposerPlayer == null) return 0;
+        if (proposerPlayer == null)
+            return 0;
         return proposerPlayer.getResourceCount(type);
     }
 

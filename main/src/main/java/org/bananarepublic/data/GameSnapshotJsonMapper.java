@@ -1,9 +1,6 @@
 package org.bananarepublic.data;
 
-import org.bananarepublic.core.board.StructureType;
-import org.bananarepublic.core.board.TerrainType;
-import org.bananarepublic.core.game.DevelopmentCard;
-import org.bananarepublic.core.game.ResourceType;
+import org.bananarepublic.api.model.ResourceType;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -14,8 +11,10 @@ import java.util.Map;
 /**
  * Maps JSON save files to {@link GameSnapshot} records (load-only).
  * <p>
- * Uses an embedded {@link SimpleJsonParser} so no Gson/Jackson dependency is required.
- * Package-private parse helpers validate types and enum names against the core domain.
+ * Uses an embedded {@link SimpleJsonParser} so no Gson/Jackson dependency is
+ * required.
+ * Package-private parse helpers validate types and enum names against the core
+ * domain.
  * </p>
  */
 public final class GameSnapshotJsonMapper {
@@ -31,7 +30,8 @@ public final class GameSnapshotJsonMapper {
      *
      * @param json UTF-8 JSON text (see {@code saves/example-game-v1.json})
      * @return immutable snapshot ready for {@code Game.restore}
-     * @throws GameSnapshotLoader.SaveLoadException if JSON is malformed or required fields are missing/invalid
+     * @throws GameSnapshotLoader.SaveLoadException if JSON is malformed or required
+     *                                              fields are missing/invalid
      */
     public static GameSnapshot fromJson(String json) throws GameSnapshotLoader.SaveLoadException {
         try {
@@ -49,14 +49,16 @@ public final class GameSnapshotJsonMapper {
      *
      * @param root parsed JSON object for the save file
      * @return assembled {@link GameSnapshot}
-     * @throws IllegalArgumentException if {@code version} is unsupported or a required field is invalid
+     * @throws IllegalArgumentException if {@code version} is unsupported or a
+     *                                  required field is invalid
      */
     @SuppressWarnings("unchecked")
     private static GameSnapshot fromRootMap(Map<String, Object> root) {
         int version = asInt(root.get("version"), "version");
         if (version < 1 || version > GameSnapshot.CURRENT_FORMAT_VERSION) {
             throw new IllegalArgumentException(
-                    "Unsupported save version " + version + " (supported: 1.." + GameSnapshot.CURRENT_FORMAT_VERSION + ")");
+                    "Unsupported save version " + version + " (supported: 1.." + GameSnapshot.CURRENT_FORMAT_VERSION
+                            + ")");
         }
 
         String timestamp = asString(root.get("timestamp"), "timestamp");
@@ -84,8 +86,7 @@ public final class GameSnapshotJsonMapper {
                 turn,
                 bank,
                 deckRemaining,
-                meta
-        );
+                meta);
     }
 
     /**
@@ -100,9 +101,9 @@ public final class GameSnapshotJsonMapper {
                     Map<String, Object> tile = asMap(obj, "tile");
                     return new GameSnapshot.Tile(
                             asString(tile.get("key"), "tile.key"),
-                            enumValue(tile.get("terrain"), TerrainType.class, "tile.terrain"),
-                            asInt(tile.get("number"), "tile.number")
-                    );
+                            enumValue(tile.get("terrain"), org.bananarepublic.api.board.Tile.Type.class,
+                                    "tile.terrain"),
+                            asInt(tile.get("number"), "tile.number"));
                 })
                 .toList();
 
@@ -116,12 +117,10 @@ public final class GameSnapshotJsonMapper {
                         return new GameSnapshot.HarborConfig(
                                 enumValue(
                                         harbor.get("type"),
-                                        org.bananarepublic.core.board.Harbor.HarborType.class,
-                                        "harbor.type"
-                                ),
+                                        org.bananarepublic.api.model.Harbor.Type.class,
+                                        "harbor.type"),
                                 asString(harbor.get("vertexId0"), "harbor.vertexId0"),
-                                asString(harbor.get("vertexId1"), "harbor.vertexId1")
-                        );
+                                asString(harbor.get("vertexId1"), "harbor.vertexId1"));
                     })
                     .toList();
         }
@@ -143,14 +142,16 @@ public final class GameSnapshotJsonMapper {
                     asString(player.get("name"), "player.name"),
                     asString(player.get("colorId"), "player.colorId"),
                     parseResourceMap(asMap(player.get("resources"), "player.resources")),
-                    parseDevelopmentCardMap(asMap(player.get("devCardsInHand"), "player.devCardsInHand")),
+                    null,
+                    // TODO: FIX
+                    // parseDevelopmentCardMap(asMap(player.get("devCardsInHand"),
+                    // "player.devCardsInHand")),
                     asInt(player.get("roadsLeft"), "player.roadsLeft"),
                     asInt(player.get("postsLeft"), "player.postsLeft"),
                     asInt(player.get("labsLeft"), "player.labsLeft"),
                     asInt(player.get("playedKnights"), "player.playedKnights"),
                     asInt(player.get("victoryPoints"), "player.victoryPoints"),
-                    asBoolean(player.get("isActive"), "player.isActive")
-            );
+                    asBoolean(player.get("isActive"), "player.isActive"));
         }).toList();
     }
 
@@ -169,8 +170,8 @@ public final class GameSnapshotJsonMapper {
                         return new GameSnapshot.Structure(
                                 asString(s.get("vertexId"), "structure.vertexId"),
                                 asInt(s.get("ownerId"), "structure.ownerId"),
-                                enumValue(s.get("type"), StructureType.class, "structure.type")
-                        );
+                                enumValue(s.get("type"), org.bananarepublic.api.model.Structure.Type.class,
+                                        "structure.type"));
                     })
                     .toList();
         }
@@ -182,8 +183,7 @@ public final class GameSnapshotJsonMapper {
                         Map<String, Object> r = asMap(obj, "road");
                         return new GameSnapshot.Road(
                                 asString(r.get("edgeId"), "road.edgeId"),
-                                asInt(r.get("ownerId"), "road.ownerId")
-                        );
+                                asInt(r.get("ownerId"), "road.ownerId"));
                     })
                     .toList();
         }
@@ -200,8 +200,7 @@ public final class GameSnapshotJsonMapper {
     private static GameSnapshot.SpecialAwards parseSpecialAwards(Map<String, Object> map) {
         return new GameSnapshot.SpecialAwards(
                 asNullableInt(map.get("longestRoadHolderId")),
-                asNullableInt(map.get("largestArmyHolderId"))
-        );
+                asNullableInt(map.get("largestArmyHolderId")));
     }
 
     /**
@@ -214,8 +213,7 @@ public final class GameSnapshotJsonMapper {
         Map<String, Object> diceMap = asMap(map.get("lastDice"), "turn.lastDice");
         GameSnapshot.Dice dice = new GameSnapshot.Dice(
                 asInt(diceMap.get("d1"), "turn.lastDice.d1"),
-                asInt(diceMap.get("d2"), "turn.lastDice.d2")
-        );
+                asInt(diceMap.get("d2"), "turn.lastDice.d2"));
 
         return new GameSnapshot.Turn(
                 asInt(map.get("currentPlayerIndex"), "turn.currentPlayerIndex"),
@@ -223,8 +221,7 @@ public final class GameSnapshotJsonMapper {
                 asInt(map.get("timerSecondsLeft"), "turn.timerSecondsLeft"),
                 dice,
                 asBoolean(map.get("devCardBoughtThisTurn"), "turn.devCardBoughtThisTurn"),
-                asBoolean(map.get("robberPhaseComplete"), "turn.robberPhaseComplete")
-        );
+                asBoolean(map.get("robberPhaseComplete"), "turn.robberPhaseComplete"));
     }
 
     /**
@@ -236,8 +233,7 @@ public final class GameSnapshotJsonMapper {
     private static GameSnapshot.Meta parseMeta(Map<String, Object> map) {
         return new GameSnapshot.Meta(
                 asString(map.get("mapGeneratorId"), "meta.mapGeneratorId"),
-                asString(map.get("savePolicy"), "meta.savePolicy")
-        );
+                asString(map.get("savePolicy"), "meta.savePolicy"));
     }
 
     /**
@@ -261,17 +257,22 @@ public final class GameSnapshotJsonMapper {
      * @param map JSON object of card name → count
      * @return enum map of development card counts
      */
-    private static Map<DevelopmentCard, Integer> parseDevelopmentCardMap(Map<String, Object> map) {
-        Map<DevelopmentCard, Integer> result = new EnumMap<>(DevelopmentCard.class);
-        for (Map.Entry<String, Object> entry : map.entrySet()) {
-            DevelopmentCard card = DevelopmentCard.valueOf(entry.getKey());
-            result.put(card, asInt(entry.getValue(), "devCard." + entry.getKey()));
-        }
-        return result;
-    }
+    // TODO: Refactor function to support inheritance based (not enum)
+    // private static Map<org.bananarepublic.api.model.DevelopmentCard, Integer>
+    // parseDevelopmentCardMap(Map<String, Object> map) {
+    // Map<org.bananarepublic.api.model.DevelopmentCard, Integer> result = new
+    // EnumMap<>(org.bananarepublic.api.model.DevelopmentCard.class);
+    // for (Map.Entry<String, Object> entry : map.entrySet()) {
+    // org.bananarepublic.api.model.DevelopmentCard card =
+    // org.bananarepublic.api.model.DevelopmentCard.valueOf(entry.getKey());
+    // result.put(card, asInt(entry.getValue(), "devCard." + entry.getKey()));
+    // }
+    // return result;
+    // }
 
     /**
-     * Converts a JSON object with string keys and integer values (e.g. {@code deckRemaining}).
+     * Converts a JSON object with string keys and integer values (e.g.
+     * {@code deckRemaining}).
      *
      * @param map JSON object of string → count
      * @return linked map preserving key order
@@ -417,12 +418,13 @@ public final class GameSnapshotJsonMapper {
         }
     }
 
-  // ---------------------------------------------------------------------------
-  // Minimal JSON parser (objects, arrays, strings, numbers, booleans, null)
-  // ---------------------------------------------------------------------------
+    // ---------------------------------------------------------------------------
+    // Minimal JSON parser (objects, arrays, strings, numbers, booleans, null)
+    // ---------------------------------------------------------------------------
 
     /**
-     * Unchecked exception for malformed JSON syntax (converted to {@link GameSnapshotLoader.SaveLoadException}).
+     * Unchecked exception for malformed JSON syntax (converted to
+     * {@link GameSnapshotLoader.SaveLoadException}).
      */
     private static final class JsonParseException extends RuntimeException {
 
@@ -443,7 +445,8 @@ public final class GameSnapshotJsonMapper {
     }
 
     /**
-     * Recursive-descent parser sufficient for save-file JSON (no third-party library).
+     * Recursive-descent parser sufficient for save-file JSON (no third-party
+     * library).
      */
     private static final class SimpleJsonParser {
 
@@ -459,7 +462,8 @@ public final class GameSnapshotJsonMapper {
         }
 
         /**
-         * Parses a JSON document into nested {@link Map}, {@link List}, and scalar types.
+         * Parses a JSON document into nested {@link Map}, {@link List}, and scalar
+         * types.
          *
          * @param json JSON text
          * @return root value (usually a {@link Map})

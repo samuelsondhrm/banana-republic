@@ -6,7 +6,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import org.bananarepublic.core.game.ResourceType;
+import org.bananarepublic.api.model.ResourceType;
 
 import java.util.Map;
 
@@ -65,26 +65,26 @@ public class TradeResultPopupController extends BaseController {
         this.onOk = onOk;
         titleLabel.setText(title);
         messageLabel.setText(message);
-        
+
         if (counterBox != null) {
             counterBox.setVisible(false);
             counterBox.setManaged(false);
         }
-        
+
         if (statusBox != null) {
             statusBox.setVisible(true);
             statusBox.setManaged(true);
         }
     }
 
-    public void setupCounterOffer(String counterPlayerName, 
-                                  String counterPlayerColorHex,
-                                  String myPlayerColorHex,
-                                  Map<ResourceType, Integer> offer, 
-                                  Map<ResourceType, Integer> want,
-                                  Runnable onAccept, 
-                                  Runnable onReject,
-                                  Runnable onCounter) {
+    public void setupCounterOffer(String counterPlayerName,
+            String counterPlayerColorHex,
+            String myPlayerColorHex,
+            Map<ResourceType, Integer> offer,
+            Map<ResourceType, Integer> want,
+            Runnable onAccept,
+            Runnable onReject,
+            Runnable onCounter) {
         this.onAccept = onAccept;
         this.onReject = onReject;
         this.onCounter = onCounter;
@@ -94,7 +94,8 @@ public class TradeResultPopupController extends BaseController {
         }
 
         if (counterPlayerCircle != null && counterPlayerColorHex != null) {
-            counterPlayerCircle.setStyle("-fx-background-color: " + counterPlayerColorHex + "; -fx-background-radius: 50%;");
+            counterPlayerCircle
+                    .setStyle("-fx-background-color: " + counterPlayerColorHex + "; -fx-background-radius: 50%;");
         }
         if (myPlayerCircle != null && myPlayerColorHex != null) {
             myPlayerCircle.setStyle("-fx-background-color: " + myPlayerColorHex + "; -fx-background-radius: 50%;");
@@ -117,7 +118,6 @@ public class TradeResultPopupController extends BaseController {
             }
         }
     }
-
 
     @FXML
     private void handleOk() {

@@ -21,11 +21,16 @@ import java.util.Set;
 
 public class PlayerSettingsController extends BaseController {
 
-    @FXML private HBox row1, row2, row3, row4;
-    @FXML private Circle color1, color2, color3, color4;
-    @FXML private TextField name1, name2, name3, name4;
-    @FXML private ComboBox<String> type1, type2, type3, type4;
-    @FXML private Button continueBtn;
+    @FXML
+    private HBox row1, row2, row3, row4;
+    @FXML
+    private Circle color1, color2, color3, color4;
+    @FXML
+    private TextField name1, name2, name3, name4;
+    @FXML
+    private ComboBox<String> type1, type2, type3, type4;
+    @FXML
+    private Button continueBtn;
 
     private Popup colorPickerPopup;
     private ColorPickerOverlayController colorPickerController;
@@ -38,15 +43,15 @@ public class PlayerSettingsController extends BaseController {
         ObservableList<String> types = FXCollections.observableArrayList("Human");
         types.addAll(ManagePluginsController.dummyPlugins);
 
-        ComboBox<String>[] typeBoxes = new ComboBox[]{type1, type2, type3, type4};
-        TextField[] nameFields = new TextField[]{name1, name2, name3, name4};
+        ComboBox<String>[] typeBoxes = new ComboBox[] { type1, type2, type3, type4 };
+        TextField[] nameFields = new TextField[] { name1, name2, name3, name4 };
 
         for (int i = 0; i < typeBoxes.length; i++) {
             ComboBox<String> cb = typeBoxes[i];
             TextField tf = nameFields[i];
             cb.setItems(types);
             cb.getSelectionModel().selectFirst();
-            
+
             cb.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
                 if (newV != null && !newV.equals("Human")) {
                     String baseName = formatBotName(newV);
@@ -92,13 +97,13 @@ public class PlayerSettingsController extends BaseController {
     private void validateForm() {
         int playerCount = GameSetupContext.getInstance().getPlayerCount();
         boolean valid = !name1.getText().trim().isEmpty() &&
-                        !name2.getText().trim().isEmpty() &&
-                        !name3.getText().trim().isEmpty();
-        
+                !name2.getText().trim().isEmpty() &&
+                !name3.getText().trim().isEmpty();
+
         if (playerCount == 4) {
             valid = valid && !name4.getText().trim().isEmpty();
         }
-        
+
         continueBtn.setDisable(!valid);
     }
 
@@ -115,12 +120,13 @@ public class PlayerSettingsController extends BaseController {
     }
 
     private void showColorPicker(Circle sourceCircle) {
-        if (colorPickerPopup == null) return;
+        if (colorPickerPopup == null)
+            return;
         activeCircle = sourceCircle;
-        
+
         Set<Color> used = getUsedColors();
         used.remove((Color) sourceCircle.getFill());
-        
+
         colorPickerController.init(used, color -> {
             activeCircle.setFill(color);
             colorPickerPopup.hide();
@@ -131,18 +137,36 @@ public class PlayerSettingsController extends BaseController {
         colorPickerPopup.show(sourceCircle.getScene().getWindow(), pt.getX() + 30, pt.getY() - 30);
     }
 
+    @FXML
+    private void handlePickColor1() {
+        playClickSfx();
+        showColorPicker(color1);
+    }
 
-    @FXML private void handlePickColor1() { playClickSfx(); showColorPicker(color1); }
-    @FXML private void handlePickColor2() { playClickSfx(); showColorPicker(color2); }
-    @FXML private void handlePickColor3() { playClickSfx(); showColorPicker(color3); }
-    @FXML private void handlePickColor4() { playClickSfx(); showColorPicker(color4); }
+    @FXML
+    private void handlePickColor2() {
+        playClickSfx();
+        showColorPicker(color2);
+    }
+
+    @FXML
+    private void handlePickColor3() {
+        playClickSfx();
+        showColorPicker(color3);
+    }
+
+    @FXML
+    private void handlePickColor4() {
+        playClickSfx();
+        showColorPicker(color4);
+    }
 
     @FXML
     private void handleContinue() {
         playClickSfx();
         // GameViewModel dummy mode for now
         GameViewModel gvm = new GameViewModel();
-        GameContext.getInstance().setGameViewModel(gvm);
+        AppSession.getInstance().setGameViewModel(gvm);
 
         SceneRouter.getInstance().navigateTo(SceneRouter.Screen.GAME);
     }

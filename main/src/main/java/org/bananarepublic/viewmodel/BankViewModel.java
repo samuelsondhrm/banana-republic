@@ -2,7 +2,7 @@ package org.bananarepublic.viewmodel;
 
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
-import org.bananarepublic.core.game.ResourceType;
+import org.bananarepublic.api.model.ResourceType;
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -30,11 +30,25 @@ public class BankViewModel {
         return counts.get(type).get();
     }
 
-    public IntegerProperty woodCountProperty()   { return counts.get(ResourceType.KAYU); }
-    public IntegerProperty brickCountProperty()  { return counts.get(ResourceType.BATU_BATA); }
-    public IntegerProperty wheatCountProperty()  { return counts.get(ResourceType.GANDUM); }
-    public IntegerProperty oreCountProperty()    { return counts.get(ResourceType.BIJIH); }
-    public IntegerProperty bananaCountProperty() { return counts.get(ResourceType.PISANG); }
+    public IntegerProperty woodCountProperty() {
+        return counts.get(ResourceType.WOOD);
+    }
+
+    public IntegerProperty brickCountProperty() {
+        return counts.get(ResourceType.BRICK);
+    }
+
+    public IntegerProperty wheatCountProperty() {
+        return counts.get(ResourceType.GRAIN);
+    }
+
+    public IntegerProperty oreCountProperty() {
+        return counts.get(ResourceType.ORE);
+    }
+
+    public IntegerProperty bananaCountProperty() {
+        return counts.get(ResourceType.BANANA);
+    }
 
     public IntegerProperty countProperty(ResourceType type) {
         return counts.get(type);

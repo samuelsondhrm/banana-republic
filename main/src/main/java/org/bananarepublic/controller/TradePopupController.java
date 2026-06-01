@@ -11,7 +11,7 @@ import javafx.scene.shape.Circle;
 import javafx.scene.paint.Color;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import org.bananarepublic.core.game.ResourceType;
+import org.bananarepublic.api.model.ResourceType;
 import org.bananarepublic.viewmodel.GameViewModel;
 import org.bananarepublic.viewmodel.PlayerViewModel;
 
@@ -33,8 +33,10 @@ public class TradePopupController extends BaseController {
     private HBox offerCardsContainer;
 
     // --- Buttons ---
-    @FXML private Button tradeBankBtn;
-    @FXML private Button tradePlayerBtn;
+    @FXML
+    private Button tradeBankBtn;
+    @FXML
+    private Button tradePlayerBtn;
 
     private GameViewModel gameVM;
     private PlayerViewModel activePlayer;
@@ -44,7 +46,9 @@ public class TradePopupController extends BaseController {
 
     public interface TradeCallback {
         void onTradeToBank(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want);
+
         void onTradeToPlayer(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want);
+
         void onClosed();
     }
 
@@ -111,7 +115,6 @@ public class TradePopupController extends BaseController {
         tradePlayerBtn.setDisable(wantTotal == 0 || offerTotal == 0 || hasSameResourceTrade);
     }
 
-
     private int getSum(Map<ResourceType, Integer> map) {
         int sum = 0;
         for (int count : map.values()) {
@@ -121,31 +124,110 @@ public class TradePopupController extends BaseController {
     }
 
     // --- WANT Adjustments ---
-    @FXML private void wantKayuMinus() { adjustSelection(wantSelection, ResourceType.KAYU, -1, 99); }
-    @FXML private void wantKayuPlus() { adjustSelection(wantSelection, ResourceType.KAYU, 1, 99); }
-    @FXML private void wantBatuMinus() { adjustSelection(wantSelection, ResourceType.BATU_BATA, -1, 99); }
-    @FXML private void wantBatuPlus() { adjustSelection(wantSelection, ResourceType.BATU_BATA, 1, 99); }
-    @FXML private void wantGandumMinus() { adjustSelection(wantSelection, ResourceType.GANDUM, -1, 99); }
-    @FXML private void wantGandumPlus() { adjustSelection(wantSelection, ResourceType.GANDUM, 1, 99); }
-    @FXML private void wantBijihMinus() { adjustSelection(wantSelection, ResourceType.BIJIH, -1, 99); }
-    @FXML private void wantBijihPlus() { adjustSelection(wantSelection, ResourceType.BIJIH, 1, 99); }
-    @FXML private void wantPisangMinus() { adjustSelection(wantSelection, ResourceType.PISANG, -1, 99); }
-    @FXML private void wantPisangPlus() { adjustSelection(wantSelection, ResourceType.PISANG, 1, 99); }
+    @FXML
+    private void wantKayuMinus() {
+        adjustSelection(wantSelection, ResourceType.WOOD, -1, 99);
+    }
+
+    @FXML
+    private void wantKayuPlus() {
+        adjustSelection(wantSelection, ResourceType.WOOD, 1, 99);
+    }
+
+    @FXML
+    private void wantBatuMinus() {
+        adjustSelection(wantSelection, ResourceType.BRICK, -1, 99);
+    }
+
+    @FXML
+    private void wantBatuPlus() {
+        adjustSelection(wantSelection, ResourceType.BRICK, 1, 99);
+    }
+
+    @FXML
+    private void wantGandumMinus() {
+        adjustSelection(wantSelection, ResourceType.GRAIN, -1, 99);
+    }
+
+    @FXML
+    private void wantGandumPlus() {
+        adjustSelection(wantSelection, ResourceType.GRAIN, 1, 99);
+    }
+
+    @FXML
+    private void wantBijihMinus() {
+        adjustSelection(wantSelection, ResourceType.ORE, -1, 99);
+    }
+
+    @FXML
+    private void wantBijihPlus() {
+        adjustSelection(wantSelection, ResourceType.ORE, 1, 99);
+    }
+
+    @FXML
+    private void wantPisangMinus() {
+        adjustSelection(wantSelection, ResourceType.BANANA, -1, 99);
+    }
+
+    @FXML
+    private void wantPisangPlus() {
+        adjustSelection(wantSelection, ResourceType.BANANA, 1, 99);
+    }
 
     // --- OFFER Adjustments ---
-    @FXML private void offerKayuMinus() { adjustSelection(offerSelection, ResourceType.KAYU, -1, getMaxResource(ResourceType.KAYU)); }
-    @FXML private void offerKayuPlus() { adjustSelection(offerSelection, ResourceType.KAYU, 1, getMaxResource(ResourceType.KAYU)); }
-    @FXML private void offerBatuMinus() { adjustSelection(offerSelection, ResourceType.BATU_BATA, -1, getMaxResource(ResourceType.BATU_BATA)); }
-    @FXML private void offerBatuPlus() { adjustSelection(offerSelection, ResourceType.BATU_BATA, 1, getMaxResource(ResourceType.BATU_BATA)); }
-    @FXML private void offerGandumMinus() { adjustSelection(offerSelection, ResourceType.GANDUM, -1, getMaxResource(ResourceType.GANDUM)); }
-    @FXML private void offerGandumPlus() { adjustSelection(offerSelection, ResourceType.GANDUM, 1, getMaxResource(ResourceType.GANDUM)); }
-    @FXML private void offerBijihMinus() { adjustSelection(offerSelection, ResourceType.BIJIH, -1, getMaxResource(ResourceType.BIJIH)); }
-    @FXML private void offerBijihPlus() { adjustSelection(offerSelection, ResourceType.BIJIH, 1, getMaxResource(ResourceType.BIJIH)); }
-    @FXML private void offerPisangMinus() { adjustSelection(offerSelection, ResourceType.PISANG, -1, getMaxResource(ResourceType.PISANG)); }
-    @FXML private void offerPisangPlus() { adjustSelection(offerSelection, ResourceType.PISANG, 1, getMaxResource(ResourceType.PISANG)); }
+    @FXML
+    private void offerKayuMinus() {
+        adjustSelection(offerSelection, ResourceType.WOOD, -1, getMaxResource(ResourceType.WOOD));
+    }
+
+    @FXML
+    private void offerKayuPlus() {
+        adjustSelection(offerSelection, ResourceType.WOOD, 1, getMaxResource(ResourceType.WOOD));
+    }
+
+    @FXML
+    private void offerBatuMinus() {
+        adjustSelection(offerSelection, ResourceType.BRICK, -1, getMaxResource(ResourceType.BRICK));
+    }
+
+    @FXML
+    private void offerBatuPlus() {
+        adjustSelection(offerSelection, ResourceType.BRICK, 1, getMaxResource(ResourceType.BRICK));
+    }
+
+    @FXML
+    private void offerGandumMinus() {
+        adjustSelection(offerSelection, ResourceType.GRAIN, -1, getMaxResource(ResourceType.GRAIN));
+    }
+
+    @FXML
+    private void offerGandumPlus() {
+        adjustSelection(offerSelection, ResourceType.GRAIN, 1, getMaxResource(ResourceType.GRAIN));
+    }
+
+    @FXML
+    private void offerBijihMinus() {
+        adjustSelection(offerSelection, ResourceType.ORE, -1, getMaxResource(ResourceType.ORE));
+    }
+
+    @FXML
+    private void offerBijihPlus() {
+        adjustSelection(offerSelection, ResourceType.ORE, 1, getMaxResource(ResourceType.ORE));
+    }
+
+    @FXML
+    private void offerPisangMinus() {
+        adjustSelection(offerSelection, ResourceType.BANANA, -1, getMaxResource(ResourceType.BANANA));
+    }
+
+    @FXML
+    private void offerPisangPlus() {
+        adjustSelection(offerSelection, ResourceType.BANANA, 1, getMaxResource(ResourceType.BANANA));
+    }
 
     private int getMaxResource(ResourceType type) {
-        if (activePlayer == null) return 0;
+        if (activePlayer == null)
+            return 0;
         return activePlayer.getResourceCount(type);
     }
 

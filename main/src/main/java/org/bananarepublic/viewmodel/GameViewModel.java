@@ -5,12 +5,20 @@ import javafx.beans.property.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-import org.bananarepublic.core.action.*;
-import org.bananarepublic.core.game.*;
-import org.bananarepublic.core.board.Board;
+import org.bananarepublic.api.board.Tile;
+import org.bananarepublic.api.board.Vertex;
+import org.bananarepublic.api.board.Edge;
+import org.bananarepublic.api.model.DiceResult;
+import org.bananarepublic.api.model.GameState;
+import org.bananarepublic.api.model.Player;
+import org.bananarepublic.api.model.ResourceType;
+import org.bananarepublic.api.model.Response;
+import org.bananarepublic.api.model.Structure;
+import org.bananarepublic.core.board.ConcreteBoard;
+import org.bananarepublic.core.board.DefaultBoardGenerator;
+import org.bananarepublic.core.model.ConcretePlayer;
 
 import java.util.List;
-import java.util.Map;
 
 /**
  * Central ViewModel bridging Core (Mediator) and JavaFX View.
@@ -18,12 +26,10 @@ import java.util.Map;
  */
 public class GameViewModel implements org.bananarepublic.view.BoardInteractionHandler {
 
-    // === Core reference ===
-    private final Mediator mediator;
+    private final GameState gameState;
     private final boolean isDummyMode;
-    private Board dummyBoard; // cached board for dummy mode
+    private final ConcreteBoard board;
 
-    // === Observable Properties (bound by GameController) ===
     private final IntegerProperty diceResult1 = new SimpleIntegerProperty(0);
     private final IntegerProperty diceResult2 = new SimpleIntegerProperty(0);
     private final BooleanProperty canBuildRoad = new SimpleBooleanProperty(false);
@@ -50,48 +56,45 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
     // ========== CONSTRUCTORS ==========
 
     /**
-     * Dummy mode — all properties use hardcoded test data.
-     * Use this while Core team integration is pending.
+     * Dummy mode — uses hardcoded test data without a real GameState.
      */
     public GameViewModel() {
-        this.mediator = null;
+        this.gameState = null;
         this.isDummyMode = true;
         this.timer = new TurnTimer(90);
         this.timer.setOnTimeUp(() -> Platform.runLater(this::endTurn));
-        this.dummyBoard = new Board();
+        this.board = new ConcreteBoard(new DefaultBoardGenerator(42L));
         initDummyData();
     }
 
     /**
-     * Real mode — wraps Mediator, queries live game state.
-     * Call mediator.registerListener(this) once Core team adds support.
+     * Real mode — wraps a live GameState.
      */
-    public GameViewModel(Mediator mediator) {
-        this.mediator = mediator;
+    public GameViewModel(GameState gameState) {
+        this.gameState = gameState;
         this.isDummyMode = false;
         this.timer = new TurnTimer(90);
         this.timer.setOnTimeUp(() -> Platform.runLater(this::endTurn));
-        // mediator.registerListener(this); // Uncomment when Core adds this
+        this.board = (ConcreteBoard) gameState.getBoard();
         seedInitialState();
     }
 
     // ========== DUMMY MODE INIT ==========
 
     private void initDummyData() {
-        // Create dummy players
-        HumanPlayer p1 = new HumanPlayer("Kebin", 0, "red");
-        p1.addResource(ResourceType.KAYU, 2);
-        p1.addResource(ResourceType.BATU_BATA, 1);
-        p1.addResource(ResourceType.PISANG, 1);
+        ConcretePlayer p1 = new ConcretePlayer(0, "Kebin", "#C0392B", board);
+        p1.addResource(ResourceType.WOOD, 2);
+        p1.addResource(ResourceType.BRICK, 1);
+        p1.addResource(ResourceType.BANANA, 1);
 
-        HumanPlayer p2 = new HumanPlayer("Gro", 1, "blue");
-        p2.addResource(ResourceType.BIJIH, 3);
-        p2.addResource(ResourceType.GANDUM, 2);
+        ConcretePlayer p2 = new ConcretePlayer(1, "Gro", "#2980B9", board);
+        p2.addResource(ResourceType.ORE, 3);
+        p2.addResource(ResourceType.GRAIN, 2);
 
-        HumanPlayer p3 = new HumanPlayer("Stewart", 2, "orange");
-        p3.addResource(ResourceType.KAYU, 1);
-        p3.addResource(ResourceType.GANDUM, 1);
-        p3.addResource(ResourceType.PISANG, 2);
+        ConcretePlayer p3 = new ConcretePlayer(2, "Stewart", "#E67E22", board);
+        p3.addResource(ResourceType.WOOD, 1);
+        p3.addResource(ResourceType.GRAIN, 1);
+        p3.addResource(ResourceType.BANANA, 2);
 
         playerViewModels.addAll(
                 new PlayerViewModel(p1),
@@ -104,7 +107,6 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
 
         currentPlayerName.set("Kebin");
         currentPlayerId.set(0);
-
         updateBuildPermissions(p1);
 
         logbookViewModel.addEntry("Game started (dummy mode)");
@@ -114,27 +116,23 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
     // ========== REAL MODE INIT ==========
 
     private void seedInitialState() {
-        if (mediator == null)
+        if (gameState == null)
             return;
 
-        for (Player p : mediator.getPlayers()) {
+        for (Player p : gameState.getAllPlayers()) {
             playerViewModels.add(new PlayerViewModel(p));
         }
 
-        Bank bank = mediator.getBank();
-        if (bank instanceof FiniteBank) {
-            FiniteBank fb = (FiniteBank) bank;
-            for (ResourceType r : ResourceType.values()) {
-                bankViewModel.setCount(r, fb.getAvailableSupply(r));
-            }
+        for (ResourceType r : ResourceType.values()) {
+            bankViewModel.setCount(r, gameState.getBank().getResourceCount(r));
         }
 
-        Player current = mediator.currentPlayer();
+        Player current = gameState.getCurrentPlayer();
         if (current != null) {
             currentPlayerName.set(current.getName());
             currentPlayerId.set(current.getId());
             updateBuildPermissions(current);
-            if (mediator.getGameStatus() == Mediator.GameStatus.PROGRESS) {
+            if (!gameState.isSetupPhase() && !gameState.isGameOver()) {
                 timer.start();
             }
         }
@@ -160,126 +158,126 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
         }
 
         try {
-            int playerId = currentPlayerId.get();
-            Action action = new RollDice(mediator, playerId);
-            if (manualD1 != null && manualD2 != null) {
-                ((RollDice) action).setManualRoll(manualD1, manualD2);
-            }
-            Map<Integer, ActionResponse> responses = action.execute();
+            Response<DiceResult> response = (manualD1 != null && manualD2 != null)
+                    ? gameState.rollDice(manualD1, manualD2)
+                    : gameState.rollDice();
 
-            ActionResponse myResponse = responses.get(playerId);
-            if (myResponse != null && myResponse.getSuccess()) {
+            if (response.isSuccess()) {
                 AudioManager.getInstance().playSfx("/audio/dice-sfx.mp3");
-                Dice dice = mediator.getGameState().getDice();
-                int d1 = dice.getD1();
-                int d2 = dice.getD2();
+                DiceResult dice = response.getValue().orElse(gameState.getDiceResult());
+                diceResult1.set(dice.d1());
+                diceResult2.set(dice.d2());
 
-                if (d1 <= 0 || d2 <= 0) {
-                    int total = 7;
-                    String msg = myResponse.getMessage();
-                    if (msg != null && msg.contains("was rolled")) {
-                        try {
-                            String numStr = msg.split(" ")[0].trim();
-                            total = Integer.parseInt(numStr);
-                        } catch (Exception e) {
-                        }
-                    }
-                    if (total == 7) {
-                        d1 = 3;
-                        d2 = 4;
-                    } else {
-                        d1 = total / 2;
-                        d2 = total - d1;
-                    }
-                }
-
-                diceResult1.set(d1);
-                diceResult2.set(d2);
-                syncFromMediator();
-                logbookViewModel.addEntry("🎲 " + myResponse.getMessage());
-            } else if (myResponse != null) {
-                logbookViewModel.addEntry("❌ " + myResponse.getMessage());
+                // Gather resources
+                gameState.gatherResource(dice.total(), board);
+                syncFromState();
+                logbookViewModel.addEntry("Rolled " + dice.total() + " (" + dice.d1() + "+" + dice.d2() + ")");
+            } else {
+                logbookViewModel.addEntry("Roll failed: " + response.message());
             }
-        } catch (IllegalArgumentException e) {
-            logbookViewModel.addEntry("❌ " + e.getMessage());
+        } catch (Exception e) {
+            logbookViewModel.addEntry("Error rolling dice: " + e.getMessage());
         }
     }
 
     public void buildPost(String vertexId) {
         if (isDummyMode) {
-            logbookViewModel.addEntry("🏠 Post built at " + vertexId + " (dummy)");
+            logbookViewModel.addEntry("Watch tower built at " + vertexId + " (dummy)");
             AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
+            interactionMode.set(BoardInteractionMode.IDLE);
             return;
         }
 
         try {
-            Action action = new BuildPost(mediator, currentPlayerId.get(), vertexId);
-            Map<Integer, ActionResponse> responses = action.execute();
-
-            ActionResponse myResponse = responses.get(currentPlayerId.get());
-            if (myResponse != null && myResponse.getSuccess()) {
-                AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
-                syncFromMediator();
-                logbookViewModel.addEntry("🏠 " + myResponse.getMessage());
-            } else if (myResponse != null) {
-                logbookViewModel.addEntry("❌ " + myResponse.getMessage());
+            Vertex vertex = board.getVertexById(vertexId);
+            if (vertex == null) {
+                logbookViewModel.addEntry("Invalid vertex: " + vertexId);
+                return;
             }
-        } catch (IllegalArgumentException e) {
-            logbookViewModel.addEntry("❌ " + e.getMessage());
+            Player current = gameState.getCurrentPlayer();
+            Response<Void> response = gameState.buildWatchTower(current, board, vertex, gameState.getBank());
+            if (response.isSuccess()) {
+                AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
+                syncFromState();
+                logbookViewModel.addEntry(response.message());
+            } else {
+                logbookViewModel.addEntry(response.message());
+            }
+        } catch (Exception e) {
+            logbookViewModel.addEntry("Error building watch tower: " + e.getMessage());
         }
-
         interactionMode.set(BoardInteractionMode.IDLE);
     }
 
     public void buildLab(String vertexId) {
         if (isDummyMode) {
-            logbookViewModel.addEntry("🔬 Lab built at " + vertexId + " (dummy)");
+            logbookViewModel.addEntry("Lab built at " + vertexId + " (dummy)");
             AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
+            interactionMode.set(BoardInteractionMode.IDLE);
             return;
         }
 
         try {
-            Action action = new BuildLab(mediator, currentPlayerId.get(), vertexId);
-            Map<Integer, ActionResponse> responses = action.execute();
-
-            ActionResponse myResponse = responses.get(currentPlayerId.get());
-            if (myResponse != null && myResponse.getSuccess()) {
-                AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
-                syncFromMediator();
-                logbookViewModel.addEntry("🔬 " + myResponse.getMessage());
-            } else if (myResponse != null) {
-                logbookViewModel.addEntry("❌ " + myResponse.getMessage());
+            Vertex vertex = board.getVertexById(vertexId);
+            if (vertex == null) {
+                logbookViewModel.addEntry("Invalid vertex: " + vertexId);
+                return;
             }
-        } catch (IllegalArgumentException e) {
-            logbookViewModel.addEntry("❌ " + e.getMessage());
+            Player current = gameState.getCurrentPlayer();
+            Response<Void> response = gameState.upgradeLab(current, board, vertex);
+            if (response.isSuccess()) {
+                AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
+                syncFromState();
+                logbookViewModel.addEntry(response.message());
+            } else {
+                logbookViewModel.addEntry(response.message());
+            }
+        } catch (Exception e) {
+            logbookViewModel.addEntry("Error building lab: " + e.getMessage());
         }
-
         interactionMode.set(BoardInteractionMode.IDLE);
     }
 
     public void buildRoad(String startVertexId, String endVertexId) {
         if (isDummyMode) {
-            logbookViewModel.addEntry("🛤 Road built (dummy)");
+            logbookViewModel.addEntry("Road built (dummy)");
             AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
+            interactionMode.set(BoardInteractionMode.IDLE);
             return;
         }
 
         try {
-            Action action = new BuildRoad(mediator, currentPlayerId.get(), startVertexId, endVertexId);
-            Map<Integer, ActionResponse> responses = action.execute();
-
-            ActionResponse myResponse = responses.get(currentPlayerId.get());
-            if (myResponse != null && myResponse.getSuccess()) {
-                AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
-                syncFromMediator();
-                logbookViewModel.addEntry("🛤 " + myResponse.getMessage());
-            } else if (myResponse != null) {
-                logbookViewModel.addEntry("❌ " + myResponse.getMessage());
+            // Find edge by endpoints
+            Vertex v0 = board.getVertexById(startVertexId);
+            Vertex v1 = board.getVertexById(endVertexId);
+            if (v0 == null || v1 == null) {
+                logbookViewModel.addEntry("Invalid edge endpoints");
+                return;
             }
-        } catch (IllegalArgumentException e) {
-            logbookViewModel.addEntry("❌ " + e.getMessage());
+            Edge edge = board.getEdges().stream()
+                    .filter(e -> {
+                        List<Vertex> endpoints = board.getEndpoints(e);
+                        return endpoints.size() == 2
+                                && ((endpoints.get(0).equals(v0) && endpoints.get(1).equals(v1))
+                                        || (endpoints.get(0).equals(v1) && endpoints.get(1).equals(v0)));
+                    })
+                    .findFirst().orElse(null);
+            if (edge == null) {
+                logbookViewModel.addEntry("No edge found between those vertices");
+                return;
+            }
+            Player current = gameState.getCurrentPlayer();
+            Response<Void> response = gameState.buildRoad(current, board, edge, gameState.getBank());
+            if (response.isSuccess()) {
+                AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
+                syncFromState();
+                logbookViewModel.addEntry(response.message());
+            } else {
+                logbookViewModel.addEntry(response.message());
+            }
+        } catch (Exception e) {
+            logbookViewModel.addEntry("Error building road: " + e.getMessage());
         }
-
         interactionMode.set(BoardInteractionMode.IDLE);
     }
 
@@ -287,22 +285,19 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
         this.onStealTargetsFound = callback;
     }
 
-    public void moveRobber(org.bananarepublic.core.board.Tile targetTile) {
+    public void moveRobber(Tile targetTile) {
         if (isDummyMode) {
-            // Unset old nimon
-            for (org.bananarepublic.core.board.Tile t : getBoard().getTiles().values()) {
-                if (t.hasNimonUngu()) {
-                    t.setNimonUngu(false);
+            for (Tile t : board.getTiles()) {
+                if (t.hasPurpleNimon()) {
+                    t.setPurpleNimon(false);
                     break;
                 }
             }
-            // Set new nimon
-            targetTile.setNimonUngu(true);
-            logbookViewModel.addEntry("Moved Purple Nimon to tile " + targetTile.getNumber());
+            targetTile.setPurpleNimon(true);
+            logbookViewModel.addEntry("Moved Purple Nimon to tile " + targetTile.number());
 
-            // Find targets
             java.util.Set<Integer> targetIds = new java.util.HashSet<>();
-            for (org.bananarepublic.core.board.Vertex v : targetTile.getAdjacentVertices()) {
+            for (Vertex v : board.getVertices(targetTile)) {
                 if (v.getStructure() != null) {
                     int ownerId = v.getStructure().getOwner().getId();
                     if (ownerId != currentPlayerId.get()) {
@@ -311,20 +306,20 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
                 }
             }
 
-            List<PlayerViewModel> targets = new java.util.ArrayList<>();
-            for (PlayerViewModel p : playerViewModels) {
-                if (targetIds.contains(p.getPlayerId())) {
-                    targets.add(p);
-                }
-            }
+            List<PlayerViewModel> targets = playerViewModels.stream()
+                    .filter(p -> targetIds.contains(p.getPlayerId()))
+                    .toList();
 
-            if (targets.size() > 0 && onStealTargetsFound != null) {
+            if (!targets.isEmpty() && onStealTargetsFound != null) {
                 onStealTargetsFound.accept(targets);
             } else {
                 interactionMode.set(BoardInteractionMode.IDLE);
             }
         } else {
-            // Real backend action for MoveRobber
+            Player current = gameState.getCurrentPlayer();
+            gameState.movePurpleNimon(current, board, targetTile.coordinate());
+            syncFromState();
+            interactionMode.set(BoardInteractionMode.IDLE);
         }
     }
 
@@ -332,7 +327,12 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
         if (isDummyMode) {
             logbookViewModel.addEntry("Stole a card from player ID: " + targetPlayerId);
         } else {
-            // Real backend action
+            gameState.getPlayerById(targetPlayerId).ifPresent(target -> {
+                Player current = gameState.getCurrentPlayer();
+                Response<ResourceType> response = gameState.robPurpleNimon(current, target);
+                logbookViewModel.addEntry(response.message());
+                syncFromState();
+            });
         }
     }
 
@@ -350,8 +350,10 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
         }
 
         timer.stop();
-        mediator.startNextTurn();
-        syncFromMediator(true);
+        Response response = gameState.endTurn();
+        gameState.checkStatus();
+        syncFromState(true);
+        logbookViewModel.addEntry(response.message());
     }
 
     public void declareVictory() {
@@ -362,9 +364,9 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
         }
         org.bananarepublic.viewmodel.AudioManager.getInstance().stopBgm();
         org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/victory-sfx.mp3");
-        javafx.application.Platform.runLater(() ->
-            org.bananarepublic.view.SceneRouter.getInstance().navigateTo(org.bananarepublic.view.SceneRouter.Screen.END_GAME)
-        );
+        javafx.application.Platform.runLater(() -> org.bananarepublic.view.SceneRouter.getInstance()
+                .navigateTo(org.bananarepublic.view.SceneRouter.Screen.END_GAME));
+        gameState.getWinner().ifPresent(w -> logbookViewModel.addEntry(w.getName() + " wins!"));
     }
 
     // ========== INTERACTION MODE ==========
@@ -385,51 +387,39 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
         interactionMode.set(BoardInteractionMode.IDLE);
     }
 
-    public boolean canPlacePostAt(org.bananarepublic.core.board.Vertex vertex) {
+    public boolean canPlacePostAt(Vertex vertex) {
         if (isDummyMode)
             return vertex.isEmpty();
-        try {
-            return vertex.canPlacePost(currentPlayerId.get());
-        } catch (Exception e) {
+        if (vertex.hasStructure())
             return false;
-        }
+        // Distance rule: no adjacent vertex may have a structure
+        return board.getAdjacentVertices(vertex).stream().allMatch(Vertex::isEmpty);
     }
 
-    public boolean canPlaceLabAt(org.bananarepublic.core.board.Vertex vertex) {
-        if (isDummyMode)
+    public boolean canPlaceLabAt(Vertex vertex) {
+        if (isDummyMode) {
             return vertex.getStructure() != null
-                    && vertex.getStructure().getType() == org.bananarepublic.core.board.StructureType.POS_PANTAU;
-        try {
-            return vertex.canPlaceLab(currentPlayerId.get());
-        } catch (Exception e) {
-            return false;
+                    && vertex.getStructure().getType() == Structure.Type.WATCH_TOWER;
         }
+        return vertex.getStructure() != null
+                && vertex.getStructure().getType() == Structure.Type.WATCH_TOWER
+                && vertex.getStructure().getOwner().getId() == currentPlayerId.get();
     }
 
-    public boolean canPlaceRoadAt(org.bananarepublic.core.board.Edge edge) {
+    public boolean canPlaceRoadAt(Edge edge) {
         if (isDummyMode)
-            return edge.isEmpty();
-        try {
-            return edge.canPlaceRoad(currentPlayerId.get());
-        } catch (Exception e) {
-            return false;
-        }
+            return !edge.hasRoad();
+        return !edge.hasRoad();
     }
 
     // ========== SYNC ==========
 
-    /**
-     * Re-reads all state from Mediator after any Action executes.
-     * Called after every successful Action.execute().
-     * Thread-safe JavaFX update via Platform.runLater.
-     * Starts timer if turn change occurs.
-     */
-    private void syncFromMediator(boolean isTurnChange) {
-        if (mediator == null)
+    private void syncFromState(boolean isTurnChange) {
+        if (gameState == null)
             return;
 
         Platform.runLater(() -> {
-            Player current = mediator.currentPlayer();
+            Player current = gameState.getCurrentPlayer();
             if (current != null) {
                 boolean turnChanged = (currentPlayerId.get() != current.getId());
                 currentPlayerName.set(current.getName());
@@ -438,37 +428,30 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
 
                 if (isTurnChange || turnChanged) {
                     timer.stop();
-                    if (mediator.getGameStatus() == Mediator.GameStatus.PROGRESS) {
+                    if (!gameState.isSetupPhase() && !gameState.isGameOver()) {
                         timer.start();
                     }
-                    logbookViewModel.addEntry("⏭ " + current.getName() + "'s turn");
                 }
             }
 
             for (PlayerViewModel pvm : playerViewModels) {
                 pvm.updateFromCore();
-                Player p = mediator.getPlayerByID(pvm.getPlayerId());
-                if (p != null) {
-                    pvm.setHasLongestRoad(mediator.hasLongestRoad(p.getId()));
-                    pvm.setHasLargestArmy(mediator.hasLargestArmy(p.getId()));
-                }
+                gameState.getLongestRoadHolder()
+                        .ifPresent(h -> pvm.setHasLongestRoad(h.getId() == pvm.getPlayerId()));
+                gameState.getLargestArmyHolder()
+                        .ifPresent(h -> pvm.setHasLargestArmy(h.getId() == pvm.getPlayerId()));
             }
 
-            Bank bank = mediator.getBank();
-            if (bank instanceof FiniteBank) {
-                FiniteBank fb = (FiniteBank) bank;
-                for (ResourceType r : ResourceType.values()) {
-                    bankViewModel.setCount(r, fb.getAvailableSupply(r));
-                }
+            for (ResourceType r : ResourceType.values()) {
+                bankViewModel.setCount(r, gameState.getBank().getResourceCount(r));
             }
 
-            Player winner = mediator.getWinner();
-            canDeclareVictory.set(winner != null && winner.getId() == currentPlayerId.get());
+            gameState.getWinner().ifPresent(winner -> canDeclareVictory.set(winner.getId() == currentPlayerId.get()));
         });
     }
 
-    private void syncFromMediator() {
-        syncFromMediator(false);
+    private void syncFromState() {
+        syncFromState(false);
     }
 
     private void updateBuildPermissions(Player player) {
@@ -478,8 +461,18 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
         canBuyDevCard.set(player.canBuyDevelopmentCard());
     }
 
+    // ========== GameEventListener ==========
 
-    // ========== PROPERTY GETTERS (for View binding) ==========
+    public void onNotify(String actionId, int playerID, boolean success, String message) {
+        Platform.runLater(() -> {
+            if (success) {
+                syncFromState(actionId.equals("rollDice") || actionId.equals("endTurn"));
+            }
+            logbookViewModel.addEntry(message);
+        });
+    }
+
+    // ========== PROPERTY GETTERS ==========
 
     public IntegerProperty diceResult1Property() {
         return diceResult1;
@@ -529,15 +522,6 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
         return playerViewModels;
     }
 
-    public PlayerViewModel getActivePlayer() {
-        for (PlayerViewModel pvm : playerViewModels) {
-            if (pvm.getPlayerId() == currentPlayerId.get()) {
-                return pvm;
-            }
-        }
-        return null;
-    }
-
     public BankViewModel getBankViewModel() {
         return bankViewModel;
     }
@@ -554,9 +538,7 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
         return isDummyMode;
     }
 
-    public Board getBoard() {
-        if (mediator != null)
-            return mediator.getBoard();
-        return dummyBoard;
+    public ConcreteBoard getBoard() {
+        return board;
     }
 }
