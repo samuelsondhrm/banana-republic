@@ -461,17 +461,6 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
         canBuyDevCard.set(player.canBuyDevelopmentCard());
     }
 
-    // ========== GameEventListener ==========
-
-    public void onNotify(String actionId, int playerID, boolean success, String message) {
-        Platform.runLater(() -> {
-            if (success) {
-                syncFromState(actionId.equals("rollDice") || actionId.equals("endTurn"));
-            }
-            logbookViewModel.addEntry(message);
-        });
-    }
-
     // ========== PROPERTY GETTERS ==========
 
     public IntegerProperty diceResult1Property() {
