@@ -40,7 +40,7 @@ import org.bananarepublic.view.SceneRouter;
 import org.bananarepublic.viewmodel.GameViewModel;
 import org.bananarepublic.controller.components.PlayerCardController;
 
-public class GameController {
+public class GameController extends BaseController {
 
     private GameViewModel gameVM;
     private Board gameBoard;
@@ -672,9 +672,6 @@ public class GameController {
         }
     }
 
-    private void playClickSfx() {
-        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
-    }
 
     @FXML
     private void handleBuildPipe() {

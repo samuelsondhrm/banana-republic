@@ -19,7 +19,7 @@ import java.util.Optional;
  * Uses dummy data and relies on SettingsPopupListener to communicate with the backend.
  * Conforms to Single Responsibility Principle (only UI logic) and Dependency Inversion (depends on interface).
  */
-public class SettingsPopupController {
+public class SettingsPopupController extends BaseController {
 
     // --- TAB NAVIGATION ---
     @FXML private ToggleButton tabSaveGame;
@@ -84,9 +84,6 @@ public class SettingsPopupController {
         initVolumeTab();
     }
 
-    private void playClickSfx() {
-        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
-    }
 
     // TAB SWITCHING LOGIC
 

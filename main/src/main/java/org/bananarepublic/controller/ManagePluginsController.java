@@ -22,7 +22,7 @@ import java.io.IOException;
 /**
  * Controller for the ManagePlugins pre-game screen.
  */
-public class ManagePluginsController {
+public class ManagePluginsController extends BaseController {
 
     // Dummy list of plugins
     public static final ObservableList<String> dummyPlugins = FXCollections.observableArrayList(
@@ -110,9 +110,6 @@ public class ManagePluginsController {
         }
     }
 
-    private void playClickSfx() {
-        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
-    }
 
     @FXML
     private void handleUpload() {

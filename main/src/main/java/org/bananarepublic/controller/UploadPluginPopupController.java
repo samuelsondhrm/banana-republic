@@ -13,7 +13,7 @@ import java.io.File;
  * Controller for the UploadPluginPopup dialogue.
  * Handles dummy plugin addition in the UI layer.
  */
-public class UploadPluginPopupController {
+public class UploadPluginPopupController extends BaseController {
 
     @FXML
     private StackPane popupRoot;
@@ -44,9 +44,6 @@ public class UploadPluginPopupController {
         errorLabel.setManaged(false);
     }
 
-    private void playClickSfx() {
-        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
-    }
 
     @FXML
     private void handleBrowse() {

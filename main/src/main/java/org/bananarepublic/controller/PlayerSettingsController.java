@@ -19,7 +19,7 @@ import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
 
-public class PlayerSettingsController {
+public class PlayerSettingsController extends BaseController {
 
     @FXML private HBox row1, row2, row3, row4;
     @FXML private Circle color1, color2, color3, color4;
@@ -131,9 +131,6 @@ public class PlayerSettingsController {
         colorPickerPopup.show(sourceCircle.getScene().getWindow(), pt.getX() + 30, pt.getY() - 30);
     }
 
-    private void playClickSfx() {
-        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
-    }
 
     @FXML private void handlePickColor1() { playClickSfx(); showColorPicker(color1); }
     @FXML private void handlePickColor2() { playClickSfx(); showColorPicker(color2); }

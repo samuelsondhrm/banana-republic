@@ -4,7 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import org.bananarepublic.view.SceneRouter;
 
-public class NewGameController {
+public class NewGameController extends BaseController {
 
     @FXML
     private Button btn3P;
@@ -20,9 +20,6 @@ public class NewGameController {
         updateSelectionState();
     }
 
-    private void playClickSfx() {
-        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
-    }
 
     @FXML
     private void handleSelect3P() {

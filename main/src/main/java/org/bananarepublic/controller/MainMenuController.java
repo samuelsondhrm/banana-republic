@@ -10,7 +10,7 @@ import org.bananarepublic.view.SceneRouter;
  * Routes action events to the SceneRouter singleton and handles application
  * exit.
  */
-public class MainMenuController {
+public class MainMenuController extends BaseController {
 
     @FXML
     private Button newGameBtn;
@@ -29,9 +29,6 @@ public class MainMenuController {
         // Statically resolved via FXML and CSS for robust Maven compilation
     }
 
-    private void playClickSfx() {
-        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
-    }
 
     @FXML
     private void handleNewGame() {

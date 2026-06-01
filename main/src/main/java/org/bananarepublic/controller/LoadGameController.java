@@ -17,14 +17,11 @@ import java.nio.file.Path;
  * Controller for the LoadGame pre-game screen.
  * Safely manages save loading via confirmation popups.
  */
-public class LoadGameController {
+public class LoadGameController extends BaseController {
 
     @FXML
     private Button backBtn;
 
-    private void playClickSfx() {
-        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
-    }
 
     @FXML
     private void handleLoadSave1() {
