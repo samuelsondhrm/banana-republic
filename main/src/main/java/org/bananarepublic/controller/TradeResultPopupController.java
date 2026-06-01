@@ -16,6 +16,9 @@ public class TradeResultPopupController {
     private StackPane rootPane;
 
     @FXML
+    private VBox statusBox;
+
+    @FXML
     private Label titleLabel;
 
     @FXML
@@ -26,78 +29,119 @@ public class TradeResultPopupController {
     private VBox counterBox;
 
     @FXML
-    private Label proposerLabel;
+    private Label counterTitleLabel;
 
     @FXML
-    private Label offerLabel;
+    private StackPane counterPlayerCircle;
 
     @FXML
-    private Label wantLabel;
+    private StackPane myPlayerCircle;
+
+    @FXML
+    private HBox offerBox;
+
+    @FXML
+    private HBox wantBox;
 
     // --- Buttons ---
     @FXML
     private Button okBtn;
 
     @FXML
-    private HBox choiceBox;
+    private Button counterBtn;
+
+    @FXML
+    private Button rejectBtn;
+
+    @FXML
+    private Button acceptBtn;
 
     private Runnable onOk;
     private Runnable onAccept;
     private Runnable onReject;
+    private Runnable onCounter;
 
     public void setupStatus(String title, String message, Runnable onOk) {
         this.onOk = onOk;
         titleLabel.setText(title);
         messageLabel.setText(message);
-        counterBox.setVisible(false);
-        counterBox.setManaged(false);
-        okBtn.setVisible(true);
-        okBtn.setManaged(true);
-        choiceBox.setVisible(false);
-        choiceBox.setManaged(false);
+        
+        if (counterBox != null) {
+            counterBox.setVisible(false);
+            counterBox.setManaged(false);
+        }
+        
+        if (statusBox != null) {
+            statusBox.setVisible(true);
+            statusBox.setManaged(true);
+        }
     }
 
     public void setupCounterOffer(String counterPlayerName, 
+                                  String counterPlayerColorHex,
+                                  String myPlayerColorHex,
                                   Map<ResourceType, Integer> offer, 
                                   Map<ResourceType, Integer> want,
                                   Runnable onAccept, 
-                                  Runnable onReject) {
+                                  Runnable onReject,
+                                  Runnable onCounter) {
         this.onAccept = onAccept;
         this.onReject = onReject;
+        this.onCounter = onCounter;
 
-        titleLabel.setText("COUNTER OFFER RECEIVED");
-        messageLabel.setText(counterPlayerName + " has proposed a counter offer!");
+        if (counterTitleLabel != null) {
+            counterTitleLabel.setText(counterPlayerName.toUpperCase() + " COUNTERED YOUR OFFER!");
+        }
 
-        proposerLabel.setText(counterPlayerName + " offers:");
-        offerLabel.setText(formatResources(offer));
-        wantLabel.setText(formatResources(want));
+        if (counterPlayerCircle != null && counterPlayerColorHex != null) {
+            counterPlayerCircle.setStyle("-fx-background-color: " + counterPlayerColorHex + "; -fx-background-radius: 50%;");
+        }
+        if (myPlayerCircle != null && myPlayerColorHex != null) {
+            myPlayerCircle.setStyle("-fx-background-color: " + myPlayerColorHex + "; -fx-background-radius: 50%;");
+        }
 
-        counterBox.setVisible(true);
-        counterBox.setManaged(true);
-        okBtn.setVisible(false);
-        okBtn.setManaged(false);
-        choiceBox.setVisible(true);
-        choiceBox.setManaged(true);
+        populateCards(offerBox, offer);
+        populateCards(wantBox, want);
+
+        if (counterBox != null) {
+            counterBox.setVisible(true);
+            counterBox.setManaged(true);
+        }
+        if (statusBox != null) {
+            statusBox.setVisible(false);
+            statusBox.setManaged(false);
+        }
     }
 
-    private String formatResources(Map<ResourceType, Integer> map) {
-        StringBuilder sb = new StringBuilder();
-        for (Map.Entry<ResourceType, Integer> entry : map.entrySet()) {
-            if (entry.getValue() > 0) {
-                if (sb.length() > 0) sb.append(", ");
-                sb.append(entry.getValue()).append(" ").append(getIcon(entry.getKey())).append(" ").append(entry.getKey().name());
+    private void populateCards(HBox box, Map<ResourceType, Integer> resources) {
+        if (box == null) return;
+        box.getChildren().clear();
+        for (Map.Entry<ResourceType, Integer> entry : resources.entrySet()) {
+            int count = entry.getValue();
+            if (count > 0) {
+                String imagePath = getCardImagePath(entry.getKey());
+                for (int i = 0; i < count; i++) {
+                    try {
+                        javafx.scene.image.ImageView imgView = new javafx.scene.image.ImageView(new javafx.scene.image.Image(getClass().getResourceAsStream(imagePath)));
+                        imgView.setFitHeight(50);
+                        imgView.setFitWidth(35);
+                        imgView.setPreserveRatio(false);
+                        box.getChildren().add(imgView);
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                }
             }
         }
-        return sb.length() == 0 ? "None" : sb.toString();
     }
 
-    private String getIcon(ResourceType type) {
+    private String getCardImagePath(ResourceType type) {
         switch (type) {
-            case KAYU: return "🪵";
-            case BATU_BATA: return "🧱";
-            case GANDUM: return "🌾";
-            case BIJIH: return "🪨";
-            case PISANG: return "🍌";
+            case KAYU: return "/assets/wood-card.png";
+            case BATU_BATA: return "/assets/brick-card.png";
+            case GANDUM: return "/assets/wheat-card.png";
+            case BIJIH: return "/assets/ore-card.png";
+            case PISANG: return "/assets/banana-card.png";
             default: return "";
         }
     }
@@ -122,6 +166,14 @@ public class TradeResultPopupController {
     private void handleReject() {
         if (onReject != null) {
             onReject.run();
+        }
+        closePopup();
+    }
+
+    @FXML
+    private void handleCounter() {
+        if (onCounter != null) {
+            onCounter.run();
         }
         closePopup();
     }

@@ -289,7 +289,12 @@ public class GameController {
                 @Override
                 public void onSubmit(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want) {
                     showTurnTransitionOverlay("Counter Offer Handover", proposerName, null, () -> {
-                        showTradeResultPopupWithCounterOffer(counterPlayer.nameProperty().get(), offer, want, proposerName, counterPlayer.nameProperty().get());
+                        PlayerViewModel activePlayer = gameVM.getPlayerViewModels().stream()
+                            .filter(p -> p.getPlayerId() == gameVM.currentPlayerIdProperty().get())
+                            .findFirst().orElse(null);
+                        String myColor = activePlayer != null ? activePlayer.colorIdProperty().get() : "#000000";
+                        String counterColor = counterPlayer.colorIdProperty().get();
+                        showTradeResultPopupWithCounterOffer(counterPlayer.nameProperty().get(), counterColor, myColor, offer, want, proposerName, counterPlayer.nameProperty().get());
                     });
                 }
 
@@ -318,6 +323,8 @@ public class GameController {
     }
 
     private void showTradeResultPopupWithCounterOffer(String counterPlayerName, 
+                                                      String counterPlayerColorHex,
+                                                      String myPlayerColorHex,
                                                       Map<ResourceType, Integer> offer, 
                                                       Map<ResourceType, Integer> want,
                                                       String proposerName,
@@ -327,7 +334,7 @@ public class GameController {
             Parent popup = loader.load();
 
             TradeResultPopupController controller = loader.getController();
-            controller.setupCounterOffer(counterPlayerName, offer, want, 
+            controller.setupCounterOffer(counterPlayerName, counterPlayerColorHex, myPlayerColorHex, offer, want, 
                 () -> {
                     gameVM.getLogbookViewModel().addEntry("Trade accepted with counter offer between " + proposerName + " and " + responderName + " (dummy)");
                     showTurnTransitionOverlay("Trade Complete Handover", responderName, null, () -> {
@@ -339,6 +346,11 @@ public class GameController {
                     showTurnTransitionOverlay("Trade Canceled Handover", responderName, null, () -> {
                         showTradeResultPopup("TRADE REJECTED", "The counter offer was rejected.", () -> {});
                     });
+                },
+                () -> {
+                    gameVM.getLogbookViewModel().addEntry("Trade counter offer replied with another counter (dummy)");
+                    // Dummy counter back logic
+                    System.out.println("Countering back the counter offer from " + counterPlayerName);
                 }
             );
 
