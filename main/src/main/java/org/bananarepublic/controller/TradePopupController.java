@@ -162,6 +162,18 @@ public class TradePopupController {
         return imgView;
     }
 
+
+    private String getCardImagePath(ResourceType type) {
+        switch (type) {
+            case KAYU: return "/assets/wood-card.png";
+            case BATU_BATA: return "/assets/brick-card.png";
+            case GANDUM: return "/assets/wheat-card.png";
+            case BIJIH: return "/assets/ore-card.png";
+            case PISANG: return "/assets/banana-card.png";
+            default: return "";
+        }
+    }
+
     private int getSum(Map<ResourceType, Integer> map) {
         int sum = 0;
         for (int count : map.values()) {

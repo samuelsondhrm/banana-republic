@@ -25,8 +25,8 @@
 
         <!-- Close button at the top -->
         <HBox alignment="CENTER_RIGHT" maxWidth="480.0">
-            <Button text="✕" onAction="#handleClose" 
-                    style="-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-family: 'Cinzel Bold'; -fx-font-size: 14px; -fx-background-radius: 20; -fx-min-width: 32px; -fx-min-height: 32px; -fx-pref-width: 32px; -fx-pref-height: 32px; -fx-cursor: hand; -fx-font-weight: bold; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 3, 0, 0, 2);" />
+            <Button text="X" onAction="#handleClose" 
+                    style="-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-family: 'Cinzel Bold'; -fx-font-size: 14px; -fx-background-radius: 20; -fx-min-width: 32px; -fx-min-height: 32px; -fx-pref-width: 32px; -fx-pref-height: 32px; -fx-cursor: hand; -fx-font-weight: bold; -fx-padding: 0; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 3, 0, 0, 2);" />
         </HBox>
 
         <!-- TOP DECK: WANT (PROPOSED) -->
