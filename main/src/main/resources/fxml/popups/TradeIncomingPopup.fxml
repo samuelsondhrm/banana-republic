@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+
+<StackPane fx:id="rootPane" 
+           xmlns="http://javafx.com/javafx/17" 
+           xmlns:fx="http://javafx.com/fxml/1" 
+           fx:controller="org.bananarepublic.controller.TradeIncomingPopupController"
+           style="-fx-background-color: rgba(0,0,0,0.7);">
+
+    <StackPane prefWidth="550.0" prefHeight="130.0" maxWidth="550" maxHeight="130">
+        <ImageView fitWidth="550.0" fitHeight="130.0" preserveRatio="false">
+            <image>
+                <Image url="@../../assets/trade-space.png" />
+            </image>
+        </ImageView>
+        
+        <VBox alignment="CENTER_LEFT" spacing="15.0">
+            <padding>
+                <Insets left="25.0" />
+            </padding>
+            
+            <HBox alignment="CENTER_LEFT" spacing="15.0" prefHeight="60">
+                <StackPane fx:id="proposerPlayerCircle" prefWidth="32" prefHeight="32" minWidth="32" minHeight="32" maxWidth="32" maxHeight="32" />
+                <ImageView fitWidth="28" fitHeight="28" preserveRatio="true">
+                    <image>
+                        <Image url="@../../assets/green-arrow-down.png"/>
+                    </image>
+                </ImageView>
+                <HBox fx:id="offerBox" spacing="5.0" alignment="CENTER_LEFT" />
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="15.0" prefHeight="60">
+                <StackPane fx:id="responderPlayerCircle" prefWidth="32" prefHeight="32" minWidth="32" minHeight="32" maxWidth="32" maxHeight="32" />
+                <ImageView fitWidth="28" fitHeight="28" preserveRatio="true">
+                    <image>
+                        <Image url="@../../assets/red-arrow-up.png"/>
+                    </image>
+                </ImageView>
+                <HBox fx:id="wantBox" spacing="5.0" alignment="CENTER_LEFT" />
+                
+                <Region HBox.hgrow="ALWAYS" />
+
+                <HBox spacing="10.0" alignment="CENTER_RIGHT" style="-fx-padding: 0 25 0 0;">
+                    <Button fx:id="editBtn" onAction="#handleCounterOffer" prefWidth="40" prefHeight="40" minWidth="40" minHeight="40" maxWidth="40" maxHeight="40"
+                            style="-fx-background-color: transparent; -fx-padding: 0; -fx-cursor: hand;">
+                        <graphic>
+                            <ImageView fitWidth="40" fitHeight="40" preserveRatio="true">
+                                <image>
+                                    <Image url="@../../assets/change-req-btn.png"/>
+                                </image>
+                            </ImageView>
+                        </graphic>
+                    </Button>
+                    <Button fx:id="rejectBtn" onAction="#handleReject" prefWidth="40" prefHeight="40" minWidth="40" minHeight="40" maxWidth="40" maxHeight="40"
+                            style="-fx-background-color: transparent; -fx-padding: 0; -fx-cursor: hand;">
+                        <graphic>
+                            <ImageView fitWidth="40" fitHeight="40" preserveRatio="true">
+                                <image>
+                                    <Image url="@../../assets/reject-btn.png"/>
+                                </image>
+                            </ImageView>
+                        </graphic>
+                    </Button>
+                    <Button fx:id="acceptBtn" onAction="#handleAccept" prefWidth="40" prefHeight="40" minWidth="40" minHeight="40" maxWidth="40" maxHeight="40"
+                            style="-fx-background-color: transparent; -fx-padding: 0; -fx-cursor: hand;">
+                        <graphic>
+                            <ImageView fitWidth="40" fitHeight="40" preserveRatio="true">
+                                <image>
+                                    <Image url="@../../assets/accept-btn.png"/>
+                                </image>
+                            </ImageView>
+                        </graphic>
+                    </Button>
+                </HBox>
+            </HBox>
+        </VBox>
+    </StackPane>
+</StackPane>

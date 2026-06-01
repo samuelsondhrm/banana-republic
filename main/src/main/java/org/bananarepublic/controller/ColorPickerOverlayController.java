@@ -1,0 +1,53 @@
+package org.bananarepublic.controller;
+
+import javafx.fxml.FXML;
+import javafx.scene.shape.Circle;
+import javafx.scene.paint.Color;
+
+import java.util.Set;
+import java.util.function.Consumer;
+
+public class ColorPickerOverlayController {
+
+    @FXML private Circle colorRed;
+    @FXML private Circle colorBlue;
+    @FXML private Circle colorOrange;
+    @FXML private Circle colorGreen;
+
+    private Consumer<Color> onColorPicked;
+
+    public void init(Set<Color> usedColors, Consumer<Color> onColorPicked) {
+        this.onColorPicked = onColorPicked;
+        
+        colorRed.setDisable(usedColors.contains(Color.web("#C0392B")));
+        colorRed.setOpacity(colorRed.isDisabled() ? 0.3 : 1.0);
+        
+        colorBlue.setDisable(usedColors.contains(Color.web("#2980B9")));
+        colorBlue.setOpacity(colorBlue.isDisabled() ? 0.3 : 1.0);
+        
+        colorOrange.setDisable(usedColors.contains(Color.web("#E67E22")));
+        colorOrange.setOpacity(colorOrange.isDisabled() ? 0.3 : 1.0);
+        
+        colorGreen.setDisable(usedColors.contains(Color.web("#27AE60")));
+        colorGreen.setOpacity(colorGreen.isDisabled() ? 0.3 : 1.0);
+    }
+
+    @FXML
+    private void handlePickRed() { pickColor(Color.web("#C0392B")); }
+
+    @FXML
+    private void handlePickBlue() { pickColor(Color.web("#2980B9")); }
+
+    @FXML
+    private void handlePickOrange() { pickColor(Color.web("#E67E22")); }
+
+    @FXML
+    private void handlePickGreen() { pickColor(Color.web("#27AE60")); }
+
+    private void pickColor(Color color) {
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
+        if (onColorPicked != null) {
+            onColorPicked.accept(color);
+        }
+    }
+}

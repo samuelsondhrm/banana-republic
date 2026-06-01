@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox styleClass="wood-panel, player-card" style="-fx-background-image: url('/assets/player-wood-texture.png'); -fx-background-size: 100% 100%; -fx-background-color: transparent; -fx-background-insets: 0; -fx-border-color: transparent;" spacing="8.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.controller.components.PlayerCardController">
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Region fx:id="colorIndicator" styleClass="player-color-indicator" />
+        <Label fx:id="nameLabel" styleClass="player-name" text="PLAYER" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Label fx:id="vpLabel" styleClass="vp-badge" text="0 VP" />
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <HBox spacing="5" alignment="CENTER_LEFT">
+            <ImageView fitWidth="14" fitHeight="14"><Image url="@../../assets/pipe-icon.png"/></ImageView>
+            <Label fx:id="roadsLabel" text="0/15" styleClass="stats-text"/>
+        </HBox>
+        <HBox spacing="5" alignment="CENTER_LEFT">
+            <ImageView fitWidth="14" fitHeight="14"><Image url="@../../assets/pos-icon.png"/></ImageView>
+            <Label fx:id="postsLabel" text="0/5" styleClass="stats-text"/>
+        </HBox>
+        <HBox spacing="5" alignment="CENTER_LEFT">
+            <ImageView fitWidth="14" fitHeight="14"><Image url="@../../assets/lab-icon.png"/></ImageView>
+            <Label fx:id="labsLabel" text="0/4" styleClass="stats-text"/>
+        </HBox>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <HBox spacing="5" alignment="CENTER_LEFT">
+            <ImageView fitWidth="14" fitHeight="14"><Image url="@../../assets/resource-icon.png"/></ImageView>
+            <Label fx:id="resourceLabel" text="RESOURCE: 0" styleClass="stats-text"/>
+        </HBox>
+        <HBox spacing="5" alignment="CENTER_LEFT">
+            <ImageView fitWidth="14" fitHeight="14"><Image url="@../../assets/devcard-icon.png"/></ImageView>
+            <Label fx:id="devCardLabel" text="DEV CARDS: 0" styleClass="stats-text"/>
+        </HBox>
+    </HBox>
+
+</VBox>

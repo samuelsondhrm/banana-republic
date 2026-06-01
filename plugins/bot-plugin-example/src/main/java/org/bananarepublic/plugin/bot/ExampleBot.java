@@ -1,14 +1,13 @@
 package org.bananarepublic.plugin.bot;
 
-import org.bananarepublic.api.PlayerStrategy;
-import org.bananarepublic.api.model.Action;
 import org.bananarepublic.api.model.GameState;
-import org.bananarepublic.api.model.Player;
+import org.bananarepublic.api.model.PlayerStrategy;
+import org.bananarepublic.api.model.Response;
 
 public class ExampleBot implements PlayerStrategy {
 
     @Override
-    public Action takeTurn(GameState state) {
-        return Action.PASS;
+    public Response<Void> takeTurn(GameState state) {
+        throw new UnsupportedOperationException("Unimplemented method 'takeTurn'");
     }
 }
