@@ -42,7 +42,7 @@ public class TurnTransitionOverlayController {
 
     public void setup(String message, String playerName, String playerColorHex, Runnable readyCallback) {
         subtitleLabel.setText(message);
-        waitingLabel.setText("Waiting for " + playerName);
+        waitingLabel.setText(playerName);
         this.readyCallback = readyCallback;
 
         if (playerColorHex != null && !playerColorHex.isEmpty()) {
