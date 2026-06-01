@@ -120,16 +120,36 @@ public class TradeResultPopupController {
             int count = entry.getValue();
             if (count > 0) {
                 String imagePath = getCardImagePath(entry.getKey());
-                for (int i = 0; i < count; i++) {
-                    try {
-                        javafx.scene.image.ImageView imgView = new javafx.scene.image.ImageView(new javafx.scene.image.Image(getClass().getResourceAsStream(imagePath)));
-                        imgView.setFitHeight(50);
-                        imgView.setFitWidth(35);
-                        imgView.setPreserveRatio(false);
-                        box.getChildren().add(imgView);
-                    } catch (Exception e) {
-                        e.printStackTrace();
+                try {
+                    javafx.scene.image.Image img = new javafx.scene.image.Image(getClass().getResourceAsStream(imagePath));
+                    javafx.scene.layout.StackPane cardStack = new javafx.scene.layout.StackPane();
+                    cardStack.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+                    
+                    int visualCardsCount = Math.min(count, 4);
+                    double step = 6.0;
+                    for (int i = 0; i < visualCardsCount; i++) {
+                        javafx.scene.image.ImageView cardImg = new javafx.scene.image.ImageView(img);
+                        cardImg.setFitWidth(35);
+                        cardImg.setFitHeight(50);
+                        cardImg.setPreserveRatio(false);
+                        
+                        double leftMargin = i * step;
+                        double rightMargin = (visualCardsCount - 1 - i) * step;
+                        javafx.scene.layout.StackPane.setMargin(cardImg, new javafx.geometry.Insets(0, rightMargin, 0, leftMargin));
+                        cardStack.getChildren().add(cardImg);
                     }
+                    
+                    if (count > 1) {
+                        javafx.scene.control.Label badge = new javafx.scene.control.Label(String.valueOf(count));
+                        badge.setStyle("-fx-background-color: #2962bd; -fx-text-fill: white; -fx-font-family: 'Cinzel Bold', 'Cinzel'; -fx-font-size: 10px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-min-width: 18px; -fx-min-height: 18px; -fx-max-width: 18px; -fx-max-height: 18px; -fx-alignment: center; -fx-padding: 0;");
+                        javafx.scene.layout.StackPane.setAlignment(badge, javafx.geometry.Pos.TOP_RIGHT);
+                        javafx.scene.layout.StackPane.setMargin(badge, new javafx.geometry.Insets(-5, -5, 0, 0));
+                        cardStack.getChildren().add(badge);
+                    }
+                    
+                    box.getChildren().add(cardStack);
+                } catch (Exception e) {
+                    e.printStackTrace();
                 }
             }
         }

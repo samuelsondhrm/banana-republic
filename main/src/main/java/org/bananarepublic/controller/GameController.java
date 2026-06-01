@@ -284,8 +284,12 @@ public class GameController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/popups/CounterOfferPopup.fxml"));
             Parent popup = loader.load();
 
+            PlayerViewModel proposerPlayer = gameVM.getPlayerViewModels().stream()
+                .filter(p -> p.nameProperty().get().equals(proposerName))
+                .findFirst().orElse(null);
+
             CounterOfferPopupController controller = loader.getController();
-            controller.init(counterPlayer, initialWantByProposer, initialOfferByProposer, new CounterOfferPopupController.CounterOfferCallback() {
+            controller.init(counterPlayer, proposerPlayer, initialWantByProposer, initialOfferByProposer, new CounterOfferPopupController.CounterOfferCallback() {
                 @Override
                 public void onSubmit(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want) {
                     showTurnTransitionOverlay("Counter Offer Handover", proposerName, null, () -> {
