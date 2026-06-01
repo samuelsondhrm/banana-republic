@@ -1,9 +1,9 @@
 package org.bananarepublic.core.game;
 
-import org.bananarepublic.core.board.Vertex;
-
 import java.util.Collections;
 import java.util.List;
+
+import org.bananarepublic.api.board.Vertex;
 
 public class Setup {
     private Vertex lastBuiltPost;

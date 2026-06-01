@@ -8,17 +8,17 @@ package org.bananarepublic.api.model;
 public interface TradeMediator {
     TradeOffer promptTrade(Player proposer);
 
-    Response proposeTrade(Player proposer, TradeOffer trade);
+    Response<TradeOffer> proposeTrade(Player proposer, TradeOffer trade);
 
-    Response proposeTrade(Player proposer, TradeOffer trade, Bank bank);
+    Response<TradeOffer> proposeTrade(Player proposer, TradeOffer trade, Bank bank);
 
     Player promptCounterTrade(Player counterProposer, TradeOffer originalTrade);
 
-    Response counterTrade(Player counterProposer, TradeOffer counter, Player proposer);
+    Response<TradeOffer> counterTrade(Player counterProposer, TradeOffer counter, Player proposer);
 
-    Response acceptTrade(Player acceptor, TradeOffer trade);
+    Response<TradeOffer> acceptTrade(Player acceptor, TradeOffer trade);
 
-    Response acceptTrade(Bank acceptor, TradeOffer trade);
+    Response<TradeOffer> acceptTrade(Bank acceptor, TradeOffer trade);
 
-    Response rejectTrade(Player proposer, TradeOffer trade);
+    Response<TradeOffer> rejectTrade(Player proposer, TradeOffer trade);
 }

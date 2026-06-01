@@ -11,15 +11,17 @@ import org.bananarepublic.api.board.Vertex;
 /**
  * Full game-state contract.
  *
- * <p>Extends {@link CardEffectContext} so a {@code GameState} reference can be
+ * <p>
+ * Extends {@link CardEffectContext} so a {@code GameState} reference can be
  * passed wherever only card-effect capabilities are needed.
  *
- * <p>Extends {@link TradeState} so trade-UI components can hold a {@code TradeState}
+ * <p>
+ * Extends {@link TradeState} so trade-UI components can hold a
+ * {@code TradeState}
  * reference with a narrower type.
  */
 public interface GameState extends CardEffectContext, TradeState {
-
-    // ── Query ──────────────────────────────────────────────────────────────
+    // -------- Query ----------
 
     Player getCurrentPlayer();
 
@@ -37,21 +39,29 @@ public interface GameState extends CardEffectContext, TradeState {
 
     Optional<Player> getLargestArmyHolder();
 
-    // ── Valid-placement queries (used by UI highlight and bot AI) ──────────
+    // -------- Valid-placement queries (used by UI highlight and bot AI) ----------
 
-    /** Vertices where the current player may legally place a watch tower. */
+    /**
+     * Vertices where the current player may legally place a watch tower.
+     */
     Collection<Vertex> getValidPostPlacements(Player player);
 
-    /** Edges where the current player may legally build a road. */
+    /**
+     * Edges where the current player may legally build a road.
+     */
     Collection<Edge> getValidRoadPlacements(Player player);
 
-    /** Vertices where the current player may legally upgrade to a laboratory. */
+    /**
+     * Vertices where the current player may legally upgrade to a laboratory.
+     */
     Collection<Vertex> getValidLabPlacements(Player player);
 
-    /** Vertices valid for initial placement (distance rule only, no road req.). */
+    /**
+     * Vertices valid for initial placement (distance rule only, no road req.).
+     */
     Collection<Vertex> getValidInitialPlacements();
 
-    // ── Actions ────────────────────────────────────────────────────────────
+    // --------- Actions ----------
 
     Response<DiceResult> rollDice();
 
