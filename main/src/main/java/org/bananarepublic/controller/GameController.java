@@ -752,9 +752,26 @@ public class GameController extends BaseController {
             controller.setListener(new org.bananarepublic.controller.SettingsPopupListener() {
                 @Override
                 public void onSaveRequested(int slotIndex) {
-                    // TODO: Blocked — waiting for GameSnapshotJsonMapper.toJson() from data team.
-                    // When available: GameSnapshotSaver.save(slotIndex, gameVM) → call toJson()
-                    gameVM.getLogbookViewModel().addEntry("Save: not yet implemented (pending data team)");
+                    try {
+                        if (gameVM.isDummyMode() || gameVM.getGameContext() == null) {
+                            gameVM.getLogbookViewModel().addEntry("Save unavailable in demo mode");
+                        } else {
+                            org.bananarepublic.data.GameSnapshot.TurnPhase phase =
+                                    gameVM.isTradePhaseProperty().get()
+                                            ? org.bananarepublic.data.GameSnapshot.TurnPhase.TRADE_BUILD
+                                            : org.bananarepublic.data.GameSnapshot.TurnPhase.ROLL_DICE;
+                            org.bananarepublic.data.GameSaveService.saveGameToSlot(
+                                    slotIndex,
+                                    gameVM.getGameContext(),
+                                    phase,
+                                    gameVM.getTimer().getSecondsRemaining(),
+                                    false,
+                                    true);
+                            gameVM.getLogbookViewModel().addEntry("Game saved to slot " + slotIndex);
+                        }
+                    } catch (Exception e) {
+                        gameVM.getLogbookViewModel().addEntry("Save failed: " + e.getMessage());
+                    }
                     rootPane.getChildren().remove(popup);
                 }
 

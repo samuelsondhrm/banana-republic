@@ -1,0 +1,175 @@
+package org.bananarepublic.data;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.bananarepublic.api.board.Edge;
+import org.bananarepublic.api.board.Hex;
+import org.bananarepublic.api.board.Tile;
+import org.bananarepublic.api.board.Vertex;
+import org.bananarepublic.api.model.DevelopmentCard;
+import org.bananarepublic.api.model.DiceResult;
+import org.bananarepublic.api.model.Harbor;
+import org.bananarepublic.api.model.Player;
+import org.bananarepublic.api.model.ResourceType;
+import org.bananarepublic.api.model.Structure;
+import org.bananarepublic.core.board.ConcreteBoard;
+import org.bananarepublic.core.game.GameContext;
+import org.bananarepublic.core.model.ConcreteBank;
+import org.bananarepublic.core.model.ConcretePlayer;
+import org.bananarepublic.core.model.SpecialCard;
+import org.bananarepublic.core.model.StandardDevCard;
+
+/**
+ * Rebuilds a live {@link GameContext} from a {@link GameSnapshot}.
+ */
+public final class GameSnapshotRestore {
+
+    private GameSnapshotRestore() {
+    }
+
+    /**
+     * Creates game state that matches the given snapshot.
+     *
+     * @param snapshot parsed save data
+     * @return restored game context
+     */
+    public static GameContext restore(GameSnapshot snapshot) {
+        long harborSeed = snapshot.meta() != null ? snapshot.meta().mapGeneratorId().hashCode() : 42L;
+        SnapshotBoardGenerator generator = new SnapshotBoardGenerator(snapshot.mapConfig(), harborSeed);
+        ConcreteBoard board = new ConcreteBoard(generator);
+
+        Hex robberHex = SnapshotBoardGenerator.parseTileKey(snapshot.mapConfig().robberTileKey());
+        board.setRobberTile(robberHex);
+
+        Map<Integer, ConcretePlayer> playersById = new HashMap<>();
+        List<Player> players = new ArrayList<>();
+        for (GameSnapshot.Player snapPlayer : snapshot.players()) {
+            ConcretePlayer player = new ConcretePlayer(
+                    snapPlayer.id(),
+                    snapPlayer.name(),
+                    snapPlayer.colorId(),
+                    board);
+            for (Map.Entry<ResourceType, Integer> entry : snapPlayer.resources().entrySet()) {
+                if (entry.getValue() > 0) {
+                    player.addResource(entry.getKey(), entry.getValue());
+                }
+            }
+            for (int i = 0; i < snapPlayer.playedKnights(); i++) {
+                player.addArmyCount();
+            }
+            applyDevCardsInHand(player, snapPlayer.devCardsInHand());
+            player.setActive(snapPlayer.isActive());
+            players.add(player);
+            playersById.put(snapPlayer.id(), player);
+        }
+
+        applyPlacements(board, snapshot.placements(), playersById);
+
+        ConcreteBank bank = new ConcreteBank();
+        bank.replaceSupply(snapshot.bank());
+
+        List<DevelopmentCard> deck = buildDeck(snapshot.deckRemaining());
+
+        GameContext context = GameContext.createForRestore(board, players, bank, deck);
+
+        GameSnapshot.Turn turn = snapshot.turn();
+        boolean gameOverPhase = turn.phase() == GameSnapshot.TurnPhase.GAME_OVER;
+        context.restoreTurnState(
+                turn.currentPlayerIndex(),
+                new DiceResult(turn.lastDice().d1(), turn.lastDice().d2()),
+                gameOverPhase);
+
+        GameSnapshot.SpecialAwards awards = snapshot.specialAwards();
+        Player longest = awards.longestRoadHolderId() == null
+                ? null
+                : playersById.get(awards.longestRoadHolderId());
+        Player largest = awards.largestArmyHolderId() == null
+                ? null
+                : playersById.get(awards.largestArmyHolderId());
+        context.restoreAwardHolders(longest, largest);
+        return context;
+    }
+
+    private static void applyDevCardsInHand(ConcretePlayer player, Map<String, Integer> devCards) {
+        for (Map.Entry<String, Integer> entry : devCards.entrySet()) {
+            int count = entry.getValue();
+            if (count <= 0) {
+                continue;
+            }
+            if (SpecialCard.Type.LONGEST_ROAD.name().equals(entry.getKey())
+                    || "JALUR_TERPANJANG".equals(entry.getKey())) {
+                for (int i = 0; i < count; i++) {
+                    player.addCard(new SpecialCard(SpecialCard.Type.LONGEST_ROAD));
+                }
+                continue;
+            }
+            if (SpecialCard.Type.LARGEST_ARMY.name().equals(entry.getKey())
+                    || "PASUKAN_TERBESAR".equals(entry.getKey())) {
+                for (int i = 0; i < count; i++) {
+                    player.addCard(new SpecialCard(SpecialCard.Type.LARGEST_ARMY));
+                }
+                continue;
+            }
+            StandardDevCard card = StandardDevCard.fromSaveId(entry.getKey());
+            if (card == null) {
+                continue;
+            }
+            for (int i = 0; i < count; i++) {
+                player.addCard(card);
+            }
+        }
+    }
+
+    private static void applyPlacements(
+            ConcreteBoard board,
+            GameSnapshot.Placements placements,
+            Map<Integer, ConcretePlayer> playersById) {
+        for (GameSnapshot.Structure structure : placements.structures()) {
+            Vertex vertex = board.getVertexById(SaveIdNormalizer.vertexId(structure.vertexId()));
+            if (vertex == null) {
+                throw new IllegalStateException("Unknown vertex: " + structure.vertexId());
+            }
+            Player owner = playersById.get(structure.ownerId());
+            if (owner == null) {
+                throw new IllegalStateException("Unknown owner id: " + structure.ownerId());
+            }
+            Harbor harbor = board.getHarbors().stream()
+                    .filter(h -> h.getV0().equals(vertex.position()) || h.getV1().equals(vertex.position()))
+                    .findFirst()
+                    .orElse(null);
+            Structure built = new Structure(structure.type(), owner, harbor);
+            vertex.setStructure(built);
+            owner.addStructure(built);
+        }
+
+        for (GameSnapshot.Road road : placements.roads()) {
+            Edge edge = board.getEdgeById(SaveIdNormalizer.edgeId(road.edgeId()));
+            if (edge == null) {
+                throw new IllegalStateException("Unknown edge: " + road.edgeId());
+            }
+            Player owner = playersById.get(road.ownerId());
+            if (owner == null) {
+                throw new IllegalStateException("Unknown road owner: " + road.ownerId());
+            }
+            edge.setRoad(owner);
+            owner.addRoad(edge);
+        }
+    }
+
+    private static List<DevelopmentCard> buildDeck(Map<String, Integer> deckRemaining) {
+        List<DevelopmentCard> deck = new ArrayList<>();
+        for (Map.Entry<String, Integer> entry : deckRemaining.entrySet()) {
+            StandardDevCard card = StandardDevCard.fromSaveId(entry.getKey());
+            if (card == null) {
+                continue;
+            }
+            for (int i = 0; i < entry.getValue(); i++) {
+                deck.add(card);
+            }
+        }
+        return deck;
+    }
+}

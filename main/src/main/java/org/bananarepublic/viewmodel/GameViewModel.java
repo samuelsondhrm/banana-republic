@@ -16,7 +16,9 @@ import org.bananarepublic.api.model.Response;
 import org.bananarepublic.api.model.Structure;
 import org.bananarepublic.core.board.ConcreteBoard;
 import org.bananarepublic.core.board.DefaultBoardGenerator;
+import org.bananarepublic.core.game.GameContext;
 import org.bananarepublic.core.model.ConcretePlayer;
+import org.bananarepublic.data.GameSnapshot;
 
 import java.util.List;
 
@@ -77,6 +79,28 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
         this.timer.setOnTimeUp(() -> Platform.runLater(this::endTurn));
         this.board = (ConcreteBoard) gameState.getBoard();
         seedInitialState();
+    }
+
+    /**
+     * Restores a saved game using a live {@link GameContext}.
+     *
+     * @param context      restored engine state
+     * @param turnSnapshot saved turn metadata for UI
+     */
+    public GameViewModel(GameContext context, GameSnapshot.Turn turnSnapshot) {
+        this(context);
+        applyTurnSnapshot(turnSnapshot);
+    }
+
+    private void applyTurnSnapshot(GameSnapshot.Turn turn) {
+        if (turn == null) {
+            return;
+        }
+        diceResult1.set(turn.lastDice().d1());
+        diceResult2.set(turn.lastDice().d2());
+        timer.setSecondsRemaining(turn.timerSecondsLeft());
+        isTradePhase.set(turn.phase() == GameSnapshot.TurnPhase.TRADE_BUILD);
+        logbookViewModel.addEntry("Restored phase: " + turn.phase().name());
     }
 
     // ========== DUMMY MODE INIT ==========
@@ -536,6 +560,20 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
 
     public boolean isDummyMode() {
         return isDummyMode;
+    }
+
+    /**
+     * @return live engine state, or null in dummy mode
+     */
+    public GameState getGameState() {
+        return gameState;
+    }
+
+    /**
+     * @return core engine when not in dummy mode
+     */
+    public GameContext getGameContext() {
+        return gameState instanceof GameContext ctx ? ctx : null;
     }
 
     public ConcreteBoard getBoard() {

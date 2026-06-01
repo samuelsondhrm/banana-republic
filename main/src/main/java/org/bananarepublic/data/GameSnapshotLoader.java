@@ -7,18 +7,8 @@ import java.nio.file.Path;
 
 /**
  * Entry point for loading {@link GameSnapshot} instances from JSON on disk.
- * <p>
- * Resolves the repository {@value #SAVES_DIR_NAME} folder relative to the process
- * working directory (repo root or {@code main/} module directory).
- * </p>
  */
 public final class GameSnapshotLoader {
-
-    /** Default demo save under {@value #SAVES_DIR_NAME}. */
-    public static final String DEFAULT_EXAMPLE_FILE = "example-game-v1.json";
-
-    /** Directory name for save files at the repo root. */
-    public static final String SAVES_DIR_NAME = "saves";
 
     /**
      * Utility class; use static methods only.
@@ -43,27 +33,26 @@ public final class GameSnapshotLoader {
     }
 
     /**
-     * Loads {@code fileName} from {@link #resolveSavesDirectory()}.
+     * Loads {@code fileName} from {@link SavePaths#resolveSavesDirectory()}.
      *
-     * @param fileName file name only (e.g. {@value #DEFAULT_EXAMPLE_FILE})
+     * @param fileName file name only (e.g. {@link SavePaths#DEFAULT_EXAMPLE_FILE})
      * @return parsed snapshot
      * @throws SaveLoadException if parsing fails
      * @throws IOException       if the file cannot be read
-     * @see #resolveSaveFile(String)
      */
     public static GameSnapshot loadFromSavesDirectory(String fileName) throws SaveLoadException, IOException {
-        return load(resolveSaveFile(fileName));
+        return load(SavePaths.resolveFile(fileName));
     }
 
     /**
-     * Loads the bundled demo save {@value #DEFAULT_EXAMPLE_FILE}.
+     * Loads the bundled demo save from the repository {@code saves/} folder.
      *
      * @return parsed example snapshot
      * @throws SaveLoadException if parsing fails
      * @throws IOException       if the file cannot be read
      */
     public static GameSnapshot loadDefaultExample() throws SaveLoadException, IOException {
-        return loadFromSavesDirectory(DEFAULT_EXAMPLE_FILE);
+        return load(SavePaths.defaultExampleFile());
     }
 
     /**
@@ -78,67 +67,49 @@ public final class GameSnapshotLoader {
     }
 
     /**
-     * Locates the {@value #SAVES_DIR_NAME} directory for demo and local testing.
-     * <p>
-     * Checks {@code ./saves} first, then {@code ../saves} when running from the
-     * {@code main/} Maven module directory.
-     * </p>
-     *
-     * @return path to the saves directory (may not exist yet)
+     * @deprecated use {@link SavePaths#resolveSavesDirectory()}
      */
+    @Deprecated
     public static Path resolveSavesDirectory() {
-        Path cwd = Path.of("").toAbsolutePath().normalize();
-        Path direct = cwd.resolve(SAVES_DIR_NAME);
-        if (Files.isDirectory(direct)) {
-            return direct;
-        }
-        Path parent = cwd.getParent();
-        if (parent != null) {
-            Path nested = parent.resolve(SAVES_DIR_NAME);
-            if (Files.isDirectory(nested)) {
-                return nested;
-            }
-        }
-        return direct;
+        return SavePaths.resolveSavesDirectory();
     }
 
     /**
-     * Resolves {@code saves/<fileName>} using {@link #resolveSavesDirectory()}.
-     *
-     * @param fileName save file name
-     * @return full path to the save file
+     * @deprecated use {@link SavePaths#resolveFile(String)}
      */
+    @Deprecated
     public static Path resolveSaveFile(String fileName) {
-        return resolveSavesDirectory().resolve(fileName);
+        return SavePaths.resolveFile(fileName);
     }
+
+    /**
+     * @deprecated use {@link SavePaths#DEFAULT_EXAMPLE_FILE}
+     */
+    @Deprecated
+    public static final String DEFAULT_EXAMPLE_FILE = SavePaths.DEFAULT_EXAMPLE_FILE;
+
+    /**
+     * @deprecated use {@link SavePaths#SAVES_DIR_NAME}
+     */
+    @Deprecated
+    public static final String SAVES_DIR_NAME = SavePaths.SAVES_DIR_NAME;
 
     /**
      * Checked exception for load/parse failures (invalid JSON, bad version, missing fields).
      */
     public static class SaveLoadException extends Exception {
 
-        /**
-         * @param message human-readable error description
-         */
         public SaveLoadException(String message) {
             super(message);
         }
 
-        /**
-         * @param message human-readable error description
-         * @param cause   underlying parse or I/O exception
-         */
         public SaveLoadException(String message, Throwable cause) {
             super(message, cause);
         }
     }
 
     /**
-     * Smoke test: load {@value #DEFAULT_EXAMPLE_FILE} and print a short summary.
-     * <p>
-     * Run from repo root:
-     * {@code mvn -f main compile exec:java -Dexec.mainClass=org.bananarepublic.data.GameSnapshotLoader}
-     * </p>
+     * Smoke test: load the repository example save and print a short summary.
      *
      * @param args ignored
      */

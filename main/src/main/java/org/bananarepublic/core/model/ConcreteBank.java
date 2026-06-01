@@ -43,6 +43,18 @@ public class ConcreteBank implements Bank {
         return supply.getOrDefault(type, 0);
     }
 
+    /**
+     * Replaces bank supply (used when restoring a saved game).
+     *
+     * @param newSupply resource counts keyed by type
+     */
+    public void replaceSupply(Map<ResourceType, Integer> newSupply) {
+        supply.clear();
+        for (ResourceType type : ResourceType.values()) {
+            supply.put(type, newSupply.getOrDefault(type, 0));
+        }
+    }
+
     @Override
     public int getResourceCount(ResourceType type) {
         return supply.getOrDefault(type, 0);

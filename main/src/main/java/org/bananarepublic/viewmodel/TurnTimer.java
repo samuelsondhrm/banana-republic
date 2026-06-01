@@ -35,6 +35,16 @@ public class TurnTimer {
     }
 
     /**
+     * Sets the displayed countdown without starting the timer thread.
+     *
+     * @param seconds seconds remaining (clamped to 0..{@link #maxSeconds})
+     */
+    public void setSecondsRemaining(int seconds) {
+        int clamped = Math.max(0, Math.min(maxSeconds, seconds));
+        Platform.runLater(() -> secondsRemaining.set(clamped));
+    }
+
+    /**
      * Starts the timer from the maximum seconds.
      * If a timer is already running, it will be stopped and restarted.
      */

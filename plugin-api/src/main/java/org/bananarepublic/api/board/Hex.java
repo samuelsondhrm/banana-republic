@@ -2,6 +2,7 @@ package org.bananarepublic.api.board;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Represents a hexagonal coordinate using cube coordinates (q, r, s).
@@ -154,5 +155,26 @@ public class Hex {
      */
     public Hex subtract(Hex x) {
         return new Hex(q - x.q, r - x.r, s - x.s);
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof Hex hex)) {
+            return false;
+        }
+        return q == hex.q && r == hex.r && s == hex.s;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(q, r, s);
+    }
+
+    @Override
+    public String toString() {
+        return q + "," + r;
     }
 }

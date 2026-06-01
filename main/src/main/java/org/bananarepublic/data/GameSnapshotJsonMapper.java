@@ -20,9 +20,19 @@ import java.util.Map;
 public final class GameSnapshotJsonMapper {
 
     /**
-     * Utility class; use {@link #fromJson(String)} only.
+     * Utility class; use static methods only.
      */
     private GameSnapshotJsonMapper() {
+    }
+
+    /**
+     * Serializes a snapshot to JSON.
+     *
+     * @param snapshot game state to write
+     * @return JSON text
+     */
+    public static String toJson(GameSnapshot snapshot) {
+        return GameSnapshotJsonWriter.toJson(snapshot);
     }
 
     /**
@@ -99,10 +109,10 @@ public final class GameSnapshotJsonMapper {
         List<GameSnapshot.Tile> tiles = asList(map.get("tiles"), "mapConfig.tiles").stream()
                 .map(obj -> {
                     Map<String, Object> tile = asMap(obj, "tile");
+                    String terrainName = SaveIdNormalizer.tileTerrain(asString(tile.get("terrain"), "tile.terrain"));
                     return new GameSnapshot.Tile(
                             asString(tile.get("key"), "tile.key"),
-                            enumValue(tile.get("terrain"), org.bananarepublic.api.board.Tile.Type.class,
-                                    "tile.terrain"),
+                            enumValue(terrainName, org.bananarepublic.api.board.Tile.Type.class, "tile.terrain"),
                             asInt(tile.get("number"), "tile.number"));
                 })
                 .toList();
@@ -142,10 +152,7 @@ public final class GameSnapshotJsonMapper {
                     asString(player.get("name"), "player.name"),
                     asString(player.get("colorId"), "player.colorId"),
                     parseResourceMap(asMap(player.get("resources"), "player.resources")),
-                    null,
-                    // TODO: FIX
-                    // parseDevelopmentCardMap(asMap(player.get("devCardsInHand"),
-                    // "player.devCardsInHand")),
+                    parseDevCardMap(player.get("devCardsInHand")),
                     asInt(player.get("roadsLeft"), "player.roadsLeft"),
                     asInt(player.get("postsLeft"), "player.postsLeft"),
                     asInt(player.get("labsLeft"), "player.labsLeft"),
@@ -167,11 +174,11 @@ public final class GameSnapshotJsonMapper {
             structures = asList(map.get("structures"), "placements.structures").stream()
                     .map(obj -> {
                         Map<String, Object> s = asMap(obj, "structure");
+                        String typeName = SaveIdNormalizer.structureType(asString(s.get("type"), "structure.type"));
                         return new GameSnapshot.Structure(
                                 asString(s.get("vertexId"), "structure.vertexId"),
                                 asInt(s.get("ownerId"), "structure.ownerId"),
-                                enumValue(s.get("type"), org.bananarepublic.api.model.Structure.Type.class,
-                                        "structure.type"));
+                                enumValue(typeName, org.bananarepublic.api.model.Structure.Type.class, "structure.type"));
                     })
                     .toList();
         }
@@ -239,42 +246,40 @@ public final class GameSnapshotJsonMapper {
     /**
      * Converts a JSON object keyed by {@link ResourceType} name to an enum map.
      *
-     * @param map JSON object of resource name → count
+     * @param map JSON object of resource name to count
      * @return enum map of resource supplies or hand counts
      */
     private static Map<ResourceType, Integer> parseResourceMap(Map<String, Object> map) {
         Map<ResourceType, Integer> result = new EnumMap<>(ResourceType.class);
         for (Map.Entry<String, Object> entry : map.entrySet()) {
-            ResourceType type = ResourceType.valueOf(entry.getKey());
+            String key = SaveIdNormalizer.resourceType(entry.getKey());
+            ResourceType type = ResourceType.valueOf(key);
             result.put(type, asInt(entry.getValue(), "resource." + entry.getKey()));
         }
         return result;
     }
 
     /**
-     * Converts a JSON object keyed by {@link DevelopmentCard} name to an enum map.
-     *
-     * @param map JSON object of card name → count
-     * @return enum map of development card counts
+     * Parses development card counts keyed by save id string.
      */
-    // TODO: Refactor function to support inheritance based (not enum)
-    // private static Map<org.bananarepublic.api.model.DevelopmentCard, Integer>
-    // parseDevelopmentCardMap(Map<String, Object> map) {
-    // Map<org.bananarepublic.api.model.DevelopmentCard, Integer> result = new
-    // EnumMap<>(org.bananarepublic.api.model.DevelopmentCard.class);
-    // for (Map.Entry<String, Object> entry : map.entrySet()) {
-    // org.bananarepublic.api.model.DevelopmentCard card =
-    // org.bananarepublic.api.model.DevelopmentCard.valueOf(entry.getKey());
-    // result.put(card, asInt(entry.getValue(), "devCard." + entry.getKey()));
-    // }
-    // return result;
-    // }
+    @SuppressWarnings("unchecked")
+    private static Map<String, Integer> parseDevCardMap(Object value) {
+        if (value == null) {
+            return Map.of();
+        }
+        Map<String, Object> map = asMap(value, "player.devCardsInHand");
+        Map<String, Integer> result = new LinkedHashMap<>();
+        for (Map.Entry<String, Object> entry : map.entrySet()) {
+            result.put(entry.getKey(), asInt(entry.getValue(), "devCard." + entry.getKey()));
+        }
+        return result;
+    }
 
     /**
      * Converts a JSON object with string keys and integer values (e.g.
      * {@code deckRemaining}).
      *
-     * @param map JSON object of string → count
+     * @param map JSON object of string to count
      * @return linked map preserving key order
      */
     private static Map<String, Integer> parseStringIntMap(Map<String, Object> map) {

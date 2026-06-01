@@ -133,6 +133,26 @@ public class ConcreteBoard implements Board {
     }
 
     /**
+     * Moves the robber to the given tile (used when restoring saved games).
+     *
+     * @param coordinate hex coordinate of the new robber tile
+     */
+    public void setRobberTile(Hex coordinate) {
+        if (purpleNimonPosition != null) {
+            Tile current = tiles.get(purpleNimonPosition);
+            if (current != null) {
+                current.setPurpleNimon(false);
+            }
+        }
+        Tile target = tiles.get(coordinate);
+        if (target == null) {
+            throw new IllegalArgumentException("Robber tile not on board: " + coordinate);
+        }
+        target.setPurpleNimon(true);
+        purpleNimonPosition = coordinate;
+    }
+
+    /**
      * Getter for tile
      * 
      * @param coordinate the coordinate of the tile to query

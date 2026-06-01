@@ -1,5 +1,7 @@
 package org.bananarepublic.api.board;
 
+import java.util.Objects;
+
 /**
  * Represents the position of a vertex on the board.
  */
@@ -37,5 +39,21 @@ public class VertexPos {
 
     public Orientation orientation() {
         return orientation;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof VertexPos pos)) {
+            return false;
+        }
+        return orientation == pos.orientation && Objects.equals(coordinate, pos.coordinate);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(coordinate, orientation);
     }
 }
