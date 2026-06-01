@@ -1,4 +1,6 @@
-package org.bananarepublic.core.board;
+package org.bananarepublic.api.board;
+
+import org.bananarepublic.api.model.Structure;
 
 /**
  * Vertex represents an intersection point on the board where structures can be
@@ -18,8 +20,7 @@ public class Vertex {
     /**
      * Constructor for Vertex
      * 
-     * @param pos       position of the vertex
-     * @param isCoastal whether the vertex is on the coast
+     * @param pos position of the vertex
      */
     public Vertex(VertexPos pos) {
         this.position = pos;
@@ -36,11 +37,20 @@ public class Vertex {
 
     /**
      * Checks if vertex has a structure
-     * 
+     *
      * @return true if a structure is built
      */
     public boolean hasStructure() {
         return structure != null;
+    }
+
+    /**
+     * Checks if vertex is empty (no structure)
+     *
+     * @return true if no structure is built
+     */
+    public boolean isEmpty() {
+        return structure == null;
     }
 
     /**

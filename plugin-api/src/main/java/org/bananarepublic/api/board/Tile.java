@@ -1,6 +1,6 @@
-package org.bananarepublic.core.board;
+package org.bananarepublic.api.board;
 
-import org.bananarepublic.core.game.ResourceType;
+import org.bananarepublic.api.model.ResourceType;
 
 /**
  * Tile represents a single tile in hex grid

@@ -1,4 +1,4 @@
-package org.bananarepublic.core.board;
+package org.bananarepublic.api.board;
 
 import java.util.Arrays;
 import java.util.List;

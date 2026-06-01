@@ -9,6 +9,16 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 
+import org.bananarepublic.api.board.Board;
+import org.bananarepublic.api.board.BoardGenerator;
+import org.bananarepublic.api.board.Edge;
+import org.bananarepublic.api.board.EdgePos;
+import org.bananarepublic.api.board.Hex;
+import org.bananarepublic.api.board.Tile;
+import org.bananarepublic.api.board.Vertex;
+import org.bananarepublic.api.board.VertexPos;
+import org.bananarepublic.api.model.Harbor;
+
 /**
  * Board represents the board containing grids.
  * 
@@ -24,7 +34,7 @@ import java.util.Optional;
  *       SOUTH(q,r,s)
  * </pre>
  */
-public class Board {
+public class ConcreteBoard implements Board {
     /**
      * Map of tile keys to Tile objects
      */
@@ -45,6 +55,8 @@ public class Board {
      */
     private final List<Harbor> harbors;
 
+    private Hex purpleNimonPosition;
+
     /**
      * Constructs a board from a collection of tiles and a list of harbors.
      *
@@ -57,7 +69,7 @@ public class Board {
      * @param harbors        The list of harbors to place on the board.
      * @throws IllegalArgumentException if two tiles share the same coordinate.
      */
-    public Board(BoardGenerator generator) {
+    public ConcreteBoard(BoardGenerator generator) {
         Collection<Tile> tileCollection = generator.generateTiles();
         List<Harbor> harbors = generator.generateHarbors();
 
@@ -101,8 +113,23 @@ public class Board {
         this.edges = Collections.unmodifiableMap(edgesMap);
         this.harbors = Collections.unmodifiableList(harbors);
 
-        // TODO: add assertions/thows excapetions to check that harbor vertex positions
+        // TODO: validate board generation rules
+
+        // TODO: add assertions/thows exceptions to check that harbor vertex positions
         // are valid coastal vertices
+
+        // Add PurpleNimon to desert tile
+        tileCollection.stream()
+                .filter(tile -> tile.type() == Tile.Type.DESERT)
+                .findAny().ifPresent(tile -> {
+                    tile.setPurpleNimon(true);
+                    purpleNimonPosition = tile.coordinate();
+                });
+
+    }
+
+    public Hex getPurpleNimonPosition() {
+        return purpleNimonPosition;
     }
 
     /**
@@ -324,5 +351,62 @@ public class Board {
 
     public List<Harbor> getHarbors() {
         return harbors;
+    }
+
+    // === String ID helpers for BoardRenderer ===
+
+    public static String vertexPosToId(VertexPos pos) {
+        return pos.coordinate().q() + "," + pos.coordinate().r() + "," + pos.orientation().name();
+    }
+
+    public static String edgePosToId(EdgePos pos) {
+        return pos.coordinate().q() + "," + pos.coordinate().r() + "," + pos.orientation().name();
+    }
+
+    public Vertex getVertexById(String id) {
+        String[] parts = id.split(",");
+        int q = Integer.parseInt(parts[0]);
+        int r = Integer.parseInt(parts[1]);
+        VertexPos.Orientation orientation = VertexPos.Orientation.valueOf(parts[2]);
+        return vertices.get(new VertexPos(new Hex(q, r), orientation));
+    }
+
+    public Edge getEdgeById(String id) {
+        String[] parts = id.split(",");
+        int q = Integer.parseInt(parts[0]);
+        int r = Integer.parseInt(parts[1]);
+        EdgePos.Orientation orientation = EdgePos.Orientation.valueOf(parts[2]);
+        return edges.get(new EdgePos(new Hex(q, r), orientation));
+    }
+
+    public Tile getTileById(String id) {
+        String[] parts = id.split(",");
+        int q = Integer.parseInt(parts[0]);
+        int r = Integer.parseInt(parts[1]);
+        return tiles.get(new Hex(q, r));
+    }
+
+    @Override
+    public List<Edge> getAdjacentEdges(Edge edge) {
+        Hex h = edge.position().coordinate();
+        int q = h.q(), r = h.r(), s = h.s();
+        List<EdgePos> positions = switch (edge.position().orientation()) {
+            case NORTH_WEST -> List.of(
+                    new EdgePos(new Hex(q, r - 1, s + 1), EdgePos.Orientation.NORTH_WEST),
+                    new EdgePos(new Hex(q - 1, r + 1, s), EdgePos.Orientation.NORTH_WEST),
+                    new EdgePos(new Hex(q - 1, r + 1, s), EdgePos.Orientation.WEST));
+            case WEST -> List.of(
+                    new EdgePos(new Hex(q - 1, r + 1, s), EdgePos.Orientation.NORTH_WEST),
+                    new EdgePos(new Hex(q - 1, r + 1, s), EdgePos.Orientation.WEST),
+                    new EdgePos(new Hex(q - 2, r + 2, s), EdgePos.Orientation.NORTH_WEST));
+            case SOUTH_WEST -> List.of(
+                    new EdgePos(new Hex(q - 1, r + 1, s), EdgePos.Orientation.WEST),
+                    new EdgePos(new Hex(q - 1, r + 1, s), EdgePos.Orientation.SOUTH_WEST),
+                    new EdgePos(new Hex(q, r + 2, s - 2), EdgePos.Orientation.WEST));
+        };
+        return positions.stream()
+                .map(edges::get)
+                .filter(Objects::nonNull)
+                .toList();
     }
 }

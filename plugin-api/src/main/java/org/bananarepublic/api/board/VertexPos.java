@@ -1,4 +1,4 @@
-package org.bananarepublic.core.board;
+package org.bananarepublic.api.board;
 
 /**
  * Represents the position of a vertex on the board.
@@ -26,7 +26,7 @@ public class VertexPos {
      *                    with.
      * @param orientation The orientation of the vertex relative to the central Hex.
      */
-    VertexPos(Hex coordinate, Orientation orientation) {
+    public VertexPos(Hex coordinate, Orientation orientation) {
         this.coordinate = coordinate;
         this.orientation = orientation;
     }

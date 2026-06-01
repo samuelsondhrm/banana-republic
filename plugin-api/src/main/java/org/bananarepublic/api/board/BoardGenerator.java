@@ -1,7 +1,9 @@
-package org.bananarepublic.core.board;
+package org.bananarepublic.api.board;
 
 import java.util.Collection;
 import java.util.List;
+
+import org.bananarepublic.api.model.Harbor;
 
 public interface BoardGenerator {
     Collection<Tile> generateTiles();

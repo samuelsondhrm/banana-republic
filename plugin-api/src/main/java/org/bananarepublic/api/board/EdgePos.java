@@ -1,4 +1,4 @@
-package org.bananarepublic.core.board;
+package org.bananarepublic.api.board;
 
 /**
  * Represents the position of an edge on the board.
@@ -31,7 +31,7 @@ public class EdgePos {
      *                    with.
      * @param orientation The orientation of the edge relative to the central Hex.
      */
-    EdgePos(Hex coordinate, Orientation orientation) {
+    public EdgePos(Hex coordinate, Orientation orientation) {
         this.coordinate = coordinate;
         this.orientation = orientation;
     }
