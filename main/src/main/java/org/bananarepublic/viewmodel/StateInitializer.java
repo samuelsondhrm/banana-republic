@@ -1,0 +1,234 @@
+package org.bananarepublic.viewmodel;
+
+import org.bananarepublic.api.board.Tile;
+import org.bananarepublic.api.board.Vertex;
+import org.bananarepublic.api.board.Edge;
+import org.bananarepublic.api.model.Player;
+import org.bananarepublic.api.model.Response;
+import java.util.List;
+
+public class StateInitializer implements GameViewModelInitializer {
+
+    @Override
+    public void initialize(GameViewModel vm) {
+        if (vm.getGameState() == null)
+            return;
+
+        for (Player p : vm.getGameState().getAllPlayers()) {
+            vm.getPlayerViewModels().add(new PlayerViewModel(p));
+        }
+
+        for (org.bananarepublic.api.model.ResourceType r : org.bananarepublic.api.model.ResourceType.values()) {
+            vm.getBankViewModel().setCount(r, vm.getGameState().getBank().getResourceCount(r));
+        }
+
+        Player current = vm.getGameState().getCurrentPlayer();
+        if (current != null) {
+            vm.currentPlayerNameProperty().set(current.getName());
+            vm.currentPlayerIdProperty().set(current.getId());
+            vm.updateBuildPermissions(current);
+            if (!vm.getGameState().isSetupPhase() && !vm.getGameState().isGameOver()) {
+                vm.getTimer().start();
+            }
+        }
+
+        vm.getLogbookViewModel().addEntry("Game started");
+    }
+
+    @Override
+    public void declareVictory(GameViewModel vm) {
+        vm.getLogbookViewModel().addEntry("🏆 Victory declared!");
+        org.bananarepublic.viewmodel.AudioManager.getInstance().stopBgm();
+        org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/victory-sfx.mp3");
+        javafx.application.Platform.runLater(() -> org.bananarepublic.view.SceneRouter.getInstance()
+                .navigateTo(org.bananarepublic.view.SceneRouter.Screen.END_GAME));
+        if (vm.getGameState() != null) {
+            vm.getGameState().getWinner().ifPresent(w -> vm.getLogbookViewModel().addEntry(w.getName() + " wins!"));
+        }
+    }
+
+    @Override
+    public void executeBankTrade(GameViewModel vm, java.util.Map<org.bananarepublic.api.model.ResourceType, java.lang.Integer> offer, java.util.Map<org.bananarepublic.api.model.ResourceType, java.lang.Integer> want) {
+        // Real mode bank trade execution when implemented in GameState
+    }
+
+    @Override
+    public void executePlayerTrade(GameViewModel vm, java.lang.String proposerName, java.lang.String responderName, java.util.Map<org.bananarepublic.api.model.ResourceType, java.lang.Integer> offer, java.util.Map<org.bananarepublic.api.model.ResourceType, java.lang.Integer> want) {
+        vm.getLogbookViewModel().addEntry("Trade accepted between " + proposerName + " and " + responderName);
+        vm.performResourceExchange(proposerName, responderName, offer, want);
+    }
+
+    @Override
+    public void rejectPlayerTrade(GameViewModel vm, java.lang.String proposerName, java.lang.String responderName) {
+        vm.getLogbookViewModel().addEntry("Trade rejected by " + responderName);
+    }
+
+    @Override
+    public void executeCounterOfferAccept(GameViewModel vm, java.lang.String proposerName, java.lang.String responderName, java.util.Map<org.bananarepublic.api.model.ResourceType, java.lang.Integer> offer, java.util.Map<org.bananarepublic.api.model.ResourceType, java.lang.Integer> want) {
+        vm.getLogbookViewModel().addEntry("Trade accepted with counter offer between " + proposerName + " and " + responderName);
+        vm.performResourceExchange(proposerName, responderName, offer, want);
+    }
+
+    @Override
+    public void rejectCounterOffer(GameViewModel vm, java.lang.String proposerName, java.lang.String responderName) {
+        vm.getLogbookViewModel().addEntry("Trade rejected (counter offer) between " + proposerName + " and " + responderName);
+    }
+
+    @Override
+    public void logCounterOfferReply(GameViewModel vm, java.lang.String proposerName, java.lang.String responderName) {
+        vm.getLogbookViewModel().addEntry("Trade counter offer replied with another counter");
+    }
+
+    @Override
+    public void rollDice(GameViewModel vm, Integer manualD1, Integer manualD2) {
+        try {
+            Response<org.bananarepublic.api.model.DiceResult> response = (manualD1 != null && manualD2 != null)
+                    ? vm.getGameState().rollDice(manualD1, manualD2)
+                    : vm.getGameState().rollDice();
+
+            if (response.isSuccess()) {
+                AudioManager.getInstance().playSfx("/audio/dice-sfx.mp3");
+                org.bananarepublic.api.model.DiceResult dice = response.getValue().orElse(vm.getGameState().getDiceResult());
+                vm.diceResult1Property().set(dice.d1());
+                vm.diceResult2Property().set(dice.d2());
+
+                // Gather resources
+                vm.getGameState().gatherResource(dice.total(), vm.getBoard());
+                vm.syncFromState();
+                vm.getLogbookViewModel().addEntry("Rolled " + dice.total() + " (" + dice.d1() + "+" + dice.d2() + ")");
+            } else {
+                vm.getLogbookViewModel().addEntry("Roll failed: " + response.message());
+            }
+        } catch (Exception e) {
+            vm.getLogbookViewModel().addEntry("Error rolling dice: " + e.getMessage());
+        }
+    }
+
+    @Override
+    public void buildPost(GameViewModel vm, String vertexId) {
+        try {
+            Vertex vertex = vm.getBoard().getVertexById(vertexId);
+            if (vertex == null) {
+                vm.getLogbookViewModel().addEntry("Invalid vertex: " + vertexId);
+                return;
+            }
+            Player current = vm.getGameState().getCurrentPlayer();
+            Response<Void> response = vm.getGameState().buildWatchTower(current, vm.getBoard(), vertex, vm.getGameState().getBank());
+            if (response.isSuccess()) {
+                AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
+                vm.syncFromState();
+                vm.getLogbookViewModel().addEntry(response.message());
+            } else {
+                vm.getLogbookViewModel().addEntry(response.message());
+            }
+        } catch (Exception e) {
+            vm.getLogbookViewModel().addEntry("Error building watch tower: " + e.getMessage());
+        }
+        vm.interactionModeProperty().set(BoardInteractionMode.IDLE);
+    }
+
+    @Override
+    public void buildLab(GameViewModel vm, String vertexId) {
+        try {
+            Vertex vertex = vm.getBoard().getVertexById(vertexId);
+            if (vertex == null) {
+                vm.getLogbookViewModel().addEntry("Invalid vertex: " + vertexId);
+                return;
+            }
+            Player current = vm.getGameState().getCurrentPlayer();
+            Response<Void> response = vm.getGameState().upgradeLab(current, vm.getBoard(), vertex);
+            if (response.isSuccess()) {
+                AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
+                vm.syncFromState();
+                vm.getLogbookViewModel().addEntry(response.message());
+            } else {
+                vm.getLogbookViewModel().addEntry(response.message());
+            }
+        } catch (Exception e) {
+            vm.getLogbookViewModel().addEntry("Error building lab: " + e.getMessage());
+        }
+        vm.interactionModeProperty().set(BoardInteractionMode.IDLE);
+    }
+
+    @Override
+    public void buildRoad(GameViewModel vm, String startVertexId, String endVertexId) {
+        try {
+            Vertex v0 = vm.getBoard().getVertexById(startVertexId);
+            Vertex v1 = vm.getBoard().getVertexById(endVertexId);
+            if (v0 == null || v1 == null) {
+                vm.getLogbookViewModel().addEntry("Invalid edge endpoints");
+                return;
+            }
+            Edge edge = vm.getBoard().getEdges().stream()
+                    .filter(e -> {
+                        List<Vertex> endpoints = vm.getBoard().getEndpoints(e);
+                        return endpoints.size() == 2
+                                && ((endpoints.get(0).equals(v0) && endpoints.get(1).equals(v1))
+                                        || (endpoints.get(0).equals(v1) && endpoints.get(1).equals(v0)));
+                    })
+                    .findFirst().orElse(null);
+            if (edge == null) {
+                vm.getLogbookViewModel().addEntry("No edge found between those vertices");
+                return;
+            }
+            Player current = vm.getGameState().getCurrentPlayer();
+            Response<Void> response = vm.getGameState().buildRoad(current, vm.getBoard(), edge, vm.getGameState().getBank());
+            if (response.isSuccess()) {
+                AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
+                vm.syncFromState();
+                vm.getLogbookViewModel().addEntry(response.message());
+            } else {
+                vm.getLogbookViewModel().addEntry(response.message());
+            }
+        } catch (Exception e) {
+            vm.getLogbookViewModel().addEntry("Error building road: " + e.getMessage());
+        }
+        vm.interactionModeProperty().set(BoardInteractionMode.IDLE);
+    }
+
+    @Override
+    public void moveRobber(GameViewModel vm, Tile targetTile) {
+        Player current = vm.getGameState().getCurrentPlayer();
+        vm.getGameState().movePurpleNimon(current, vm.getBoard(), targetTile.coordinate());
+        vm.syncFromState();
+        vm.interactionModeProperty().set(BoardInteractionMode.IDLE);
+    }
+
+    @Override
+    public void stealFrom(GameViewModel vm, int targetPlayerId) {
+        vm.getGameState().getPlayerById(targetPlayerId).ifPresent(target -> {
+            Player current = vm.getGameState().getCurrentPlayer();
+            Response<org.bananarepublic.api.model.ResourceType> response = vm.getGameState().robPurpleNimon(current, target);
+            vm.getLogbookViewModel().addEntry(response.message());
+            vm.syncFromState();
+        });
+    }
+
+    @Override
+    public void endTurn(GameViewModel vm) {
+        vm.getTimer().stop();
+        Response response = vm.getGameState().endTurn();
+        vm.getGameState().checkStatus();
+        vm.syncFromState(true);
+        vm.getLogbookViewModel().addEntry(response.message());
+    }
+
+    @Override
+    public boolean canPlacePostAt(GameViewModel vm, Vertex vertex) {
+        if (vertex.hasStructure())
+            return false;
+        return vm.getBoard().getAdjacentVertices(vertex).stream().allMatch(Vertex::isEmpty);
+    }
+
+    @Override
+    public boolean canPlaceLabAt(GameViewModel vm, Vertex vertex) {
+        return vertex.getStructure() != null
+                && vertex.getStructure().getType() == org.bananarepublic.api.model.Structure.Type.WATCH_TOWER
+                && vertex.getStructure().getOwner().getId() == vm.currentPlayerIdProperty().get();
+    }
+
+    @Override
+    public boolean canPlaceRoadAt(GameViewModel vm, Edge edge) {
+        return !edge.hasRoad();
+    }
+}
