@@ -142,10 +142,7 @@ public final class GameSnapshotJsonMapper {
                     asString(player.get("name"), "player.name"),
                     asString(player.get("colorId"), "player.colorId"),
                     parseResourceMap(asMap(player.get("resources"), "player.resources")),
-                    null,
-                    // TODO: FIX
-                    // parseDevelopmentCardMap(asMap(player.get("devCardsInHand"),
-                    // "player.devCardsInHand")),
+                    parseDevelopmentCardMap(asMap(player.get("devCardsInHand"), "player.devCardsInHand")),
                     asInt(player.get("roadsLeft"), "player.roadsLeft"),
                     asInt(player.get("postsLeft"), "player.postsLeft"),
                     asInt(player.get("labsLeft"), "player.labsLeft"),
@@ -257,18 +254,26 @@ public final class GameSnapshotJsonMapper {
      * @param map JSON object of card name → count
      * @return enum map of development card counts
      */
-    // TODO: Refactor function to support inheritance based (not enum)
-    // private static Map<org.bananarepublic.api.model.DevelopmentCard, Integer>
-    // parseDevelopmentCardMap(Map<String, Object> map) {
-    // Map<org.bananarepublic.api.model.DevelopmentCard, Integer> result = new
-    // EnumMap<>(org.bananarepublic.api.model.DevelopmentCard.class);
-    // for (Map.Entry<String, Object> entry : map.entrySet()) {
-    // org.bananarepublic.api.model.DevelopmentCard card =
-    // org.bananarepublic.api.model.DevelopmentCard.valueOf(entry.getKey());
-    // result.put(card, asInt(entry.getValue(), "devCard." + entry.getKey()));
-    // }
-    // return result;
-    // }
+    private static Map<org.bananarepublic.api.model.DevelopmentCard, Integer> parseDevelopmentCardMap(Map<String, Object> map) {
+        if (map == null) {
+            return Map.of();
+        }
+        Map<org.bananarepublic.api.model.DevelopmentCard, Integer> result = new java.util.HashMap<>();
+        for (Map.Entry<String, Object> entry : map.entrySet()) {
+            org.bananarepublic.api.model.DevelopmentCard card = null;
+            if (entry.getKey().equalsIgnoreCase("PENJAGA")) {
+                card = org.bananarepublic.core.model.KnightCard.INSTANCE;
+            } else if (entry.getKey().equalsIgnoreCase("PROGRESS")) {
+                card = org.bananarepublic.core.model.ProgressCard.INSTANCE;
+            } else if (entry.getKey().equalsIgnoreCase("PRESTASI")) {
+                card = org.bananarepublic.core.model.VictoryPointCard.INSTANCE;
+            }
+            if (card != null) {
+                result.put(card, asInt(entry.getValue(), "devCard." + entry.getKey()));
+            }
+        }
+        return result;
+    }
 
     /**
      * Converts a JSON object with string keys and integer values (e.g.

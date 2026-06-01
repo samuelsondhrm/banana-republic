@@ -194,6 +194,8 @@ public class ConcretePlayer implements Player {
                 } else if (sc.getType() == SpecialCard.Type.VICTORY_POINT) {
                     points += 1;
                 }
+            } else if (card instanceof VictoryPointCard) {
+                points += 1;
             }
         }
         return points;
@@ -211,7 +213,7 @@ public class ConcretePlayer implements Player {
 
     @Override
     public int getRoadLength() {
-        return roads.getDiameter(this);
+        return roads.getRoadLength(this);
     }
 
     @Override

@@ -191,11 +191,7 @@ public class DefaultBoardGenerator implements BoardGenerator {
         List<Harbor> harbors = new ArrayList<>();
         for (int i = 0; i < selectedEdges.size(); i++) {
             VertexPos[] vertices = getVerticesForEdge(selectedEdges.get(i));
-            System.out.println("[DEBUG Harbor Init] Index: " + i + 
-                               " | Type: " + harborTypes.get(i) +
-                               " | Edge: " + selectedEdges.get(i).coordinate().q() + "," + selectedEdges.get(i).coordinate().r() + " " + selectedEdges.get(i).orientation() +
-                               " | v0: " + vertices[0].coordinate().q() + "," + vertices[0].coordinate().r() + " " + vertices[0].orientation() +
-                               " | v1: " + vertices[1].coordinate().q() + "," + vertices[1].coordinate().r() + " " + vertices[1].orientation());
+
             harbors.add(new Harbor(harborTypes.get(i), vertices[0], vertices[1]));
         }
         return harbors;
