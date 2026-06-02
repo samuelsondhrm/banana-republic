@@ -24,8 +24,8 @@ public final class GameSaveService {
      *
      * @param slotIndex slot 0 .. {@link SavePaths#SLOT_COUNT} - 1
      * @param snapshot  state to write
-     * @throws SaveLoadException if validation fails
-     * @throws IOException       if the file cannot be written
+     * @throws GameSnapshotLoader.SaveLoadException if validation fails
+     * @throws IOException                          if the file cannot be written
      */
     public static void saveToSlot(int slotIndex, GameSnapshot snapshot)
             throws GameSnapshotLoader.SaveLoadException, IOException {
@@ -38,8 +38,9 @@ public final class GameSaveService {
      *
      * @param slotIndex slot index
      * @return parsed snapshot
-     * @throws SaveLoadException if parsing fails
-     * @throws IOException       if the file is missing or unreadable
+     * @throws GameSnapshotLoader.SaveLoadException if parsing fails
+     * @throws IOException                          if the file is missing or
+     *                                              unreadable
      */
     public static GameSnapshot loadFromSlot(int slotIndex) throws GameSnapshotLoader.SaveLoadException, IOException {
         return GameSnapshotLoader.load(SavePaths.slotFile(slotIndex));
@@ -50,8 +51,9 @@ public final class GameSaveService {
      *
      * @param slotIndex slot index
      * @return restored game context
-     * @throws SaveLoadException if parsing fails
-     * @throws IOException       if the file is missing or unreadable
+     * @throws GameSnapshotLoader.SaveLoadException if parsing fails
+     * @throws IOException                          if the file is missing or
+     *                                              unreadable
      */
     public static GameContext loadGameFromSlot(int slotIndex)
             throws GameSnapshotLoader.SaveLoadException, IOException {
@@ -93,8 +95,8 @@ public final class GameSaveService {
      * @param timerSecondsLeft      timer value
      * @param devCardBoughtThisTurn dev card flag
      * @param robberPhaseComplete   robber flag
-     * @throws SaveLoadException if validation fails
-     * @throws IOException       if write fails
+     * @throws GameSnapshotLoader.SaveLoadException if validation fails
+     * @throws IOException                          if write fails
      */
     public static void saveGameToSlot(
             int slotIndex,

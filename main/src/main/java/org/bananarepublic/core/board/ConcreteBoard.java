@@ -60,13 +60,12 @@ public class ConcreteBoard implements Board {
     /**
      * Constructs a board from a collection of tiles and a list of harbors.
      *
-     * <All Vertex and Edge objects are derived automatically
+     * All Vertex and Edge objects are derived automatically
      * from the tile coordinates using the canonical adjacency formulas. Shared
      * vertices and edges between adjacent tiles are deduplicated by their
      * canonical position key.
      *
-     * @param tileCollection The set of land tiles that define the board.
-     * @param harbors        The list of harbors to place on the board.
+     * @param generator the BoardGenerator to use for generating the board layout
      * @throws IllegalArgumentException if two tiles share the same coordinate.
      */
     public ConcreteBoard(BoardGenerator generator) {
