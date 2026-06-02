@@ -49,6 +49,8 @@ public class GameContext implements GameState {
     private int turnCounter = 0;
     private boolean gameOver = false;
     private DiceResult lastDiceResult = new DiceResult(0, 0);
+
+    // TODO: Unused attibutes
     private TradeOffer activeOffer = null;
     private Player activeProposer = null;
 
@@ -117,7 +119,8 @@ public class GameContext implements GameState {
 
     @Override
     public boolean isSetupPhase() {
-        if (setup == null) return false;
+        if (setup == null)
+            return false;
         try {
             setup.getCurrentPlayerID();
             return true;
@@ -334,12 +337,14 @@ public class GameContext implements GameState {
 
         for (Map.Entry<ResourceType, Integer> entry : trade.getOffer().entrySet()) {
             if (proposer.getResourceCount(entry.getKey()) < entry.getValue()) {
-                return Response.err(proposer.getName() + " does not have enough " + entry.getKey() + " to complete the trade");
+                return Response
+                        .err(proposer.getName() + " does not have enough " + entry.getKey() + " to complete the trade");
             }
         }
         for (Map.Entry<ResourceType, Integer> entry : trade.getRequest().entrySet()) {
             if (acceptor.getResourceCount(entry.getKey()) < entry.getValue()) {
-                return Response.err(acceptor.getName() + " does not have enough " + entry.getKey() + " to complete the trade");
+                return Response
+                        .err(acceptor.getName() + " does not have enough " + entry.getKey() + " to complete the trade");
             }
         }
 
@@ -385,7 +390,8 @@ public class GameContext implements GameState {
             if (offeredQty > 0) {
                 int ratio = acceptor.getTradeRatio(proposer, offeredResource);
                 if (offeredQty % ratio != 0) {
-                    return Response.err("Offered quantity of " + offeredResource + " (" + offeredQty + ") must be a multiple of the trade ratio " + ratio + ":1");
+                    return Response.err("Offered quantity of " + offeredResource + " (" + offeredQty
+                            + ") must be a multiple of the trade ratio " + ratio + ":1");
                 }
                 totalGainedExpected += offeredQty / ratio;
             }
@@ -401,7 +407,9 @@ public class GameContext implements GameState {
         }
 
         if (totalGainedExpected != totalWanted) {
-            return Response.err("Offered resources do not match the required trade ratio for requested resources (expected " + totalGainedExpected + " units, requested " + totalWanted + ")");
+            return Response
+                    .err("Offered resources do not match the required trade ratio for requested resources (expected "
+                            + totalGainedExpected + " units, requested " + totalWanted + ")");
         }
 
         for (ResourceType type : trade.getOffer().keySet()) {

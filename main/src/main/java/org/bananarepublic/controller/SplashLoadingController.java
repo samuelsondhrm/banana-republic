@@ -11,7 +11,8 @@ import org.bananarepublic.view.SceneRouter;
 
 /**
  * Controller for the SplashLoading screen.
- * Handles progress bar animation and safe delay for OS Audio / JavaFX handshakes.
+ * Handles progress bar animation and safe delay for OS Audio / JavaFX
+ * handshakes.
  */
 public class SplashLoadingController {
 
@@ -27,9 +28,10 @@ public class SplashLoadingController {
     public void initialize() {
         // Progress bar loading animation
         javafx.animation.Timeline progressTimeline = new javafx.animation.Timeline(
-            new javafx.animation.KeyFrame(Duration.ZERO, new javafx.animation.KeyValue(progressBar.progressProperty(), 0)),
-            new javafx.animation.KeyFrame(Duration.millis(1500), new javafx.animation.KeyValue(progressBar.progressProperty(), 1.0))
-        );
+                new javafx.animation.KeyFrame(Duration.ZERO,
+                        new javafx.animation.KeyValue(progressBar.progressProperty(), 0)),
+                new javafx.animation.KeyFrame(Duration.millis(1500),
+                        new javafx.animation.KeyValue(progressBar.progressProperty(), 1.0)));
 
         // Update dots for "LOADING..." dynamically to match the mockup
         PauseTransition dot1 = new PauseTransition(Duration.millis(400));

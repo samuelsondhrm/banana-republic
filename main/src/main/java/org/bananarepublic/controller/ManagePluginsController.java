@@ -25,10 +25,11 @@ import java.io.IOException;
 public class ManagePluginsController extends BaseController {
 
     // Dummy list of plugins
+    // TODO: Remove, ganti jadi tanda + biar user load sendiri aja,
+    // atau gantinya dibuat autodetect dari folder plugins/
     public static final ObservableList<String> dummyPlugins = FXCollections.observableArrayList(
-        "GREEDYBOT.JAR",
-        "AGGRESSIVEBOT.JAR"
-    );
+            "GREEDYBOT.JAR",
+            "AGGRESSIVEBOT.JAR");
 
     @FXML
     private ListView<String> pluginListView;
@@ -59,7 +60,8 @@ public class ManagePluginsController extends BaseController {
                 pointerView.getStyleClass().add("menu-icon");
 
                 nameLabel = new Label();
-                nameLabel.setStyle("-fx-font-family: 'Cinzel Bold', 'Cinzel'; -fx-font-size: 18px; -fx-text-fill: #ffedc3; -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.7), 4, 0, 0, 2);");
+                nameLabel.setStyle(
+                        "-fx-font-family: 'Cinzel Bold', 'Cinzel'; -fx-font-size: 18px; -fx-text-fill: #ffedc3; -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.7), 4, 0, 0, 2);");
 
                 Pane spacer = new Pane();
                 HBox.setHgrow(spacer, Priority.ALWAYS);
@@ -78,7 +80,7 @@ public class ManagePluginsController extends BaseController {
                     setGraphic(null);
                     setText(null);
                 } else {
-                    nameLabel.setText(item.toUpperCase());                    
+                    nameLabel.setText(item.toUpperCase());
                     trashBtn.setOnAction(e -> {
                         org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
                         showDeleteConfirmation(item);
@@ -93,15 +95,13 @@ public class ManagePluginsController extends BaseController {
         try {
             StackPane root = (StackPane) pluginListView.getScene().getRoot();
             javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
-                getClass().getResource("/fxml/popups/ConfirmationPopup.fxml")
-            );
+                    getClass().getResource("/fxml/popups/ConfirmationPopup.fxml"));
             Parent popup = loader.load();
 
             ConfirmationPopupController controller = loader.getController();
             controller.init(
-                "Are you sure you want to delete\n" + item.toUpperCase() + "?",
-                () -> dummyPlugins.remove(item)
-            );
+                    "Are you sure you want to delete\n" + item.toUpperCase() + "?",
+                    () -> dummyPlugins.remove(item));
 
             root.getChildren().add(popup);
         } catch (IOException e) {
@@ -109,7 +109,6 @@ public class ManagePluginsController extends BaseController {
             e.printStackTrace();
         }
     }
-
 
     @FXML
     private void handleUpload() {

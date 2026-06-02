@@ -7,7 +7,6 @@ import org.bananarepublic.api.model.*;
 import org.bananarepublic.core.board.ConcreteBoard;
 import org.bananarepublic.core.board.DefaultBoardGenerator;
 import org.bananarepublic.core.model.ConcretePlayer;
-import org.bananarepublic.core.game.GameContext;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -132,7 +131,7 @@ public class TradeTest {
         assertEquals(0, player1.getResourceCount(ResourceType.WOOD));
         assertEquals(1, player1.getResourceCount(ResourceType.ORE));
         assertEquals(23, game.getBank().getResourceCount(ResourceType.WOOD)); // 19 + 4
-        assertEquals(18, game.getBank().getResourceCount(ResourceType.ORE));  // 19 - 1
+        assertEquals(18, game.getBank().getResourceCount(ResourceType.ORE)); // 19 - 1
     }
 
     @Test

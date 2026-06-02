@@ -29,7 +29,6 @@ public class MainMenuController extends BaseController {
         // Statically resolved via FXML and CSS for robust Maven compilation
     }
 
-
     @FXML
     private void handleNewGame() {
         playClickSfx();

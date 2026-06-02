@@ -38,7 +38,7 @@ public class PlayerCardController {
         labsLabel.textProperty().bind(pvm.labsPlacedProperty().asString("%d/4"));
         resourceLabel.textProperty().bind(pvm.resourceCountProperty().asString("RESOURCE: %d"));
         devCardLabel.textProperty().bind(pvm.devCardCountProperty().asString("DEV CARDS: %d"));
-        
+
         currentTurnBadge.visibleProperty().bind(currentPlayerIdProperty.isEqualTo(pvm.getPlayerId()));
         currentTurnBadge.managedProperty().bind(currentPlayerIdProperty.isEqualTo(pvm.getPlayerId()));
     }

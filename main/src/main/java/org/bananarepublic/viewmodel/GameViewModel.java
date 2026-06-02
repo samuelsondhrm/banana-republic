@@ -8,21 +8,16 @@ import javafx.collections.ObservableList;
 import org.bananarepublic.api.board.Tile;
 import org.bananarepublic.api.board.Vertex;
 import org.bananarepublic.api.board.Edge;
-import org.bananarepublic.api.model.DiceResult;
 import org.bananarepublic.api.model.GameState;
 import org.bananarepublic.api.model.Player;
 import org.bananarepublic.api.model.ResourceType;
 import org.bananarepublic.api.model.Response;
-import org.bananarepublic.api.model.Structure;
 import org.bananarepublic.api.model.TradeOffer;
 import org.bananarepublic.api.model.Bank;
 import org.bananarepublic.core.board.ConcreteBoard;
-import org.bananarepublic.core.board.DefaultBoardGenerator;
-import org.bananarepublic.core.model.ConcretePlayer;
 
 import java.util.List;
 import java.util.Map;
-import java.util.HashMap;
 
 /**
  * Central ViewModel bridging Core (Mediator) and JavaFX View.
@@ -125,8 +120,8 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
     }
 
     void performResourceExchange(String proposerName, String responderName,
-                                 Map<ResourceType, Integer> offer,
-                                 Map<ResourceType, Integer> want) {
+            Map<ResourceType, Integer> offer,
+            Map<ResourceType, Integer> want) {
         PlayerViewModel p1 = playerViewModels.stream()
                 .filter(p -> p.nameProperty().get().equals(proposerName))
                 .findFirst().orElse(null);
@@ -162,8 +157,8 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
     }
 
     public void executePlayerTrade(String proposerName, String responderName,
-                                   Map<ResourceType, Integer> offer,
-                                   Map<ResourceType, Integer> want) {
+            Map<ResourceType, Integer> offer,
+            Map<ResourceType, Integer> want) {
         initializer.executePlayerTrade(this, proposerName, responderName, offer, want);
     }
 
@@ -172,8 +167,8 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
     }
 
     public void executeCounterOfferAccept(String proposerName, String responderName,
-                                          Map<ResourceType, Integer> offer,
-                                          Map<ResourceType, Integer> want) {
+            Map<ResourceType, Integer> offer,
+            Map<ResourceType, Integer> want) {
         initializer.executeCounterOfferAccept(this, proposerName, responderName, offer, want);
     }
 
@@ -218,9 +213,9 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
     }
 
     public void processDiscardQueue(List<PlayerViewModel> queue, int index,
-                                    java.util.function.BiConsumer<PlayerViewModel, Runnable> showDiscardPopupFn,
-                                    org.bananarepublic.viewmodel.QuadConsumer<String, String, String, Runnable> showTurnTransitionFn,
-                                    Runnable onComplete) {
+            java.util.function.BiConsumer<PlayerViewModel, Runnable> showDiscardPopupFn,
+            org.bananarepublic.viewmodel.QuadConsumer<String, String, String, Runnable> showTurnTransitionFn,
+            Runnable onComplete) {
         if (index >= queue.size()) {
             if (onComplete != null) {
                 onComplete.run();
@@ -237,15 +232,14 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
             });
         } else {
             showTurnTransitionFn.accept(
-                "Discard Handover",
-                player.nameProperty().get(),
-                player.colorIdProperty().get(),
-                () -> {
-                    showDiscardPopupFn.accept(player, () -> {
-                        processDiscardQueue(queue, index + 1, showDiscardPopupFn, showTurnTransitionFn, onComplete);
+                    "Discard Handover",
+                    player.nameProperty().get(),
+                    player.colorIdProperty().get(),
+                    () -> {
+                        showDiscardPopupFn.accept(player, () -> {
+                            processDiscardQueue(queue, index + 1, showDiscardPopupFn, showTurnTransitionFn, onComplete);
+                        });
                     });
-                }
-            );
         }
     }
 
@@ -366,12 +360,13 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
 
     void updateBuildPermissions(Player player) {
         if (gameState != null && gameState.isSetupPhase()) {
-            org.bananarepublic.core.game.Setup setupObj = ((org.bananarepublic.core.game.GameContext) gameState).getSetup();
+            org.bananarepublic.core.game.Setup setupObj = ((org.bananarepublic.core.game.GameContext) gameState)
+                    .getSetup();
             boolean hasPlacedPost = setupObj.getLastBuiltPost() != null;
             canBuildPost.set(player.numPosts() > 0 && !hasPlacedPost);
             canBuildRoad.set(player.numRoads() > 0 && hasPlacedPost);
             canBuildLab.set(false);
-        }else {
+        } else {
             canBuildRoad.set(player.canBuildRoad() && player.numRoads() > 0);
             canBuildPost.set(player.canBuildPost() && player.numPosts() > 0);
             canBuildLab.set(player.canBuildLab() && player.numLabs() > 0);
@@ -456,6 +451,7 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
     public TurnTimer getTimer() {
         return timer;
     }
+
     public ConcreteBoard getBoard() {
         return board;
     }

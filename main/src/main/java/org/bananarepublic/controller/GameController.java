@@ -28,7 +28,6 @@ import javafx.geometry.Pos;
 import java.io.IOException;
 import javafx.scene.effect.ColorAdjust;
 import org.bananarepublic.api.model.ResourceType;
-import org.bananarepublic.api.model.Player;
 import org.bananarepublic.api.model.TradeOffer;
 import org.bananarepublic.api.model.Response;
 import org.bananarepublic.viewmodel.PlayerViewModel;
@@ -42,13 +41,13 @@ import org.bananarepublic.view.BoardRenderer;
 import org.bananarepublic.view.SceneRouter;
 import org.bananarepublic.viewmodel.GameViewModel;
 import org.bananarepublic.controller.components.PlayerCardController;
-import org.bananarepublic.api.board.Board;
 import org.bananarepublic.api.model.PlayerStrategy;
 
 public class GameController extends BaseController {
 
     private GameViewModel gameVM;
 
+    // TODO: Unused attributes. Hapus aja kalau ga kepake
     private ConcreteBoard gameBoard;
 
     @FXML
@@ -126,8 +125,10 @@ public class GameController extends BaseController {
             List<org.bananarepublic.core.game.DefaultGameSetup.PlayerConfig> configs = new ArrayList<>();
             configs.add(new org.bananarepublic.core.game.DefaultGameSetup.PlayerConfig(0, "Kebin", "#C0392B", "Red"));
             configs.add(new org.bananarepublic.core.game.DefaultGameSetup.PlayerConfig(1, "Gro", "#2980B9", "Blue"));
-            configs.add(new org.bananarepublic.core.game.DefaultGameSetup.PlayerConfig(2, "Stewart", "#E67E22", "Orange"));
-            org.bananarepublic.api.model.GameState defaultState = new org.bananarepublic.core.game.GameContext(new org.bananarepublic.core.game.DefaultGameSetup(configs, 42L));
+            configs.add(
+                    new org.bananarepublic.core.game.DefaultGameSetup.PlayerConfig(2, "Stewart", "#E67E22", "Orange"));
+            org.bananarepublic.api.model.GameState defaultState = new org.bananarepublic.core.game.GameContext(
+                    new org.bananarepublic.core.game.DefaultGameSetup(configs, 42L));
             gameVM = new GameViewModel(defaultState);
         }
 
@@ -140,7 +141,7 @@ public class GameController extends BaseController {
         };
         mapContainer.widthProperty().addListener(resizeListener);
         mapContainer.heightProperty().addListener(resizeListener);
-        
+
         // Fallback initial render
         javafx.application.Platform.runLater(() -> {
             BoardRenderer renderer = new BoardRenderer(gameVM);
@@ -219,7 +220,8 @@ public class GameController extends BaseController {
                                 "Your trade with the bank has been processed successfully.", () -> {
                                 });
                     } else {
-                        showTradeResultPopup("TRADE FAILED", res.message(), () -> {});
+                        showTradeResultPopup("TRADE FAILED", res.message(), () -> {
+                        });
                     }
                     rootPane.getChildren().remove(popup);
                 }
@@ -249,7 +251,8 @@ public class GameController extends BaseController {
                             TradeOffer trade = new TradeOffer(offer, want);
                             Response<Void> res = gameVM.offerTrade(activePlayerVM.getCorePlayer(), trade);
                             if (!res.isSuccess()) {
-                                showTradeResultPopup("TRADE FAILED", res.message(), () -> {});
+                                showTradeResultPopup("TRADE FAILED", res.message(), () -> {
+                                });
                                 ok = false;
                             }
                         } else {
@@ -554,7 +557,8 @@ public class GameController extends BaseController {
         });
 
         gameVM.gameOverProperty().addListener((obs, oldV, newV) -> {
-            if (newV) SceneRouter.getInstance().navigateTo(SceneRouter.Screen.END_GAME);
+            if (newV)
+                SceneRouter.getInstance().navigateTo(SceneRouter.Screen.END_GAME);
         });
 
         timerLabel.textProperty().bind(Bindings.createStringBinding(() -> {
@@ -576,9 +580,10 @@ public class GameController extends BaseController {
     private void bindHandDisplay() {
         Runnable refreshHand = () -> {
             PlayerViewModel active = gameVM.getPlayerViewModels().stream()
-                .filter(p -> p.getPlayerId() == gameVM.currentPlayerIdProperty().get())
-                .findFirst().orElse(null);
-            if (active == null) return;
+                    .filter(p -> p.getPlayerId() == gameVM.currentPlayerIdProperty().get())
+                    .findFirst().orElse(null);
+            if (active == null)
+                return;
 
             // Unbind previous active bindings to prevent leakage or overlaying binds
             woodCountLabel.textProperty().unbind();
@@ -610,20 +615,20 @@ public class GameController extends BaseController {
 
             // Bind resource counts
             woodCountLabel.textProperty().bind(Bindings.createStringBinding(
-                () -> String.valueOf(active.getResourceCount(ResourceType.WOOD)),
-                active.resourceCountProperty()));
+                    () -> String.valueOf(active.getResourceCount(ResourceType.WOOD)),
+                    active.resourceCountProperty()));
             brickCountLabel.textProperty().bind(Bindings.createStringBinding(
-                () -> String.valueOf(active.getResourceCount(ResourceType.BRICK)),
-                active.resourceCountProperty()));
+                    () -> String.valueOf(active.getResourceCount(ResourceType.BRICK)),
+                    active.resourceCountProperty()));
             bananaCountLabel.textProperty().bind(Bindings.createStringBinding(
-                () -> String.valueOf(active.getResourceCount(ResourceType.BANANA)),
-                active.resourceCountProperty()));
+                    () -> String.valueOf(active.getResourceCount(ResourceType.BANANA)),
+                    active.resourceCountProperty()));
             wheatCountLabel.textProperty().bind(Bindings.createStringBinding(
-                () -> String.valueOf(active.getResourceCount(ResourceType.GRAIN)),
-                active.resourceCountProperty()));
+                    () -> String.valueOf(active.getResourceCount(ResourceType.GRAIN)),
+                    active.resourceCountProperty()));
             oreCountLabel.textProperty().bind(Bindings.createStringBinding(
-                () -> String.valueOf(active.getResourceCount(ResourceType.ORE)),
-                active.resourceCountProperty()));
+                    () -> String.valueOf(active.getResourceCount(ResourceType.ORE)),
+                    active.resourceCountProperty()));
 
             // Dev card & Special cards bindings
             devCardHandLabel.textProperty().bind(active.devCardCountProperty().asString());
@@ -840,6 +845,7 @@ public class GameController extends BaseController {
             controller.setListener(new org.bananarepublic.controller.SettingsPopupListener() {
                 @Override
                 public void onSaveRequested(int slotIndex) {
+                    // TODO: Ini udah didapet dari feat/save-load, tinggal merge/integrate aja
                     // TODO: Blocked — waiting for GameSnapshotJsonMapper.toJson() from data team.
                     // When available: GameSnapshotSaver.save(slotIndex, gameVM) → call toJson()
                     gameVM.getLogbookViewModel().addEntry("Save: not yet implemented (pending data team)");

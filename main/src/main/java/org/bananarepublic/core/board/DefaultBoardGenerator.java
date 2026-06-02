@@ -115,17 +115,17 @@ public class DefaultBoardGenerator implements BoardGenerator {
         coastEdges.sort((e1, e2) -> {
             VertexPos[] v1 = getVerticesForEdge(e1);
             VertexPos[] v2 = getVerticesForEdge(e2);
-            
+
             double[] p1a = getVertexCoords(v1[0]);
             double[] p1b = getVertexCoords(v1[1]);
             double[] p2a = getVertexCoords(v2[0]);
             double[] p2b = getVertexCoords(v2[1]);
-            
+
             double m1x = (p1a[0] + p1b[0]) / 2.0;
             double m1y = (p1a[1] + p1b[1]) / 2.0;
             double m2x = (p2a[0] + p2b[0]) / 2.0;
             double m2y = (p2a[1] + p2b[1]) / 2.0;
-            
+
             double a1 = Math.atan2(m1y, m1x);
             double a2 = Math.atan2(m2y, m2x);
             return Double.compare(a1, a2);

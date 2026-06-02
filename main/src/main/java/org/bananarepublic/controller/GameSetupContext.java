@@ -4,7 +4,8 @@ public class GameSetupContext {
     private static final GameSetupContext INSTANCE = new GameSetupContext();
     private int playerCount = 0;
 
-    private GameSetupContext() {}
+    private GameSetupContext() {
+    }
 
     public static GameSetupContext getInstance() {
         return INSTANCE;

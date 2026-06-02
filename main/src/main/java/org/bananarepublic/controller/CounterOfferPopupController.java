@@ -223,6 +223,7 @@ public class CounterOfferPopupController extends BaseController {
         return counterPlayer.getResourceCount(type);
     }
 
+    // TODO: Unused method, bisa didelete kalau ga dipakai
     private int getMaxResourceProposer(ResourceType type) {
         if (proposerPlayer == null)
             return 0;

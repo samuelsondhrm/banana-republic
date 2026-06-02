@@ -1,6 +1,5 @@
 package org.bananarepublic.core.model;
 
-import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -8,7 +7,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Queue;
 import java.util.Set;
 
 import org.bananarepublic.api.board.Board;
@@ -54,7 +52,8 @@ public class RoadGraph {
                     break;
                 }
             }
-            if (!hasPlayerRoad) continue;
+            if (!hasPlayerRoad)
+                continue;
 
             int length = dfsMaxRoadLength(startVertex, owner, new HashSet<>());
             if (length > maxLength) {

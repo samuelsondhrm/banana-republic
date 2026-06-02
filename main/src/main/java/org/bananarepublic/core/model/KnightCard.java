@@ -11,7 +11,8 @@ import org.bananarepublic.api.model.Player;
 public class KnightCard implements DevelopmentCard {
     public static final KnightCard INSTANCE = new KnightCard();
 
-    private KnightCard() {}
+    private KnightCard() {
+    }
 
     @Override
     public String getCardName() {

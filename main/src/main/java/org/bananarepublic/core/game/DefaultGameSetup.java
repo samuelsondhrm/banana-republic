@@ -21,7 +21,8 @@ public class DefaultGameSetup implements GameSetup {
     private final List<PlayerConfig> playerConfigs;
     private final long seed;
 
-    public static record PlayerConfig(int id, String name, String color, String type) {}
+    public static record PlayerConfig(int id, String name, String color, String type) {
+    }
 
     public DefaultGameSetup(List<PlayerConfig> configs, long seed) {
         this.playerConfigs = configs;

@@ -11,7 +11,8 @@ import org.bananarepublic.api.model.Player;
 public class VictoryPointCard implements DevelopmentCard {
     public static final VictoryPointCard INSTANCE = new VictoryPointCard();
 
-    private VictoryPointCard() {}
+    private VictoryPointCard() {
+    }
 
     @Override
     public String getCardName() {

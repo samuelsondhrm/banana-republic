@@ -12,7 +12,8 @@ import org.bananarepublic.api.model.ResourceType;
 public class MonopolyCard implements DevelopmentCard {
     public static final MonopolyCard INSTANCE = new MonopolyCard();
 
-    private MonopolyCard() {}
+    private MonopolyCard() {
+    }
 
     @Override
     public String getCardName() {

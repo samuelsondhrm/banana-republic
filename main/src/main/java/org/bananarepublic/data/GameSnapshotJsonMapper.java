@@ -52,7 +52,6 @@ public final class GameSnapshotJsonMapper {
      * @throws IllegalArgumentException if {@code version} is unsupported or a
      *                                  required field is invalid
      */
-    @SuppressWarnings("unchecked")
     private static GameSnapshot fromRootMap(Map<String, Object> root) {
         int version = asInt(root.get("version"), "version");
         if (version < 1 || version > GameSnapshot.CURRENT_FORMAT_VERSION) {
@@ -254,7 +253,8 @@ public final class GameSnapshotJsonMapper {
      * @param map JSON object of card name → count
      * @return enum map of development card counts
      */
-    private static Map<org.bananarepublic.api.model.DevelopmentCard, Integer> parseDevelopmentCardMap(Map<String, Object> map) {
+    private static Map<org.bananarepublic.api.model.DevelopmentCard, Integer> parseDevelopmentCardMap(
+            Map<String, Object> map) {
         if (map == null) {
             return Map.of();
         }
@@ -263,7 +263,9 @@ public final class GameSnapshotJsonMapper {
             org.bananarepublic.api.model.DevelopmentCard card = null;
             if (entry.getKey().equalsIgnoreCase("PENJAGA")) {
                 card = org.bananarepublic.core.model.KnightCard.INSTANCE;
-            } else if (entry.getKey().equalsIgnoreCase("PROGRESS") || entry.getKey().equalsIgnoreCase("ROAD_BUILDING") || entry.getKey().equalsIgnoreCase("ROADBUILDING") || entry.getKey().equalsIgnoreCase("PEMBANGUNAN JALAN")) {
+            } else if (entry.getKey().equalsIgnoreCase("PROGRESS") || entry.getKey().equalsIgnoreCase("ROAD_BUILDING")
+                    || entry.getKey().equalsIgnoreCase("ROADBUILDING")
+                    || entry.getKey().equalsIgnoreCase("PEMBANGUNAN JALAN")) {
                 card = org.bananarepublic.core.model.RoadBuildingCard.INSTANCE;
             } else if (entry.getKey().equalsIgnoreCase("MONOPOLY") || entry.getKey().equalsIgnoreCase("MONOPOLI")) {
                 card = org.bananarepublic.core.model.MonopolyCard.INSTANCE;

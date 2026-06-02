@@ -15,7 +15,8 @@ public class VolumeSettings {
     private final DoubleProperty musicVolume = new SimpleDoubleProperty(0.5);
     private final DoubleProperty sfxVolume = new SimpleDoubleProperty(0.5);
 
-    private VolumeSettings() {}
+    private VolumeSettings() {
+    }
 
     public static VolumeSettings getInstance() {
         return INSTANCE;

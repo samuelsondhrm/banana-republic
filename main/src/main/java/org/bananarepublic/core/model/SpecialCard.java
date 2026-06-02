@@ -49,7 +49,8 @@ public class SpecialCard implements DevelopmentCard {
 
     @Override
     public void applyEffect(CardEffectContext ctx, Player target) {
-        // Special cards are awarded automatically by the engine; playing them is a no-op.
+        // Special cards are awarded automatically by the engine; playing them is a
+        // no-op.
     }
 
     public Type getType() {

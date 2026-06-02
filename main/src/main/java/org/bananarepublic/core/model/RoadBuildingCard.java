@@ -12,7 +12,8 @@ import org.bananarepublic.api.model.ResourceType;
 public class RoadBuildingCard implements DevelopmentCard {
     public static final RoadBuildingCard INSTANCE = new RoadBuildingCard();
 
-    private RoadBuildingCard() {}
+    private RoadBuildingCard() {
+    }
 
     @Override
     public String getCardName() {

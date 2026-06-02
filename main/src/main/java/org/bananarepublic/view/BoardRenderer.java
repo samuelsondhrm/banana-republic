@@ -39,7 +39,10 @@ public class BoardRenderer {
 
     private final BoardInteractionHandler interactionHandler;
     private double centerOffsetX, centerOffsetY;
+
+    // TODO: Unused attribute, lgs hapus aja
     private ConcreteBoard board;
+
     private javafx.beans.value.ChangeListener<BoardInteractionMode> modeListener;
 
     private final List<Node> bgLayer = new ArrayList<>();
@@ -117,9 +120,9 @@ public class BoardRenderer {
             double hy = my + dy * 60;
 
             System.out.println("[DEBUG Render Harbor] Index: " + i +
-                               " | p1: (" + p1[0] + "," + p1[1] + ")" +
-                               " | p2: (" + p2[0] + "," + p2[1] + ")" +
-                               " | Ship Center: (" + hx + "," + hy + ")");
+                    " | p1: (" + p1[0] + "," + p1[1] + ")" +
+                    " | p2: (" + p2[0] + "," + p2[1] + ")" +
+                    " | Ship Center: (" + hx + "," + hy + ")");
 
             Line l1 = new Line(p1[0], p1[1], hx, hy);
             l1.setStroke(Color.web("#8b5a2b"));
@@ -149,7 +152,7 @@ public class BoardRenderer {
             y += centerOffsetY;
 
             System.out.println("[DEBUG Render Tile] Coordinate: " + q + "," + r +
-                               " | Center pixel: (" + x + "," + y + ")");
+                    " | Center pixel: (" + x + "," + y + ")");
 
             Polygon hexBg = new Polygon();
             double w = Math.sqrt(3) / 2 * LAYOUT_SIZE;
@@ -306,7 +309,8 @@ public class BoardRenderer {
             updateVertexNodeVisual(vId, vertex);
         }
     }
-   private void updateVertexNodeVisual(String vId, Vertex vertex) {
+
+    private void updateVertexNodeVisual(String vId, Vertex vertex) {
         for (Node node : vertexLayer) {
             if (node instanceof Circle && vId.equals(node.getId())) {
                 Circle circle = (Circle) node;
@@ -322,6 +326,7 @@ public class BoardRenderer {
             }
         }
     }
+
     private void updateEdgeNodeVisual(org.bananarepublic.api.board.EdgePos pos, Edge edge) {
         String eId = ConcreteBoard.edgePosToId(pos);
         for (Node node : edgeLayer) {
@@ -335,7 +340,6 @@ public class BoardRenderer {
             }
         }
     }
-
 
     private void renderEdges(ConcreteBoard board) {
         int currentPlayerId = interactionHandler.currentPlayerIdProperty().get();
@@ -541,6 +545,7 @@ public class BoardRenderer {
         return pane;
     }
 
+    // TODO: Ini ga kepake?
     private double[][] getVisualHarborPoints(int index, double offsetX, double offsetY) {
         int q = 0, r = 0, angle1 = 0, angle2 = 0;
         switch (index % 7) {

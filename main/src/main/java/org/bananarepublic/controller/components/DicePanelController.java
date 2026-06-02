@@ -7,7 +7,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
 public class DicePanelController {
-    
+
     @FXML
     private StackPane dice1Box;
     @FXML
@@ -18,12 +18,14 @@ public class DicePanelController {
     @FXML
     public void initialize() {
         dice1Box.setOnMouseClicked(e -> {
-            if (onDiceClicked != null) onDiceClicked.run();
+            if (onDiceClicked != null)
+                onDiceClicked.run();
         });
         dice2Box.setOnMouseClicked(e -> {
-            if (onDiceClicked != null) onDiceClicked.run();
+            if (onDiceClicked != null)
+                onDiceClicked.run();
         });
-        
+
         // Render initial dummy face
     }
 
@@ -63,10 +65,12 @@ public class DicePanelController {
                 positions = new double[][] { { left, top }, { right, top }, { left, bottom }, { right, bottom } };
                 break;
             case 5:
-                positions = new double[][] { { left, top }, { right, top }, { centerX, centerY }, { left, bottom }, { right, bottom } };
+                positions = new double[][] { { left, top }, { right, top }, { centerX, centerY }, { left, bottom },
+                        { right, bottom } };
                 break;
             case 6:
-                positions = new double[][] { { left, top }, { right, top }, { left, centerY }, { right, centerY }, { left, bottom }, { right, bottom } };
+                positions = new double[][] { { left, top }, { right, top }, { left, centerY }, { right, centerY },
+                        { left, bottom }, { right, bottom } };
                 break;
             default:
                 positions = new double[][] {};

@@ -12,7 +12,8 @@ import java.util.*;
 
 public class DefaultGameSetup implements GameSetup {
 
-    public record PlayerConfig(String name, String colorHex, String colorName) {}
+    public record PlayerConfig(String name, String colorHex, String colorName) {
+    }
 
     private final List<PlayerConfig> configs;
     private final long seed;

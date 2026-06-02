@@ -1,6 +1,5 @@
 package org.bananarepublic.data;
 
-import org.bananarepublic.api.board.Tile;
 import org.bananarepublic.api.model.DevelopmentCard;
 import org.bananarepublic.api.model.ResourceType;
 

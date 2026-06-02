@@ -48,7 +48,8 @@ public class TurnTransitionOverlayController {
         if (playerColorHex != null && !playerColorHex.isEmpty()) {
             try {
                 playerColorCircle.setFill(Color.web(playerColorHex));
-                waitingLabel.setStyle("-fx-text-fill: " + playerColorHex + "; -fx-font-family: 'Cinzel Bold'; -fx-font-size: 18px;");
+                waitingLabel.setStyle(
+                        "-fx-text-fill: " + playerColorHex + "; -fx-font-family: 'Cinzel Bold'; -fx-font-size: 18px;");
             } catch (Exception e) {
                 playerColorCircle.setFill(Color.GRAY);
             }

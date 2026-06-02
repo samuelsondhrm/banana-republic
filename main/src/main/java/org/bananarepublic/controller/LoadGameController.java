@@ -95,6 +95,7 @@ public class LoadGameController extends BaseController {
         gvm.getLogbookViewModel()
                 .addEntry("Last dice: " + snapshot.turn().lastDice().d1() + " + " + snapshot.turn().lastDice().d2());
 
+        // TODO: Merge dari feat/load-save
         // TODO: Uncomment when Core supports Game.restore(snapshot)
         // gvm.restoreFromSnapshot(snapshot);
     }

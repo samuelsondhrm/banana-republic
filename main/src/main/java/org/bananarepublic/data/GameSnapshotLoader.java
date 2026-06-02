@@ -8,7 +8,8 @@ import java.nio.file.Path;
 /**
  * Entry point for loading {@link GameSnapshot} instances from JSON on disk.
  * <p>
- * Resolves the repository {@value #SAVES_DIR_NAME} folder relative to the process
+ * Resolves the repository {@value #SAVES_DIR_NAME} folder relative to the
+ * process
  * working directory (repo root or {@code main/} module directory).
  * </p>
  */
@@ -31,7 +32,8 @@ public final class GameSnapshotLoader {
      *
      * @param path absolute or relative path to a {@code .json} save file
      * @return parsed immutable snapshot
-     * @throws SaveLoadException if the file is missing, JSON is invalid, or schema checks fail
+     * @throws SaveLoadException if the file is missing, JSON is invalid, or schema
+     *                           checks fail
      * @throws IOException       if the file cannot be read
      */
     public static GameSnapshot load(Path path) throws SaveLoadException, IOException {
@@ -113,7 +115,8 @@ public final class GameSnapshotLoader {
     }
 
     /**
-     * Checked exception for load/parse failures (invalid JSON, bad version, missing fields).
+     * Checked exception for load/parse failures (invalid JSON, bad version, missing
+     * fields).
      */
     public static class SaveLoadException extends Exception {
 

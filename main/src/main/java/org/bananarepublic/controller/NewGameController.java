@@ -20,7 +20,6 @@ public class NewGameController extends BaseController {
         updateSelectionState();
     }
 
-
     @FXML
     private void handleSelect3P() {
         playClickSfx();
@@ -37,7 +36,7 @@ public class NewGameController extends BaseController {
 
     private void updateSelectionState() {
         int count = GameSetupContext.getInstance().getPlayerCount();
-        
+
         btn3P.setStyle("");
         btn4P.setStyle("");
 

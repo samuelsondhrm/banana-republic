@@ -47,11 +47,11 @@ public class PlayerSettingsController extends BaseController {
         ObservableList<String> types = FXCollections.observableArrayList("Human");
         types.addAll(ManagePluginsController.dummyPlugins);
 
-        ComboBox<String>[] typeBoxes = new ComboBox[] { type1, type2, type3, type4 };
+        List<ComboBox<String>> typeBoxes = List.of(type1, type2, type3, type4);
         TextField[] nameFields = new TextField[] { name1, name2, name3, name4 };
 
-        for (int i = 0; i < typeBoxes.length; i++) {
-            ComboBox<String> cb = typeBoxes[i];
+        for (int i = 0; i < typeBoxes.size(); i++) {
+            ComboBox<String> cb = typeBoxes.get(i);
             TextField tf = nameFields[i];
             cb.setItems(types);
             cb.getSelectionModel().selectFirst();
@@ -170,17 +170,17 @@ public class PlayerSettingsController extends BaseController {
         playClickSfx();
         int playerCount = GameSetupContext.getInstance().getPlayerCount();
 
-        String[] names  = {name1.getText().trim(), name2.getText().trim(),
-                           name3.getText().trim(), name4.getText().trim()};
-        Color[]  fxColors = {(Color)color1.getFill(), (Color)color2.getFill(),
-                             (Color)color3.getFill(), (Color)color4.getFill()};
+        String[] names = { name1.getText().trim(), name2.getText().trim(),
+                name3.getText().trim(), name4.getText().trim() };
+        Color[] fxColors = { (Color) color1.getFill(), (Color) color2.getFill(),
+                (Color) color3.getFill(), (Color) color4.getFill() };
 
         List<DefaultGameSetup.PlayerConfig> configs = new ArrayList<>();
         for (int i = 0; i < playerCount; i++) {
             String hex = String.format("#%02X%02X%02X",
-                (int)(fxColors[i].getRed()*255),
-                (int)(fxColors[i].getGreen()*255),
-                (int)(fxColors[i].getBlue()*255));
+                    (int) (fxColors[i].getRed() * 255),
+                    (int) (fxColors[i].getGreen() * 255),
+                    (int) (fxColors[i].getBlue() * 255));
             String colorName = CardUIHelper.getColorName(hex);
             configs.add(new DefaultGameSetup.PlayerConfig(names[i], hex, colorName));
         }

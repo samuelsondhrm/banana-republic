@@ -27,14 +27,14 @@ public class ConfirmationPopupController extends BaseController {
 
     /**
      * Initializes the popup with dynamic message and confirm callback.
-     * @param message text to show
+     * 
+     * @param message   text to show
      * @param onConfirm runnable to execute when clicked YES
      */
     public void init(String message, Runnable onConfirm) {
         messageLabel.setText(message);
         this.onConfirm = onConfirm;
     }
-
 
     @FXML
     private void handleYes() {

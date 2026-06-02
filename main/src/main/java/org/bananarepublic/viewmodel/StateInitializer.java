@@ -47,12 +47,16 @@ public class StateInitializer implements GameViewModelInitializer {
     }
 
     @Override
-    public void executeBankTrade(GameViewModel vm, java.util.Map<org.bananarepublic.api.model.ResourceType, java.lang.Integer> offer, java.util.Map<org.bananarepublic.api.model.ResourceType, java.lang.Integer> want) {
+    public void executeBankTrade(GameViewModel vm,
+            java.util.Map<org.bananarepublic.api.model.ResourceType, java.lang.Integer> offer,
+            java.util.Map<org.bananarepublic.api.model.ResourceType, java.lang.Integer> want) {
         // Real mode bank trade execution when implemented in GameState
     }
 
     @Override
-    public void executePlayerTrade(GameViewModel vm, java.lang.String proposerName, java.lang.String responderName, java.util.Map<org.bananarepublic.api.model.ResourceType, java.lang.Integer> offer, java.util.Map<org.bananarepublic.api.model.ResourceType, java.lang.Integer> want) {
+    public void executePlayerTrade(GameViewModel vm, java.lang.String proposerName, java.lang.String responderName,
+            java.util.Map<org.bananarepublic.api.model.ResourceType, java.lang.Integer> offer,
+            java.util.Map<org.bananarepublic.api.model.ResourceType, java.lang.Integer> want) {
         vm.getLogbookViewModel().addEntry("Trade accepted between " + proposerName + " and " + responderName);
         vm.performResourceExchange(proposerName, responderName, offer, want);
     }
@@ -63,14 +67,19 @@ public class StateInitializer implements GameViewModelInitializer {
     }
 
     @Override
-    public void executeCounterOfferAccept(GameViewModel vm, java.lang.String proposerName, java.lang.String responderName, java.util.Map<org.bananarepublic.api.model.ResourceType, java.lang.Integer> offer, java.util.Map<org.bananarepublic.api.model.ResourceType, java.lang.Integer> want) {
-        vm.getLogbookViewModel().addEntry("Trade accepted with counter offer between " + proposerName + " and " + responderName);
+    public void executeCounterOfferAccept(GameViewModel vm, java.lang.String proposerName,
+            java.lang.String responderName,
+            java.util.Map<org.bananarepublic.api.model.ResourceType, java.lang.Integer> offer,
+            java.util.Map<org.bananarepublic.api.model.ResourceType, java.lang.Integer> want) {
+        vm.getLogbookViewModel()
+                .addEntry("Trade accepted with counter offer between " + proposerName + " and " + responderName);
         vm.performResourceExchange(proposerName, responderName, offer, want);
     }
 
     @Override
     public void rejectCounterOffer(GameViewModel vm, java.lang.String proposerName, java.lang.String responderName) {
-        vm.getLogbookViewModel().addEntry("Trade rejected (counter offer) between " + proposerName + " and " + responderName);
+        vm.getLogbookViewModel()
+                .addEntry("Trade rejected (counter offer) between " + proposerName + " and " + responderName);
     }
 
     @Override
@@ -87,7 +96,8 @@ public class StateInitializer implements GameViewModelInitializer {
 
             if (response.isSuccess()) {
                 AudioManager.getInstance().playSfx("/audio/dice-sfx.mp3");
-                org.bananarepublic.api.model.DiceResult dice = response.getValue().orElse(vm.getGameState().getDiceResult());
+                org.bananarepublic.api.model.DiceResult dice = response.getValue()
+                        .orElse(vm.getGameState().getDiceResult());
                 vm.diceResult1Property().set(dice.d1());
                 vm.diceResult2Property().set(dice.d2());
 
@@ -112,7 +122,8 @@ public class StateInitializer implements GameViewModelInitializer {
                 return;
             }
             Player current = vm.getGameState().getCurrentPlayer();
-            Response<Void> response = vm.getGameState().buildWatchTower(current, vm.getBoard(), vertex, vm.getGameState().getBank());
+            Response<Void> response = vm.getGameState().buildWatchTower(current, vm.getBoard(), vertex,
+                    vm.getGameState().getBank());
             if (response.isSuccess()) {
                 AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
                 vm.syncFromState();
@@ -173,7 +184,8 @@ public class StateInitializer implements GameViewModelInitializer {
                 return;
             }
             Player current = vm.getGameState().getCurrentPlayer();
-            Response<Void> response = vm.getGameState().buildRoad(current, vm.getBoard(), edge, vm.getGameState().getBank());
+            Response<Void> response = vm.getGameState().buildRoad(current, vm.getBoard(), edge,
+                    vm.getGameState().getBank());
             if (response.isSuccess()) {
                 AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
                 vm.syncFromState();
@@ -200,7 +212,8 @@ public class StateInitializer implements GameViewModelInitializer {
     public void stealFrom(GameViewModel vm, int targetPlayerId) {
         vm.getGameState().getPlayerById(targetPlayerId).ifPresent(target -> {
             Player current = vm.getGameState().getCurrentPlayer();
-            Response<org.bananarepublic.api.model.ResourceType> response = vm.getGameState().robPurpleNimon(current, target);
+            Response<org.bananarepublic.api.model.ResourceType> response = vm.getGameState().robPurpleNimon(current,
+                    target);
             vm.getLogbookViewModel().addEntry(response.message());
             vm.syncFromState();
         });
@@ -209,7 +222,7 @@ public class StateInitializer implements GameViewModelInitializer {
     @Override
     public void endTurn(GameViewModel vm) {
         vm.getTimer().stop();
-        Response response = vm.getGameState().endTurn();
+        Response<Void> response = vm.getGameState().endTurn();
         vm.getGameState().checkStatus();
         vm.syncFromState(true);
         vm.getLogbookViewModel().addEntry(response.message());
