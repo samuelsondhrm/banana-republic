@@ -7,7 +7,6 @@ import java.util.Map;
 
 import org.bananarepublic.api.board.Edge;
 import org.bananarepublic.api.board.Hex;
-import org.bananarepublic.api.board.Tile;
 import org.bananarepublic.api.board.Vertex;
 import org.bananarepublic.api.model.DevelopmentCard;
 import org.bananarepublic.api.model.DiceResult;

@@ -44,16 +44,14 @@ public class UploadPluginPopupController extends BaseController {
         errorLabel.setManaged(false);
     }
 
-
     @FXML
     private void handleBrowse() {
         playClickSfx();
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Select Bot Strategy JAR");
         fileChooser.getExtensionFilters().add(
-            new FileChooser.ExtensionFilter("JAR Files (*.jar)", "*.jar")
-        );
-        
+                new FileChooser.ExtensionFilter("JAR Files (*.jar)", "*.jar"));
+
         File file = fileChooser.showOpenDialog(browseBtn.getScene().getWindow());
         if (file != null) {
             selectedJarFile = file;

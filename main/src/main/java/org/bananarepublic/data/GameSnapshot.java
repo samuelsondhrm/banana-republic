@@ -43,6 +43,7 @@ public record GameSnapshot(
         Map<ResourceType, Integer> bank,
         Map<String, Integer> deckRemaining,
         Meta meta) {
+
     /** Supported {@link #version()} for files produced by this codebase. */
     public static final int CURRENT_FORMAT_VERSION = 1;
 

@@ -12,7 +12,8 @@ import org.bananarepublic.api.model.Harbor;
 import org.bananarepublic.core.board.DefaultBoardGenerator;
 
 /**
- * Builds a board layout from a {@link GameSnapshot.MapConfig} (no random shuffle).
+ * Builds a board layout from a {@link GameSnapshot.MapConfig} (no random
+ * shuffle).
  */
 public final class SnapshotBoardGenerator implements BoardGenerator {
 
@@ -20,8 +21,9 @@ public final class SnapshotBoardGenerator implements BoardGenerator {
     private final long harborSeed;
 
     /**
-     * @param mapConfig saved map layout
-     * @param harborSeed seed for default harbors when the save has an empty harbor list
+     * @param mapConfig  saved map layout
+     * @param harborSeed seed for default harbors when the save has an empty harbor
+     *                   list
      */
     public SnapshotBoardGenerator(GameSnapshot.MapConfig mapConfig, long harborSeed) {
         this.mapConfig = mapConfig;
@@ -53,7 +55,8 @@ public final class SnapshotBoardGenerator implements BoardGenerator {
     }
 
     /**
-     * Parses tile key {@code "q,r"} (legacy {@code "x,y"} axial keys are treated as q,r).
+     * Parses tile key {@code "q,r"} (legacy {@code "x,y"} axial keys are treated as
+     * q,r).
      */
     static Hex parseTileKey(String key) {
         String[] parts = key.split(",");

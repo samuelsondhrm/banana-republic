@@ -84,8 +84,7 @@ public final class GameSnapshotLoader {
     }
 
     /**
-     * <<<<<<< HEAD
-     * 
+     *
      * @deprecated use {@link SavePaths#DEFAULT_EXAMPLE_FILE}
      */
     @Deprecated
@@ -100,10 +99,6 @@ public final class GameSnapshotLoader {
     /**
      * Checked exception for load/parse failures (invalid JSON, bad version, missing
      * fields).
-     * =======
-     * Checked exception for load/parse failures (invalid JSON, bad version, missing
-     * fields).
-     * >>>>>>> main
      */
     public static class SaveLoadException extends Exception {
 

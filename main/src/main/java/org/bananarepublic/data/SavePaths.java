@@ -9,7 +9,8 @@ import java.nio.file.Path;
  * <p>
  * Production layout: {@code $HOME/.bananarepublic/saves/slot_N.json}.
  * Override with system property {@value #SAVES_DIR_PROPERTY} for tests or CI.
- * Falls back to repository {@code saves/} when the user directory cannot be created.
+ * Falls back to repository {@code saves/} when the user directory cannot be
+ * created.
  * </p>
  */
 public final class SavePaths {
@@ -23,7 +24,10 @@ public final class SavePaths {
     /** Saves subdirectory name. */
     public static final String SAVES_DIR_NAME = "saves";
 
-    /** Number of manual save slots exposed in the UI (0 .. {@value #SLOT_COUNT} - 1). */
+    /**
+     * Number of manual save slots exposed in the UI (0 .. {@value #SLOT_COUNT} -
+     * 1).
+     */
     public static final int SLOT_COUNT = 5;
 
     /** Demo / bundled example file name (repository {@code saves/} only). */
@@ -35,7 +39,8 @@ public final class SavePaths {
     /**
      * Primary saves directory for the running application.
      *
-     * @return existing or newly created user saves path, or repo {@code saves/} fallback
+     * @return existing or newly created user saves path, or repo {@code saves/}
+     *         fallback
      */
     public static Path resolveSavesDirectory() {
         String override = System.getProperty(SAVES_DIR_PROPERTY);
@@ -82,7 +87,8 @@ public final class SavePaths {
     }
 
     /**
-     * Repository {@code saves/} folder for demos and development (not used when user dir works).
+     * Repository {@code saves/} folder for demos and development (not used when
+     * user dir works).
      *
      * @return path to {@code saves} under repo or module root
      */
