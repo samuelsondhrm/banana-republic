@@ -1,5 +1,7 @@
 package org.bananarepublic.api.board;
 
+import java.util.Objects;
+
 /**
  * Represents the position of an edge on the board.
  */
@@ -45,16 +47,18 @@ public class EdgePos {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        EdgePos that = (EdgePos) o;
-        return java.util.Objects.equals(coordinate, that.coordinate) &&
-               orientation == that.orientation;
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof EdgePos pos)) {
+            return false;
+        }
+        return orientation == pos.orientation && Objects.equals(coordinate, pos.coordinate);
     }
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(coordinate, orientation);
+        return Objects.hash(coordinate, orientation);
     }
 }

@@ -15,6 +15,7 @@ import org.bananarepublic.api.model.Response;
 import org.bananarepublic.api.model.TradeOffer;
 import org.bananarepublic.api.model.Bank;
 import org.bananarepublic.core.board.ConcreteBoard;
+import org.bananarepublic.core.game.GameContext;
 
 import java.util.List;
 import java.util.Map;
@@ -53,10 +54,6 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
 
     public ObservableList<PlayerViewModel> getPlayers() {
         return playerViewModels;
-    }
-
-    public GameState getGameState() {
-        return gameState;
     }
 
     java.util.function.Consumer<List<PlayerViewModel>> getOnStealTargetsFound() {
@@ -450,6 +447,10 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
 
     public TurnTimer getTimer() {
         return timer;
+    }
+
+    public GameContext getGameContext() {
+        return (GameContext) gameState;
     }
 
     public ConcreteBoard getBoard() {

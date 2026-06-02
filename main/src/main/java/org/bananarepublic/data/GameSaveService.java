@@ -1,0 +1,128 @@
+package org.bananarepublic.data;
+
+import org.bananarepublic.core.game.GameContext;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * High-level save and load API for slot-based persistence.
+ */
+public final class GameSaveService {
+
+    private GameSaveService() {
+    }
+
+    /**
+     * Saves the game to a numbered slot (atomic write via temp file).
+     *
+     * @param slotIndex slot 0 .. {@link SavePaths#SLOT_COUNT} - 1
+     * @param snapshot  state to write
+     * @throws SaveLoadException if validation fails
+     * @throws IOException       if the file cannot be written
+     */
+    public static void saveToSlot(int slotIndex, GameSnapshot snapshot)
+            throws GameSnapshotLoader.SaveLoadException, IOException {
+        Path target = SavePaths.slotFile(slotIndex);
+        writeAtomic(target, GameSnapshotJsonWriter.toJson(snapshot));
+    }
+
+    /**
+     * Loads a game from a numbered slot.
+     *
+     * @param slotIndex slot index
+     * @return parsed snapshot
+     * @throws SaveLoadException if parsing fails
+     * @throws IOException       if the file is missing or unreadable
+     */
+    public static GameSnapshot loadFromSlot(int slotIndex) throws GameSnapshotLoader.SaveLoadException, IOException {
+        return GameSnapshotLoader.load(SavePaths.slotFile(slotIndex));
+    }
+
+    /**
+     * Restores live game state from a slot.
+     *
+     * @param slotIndex slot index
+     * @return restored game context
+     * @throws SaveLoadException if parsing fails
+     * @throws IOException       if the file is missing or unreadable
+     */
+    public static GameContext loadGameFromSlot(int slotIndex)
+            throws GameSnapshotLoader.SaveLoadException, IOException {
+        return GameSnapshotRestore.restore(loadFromSlot(slotIndex));
+    }
+
+    /**
+     * Returns whether a slot file exists.
+     *
+     * @param slotIndex slot index
+     * @return true if {@code slot_N.json} exists
+     */
+    public static boolean slotExists(int slotIndex) {
+        return Files.exists(SavePaths.slotFile(slotIndex));
+    }
+
+    /**
+     * Lists existing slot files with metadata.
+     *
+     * @return slot descriptors for slots that exist on disk
+     */
+    public static List<SlotInfo> listOccupiedSlots() {
+        List<SlotInfo> slots = new ArrayList<>();
+        for (int i = 0; i < SavePaths.SLOT_COUNT; i++) {
+            Path path = SavePaths.slotFile(i);
+            if (Files.exists(path)) {
+                slots.add(new SlotInfo(i, path, Optional.empty()));
+            }
+        }
+        return slots;
+    }
+
+    /**
+     * Captures and saves the current game to a slot.
+     *
+     * @param slotIndex             slot index
+     * @param context               live game
+     * @param phase                 turn phase for the save file
+     * @param timerSecondsLeft      timer value
+     * @param devCardBoughtThisTurn dev card flag
+     * @param robberPhaseComplete   robber flag
+     * @throws SaveLoadException if validation fails
+     * @throws IOException       if write fails
+     */
+    public static void saveGameToSlot(
+            int slotIndex,
+            GameContext context,
+            GameSnapshot.TurnPhase phase,
+            int timerSecondsLeft,
+            boolean devCardBoughtThisTurn,
+            boolean robberPhaseComplete) throws GameSnapshotLoader.SaveLoadException, IOException {
+        GameSnapshot snapshot = GameSnapshotCapture.capture(
+                context, phase, timerSecondsLeft, devCardBoughtThisTurn, robberPhaseComplete);
+        saveToSlot(slotIndex, snapshot);
+    }
+
+    private static void writeAtomic(Path target, String json) throws IOException {
+        Files.createDirectories(target.getParent());
+        Path temp = target.resolveSibling(target.getFileName().toString() + ".tmp");
+        Files.writeString(temp, json, StandardCharsets.UTF_8);
+        Files.move(temp, target, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+    }
+
+    /**
+     * Describes an occupied save slot.
+     *
+     * @param index slot index
+     * @param path  file path
+     * @param label optional display label
+     */
+    public record SlotInfo(int index, Path path, Optional<String> label) {
+    }
+
+}

@@ -62,7 +62,8 @@ public class GameContext implements GameState {
         this.board = new ConcreteBoard(initializer.setupBoardGenerator());
         this.players = initializer.setupPlayers(this.board);
         this.bank = new ConcreteBank();
-        this.cardDeck = initializer.setupDevelopmentCards();
+        this.cardDeck = new ArrayList<>(initializer.setupDevelopmentCards());
+
         if (this.players != null && !this.players.isEmpty()) {
             List<Integer> order = new ArrayList<>();
             for (int i = 0; i < this.players.size(); i++) {
@@ -81,6 +82,71 @@ public class GameContext implements GameState {
                 }
             }
         }
+    }
+
+    /**
+     * Restores a game from persisted snapshot components (see
+     * {@code GameSnapshotRestore}).
+     */
+    public static GameContext createForRestore(
+            ConcreteBoard board,
+            List<Player> players,
+            ConcreteBank bank,
+            List<DevelopmentCard> deck) {
+        return new GameContext(board, players, bank, deck);
+    }
+
+    private GameContext(
+            ConcreteBoard board,
+            List<Player> players,
+            ConcreteBank bank,
+            List<DevelopmentCard> deck) {
+        this.board = board;
+        this.players = new ArrayList<>(players);
+        this.bank = bank;
+        this.cardDeck = new ArrayList<>(deck);
+    }
+
+    /**
+     * Applies saved turn metadata after a restore.
+     */
+    public void restoreTurnState(int currentPlayerIndex, DiceResult dice, boolean markGameOver) {
+        if (currentPlayerIndex >= 0 && currentPlayerIndex < players.size()) {
+            this.currentPlayerIndex = currentPlayerIndex;
+            for (int i = 0; i < players.size(); i++) {
+                players.get(i).setActive(i == currentPlayerIndex);
+            }
+        }
+        this.lastDiceResult = dice;
+        this.gameOver = markGameOver;
+    }
+
+    /**
+     * Restores special award card holders from save data.
+     */
+    public void restoreAwardHolders(Player longestRoad, Player largestArmy) {
+        if (longestRoadHolder != null) {
+            longestRoadHolder.removeCard(longestRoadCard);
+        }
+        if (largestArmyHolder != null) {
+            largestArmyHolder.removeCard(largestArmyCard);
+        }
+        longestRoadHolder = longestRoad;
+        largestArmyHolder = largestArmy;
+        if (longestRoadHolder != null) {
+            longestRoadHolder.addCard(longestRoadCard);
+        }
+        if (largestArmyHolder != null) {
+            largestArmyHolder.addCard(largestArmyCard);
+        }
+    }
+
+    public int getCurrentPlayerIndex() {
+        return currentPlayerIndex;
+    }
+
+    public List<DevelopmentCard> getDevelopmentCardDeck() {
+        return cardDeck;
     }
 
     // CardEffectContext

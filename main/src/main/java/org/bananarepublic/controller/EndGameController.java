@@ -81,8 +81,9 @@ public class EndGameController {
         ObservableList<PlayerScore> scores = FXCollections.observableArrayList();
 
         for (PlayerViewModel pvm : gameVM.getPlayerViewModels()) {
-            int kartuSpesial = (pvm.hasLongestRoadProperty().get() ? 1 : 0)
-                    + (pvm.hasLargestArmyProperty().get() ? 1 : 0);
+
+            // int kartuSpesial = (pvm.hasLongestRoadProperty().get() ? 1 : 0)
+            // + (pvm.hasLargestArmyProperty().get() ? 1 : 0);
 
             // TODO: FIX The method postsBuiltProperty() is undefined for the type
             // PlayerViewModel

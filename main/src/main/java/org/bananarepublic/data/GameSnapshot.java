@@ -1,6 +1,5 @@
 package org.bananarepublic.data;
 
-import org.bananarepublic.api.model.DevelopmentCard;
 import org.bananarepublic.api.model.ResourceType;
 
 import java.util.List;
@@ -44,6 +43,7 @@ public record GameSnapshot(
         Map<ResourceType, Integer> bank,
         Map<String, Integer> deckRemaining,
         Meta meta) {
+
     /** Supported {@link #version()} for files produced by this codebase. */
     public static final int CURRENT_FORMAT_VERSION = 1;
 
@@ -110,8 +110,8 @@ public record GameSnapshot(
      * @param name           display name
      * @param colorId        UI / piece color key
      * @param resources      resource cards in hand
-     * @param devCardsInHand development cards in hand (counts per
-     *                       {@link DevelopmentCard})
+     * @param devCardsInHand development cards in hand (counts per save id, e.g.
+     *                       {@code KNIGHT})
      * @param roadsLeft      unused road pieces in supply
      * @param postsLeft      unused post (Pos Pantau) pieces in supply
      * @param labsLeft       unused lab pieces in supply
@@ -124,7 +124,7 @@ public record GameSnapshot(
             String name,
             String colorId,
             Map<ResourceType, Integer> resources,
-            Map<DevelopmentCard, Integer> devCardsInHand,
+            Map<String, Integer> devCardsInHand,
             int roadsLeft,
             int postsLeft,
             int labsLeft,
@@ -136,7 +136,7 @@ public record GameSnapshot(
          */
         public Player {
             resources = Map.copyOf(resources);
-            devCardsInHand = Map.copyOf(devCardsInHand);
+            devCardsInHand = devCardsInHand == null ? Map.of() : Map.copyOf(devCardsInHand);
         }
     }
 
@@ -211,8 +211,8 @@ public record GameSnapshot(
     /**
      * Last dice values shown on the table.
      *
-     * @param d1 first die (1–6, or 0 if not yet rolled this turn)
-     * @param d2 second die (1–6, or 0 if not yet rolled this turn)
+     * @param d1 first die (1-6, or 0 if not yet rolled this turn)
+     * @param d2 second die (1-6, or 0 if not yet rolled this turn)
      */
     public record Dice(int d1, int d2) {
     }
@@ -222,7 +222,7 @@ public record GameSnapshot(
      *
      * @param currentPlayerIndex    index into {@link GameSnapshot#players()}
      * @param phase                 current {@link TurnPhase}
-     * @param timerSecondsLeft      seconds left on trade/build timer (0–90)
+     * @param timerSecondsLeft      seconds left on trade/build timer (0-90)
      * @param lastDice              dice from the current or last roll in this turn
      * @param devCardBoughtThisTurn if true, bought dev card cannot be played this
      *                              turn

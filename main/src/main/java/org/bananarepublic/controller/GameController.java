@@ -36,7 +36,6 @@ import java.util.ArrayList;
 import java.util.Map;
 import java.util.HashMap;
 
-import org.bananarepublic.core.board.ConcreteBoard;
 import org.bananarepublic.view.BoardRenderer;
 import org.bananarepublic.view.SceneRouter;
 import org.bananarepublic.viewmodel.GameViewModel;
@@ -46,9 +45,6 @@ import org.bananarepublic.api.model.PlayerStrategy;
 public class GameController extends BaseController {
 
     private GameViewModel gameVM;
-
-    // TODO: Unused attributes. Hapus aja kalau ga kepake
-    private ConcreteBoard gameBoard;
 
     @FXML
     private StackPane rootPane;
@@ -845,10 +841,22 @@ public class GameController extends BaseController {
             controller.setListener(new org.bananarepublic.controller.SettingsPopupListener() {
                 @Override
                 public void onSaveRequested(int slotIndex) {
-                    // TODO: Ini udah didapet dari feat/save-load, tinggal merge/integrate aja
-                    // TODO: Blocked — waiting for GameSnapshotJsonMapper.toJson() from data team.
-                    // When available: GameSnapshotSaver.save(slotIndex, gameVM) → call toJson()
-                    gameVM.getLogbookViewModel().addEntry("Save: not yet implemented (pending data team)");
+                    try {
+
+                        org.bananarepublic.data.GameSnapshot.TurnPhase phase = gameVM.isTradePhaseProperty().get()
+                                ? org.bananarepublic.data.GameSnapshot.TurnPhase.TRADE_BUILD
+                                : org.bananarepublic.data.GameSnapshot.TurnPhase.ROLL_DICE;
+                        org.bananarepublic.data.GameSaveService.saveGameToSlot(
+                                slotIndex,
+                                gameVM.getGameContext(),
+                                phase,
+                                gameVM.getTimer().getSecondsRemaining(),
+                                false,
+                                true);
+                        gameVM.getLogbookViewModel().addEntry("Game saved to slot " + slotIndex);
+                    } catch (Exception e) {
+                        gameVM.getLogbookViewModel().addEntry("Save failed: " + e.getMessage());
+                    }
                     rootPane.getChildren().remove(popup);
                 }
 

@@ -11,23 +11,23 @@ public class StateInitializer implements GameViewModelInitializer {
 
     @Override
     public void initialize(GameViewModel vm) {
-        if (vm.getGameState() == null)
+        if (vm.getGameContext() == null)
             return;
 
-        for (Player p : vm.getGameState().getAllPlayers()) {
+        for (Player p : vm.getGameContext().getAllPlayers()) {
             vm.getPlayerViewModels().add(new PlayerViewModel(p));
         }
 
         for (org.bananarepublic.api.model.ResourceType r : org.bananarepublic.api.model.ResourceType.values()) {
-            vm.getBankViewModel().setCount(r, vm.getGameState().getBank().getResourceCount(r));
+            vm.getBankViewModel().setCount(r, vm.getGameContext().getBank().getResourceCount(r));
         }
 
-        Player current = vm.getGameState().getCurrentPlayer();
+        Player current = vm.getGameContext().getCurrentPlayer();
         if (current != null) {
             vm.currentPlayerNameProperty().set(current.getName());
             vm.currentPlayerIdProperty().set(current.getId());
             vm.updateBuildPermissions(current);
-            if (!vm.getGameState().isSetupPhase() && !vm.getGameState().isGameOver()) {
+            if (!vm.getGameContext().isSetupPhase() && !vm.getGameContext().isGameOver()) {
                 vm.getTimer().start();
             }
         }
@@ -41,8 +41,8 @@ public class StateInitializer implements GameViewModelInitializer {
         org.bananarepublic.viewmodel.AudioManager.getInstance().stopBgm();
         org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/victory-sfx.mp3");
         javafx.application.Platform.runLater(() -> vm.gameOverProperty().set(true));
-        if (vm.getGameState() != null) {
-            vm.getGameState().getWinner().ifPresent(w -> vm.getLogbookViewModel().addEntry(w.getName() + " wins!"));
+        if (vm.getGameContext() != null) {
+            vm.getGameContext().getWinner().ifPresent(w -> vm.getLogbookViewModel().addEntry(w.getName() + " wins!"));
         }
     }
 
@@ -91,18 +91,18 @@ public class StateInitializer implements GameViewModelInitializer {
     public void rollDice(GameViewModel vm, Integer manualD1, Integer manualD2) {
         try {
             Response<org.bananarepublic.api.model.DiceResult> response = (manualD1 != null && manualD2 != null)
-                    ? vm.getGameState().rollDice(manualD1, manualD2)
-                    : vm.getGameState().rollDice();
+                    ? vm.getGameContext().rollDice(manualD1, manualD2)
+                    : vm.getGameContext().rollDice();
 
             if (response.isSuccess()) {
                 AudioManager.getInstance().playSfx("/audio/dice-sfx.mp3");
                 org.bananarepublic.api.model.DiceResult dice = response.getValue()
-                        .orElse(vm.getGameState().getDiceResult());
+                        .orElse(vm.getGameContext().getDiceResult());
                 vm.diceResult1Property().set(dice.d1());
                 vm.diceResult2Property().set(dice.d2());
 
                 // Gather resources
-                vm.getGameState().gatherResource(dice.total(), vm.getBoard());
+                vm.getGameContext().gatherResource(dice.total(), vm.getBoard());
                 vm.syncFromState();
                 vm.getLogbookViewModel().addEntry("Rolled " + dice.total() + " (" + dice.d1() + "+" + dice.d2() + ")");
             } else {
@@ -121,9 +121,9 @@ public class StateInitializer implements GameViewModelInitializer {
                 vm.getLogbookViewModel().addEntry("Invalid vertex: " + vertexId);
                 return;
             }
-            Player current = vm.getGameState().getCurrentPlayer();
-            Response<Void> response = vm.getGameState().buildWatchTower(current, vm.getBoard(), vertex,
-                    vm.getGameState().getBank());
+            Player current = vm.getGameContext().getCurrentPlayer();
+            Response<Void> response = vm.getGameContext().buildWatchTower(current, vm.getBoard(), vertex,
+                    vm.getGameContext().getBank());
             if (response.isSuccess()) {
                 AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
                 vm.syncFromState();
@@ -146,8 +146,8 @@ public class StateInitializer implements GameViewModelInitializer {
                 vm.getLogbookViewModel().addEntry("Invalid vertex: " + vertexId);
                 return;
             }
-            Player current = vm.getGameState().getCurrentPlayer();
-            Response<Void> response = vm.getGameState().upgradeLab(current, vm.getBoard(), vertex);
+            Player current = vm.getGameContext().getCurrentPlayer();
+            Response<Void> response = vm.getGameContext().upgradeLab(current, vm.getBoard(), vertex);
             if (response.isSuccess()) {
                 AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
                 vm.syncFromState();
@@ -183,9 +183,9 @@ public class StateInitializer implements GameViewModelInitializer {
                 vm.getLogbookViewModel().addEntry("No edge found between those vertices");
                 return;
             }
-            Player current = vm.getGameState().getCurrentPlayer();
-            Response<Void> response = vm.getGameState().buildRoad(current, vm.getBoard(), edge,
-                    vm.getGameState().getBank());
+            Player current = vm.getGameContext().getCurrentPlayer();
+            Response<Void> response = vm.getGameContext().buildRoad(current, vm.getBoard(), edge,
+                    vm.getGameContext().getBank());
             if (response.isSuccess()) {
                 AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
                 vm.syncFromState();
@@ -202,17 +202,17 @@ public class StateInitializer implements GameViewModelInitializer {
 
     @Override
     public void moveRobber(GameViewModel vm, Tile targetTile) {
-        Player current = vm.getGameState().getCurrentPlayer();
-        vm.getGameState().movePurpleNimon(current, vm.getBoard(), targetTile.coordinate());
+        Player current = vm.getGameContext().getCurrentPlayer();
+        vm.getGameContext().movePurpleNimon(current, vm.getBoard(), targetTile.coordinate());
         vm.syncFromState();
         vm.interactionModeProperty().set(BoardInteractionMode.IDLE);
     }
 
     @Override
     public void stealFrom(GameViewModel vm, int targetPlayerId) {
-        vm.getGameState().getPlayerById(targetPlayerId).ifPresent(target -> {
-            Player current = vm.getGameState().getCurrentPlayer();
-            Response<org.bananarepublic.api.model.ResourceType> response = vm.getGameState().robPurpleNimon(current,
+        vm.getGameContext().getPlayerById(targetPlayerId).ifPresent(target -> {
+            Player current = vm.getGameContext().getCurrentPlayer();
+            Response<org.bananarepublic.api.model.ResourceType> response = vm.getGameContext().robPurpleNimon(current,
                     target);
             vm.getLogbookViewModel().addEntry(response.message());
             vm.syncFromState();
@@ -222,8 +222,8 @@ public class StateInitializer implements GameViewModelInitializer {
     @Override
     public void endTurn(GameViewModel vm) {
         vm.getTimer().stop();
-        Response<Void> response = vm.getGameState().endTurn();
-        vm.getGameState().checkStatus();
+        Response<Void> response = vm.getGameContext().endTurn();
+        vm.getGameContext().checkStatus();
         vm.syncFromState(true);
         vm.getLogbookViewModel().addEntry(response.message());
     }
