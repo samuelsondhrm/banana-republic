@@ -55,12 +55,12 @@ public class PlayerSelectPopupController {
         playersContainer.getChildren().clear();
         selectedPlayer = null;
         confirmButton.setDisable(true);
-        
+
         for (PlayerViewModel player : players) {
             VBox playerBox = new VBox(8);
             playerBox.setAlignment(Pos.CENTER);
             playerBox.setCursor(Cursor.HAND);
-            
+
             Circle avatar = new Circle(24);
             try {
                 avatar.setFill(Color.web(player.colorIdProperty().get()));
@@ -69,17 +69,19 @@ public class PlayerSelectPopupController {
             }
             avatar.setStroke(Color.web("#3d2b1f"));
             avatar.setStrokeWidth(2.5);
-            avatar.setEffect(new DropShadow(javafx.scene.effect.BlurType.THREE_PASS_BOX, Color.web("rgba(0,0,0,0.35)"), 4.0, 0.0, 0.0, 2.0));
-            
+            avatar.setEffect(new DropShadow(javafx.scene.effect.BlurType.THREE_PASS_BOX, Color.web("rgba(0,0,0,0.35)"),
+                    4.0, 0.0, 0.0, 2.0));
+
             Label nameLabel = new Label(player.nameProperty().get());
-            nameLabel.setStyle("-fx-font-family: 'Cinzel Bold', 'Cinzel'; -fx-font-size: 13px; -fx-text-fill: #3d2b1f; -fx-font-weight: bold;");
-            
+            nameLabel.setStyle(
+                    "-fx-font-family: 'Cinzel Bold', 'Cinzel'; -fx-font-size: 13px; -fx-text-fill: #3d2b1f; -fx-font-weight: bold;");
+
             playerBox.getChildren().addAll(avatar, nameLabel);
-            
+
             playerBox.setOnMouseClicked(e -> {
                 selectPlayer(playerBox, avatar, player);
             });
-            
+
             playersContainer.getChildren().add(playerBox);
         }
     }
@@ -88,7 +90,7 @@ public class PlayerSelectPopupController {
         org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         this.selectedPlayer = player;
         confirmButton.setDisable(false);
-        
+
         // Reset stroke/effects for all avatars in container
         for (javafx.scene.Node node : playersContainer.getChildren()) {
             if (node instanceof VBox) {
@@ -97,15 +99,16 @@ public class PlayerSelectPopupController {
                     Circle c = (Circle) box.getChildren().get(0);
                     c.setStroke(Color.web("#3d2b1f"));
                     c.setStrokeWidth(2.5);
-                    c.setEffect(new DropShadow(javafx.scene.effect.BlurType.THREE_PASS_BOX, Color.web("rgba(0,0,0,0.35)"), 4.0, 0.0, 0.0, 2.0));
+                    c.setEffect(new DropShadow(javafx.scene.effect.BlurType.THREE_PASS_BOX,
+                            Color.web("rgba(0,0,0,0.35)"), 4.0, 0.0, 0.0, 2.0));
                 }
             }
         }
-        
+
         // Highlight selected avatar with thick white stroke and glow
         avatar.setStroke(Color.WHITE);
         avatar.setStrokeWidth(4.0);
-        
+
         DropShadow glow = new DropShadow();
         glow.setColor(Color.WHITE);
         glow.setRadius(12);

@@ -5,14 +5,17 @@ import javafx.scene.control.ComboBox;
 
 public class DicePopupController {
 
-    @FXML private ComboBox<Integer> d1Combo;
-    @FXML private ComboBox<Integer> d2Combo;
+    @FXML
+    private ComboBox<Integer> d1Combo;
+    @FXML
+    private ComboBox<Integer> d2Combo;
 
     private DicePopupListener listener;
     private Runnable closeCallback;
 
     public interface DicePopupListener {
         void onManualRoll(int d1, int d2);
+
         void onRandomRoll();
     }
 
@@ -34,13 +37,15 @@ public class DicePopupController {
 
     @FXML
     private void onOverlayClicked() {
-        if (closeCallback != null) closeCallback.run();
+        if (closeCallback != null)
+            closeCallback.run();
     }
 
     @FXML
     private void onCancel() {
         org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
-        if (closeCallback != null) closeCallback.run();
+        if (closeCallback != null)
+            closeCallback.run();
     }
 
     @FXML
@@ -48,7 +53,8 @@ public class DicePopupController {
         if (listener != null) {
             listener.onRandomRoll();
         }
-        if (closeCallback != null) closeCallback.run();
+        if (closeCallback != null)
+            closeCallback.run();
     }
 
     @FXML
@@ -56,6 +62,7 @@ public class DicePopupController {
         if (listener != null) {
             listener.onManualRoll(d1Combo.getValue(), d2Combo.getValue());
         }
-        if (closeCallback != null) closeCallback.run();
+        if (closeCallback != null)
+            closeCallback.run();
     }
 }

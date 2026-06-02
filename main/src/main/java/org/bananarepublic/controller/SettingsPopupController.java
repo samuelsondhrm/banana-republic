@@ -16,38 +16,56 @@ import java.util.Optional;
 /**
  * Controller for the Settings Popup.
  * Handles the 3 tabs: Save Game, Load Card Plugin, and Volume.
- * Uses dummy data and relies on SettingsPopupListener to communicate with the backend.
- * Conforms to Single Responsibility Principle (only UI logic) and Dependency Inversion (depends on interface).
+ * Uses dummy data and relies on SettingsPopupListener to communicate with the
+ * backend.
+ * Conforms to Single Responsibility Principle (only UI logic) and Dependency
+ * Inversion (depends on interface).
  */
 public class SettingsPopupController extends BaseController {
 
     // --- TAB NAVIGATION ---
-    @FXML private ToggleButton tabSaveGame;
-    @FXML private ToggleButton tabLoadPlugin;
-    @FXML private ToggleButton tabVolume;
+    @FXML
+    private ToggleButton tabSaveGame;
+    @FXML
+    private ToggleButton tabLoadPlugin;
+    @FXML
+    private ToggleButton tabVolume;
     private ToggleGroup tabGroup;
 
     // CONTENT AREAS
-    @FXML private VBox saveGameContent;
-    @FXML private VBox loadPluginContent;
-    @FXML private VBox volumeContent;
+    @FXML
+    private VBox saveGameContent;
+    @FXML
+    private VBox loadPluginContent;
+    @FXML
+    private VBox volumeContent;
 
     // SAVE TAB COMPONENTS
-    @FXML private ListView<SaveSlot> saveSlotList;
+    @FXML
+    private ListView<SaveSlot> saveSlotList;
 
     // PLUGIN TAB COMPONENTS
-    @FXML private VBox pluginDropZone;
-    @FXML private Label selectedPluginLabel;
-    @FXML private Label pluginErrorLabel;
+    @FXML
+    private VBox pluginDropZone;
+    @FXML
+    private Label selectedPluginLabel;
+    @FXML
+    private Label pluginErrorLabel;
     private File selectedPluginFile;
 
     // VOLUME TAB COMPONENTS
-    @FXML private Slider masterSlider;
-    @FXML private Label masterLabel;
-    @FXML private Slider musicSlider;
-    @FXML private Label musicLabel;
-    @FXML private Slider sfxSlider;
-    @FXML private Label sfxLabel;
+    @FXML
+    private Slider masterSlider;
+    @FXML
+    private Label masterLabel;
+    @FXML
+    private Slider musicSlider;
+    @FXML
+    private Label musicLabel;
+    @FXML
+    private Slider sfxSlider;
+    @FXML
+    private Label sfxLabel;
 
     // CALLBACK LISTENER
     private SettingsPopupListener listener;
@@ -59,7 +77,8 @@ public class SettingsPopupController extends BaseController {
 
     @FXML
     private void onOverlayClicked() {
-        if (closeCallback != null) closeCallback.run();
+        if (closeCallback != null)
+            closeCallback.run();
     }
 
     /**
@@ -84,17 +103,25 @@ public class SettingsPopupController extends BaseController {
         initVolumeTab();
     }
 
-
     // TAB SWITCHING LOGIC
 
     @FXML
-    private void showSaveGameTab() { playClickSfx(); switchTab(saveGameContent, tabSaveGame); }
+    private void showSaveGameTab() {
+        playClickSfx();
+        switchTab(saveGameContent, tabSaveGame);
+    }
 
     @FXML
-    private void showLoadPluginTab() { playClickSfx(); switchTab(loadPluginContent, tabLoadPlugin); }
+    private void showLoadPluginTab() {
+        playClickSfx();
+        switchTab(loadPluginContent, tabLoadPlugin);
+    }
 
     @FXML
-    private void showVolumeTab() { playClickSfx(); switchTab(volumeContent, tabVolume); }
+    private void showVolumeTab() {
+        playClickSfx();
+        switchTab(volumeContent, tabVolume);
+    }
 
     private void switchTab(VBox content, ToggleButton activeTabButton) {
         saveGameContent.setVisible(false);
@@ -103,10 +130,10 @@ public class SettingsPopupController extends BaseController {
         loadPluginContent.setManaged(false);
         volumeContent.setVisible(false);
         volumeContent.setManaged(false);
-        
+
         content.setVisible(true);
         content.setManaged(true);
-        
+
         activeTabButton.setSelected(true);
     }
 
@@ -114,11 +141,10 @@ public class SettingsPopupController extends BaseController {
 
     private void initSaveTab() {
         ObservableList<SaveSlot> slots = FXCollections.observableArrayList(
-            new SaveSlot("Save 01", "28/05/2026 13:40"),
-            new SaveSlot("Save 02", "27/05/2026 19:20"),
-            new SaveSlot("Save 03", "26/05/2026 11:05"),
-            new SaveSlot("Empty Slot", "")
-        );
+                new SaveSlot("Save 01", "28/05/2026 13:40"),
+                new SaveSlot("Save 02", "27/05/2026 19:20"),
+                new SaveSlot("Save 03", "26/05/2026 11:05"),
+                new SaveSlot("Empty Slot", ""));
         saveSlotList.setItems(slots);
 
         // Custom Cell Factory to render the dummy slots
@@ -134,18 +160,20 @@ public class SettingsPopupController extends BaseController {
                     VBox box = new VBox(2);
                     Label nameLbl = new Label(item.name);
                     nameLbl.setStyle("-fx-font-family: 'Cinzel Bold'; -fx-font-size: 16px; -fx-text-fill: #3e2723;");
-                    
+
                     box.getChildren().add(nameLbl);
 
                     if (!item.timestamp.isEmpty()) {
                         Label timeLbl = new Label(item.timestamp);
                         timeLbl.setStyle("-fx-font-family: 'Cinzel'; -fx-font-size: 12px; -fx-text-fill: #5d3f1c;");
                         box.getChildren().add(timeLbl);
-                        box.setStyle("-fx-background-image: url('/assets/save-item-wood-texture.png'); -fx-background-size: 100% 100%; -fx-background-color: transparent; -fx-background-radius: 8; -fx-padding: 10; -fx-cursor: hand;");
+                        box.setStyle(
+                                "-fx-background-image: url('/assets/save-item-wood-texture.png'); -fx-background-size: 100% 100%; -fx-background-color: transparent; -fx-background-radius: 8; -fx-padding: 10; -fx-cursor: hand;");
                     } else {
-                        box.setStyle("-fx-background-color: rgba(0, 0, 0, 0.2); -fx-background-radius: 8; -fx-border-color: #5d3f1c; -fx-border-style: dashed; -fx-border-radius: 8; -fx-padding: 15; -fx-alignment: center; -fx-cursor: hand;");
+                        box.setStyle(
+                                "-fx-background-color: rgba(0, 0, 0, 0.2); -fx-background-radius: 8; -fx-border-color: #5d3f1c; -fx-border-style: dashed; -fx-border-radius: 8; -fx-padding: 15; -fx-alignment: center; -fx-cursor: hand;");
                     }
-                    
+
                     setGraphic(box);
                     setStyle("-fx-background-color: transparent; -fx-padding: 5;");
                 }
@@ -160,8 +188,10 @@ public class SettingsPopupController extends BaseController {
                 if (slot.timestamp.isEmpty()) {
                     // Empty slot -> Save directly
                     System.out.println("Save slot selected (New Save): " + idx);
-                    if (listener != null) listener.onSaveRequested(idx);
-                    if (closeCallback != null) closeCallback.run();
+                    if (listener != null)
+                        listener.onSaveRequested(idx);
+                    if (closeCallback != null)
+                        closeCallback.run();
                 } else {
                     // Filled slot -> Ask for overwrite
                     Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
@@ -175,8 +205,10 @@ public class SettingsPopupController extends BaseController {
                     Optional<ButtonType> result = alert.showAndWait();
                     if (result.isPresent() && result.get() == btnYes) {
                         System.out.println("Save slot selected (Overwrite): " + idx);
-                        if (listener != null) listener.onSaveRequested(idx);
-                        if (closeCallback != null) closeCallback.run();
+                        if (listener != null)
+                            listener.onSaveRequested(idx);
+                        if (closeCallback != null)
+                            closeCallback.run();
                     }
                 }
             }
@@ -186,6 +218,7 @@ public class SettingsPopupController extends BaseController {
     public static class SaveSlot {
         String name;
         String timestamp;
+
         public SaveSlot(String name, String timestamp) {
             this.name = name;
             this.timestamp = timestamp;
@@ -227,8 +260,9 @@ public class SettingsPopupController extends BaseController {
 
     private void handleSelectedFile(File file) {
         pluginErrorLabel.setText("");
-        if (file == null) return;
-        
+        if (file == null)
+            return;
+
         if (file.getName().toLowerCase().endsWith(".jar")) {
             selectedPluginFile = file;
             selectedPluginLabel.setText(file.getName());
@@ -244,7 +278,8 @@ public class SettingsPopupController extends BaseController {
         playClickSfx();
         if (selectedPluginFile != null) {
             System.out.println("Plugin load requested: " + selectedPluginFile.getAbsolutePath());
-            if (listener != null) listener.onPluginLoadRequested(selectedPluginFile);
+            if (listener != null)
+                listener.onPluginLoadRequested(selectedPluginFile);
         } else {
             pluginErrorLabel.setText("Please select a .jar file first.");
         }
@@ -262,7 +297,8 @@ public class SettingsPopupController extends BaseController {
     // VOLUME TAB
 
     private void initVolumeTab() {
-        org.bananarepublic.viewmodel.VolumeSettings settings = org.bananarepublic.viewmodel.VolumeSettings.getInstance();
+        org.bananarepublic.viewmodel.VolumeSettings settings = org.bananarepublic.viewmodel.VolumeSettings
+                .getInstance();
         setupSlider(masterSlider, masterLabel, settings.getMasterVolume() * 100.0);
         setupSlider(musicSlider, musicLabel, settings.getMusicVolume() * 100.0);
         setupSlider(sfxSlider, sfxLabel, settings.getSfxVolume() * 100.0);
@@ -271,7 +307,7 @@ public class SettingsPopupController extends BaseController {
     private void setupSlider(Slider slider, Label label, double initialValue) {
         slider.setValue(initialValue);
         label.setText(String.format("%.0f%%", initialValue));
-        
+
         // Add listener for real-time label updates
         slider.valueProperty().addListener((obs, oldVal, newVal) -> {
             label.setText(String.format("%.0f%%", newVal.doubleValue()));
@@ -281,22 +317,22 @@ public class SettingsPopupController extends BaseController {
     @FXML
     private void onApplyVolume() {
         playClickSfx();
-        System.out.println("Volume applied: Master=" + masterSlider.getValue() + 
-                           ", Music=" + musicSlider.getValue() + 
-                           ", SFX=" + sfxSlider.getValue());
+        System.out.println("Volume applied: Master=" + masterSlider.getValue() +
+                ", Music=" + musicSlider.getValue() +
+                ", SFX=" + sfxSlider.getValue());
         if (listener != null) {
             listener.onVolumeApplyRequested(
-                masterSlider.getValue(),
-                musicSlider.getValue(),
-                sfxSlider.getValue()
-            );
+                    masterSlider.getValue(),
+                    musicSlider.getValue(),
+                    sfxSlider.getValue());
         }
     }
 
     @FXML
     private void onCancelVolume() {
         playClickSfx();
-        org.bananarepublic.viewmodel.VolumeSettings settings = org.bananarepublic.viewmodel.VolumeSettings.getInstance();
+        org.bananarepublic.viewmodel.VolumeSettings settings = org.bananarepublic.viewmodel.VolumeSettings
+                .getInstance();
         masterSlider.setValue(settings.getMasterVolume() * 100.0);
         musicSlider.setValue(settings.getMusicVolume() * 100.0);
         sfxSlider.setValue(settings.getSfxVolume() * 100.0);

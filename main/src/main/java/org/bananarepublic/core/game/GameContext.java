@@ -19,6 +19,7 @@ import org.bananarepublic.api.model.TradeOffer;
 import org.bananarepublic.core.board.ConcreteBoard;
 import org.bananarepublic.core.model.ConcreteBank;
 import org.bananarepublic.core.model.SpecialCard;
+import org.bananarepublic.core.model.VictoryPointCard;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -49,15 +50,43 @@ public class GameContext implements GameState {
     private boolean gameOver = false;
     private DiceResult lastDiceResult = new DiceResult(0, 0);
 
+    // TODO: Unused attibutes
+    private TradeOffer activeOffer = null;
+    private Player activeProposer = null;
+
+    private Setup setup = null;
+    private final List<DevelopmentCard> boughtThisTurn = new ArrayList<>();
+    private boolean playedDevCardThisTurn = false;
+
     public GameContext(GameSetup initializer) {
         this.board = new ConcreteBoard(initializer.setupBoardGenerator());
         this.players = initializer.setupPlayers(this.board);
         this.bank = new ConcreteBank();
         this.cardDeck = new ArrayList<>(initializer.setupDevelopmentCards());
+
+        if (this.players != null && !this.players.isEmpty()) {
+            List<Integer> order = new ArrayList<>();
+            for (int i = 0; i < this.players.size(); i++) {
+                order.add(this.players.get(i).getId());
+            }
+            for (int i = this.players.size() - 1; i >= 0; i--) {
+                order.add(this.players.get(i).getId());
+            }
+            this.setup = new Setup(order);
+            // Sync currentPlayerIndex to setup current player
+            int firstId = this.setup.getCurrentPlayerID();
+            for (int i = 0; i < this.players.size(); i++) {
+                if (this.players.get(i).getId() == firstId) {
+                    this.currentPlayerIndex = i;
+                    break;
+                }
+            }
+        }
     }
 
     /**
-     * Restores a game from persisted snapshot components (see {@code GameSnapshotRestore}).
+     * Restores a game from persisted snapshot components (see
+     * {@code GameSnapshotRestore}).
      */
     public static GameContext createForRestore(
             ConcreteBoard board,
@@ -156,7 +185,18 @@ public class GameContext implements GameState {
 
     @Override
     public boolean isSetupPhase() {
-        return false;
+        if (setup == null)
+            return false;
+        try {
+            setup.getCurrentPlayerID();
+            return true;
+        } catch (UnsupportedOperationException e) {
+            return false;
+        }
+    }
+
+    public Setup getSetup() {
+        return setup;
     }
 
     @Override
@@ -183,6 +223,9 @@ public class GameContext implements GameState {
 
     @Override
     public Collection<Vertex> getValidPostPlacements(Player player) {
+        if (isSetupPhase()) {
+            return getValidInitialPlacements();
+        }
         return board.getVertices().stream()
                 .filter(Vertex::isEmpty)
                 .filter(v -> board.getAdjacentVertices(v).stream().allMatch(Vertex::isEmpty))
@@ -193,6 +236,15 @@ public class GameContext implements GameState {
 
     @Override
     public Collection<Edge> getValidRoadPlacements(Player player) {
+        if (isSetupPhase()) {
+            Vertex lastPost = setup.getLastBuiltPost();
+            if (lastPost == null) {
+                return List.of();
+            }
+            return board.getAdjacentEdges(lastPost).stream()
+                    .filter(e -> !e.hasRoad())
+                    .toList();
+        }
         return board.getEdges().stream()
                 .filter(e -> !e.hasRoad())
                 .filter(e -> {
@@ -309,36 +361,147 @@ public class GameContext implements GameState {
         return Response.ok("Resources gathered successfully");
     }
 
-    // ── TradeState (not yet implemented) ──────────────────────────────────
-
+    // ── TradeState ────────────────────────────────────────────────────────
     @Override
     public Response<Void> offerTrade(Player proposer, TradeOffer trade) {
-        throw new UnsupportedOperationException("Trade not yet implemented");
+        if (!proposer.equals(getCurrentPlayer())) {
+            return Response.err("Only the active player can propose a trade");
+        }
+        for (Map.Entry<ResourceType, Integer> entry : trade.getOffer().entrySet()) {
+            if (proposer.getResourceCount(entry.getKey()) < entry.getValue()) {
+                return Response.err("Proposer does not have enough " + entry.getKey() + " to offer");
+            }
+        }
+        this.activeOffer = trade;
+        this.activeProposer = proposer;
+        return Response.ok("Trade offer proposed successfully");
     }
 
     @Override
     public Response<Void> offerTrade(Player proposer, TradeOffer trade, Bank bank) {
-        throw new UnsupportedOperationException("Trade not yet implemented");
+        return acceptTrade(bank, trade);
     }
 
     @Override
     public Response<Void> counterTrade(Player originalProposer, TradeOffer counter, Player proposer) {
-        throw new UnsupportedOperationException("Trade not yet implemented");
+        for (Map.Entry<ResourceType, Integer> entry : counter.getOffer().entrySet()) {
+            if (proposer.getResourceCount(entry.getKey()) < entry.getValue()) {
+                return Response.err("Counter-proposer does not have enough " + entry.getKey() + " to offer");
+            }
+        }
+        this.activeOffer = counter;
+        this.activeProposer = proposer;
+        return Response.ok("Counter offer proposed successfully");
     }
 
     @Override
     public Response<Void> acceptTrade(Player acceptor, TradeOffer trade) {
-        throw new UnsupportedOperationException("Trade not yet implemented");
+        Player proposer = acceptor.equals(getCurrentPlayer()) ? activeProposer : getCurrentPlayer();
+        if (proposer == null) {
+            return Response.err("No active trade proposer found");
+        }
+
+        for (Map.Entry<ResourceType, Integer> entry : trade.getOffer().entrySet()) {
+            if (proposer.getResourceCount(entry.getKey()) < entry.getValue()) {
+                return Response
+                        .err(proposer.getName() + " does not have enough " + entry.getKey() + " to complete the trade");
+            }
+        }
+        for (Map.Entry<ResourceType, Integer> entry : trade.getRequest().entrySet()) {
+            if (acceptor.getResourceCount(entry.getKey()) < entry.getValue()) {
+                return Response
+                        .err(acceptor.getName() + " does not have enough " + entry.getKey() + " to complete the trade");
+            }
+        }
+
+        // Execute transfer
+        for (Map.Entry<ResourceType, Integer> entry : trade.getOffer().entrySet()) {
+            proposer.removeResource(entry.getKey(), entry.getValue());
+            acceptor.addResource(entry.getKey(), entry.getValue());
+        }
+        for (Map.Entry<ResourceType, Integer> entry : trade.getRequest().entrySet()) {
+            acceptor.removeResource(entry.getKey(), entry.getValue());
+            proposer.addResource(entry.getKey(), entry.getValue());
+        }
+
+        this.activeOffer = null;
+        this.activeProposer = null;
+
+        return Response.ok("Trade accepted and executed successfully");
     }
 
     @Override
     public Response<Void> acceptTrade(Bank acceptor, TradeOffer trade) {
-        throw new UnsupportedOperationException("Trade not yet implemented");
+        Player proposer = getCurrentPlayer();
+        if (proposer == null) {
+            return Response.err("No active player to trade with the bank");
+        }
+
+        for (Map.Entry<ResourceType, Integer> entry : trade.getOffer().entrySet()) {
+            if (proposer.getResourceCount(entry.getKey()) < entry.getValue()) {
+                return Response.err("You do not have enough " + entry.getKey() + " to trade");
+            }
+        }
+
+        for (Map.Entry<ResourceType, Integer> entry : trade.getRequest().entrySet()) {
+            if (!acceptor.hasResource(entry.getKey(), entry.getValue())) {
+                return Response.err("The bank does not have enough " + entry.getKey() + " in supply");
+            }
+        }
+
+        int totalGainedExpected = 0;
+        for (Map.Entry<ResourceType, Integer> entry : trade.getOffer().entrySet()) {
+            ResourceType offeredResource = entry.getKey();
+            int offeredQty = entry.getValue();
+            if (offeredQty > 0) {
+                int ratio = acceptor.getTradeRatio(proposer, offeredResource);
+                if (offeredQty % ratio != 0) {
+                    return Response.err("Offered quantity of " + offeredResource + " (" + offeredQty
+                            + ") must be a multiple of the trade ratio " + ratio + ":1");
+                }
+                totalGainedExpected += offeredQty / ratio;
+            }
+        }
+
+        int totalWanted = 0;
+        for (Map.Entry<ResourceType, Integer> entry : trade.getRequest().entrySet()) {
+            totalWanted += entry.getValue();
+        }
+
+        if (totalWanted == 0) {
+            return Response.err("You must request at least one resource");
+        }
+
+        if (totalGainedExpected != totalWanted) {
+            return Response
+                    .err("Offered resources do not match the required trade ratio for requested resources (expected "
+                            + totalGainedExpected + " units, requested " + totalWanted + ")");
+        }
+
+        for (ResourceType type : trade.getOffer().keySet()) {
+            if (trade.getRequest().containsKey(type)) {
+                return Response.err("You cannot trade a resource for itself");
+            }
+        }
+
+        // Execute bank trade
+        for (Map.Entry<ResourceType, Integer> entry : trade.getOffer().entrySet()) {
+            proposer.removeResource(entry.getKey(), entry.getValue());
+            acceptor.returnResource(entry.getKey(), entry.getValue());
+        }
+        for (Map.Entry<ResourceType, Integer> entry : trade.getRequest().entrySet()) {
+            acceptor.takeResource(entry.getKey(), entry.getValue());
+            proposer.addResource(entry.getKey(), entry.getValue());
+        }
+
+        return Response.ok("Bank trade executed successfully");
     }
 
     @Override
     public Response<Void> rejectTrade(Player proposer, TradeOffer trade) {
-        throw new UnsupportedOperationException("Trade not yet implemented");
+        this.activeOffer = null;
+        this.activeProposer = null;
+        return Response.ok("Trade rejected successfully");
     }
 
     // ── Build actions ──────────────────────────────────────────────────────
@@ -348,11 +511,42 @@ public class GameContext implements GameState {
         if (builder.numRoads() <= 0) {
             return Response.err("You have reached the maximum number of roads");
         }
-        if (!builder.canBuildRoad()) {
-            return Response.err("Not enough resources to build a road");
-        }
         if (e.getRoadOwner() != null) {
             return Response.err("There is already a road in that location");
+        }
+
+        if (isSetupPhase()) {
+            Vertex lastPost = setup.getLastBuiltPost();
+            if (lastPost == null) {
+                return Response.err("Must place a watch tower first in setup turn");
+            }
+            if (!board.getEndpoints(e).contains(lastPost)) {
+                return Response.err("Road must connect to the watch tower you just placed");
+            }
+
+            e.setRoad(builder);
+            builder.addRoad(e);
+            setup.setLastBuiltPost(null);
+            setup.nextTurn();
+
+            if (!isSetupPhase()) {
+                // Setup completed
+                currentPlayerIndex = 0;
+                turnCounter = 1;
+            } else {
+                int nextPlayerId = setup.getCurrentPlayerID();
+                for (int i = 0; i < players.size(); i++) {
+                    if (players.get(i).getId() == nextPlayerId) {
+                        currentPlayerIndex = i;
+                        break;
+                    }
+                }
+            }
+            return Response.ok("Road built successfully in setup");
+        }
+
+        if (!builder.canBuildRoad()) {
+            return Response.err("Not enough resources to build a road");
         }
 
         boolean hasAdjacentEdge = board.getAdjacentEdges(e).stream()
@@ -380,9 +574,6 @@ public class GameContext implements GameState {
         if (builder.numPosts() <= 0) {
             return Response.err("You have reached the maximum number of watch towers");
         }
-        if (!builder.canBuildPost()) {
-            return Response.err("Not enough resources to build a watch tower");
-        }
         if (v.getStructure() != null) {
             return Response.err("There is already a structure in that location");
         }
@@ -391,6 +582,37 @@ public class GameContext implements GameState {
                 .anyMatch(Vertex::hasStructure);
         if (adjacentHasStructure) {
             return Response.err("Watch tower must be placed at least 2 vertices away from other structures");
+        }
+
+        Harbor harbor = board.getHarbors().stream()
+                .filter(h -> h.getV0().equals(v.position()) || h.getV1().equals(v.position()))
+                .findFirst()
+                .orElse(null);
+
+        if (isSetupPhase()) {
+            Structure watchTower = new Structure(Structure.Type.WATCH_TOWER, builder, harbor);
+            v.setStructure(watchTower);
+            builder.addStructure(watchTower);
+            setup.setLastBuiltPost(v);
+
+            // If it is the player's 2nd watch tower, distribute initial resources
+            // Since they start with 5 and just placed their 2nd one, postsLeft is 3.
+            if (builder.numPosts() == 3) {
+                for (Tile tile : board.getTiles()) {
+                    if (tile.type() != Tile.Type.DESERT && board.getVertices(tile).contains(v)) {
+                        ResourceType r = tile.type().toResource();
+                        if (r != null && bank.hasResource(r, 1)) {
+                            bank.takeResource(r, 1);
+                            builder.addResource(r, 1);
+                        }
+                    }
+                }
+            }
+            return Response.ok("Watch tower built successfully in setup");
+        }
+
+        if (!builder.canBuildPost()) {
+            return Response.err("Not enough resources to build a watch tower");
         }
 
         boolean hasAdjacentRoad = board.getAdjacentEdges(v).stream()
@@ -407,11 +629,6 @@ public class GameContext implements GameState {
         bank.returnResource(ResourceType.WOOD, 1);
         bank.returnResource(ResourceType.GRAIN, 1);
         bank.returnResource(ResourceType.BANANA, 1);
-
-        Harbor harbor = board.getHarbors().stream()
-                .filter(h -> h.getV0().equals(v.position()) || h.getV1().equals(v.position()))
-                .findFirst()
-                .orElse(null);
 
         Structure watchTower = new Structure(Structure.Type.WATCH_TOWER, builder, harbor);
         v.setStructure(watchTower);
@@ -461,16 +678,27 @@ public class GameContext implements GameState {
 
         DevelopmentCard card = cardDeck.remove(cardDeck.size() - 1);
         user.addCard(card);
+        boughtThisTurn.add(card);
 
         return Response.ok(card, "Development card bought successfully");
     }
 
     @Override
     public Response<Void> useDevelopmentCard(Player user, DevelopmentCard card) {
+        if (!user.equals(getCurrentPlayer())) {
+            return Response.err("You can only play development cards on your own turn");
+        }
         if (!user.getCards().contains(card)) {
             return Response.err("You do not have that development card");
         }
+        if (playedDevCardThisTurn) {
+            return Response.err("You can only play at most one development card per turn");
+        }
+        if (boughtThisTurn.contains(card) && !(card instanceof VictoryPointCard)) {
+            return Response.err("You cannot play a development card on the turn you bought it");
+        }
 
+        playedDevCardThisTurn = true;
         user.removeCard(card);
         card.applyEffect(this, user);
 
@@ -525,6 +753,8 @@ public class GameContext implements GameState {
 
     @Override
     public Response<Void> endTurn() {
+        boughtThisTurn.clear();
+        playedDevCardThisTurn = false;
         currentPlayerIndex = (currentPlayerIndex + 1) % players.size();
         turnCounter++;
         return Response.ok("Turn ended. It is now " + players.get(currentPlayerIndex).getName() + "'s turn.");
@@ -532,25 +762,113 @@ public class GameContext implements GameState {
 
     @Override
     public Response<Player> checkStatus() {
-        for (Player player : players) {
-            if (player.getRoadLength() >= 5
-                    && (longestRoadHolder == null
-                            || player.getRoadLength() > longestRoadHolder.getRoadLength())) {
+        Player newRoadHolder = longestRoadHolder;
+        int maxRoadLength = 0;
+        for (Player p : players) {
+            if (p.getRoadLength() > maxRoadLength) {
+                maxRoadLength = p.getRoadLength();
+            }
+        }
+
+        if (maxRoadLength < 5) {
+            if (longestRoadHolder != null) {
+                longestRoadHolder.removeCard(longestRoadCard);
+                longestRoadHolder = null;
+            }
+        } else {
+            List<Player> leaders = new ArrayList<>();
+            for (Player p : players) {
+                if (p.getRoadLength() == maxRoadLength) {
+                    leaders.add(p);
+                }
+            }
+
+            if (longestRoadHolder == null) {
+                if (leaders.size() == 1) {
+                    newRoadHolder = leaders.getFirst();
+                }
+            } else {
+                int currentHolderLength = longestRoadHolder.getRoadLength();
+                if (currentHolderLength < 5) {
+                    if (leaders.size() == 1) {
+                        newRoadHolder = leaders.getFirst();
+                    } else {
+                        newRoadHolder = null;
+                    }
+                } else if (maxRoadLength > currentHolderLength) {
+                    if (leaders.size() == 1) {
+                        newRoadHolder = leaders.getFirst();
+                    } else {
+                        newRoadHolder = null;
+                    }
+                } else {
+                    newRoadHolder = longestRoadHolder;
+                }
+            }
+
+            if (newRoadHolder != longestRoadHolder) {
                 if (longestRoadHolder != null) {
                     longestRoadHolder.removeCard(longestRoadCard);
                 }
-                longestRoadHolder = player;
-                player.addCard(longestRoadCard);
+                longestRoadHolder = newRoadHolder;
+                if (longestRoadHolder != null) {
+                    longestRoadHolder.addCard(longestRoadCard);
+                }
+            }
+        }
+
+        Player newArmyHolder = largestArmyHolder;
+        int maxArmyCount = 0;
+        for (Player p : players) {
+            if (p.getArmyCount() > maxArmyCount) {
+                maxArmyCount = p.getArmyCount();
+            }
+        }
+
+        if (maxArmyCount < 3) {
+            if (largestArmyHolder != null) {
+                largestArmyHolder.removeCard(largestArmyCard);
+                largestArmyHolder = null;
+            }
+        } else {
+            List<Player> leaders = new ArrayList<>();
+            for (Player p : players) {
+                if (p.getArmyCount() == maxArmyCount) {
+                    leaders.add(p);
+                }
             }
 
-            if (player.getArmyCount() >= 3
-                    && (largestArmyHolder == null
-                            || player.getArmyCount() > largestArmyHolder.getArmyCount())) {
+            if (largestArmyHolder == null) {
+                if (leaders.size() == 1) {
+                    newArmyHolder = leaders.getFirst();
+                }
+            } else {
+                int currentHolderArmy = largestArmyHolder.getArmyCount();
+                if (currentHolderArmy < 3) {
+                    if (leaders.size() == 1) {
+                        newArmyHolder = leaders.getFirst();
+                    } else {
+                        newArmyHolder = null;
+                    }
+                } else if (maxArmyCount > currentHolderArmy) {
+                    if (leaders.size() == 1) {
+                        newArmyHolder = leaders.getFirst();
+                    } else {
+                        newArmyHolder = null;
+                    }
+                } else {
+                    newArmyHolder = largestArmyHolder;
+                }
+            }
+
+            if (newArmyHolder != largestArmyHolder) {
                 if (largestArmyHolder != null) {
                     largestArmyHolder.removeCard(largestArmyCard);
                 }
-                largestArmyHolder = player;
-                player.addCard(largestArmyCard);
+                largestArmyHolder = newArmyHolder;
+                if (largestArmyHolder != null) {
+                    largestArmyHolder.addCard(largestArmyCard);
+                }
             }
         }
 

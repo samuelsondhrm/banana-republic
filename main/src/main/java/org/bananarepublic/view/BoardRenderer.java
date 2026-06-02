@@ -14,6 +14,7 @@ import javafx.scene.shape.Line;
 import javafx.scene.shape.Polygon;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+import org.bananarepublic.controller.CardUIHelper;
 
 import org.bananarepublic.api.board.Edge;
 import org.bananarepublic.api.board.Tile;
@@ -38,7 +39,11 @@ public class BoardRenderer {
 
     private final BoardInteractionHandler interactionHandler;
     private double centerOffsetX, centerOffsetY;
+
+    // TODO: Unused attribute, lgs hapus aja
     private ConcreteBoard board;
+
+    private javafx.beans.value.ChangeListener<BoardInteractionMode> modeListener;
 
     private final List<Node> bgLayer = new ArrayList<>();
     private final List<Node> harborLayer = new ArrayList<>();
@@ -69,7 +74,7 @@ public class BoardRenderer {
 
         double paneWidth = container.getWidth() > 0 ? container.getWidth() : 800;
         double paneHeight = container.getHeight() > 0 ? container.getHeight() : 600;
-        centerOffsetX = paneWidth / 2.0 - LAYOUT_SIZE * Math.sqrt(3) * 2 + 40.0;
+        centerOffsetX = paneWidth / 2.0;
         centerOffsetY = paneHeight / 2.0;
 
         renderTilesAndHarbors(board);
@@ -86,20 +91,22 @@ public class BoardRenderer {
         container.getChildren().addAll(structLayer);
         container.getChildren().addAll(tileClickLayer);
 
-        interactionHandler.interactionModeProperty()
-                .addListener((obs, oldMode, newMode) -> updateInteractionHighlights(board, container, newMode));
+        if (modeListener != null) {
+            interactionHandler.interactionModeProperty().removeListener(modeListener);
+        }
+        modeListener = (obs, oldMode, newMode) -> updateInteractionHighlights(board, container, newMode);
+        interactionHandler.interactionModeProperty().addListener(modeListener);
     }
 
     private void renderTilesAndHarbors(ConcreteBoard board) {
         List<Harbor> boardHarbors = board.getHarbors();
         for (int i = 0; i < boardHarbors.size(); i++) {
             Harbor harbor = boardHarbors.get(i);
-            double[][] points = getVisualHarborPoints(i, centerOffsetX, centerOffsetY);
-            double[] p1 = points[0];
-            double[] p2 = points[1];
+            double[] p1 = vertexPosToPixel(harbor.getV0(), centerOffsetX, centerOffsetY);
+            double[] p2 = vertexPosToPixel(harbor.getV1(), centerOffsetX, centerOffsetY);
             double mx = (p1[0] + p2[0]) / 2.0;
             double my = (p1[1] + p2[1]) / 2.0;
-            double cx = LAYOUT_SIZE * Math.sqrt(3) * 2 + centerOffsetX;
+            double cx = centerOffsetX;
             double cy = centerOffsetY;
             double dx = mx - cx;
             double dy = my - cy;
@@ -109,8 +116,13 @@ public class BoardRenderer {
                 dy /= len;
             }
 
-            double hx = mx + dx * 40;
-            double hy = my + dy * 40;
+            double hx = mx + dx * 60;
+            double hy = my + dy * 60;
+
+            System.out.println("[DEBUG Render Harbor] Index: " + i +
+                    " | p1: (" + p1[0] + "," + p1[1] + ")" +
+                    " | p2: (" + p2[0] + "," + p2[1] + ")" +
+                    " | Ship Center: (" + hx + "," + hy + ")");
 
             Line l1 = new Line(p1[0], p1[1], hx, hy);
             l1.setStroke(Color.web("#8b5a2b"));
@@ -138,6 +150,9 @@ public class BoardRenderer {
             y = -y;
             x += centerOffsetX;
             y += centerOffsetY;
+
+            System.out.println("[DEBUG Render Tile] Coordinate: " + q + "," + r +
+                    " | Center pixel: (" + x + "," + y + ")");
 
             Polygon hexBg = new Polygon();
             double w = Math.sqrt(3) / 2 * LAYOUT_SIZE;
@@ -212,17 +227,22 @@ public class BoardRenderer {
     }
 
     private double[] vertexToPixel(Vertex vertex, double offsetX, double offsetY) {
-        int q = vertex.position().coordinate().q();
-        int r = vertex.position().coordinate().r();
-        VertexPos.Orientation orientation = vertex.position().orientation();
+        return vertexPosToPixel(vertex.position(), offsetX, offsetY);
+    }
+
+    private double[] vertexPosToPixel(VertexPos position, double offsetX, double offsetY) {
+        int q = position.coordinate().q();
+        int r = position.coordinate().r();
+        VertexPos.Orientation orientation = position.orientation();
 
         double cx = LAYOUT_SIZE * Math.sqrt(3) * (q + r / 2.0) + offsetX;
         double cy = -(LAYOUT_SIZE * 3.0 / 2.0 * r) + offsetY;
 
+        // Flipped orientation offset to match negated cy coordinate
         if (orientation == VertexPos.Orientation.NORTH)
-            return new double[] { cx, cy - LAYOUT_SIZE };
-        else
             return new double[] { cx, cy + LAYOUT_SIZE };
+        else
+            return new double[] { cx, cy - LAYOUT_SIZE };
     }
 
     private void renderVertices(ConcreteBoard board) {
@@ -240,12 +260,34 @@ public class BoardRenderer {
                 circle.setStroke(Color.TRANSPARENT);
             } else {
                 Structure s = vertex.getStructure();
-                Color playerColor = Color.web(s.getOwner().getColor());
+                String colorName = CardUIHelper.getColorName(s.getOwner().getColor());
                 boolean isLab = s.type() == Structure.Type.LABORATORY;
-                circle.setRadius(isLab ? 14 : VERTEX_RADIUS_ACTIVE);
-                circle.setFill(playerColor);
-                circle.setStroke(Color.WHITE);
-                circle.setStrokeWidth(2);
+                String assetName = (isLab ? "Lab-" : "Pos-") + colorName + ".png";
+                double size = isLab ? 60.0 : 50.0; // Ukuran asset post dan lab
+
+                try {
+                    ImageView iv = new ImageView(
+                            new Image(getClass().getResourceAsStream("/assets/" + assetName)));
+                    iv.setFitWidth(size);
+                    iv.setFitHeight(size);
+                    iv.setPreserveRatio(true);
+                    iv.setLayoutX(px[0] - size / 2.0);
+                    iv.setLayoutY(px[1] - size / 2.0);
+                    iv.setMouseTransparent(true);
+                    structLayer.add(iv);
+                } catch (Exception e) {
+                    // fallback: circle berwarna jika asset tidak ada
+                    circle.setRadius(isLab ? 14 : VERTEX_RADIUS_ACTIVE);
+                    Color playerColor = Color.web(s.getOwner().getColor());
+                    circle.setFill(playerColor);
+                    circle.setStroke(Color.WHITE);
+                    circle.setStrokeWidth(2);
+                }
+
+                // Circle tetap ada tapi transparan (untuk interaksi klik)
+                circle.setFill(Color.TRANSPARENT);
+                circle.setStroke(Color.TRANSPARENT);
+                circle.setRadius(size / 2.0);
             }
 
             circle.setOnMouseClicked(e -> handleVertexClick(vId, vertex, currentPlayerId));
@@ -259,8 +301,43 @@ public class BoardRenderer {
 
         if (mode == BoardInteractionMode.PLACING_POST && interactionHandler.canPlacePostAt(vertex)) {
             interactionHandler.buildPost(vId);
+            interactionHandler.cancelInteraction();
+            updateVertexNodeVisual(vId, vertex);
         } else if (mode == BoardInteractionMode.PLACING_LAB && interactionHandler.canPlaceLabAt(vertex)) {
             interactionHandler.buildLab(vId);
+            interactionHandler.cancelInteraction();
+            updateVertexNodeVisual(vId, vertex);
+        }
+    }
+
+    private void updateVertexNodeVisual(String vId, Vertex vertex) {
+        for (Node node : vertexLayer) {
+            if (node instanceof Circle && vId.equals(node.getId())) {
+                Circle circle = (Circle) node;
+                Structure s = vertex.getStructure();
+                if (s != null) {
+                    circle.setFill(Color.web(s.getOwner().getColor()));
+                    circle.setStroke(Color.WHITE);
+                    circle.setStrokeWidth(2);
+                    boolean isLab = s.type() == Structure.Type.LABORATORY;
+                    circle.setRadius(isLab ? 24.0 : 19.0);
+                }
+                break;
+            }
+        }
+    }
+
+    private void updateEdgeNodeVisual(org.bananarepublic.api.board.EdgePos pos, Edge edge) {
+        String eId = ConcreteBoard.edgePosToId(pos);
+        for (Node node : edgeLayer) {
+            if (node instanceof Line && eId.equals(node.getId())) {
+                Line line = (Line) node;
+                if (edge.getRoadOwner() != null) {
+                    line.setStroke(Color.web(edge.getRoadOwner().getColor()));
+                    line.setOpacity(1.0);
+                }
+                break;
+            }
         }
     }
 
@@ -301,6 +378,8 @@ public class BoardRenderer {
 
         if (mode == BoardInteractionMode.PLACING_ROAD && interactionHandler.canPlaceRoadAt(edge)) {
             interactionHandler.buildRoad(v0Id, v1Id);
+            interactionHandler.cancelInteraction();
+            updateEdgeNodeVisual(edge.position(), edge);
         }
     }
 
@@ -466,6 +545,7 @@ public class BoardRenderer {
         return pane;
     }
 
+    // TODO: Ini ga kepake?
     private double[][] getVisualHarborPoints(int index, double offsetX, double offsetY) {
         int q = 0, r = 0, angle1 = 0, angle2 = 0;
         switch (index % 7) {

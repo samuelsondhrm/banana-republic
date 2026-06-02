@@ -14,7 +14,7 @@ import java.net.URL;
  * across various screens in the Banana Republic application.
  */
 public class SceneRouter {
-    private static SceneRouter instance;
+    private static final SceneRouter INSTANCE = new SceneRouter();
     private Stage primaryStage;
     private Parent startMenuRoot;
 
@@ -30,21 +30,21 @@ public class SceneRouter {
     }
 
     // Private constructor for Singleton pattern
-    private SceneRouter() {}
+    private SceneRouter() {
+    }
 
     /**
      * Retrieves the single instance of SceneRouter.
+     * 
      * @return SceneRouter singleton instance
      */
     public static SceneRouter getInstance() {
-        if (instance == null) {
-            instance = new SceneRouter();
-        }
-        return instance;
+        return INSTANCE;
     }
 
     /**
      * Sets the primary stage of the JavaFX Application.
+     * 
      * @param stage primary stage
      */
     public void setPrimaryStage(Stage stage) {
@@ -53,6 +53,7 @@ public class SceneRouter {
 
     /**
      * Retrieves the primary stage.
+     * 
      * @return Stage
      */
     public Stage getPrimaryStage() {
@@ -61,6 +62,7 @@ public class SceneRouter {
 
     /**
      * Navigates the application to the specified screen.
+     * 
      * @param screen target Screen enum
      */
     public void navigateTo(Screen screen) {
@@ -77,7 +79,7 @@ public class SceneRouter {
             // Untuk GAME: Load GameView langsung ke scene utama
             Parent gameRoot = loadFXML("/fxml/GameView.fxml");
             setSceneRoot(gameRoot);
-        } else {            // Untuk pre-game screens: Swap content area di dalam StartMenuView
+        } else { // Untuk pre-game screens: Swap content area di dalam StartMenuView
             if (startMenuRoot == null) {
                 startMenuRoot = loadFXML("/fxml/StartMenuView.fxml");
             }
@@ -89,7 +91,7 @@ public class SceneRouter {
             if (contentArea != null) {
                 String fxmlPath = getFXMLPathForScreen(screen);
                 Parent content = loadFXML(fxmlPath);
-                
+
                 contentArea.getChildren().clear();
                 contentArea.getChildren().add(content);
 
@@ -107,6 +109,7 @@ public class SceneRouter {
 
     /**
      * Sets the root of the active Scene on the primary stage.
+     * 
      * @param root parent node
      */
     private void setSceneRoot(Parent root) {
@@ -132,20 +135,21 @@ public class SceneRouter {
             return FXMLLoader.load(url);
         } catch (Exception e) {
             System.err.println("Gagal memuat FXML: " + path + " | Detail: " + e.getMessage());
-            
+
             // Tampilkan visual placeholder yang estetik sehingga aplikasi tidak crash
             StackPane placeholder = new StackPane();
             placeholder.setPrefSize(800, 600);
-            placeholder.setStyle("-fx-background-color: #3f2600; -fx-padding: 30px; -fx-border-color: #8b5a2b; -fx-border-width: 4px;");
+            placeholder.setStyle(
+                    "-fx-background-color: #3f2600; -fx-padding: 30px; -fx-border-color: #8b5a2b; -fx-border-width: 4px;");
 
             javafx.scene.control.Label lbl = new javafx.scene.control.Label(
-                "=== DEVELOPMENT PLACEHOLDER ===\n\n" +
-                "File FXML: " + path + "\n" +
-                "Status: Belum diimplementasikan / Error\n\n" +
-                "Error Detail:\n" + e.toString()
-            );
-            lbl.setStyle("-fx-text-fill: #ffedc3; -fx-font-family: 'Cinzel'; -fx-font-size: 14px; -fx-alignment: center; -fx-text-alignment: center;");
-            
+                    "=== DEVELOPMENT PLACEHOLDER ===\n\n" +
+                            "File FXML: " + path + "\n" +
+                            "Status: Belum diimplementasikan / Error\n\n" +
+                            "Error Detail:\n" + e.toString());
+            lbl.setStyle(
+                    "-fx-text-fill: #ffedc3; -fx-font-family: 'Cinzel'; -fx-font-size: 14px; -fx-alignment: center; -fx-text-alignment: center;");
+
             placeholder.getChildren().add(lbl);
             return placeholder;
         }
@@ -156,14 +160,22 @@ public class SceneRouter {
      */
     private String getFXMLPathForScreen(Screen screen) {
         switch (screen) {
-            case SPLASH_LOADING: return "/fxml/screens/SplashLoading.fxml";
-            case MAIN_MENU: return "/fxml/screens/MainMenu.fxml";
-            case MANAGE_PLUGINS: return "/fxml/screens/ManagePlugins.fxml";
-            case LOAD_GAME: return "/fxml/screens/LoadGame.fxml";
-            case NEW_GAME: return "/fxml/screens/NewGame.fxml";
-            case PLAYER_SETTINGS: return "/fxml/screens/PlayerSettings.fxml";
-            case END_GAME: return "/fxml/screens/EndGame.fxml";
-            default: return "/fxml/screens/MainMenu.fxml";
+            case SPLASH_LOADING:
+                return "/fxml/screens/SplashLoading.fxml";
+            case MAIN_MENU:
+                return "/fxml/screens/MainMenu.fxml";
+            case MANAGE_PLUGINS:
+                return "/fxml/screens/ManagePlugins.fxml";
+            case LOAD_GAME:
+                return "/fxml/screens/LoadGame.fxml";
+            case NEW_GAME:
+                return "/fxml/screens/NewGame.fxml";
+            case PLAYER_SETTINGS:
+                return "/fxml/screens/PlayerSettings.fxml";
+            case END_GAME:
+                return "/fxml/screens/EndGame.fxml";
+            default:
+                return "/fxml/screens/MainMenu.fxml";
         }
     }
 }

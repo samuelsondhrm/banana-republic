@@ -1,6 +1,5 @@
 package org.bananarepublic.data;
 
-import org.bananarepublic.api.board.Tile;
 import org.bananarepublic.api.model.ResourceType;
 
 import java.util.List;
@@ -110,7 +109,8 @@ public record GameSnapshot(
      * @param name           display name
      * @param colorId        UI / piece color key
      * @param resources      resource cards in hand
-     * @param devCardsInHand development cards in hand (counts per save id, e.g. {@code KNIGHT})
+     * @param devCardsInHand development cards in hand (counts per save id, e.g.
+     *                       {@code KNIGHT})
      * @param roadsLeft      unused road pieces in supply
      * @param postsLeft      unused post (Pos Pantau) pieces in supply
      * @param labsLeft       unused lab pieces in supply

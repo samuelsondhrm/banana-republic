@@ -5,7 +5,7 @@ import javafx.scene.layout.Pane;
 
 /**
  * Controller for the pre-game StartMenuView container.
- * Lays the foundation for dynamic content routing. Latar belakang dikelola 
+ * Lays the foundation for dynamic content routing. Latar belakang dikelola
  * sepenuhnya secara terpusat oleh JavaFX CSS Engine.
  */
 public class StartMenuController {
@@ -15,6 +15,7 @@ public class StartMenuController {
 
     @FXML
     public void initialize() {
-        // Background loading is fully managed by CSS for robust multi-module compile assets
+        // Background loading is fully managed by CSS for robust multi-module compile
+        // assets
     }
 }

@@ -8,20 +8,18 @@ import javafx.beans.property.SimpleDoubleProperty;
  * Values are stored as doubles between 0.0 and 1.0.
  */
 public class VolumeSettings {
-    private static VolumeSettings instance;
+    private static final VolumeSettings INSTANCE = new VolumeSettings();
 
     // Default volume is 50%
     private final DoubleProperty masterVolume = new SimpleDoubleProperty(0.5);
     private final DoubleProperty musicVolume = new SimpleDoubleProperty(0.5);
     private final DoubleProperty sfxVolume = new SimpleDoubleProperty(0.5);
 
-    private VolumeSettings() {}
+    private VolumeSettings() {
+    }
 
     public static VolumeSettings getInstance() {
-        if (instance == null) {
-            instance = new VolumeSettings();
-        }
-        return instance;
+        return INSTANCE;
     }
 
     public DoubleProperty masterVolumeProperty() {

@@ -44,12 +44,12 @@ public class StealPopupController {
 
     public void setPlayers(List<PlayerViewModel> players) {
         playersContainer.getChildren().clear();
-        
+
         for (PlayerViewModel player : players) {
             VBox playerBox = new VBox(10);
             playerBox.setAlignment(Pos.TOP_CENTER);
             playerBox.setCursor(Cursor.HAND);
-            
+
             Circle avatar = new Circle(25);
             try {
                 avatar.setFill(Color.web(player.colorIdProperty().get()));
@@ -58,16 +58,17 @@ public class StealPopupController {
             }
             avatar.setStroke(Color.BLACK);
             avatar.setStrokeWidth(2);
-            
+
             Label nameLabel = new Label(player.nameProperty().get());
-            nameLabel.setStyle("-fx-font-family: 'Cinzel'; -fx-font-size: 16px; -fx-text-fill: #3d2b1f; -fx-font-weight: bold;");
-            
+            nameLabel.setStyle(
+                    "-fx-font-family: 'Cinzel'; -fx-font-size: 16px; -fx-text-fill: #3d2b1f; -fx-font-weight: bold;");
+
             playerBox.getChildren().addAll(avatar, nameLabel);
-            
+
             playerBox.setOnMouseClicked(e -> {
                 selectPlayer(playerBox, avatar, player);
             });
-            
+
             playersContainer.getChildren().add(playerBox);
         }
     }
@@ -76,7 +77,7 @@ public class StealPopupController {
         org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         this.selectedPlayer = player;
         confirmButton.setDisable(false);
-        
+
         for (javafx.scene.Node node : playersContainer.getChildren()) {
             if (node instanceof VBox) {
                 VBox box = (VBox) node;
@@ -88,7 +89,7 @@ public class StealPopupController {
                 }
             }
         }
-        
+
         avatar.setStroke(Color.WHITE);
         avatar.setStrokeWidth(4);
         DropShadow glow = new DropShadow();

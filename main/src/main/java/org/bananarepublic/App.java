@@ -22,7 +22,8 @@ public class App extends Application {
 
         primaryStage.setTitle("Banana Republic");
 
-        // Pre-initialize scene to prevent size layout shifts and preserve premium scaling
+        // Pre-initialize scene to prevent size layout shifts and preserve premium
+        // scaling
         Scene scene = new Scene(new StackPane(), width, height);
         primaryStage.setScene(scene);
 

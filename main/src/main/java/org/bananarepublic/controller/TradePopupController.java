@@ -2,15 +2,10 @@ package org.bananarepublic.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.image.ImageView;
-import javafx.scene.image.Image;
 import javafx.scene.shape.Circle;
 import javafx.scene.paint.Color;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import org.bananarepublic.api.model.ResourceType;
 import org.bananarepublic.viewmodel.GameViewModel;
 import org.bananarepublic.viewmodel.PlayerViewModel;
@@ -38,6 +33,7 @@ public class TradePopupController extends BaseController {
     @FXML
     private Button tradePlayerBtn;
 
+    // TODO: Unused attribute, hapus aja kalau ga perlu
     private GameViewModel gameVM;
     private PlayerViewModel activePlayer;
     private final Map<ResourceType, Integer> wantSelection = new HashMap<>();

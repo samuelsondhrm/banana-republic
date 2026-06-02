@@ -1,10 +1,7 @@
 package org.bananarepublic.controller;
 
-import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.control.Button;
-import javafx.scene.layout.StackPane;
+import java.io.IOException;
+
 import org.bananarepublic.core.game.GameContext;
 import org.bananarepublic.data.GameSaveService;
 import org.bananarepublic.data.GameSnapshot;
@@ -13,8 +10,11 @@ import org.bananarepublic.data.SavePaths;
 import org.bananarepublic.view.SceneRouter;
 import org.bananarepublic.viewmodel.GameViewModel;
 
-import java.io.IOException;
-import java.nio.file.Path;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.control.Button;
+import javafx.scene.layout.StackPane;
 
 /**
  * Controller for the LoadGame pre-game screen.
@@ -43,7 +43,6 @@ public class LoadGameController extends BaseController {
                 return;
             }
 
-            Path savePath = SavePaths.slotFile(slotIndex);
             StackPane root = (StackPane) backBtn.getScene().getRoot();
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/fxml/popups/ConfirmationPopup.fxml"));
@@ -54,9 +53,16 @@ public class LoadGameController extends BaseController {
                     "Are you sure you want to load\nslot " + slotIndex + "?",
                     () -> {
                         try {
+
                             GameSnapshot snapshot = GameSaveService.loadFromSlot(slotIndex);
                             GameContext context = GameSnapshotRestore.restore(snapshot);
-                            GameViewModel gvm = new GameViewModel(context, snapshot.turn());
+
+                            // TODO: The constructor GameViewModel(GameContext, GameSnapshot.Turn) is
+                            // undefined
+
+                            // GameViewModel gvm = new GameViewModel(context, snapshot.turn());
+                            GameViewModel gvm = new GameViewModel(context);
+
                             AppSession.getInstance().setGameViewModel(gvm);
                             SceneRouter.getInstance().navigateTo(SceneRouter.Screen.GAME);
                         } catch (Exception e) {

@@ -87,12 +87,12 @@ public final class GameSaveService {
     /**
      * Captures and saves the current game to a slot.
      *
-     * @param slotIndex            slot index
-     * @param context              live game
-     * @param phase                turn phase for the save file
-     * @param timerSecondsLeft     timer value
+     * @param slotIndex             slot index
+     * @param context               live game
+     * @param phase                 turn phase for the save file
+     * @param timerSecondsLeft      timer value
      * @param devCardBoughtThisTurn dev card flag
-     * @param robberPhaseComplete  robber flag
+     * @param robberPhaseComplete   robber flag
      * @throws SaveLoadException if validation fails
      * @throws IOException       if write fails
      */

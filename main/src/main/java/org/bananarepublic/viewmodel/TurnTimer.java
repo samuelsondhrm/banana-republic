@@ -6,7 +6,6 @@ import javafx.beans.property.SimpleIntegerProperty;
 import java.util.Timer;
 import java.util.TimerTask;
 
-
 // utility class to manage the turn countdown timer that runs in a background thread
 public class TurnTimer {
     private final IntegerProperty secondsRemaining = new SimpleIntegerProperty(0);
@@ -20,6 +19,7 @@ public class TurnTimer {
 
     /**
      * Sets the action to be executed when the timer reaches 0.
+     * 
      * @param onTimeUpAction The action to execute.
      */
     public void setOnTimeUp(Runnable onTimeUpAction) {
@@ -50,7 +50,7 @@ public class TurnTimer {
      */
     public void start() {
         stop(); // Ensure any existing timer is stopped
-        
+
         Platform.runLater(() -> secondsRemaining.set(maxSeconds));
 
         timer = new Timer("TurnTimer-Thread", true); // Run as daemon thread

@@ -23,9 +23,11 @@ public class PlayerCardController {
     private Label resourceLabel;
     @FXML
     private Label devCardLabel;
+    @FXML
+    private Label currentTurnBadge;
 
     // Binds all labels to the given PlayerViewModel via JavaFX property binding.
-    public void bind(PlayerViewModel pvm) {
+    public void bind(PlayerViewModel pvm, javafx.beans.property.IntegerProperty currentPlayerIdProperty) {
         colorIndicator.setStyle(
                 "-fx-background-color: " + pvm.colorIdProperty().get() + "; " +
                         "-fx-min-width: 16; -fx-min-height: 16; -fx-pref-width: 16; -fx-pref-height: 16; -fx-max-width: 16; -fx-max-height: 16; -fx-background-radius: 50%;");
@@ -36,5 +38,8 @@ public class PlayerCardController {
         labsLabel.textProperty().bind(pvm.labsPlacedProperty().asString("%d/4"));
         resourceLabel.textProperty().bind(pvm.resourceCountProperty().asString("RESOURCE: %d"));
         devCardLabel.textProperty().bind(pvm.devCardCountProperty().asString("DEV CARDS: %d"));
+
+        currentTurnBadge.visibleProperty().bind(currentPlayerIdProperty.isEqualTo(pvm.getPlayerId()));
+        currentTurnBadge.managedProperty().bind(currentPlayerIdProperty.isEqualTo(pvm.getPlayerId()));
     }
 }

@@ -11,12 +11,13 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Singleton class to handle playing BGM (Background Music) and SFX (Sound Effects).
+ * Singleton class to handle playing BGM (Background Music) and SFX (Sound
+ * Effects).
  * It listens to VolumeSettings to adjust the playback volumes automatically.
  */
 public class AudioManager {
-    private static AudioManager instance;
-    
+    private static final AudioManager INSTANCE = new AudioManager();
+
     private MediaPlayer bgmPlayer;
     private final Map<String, AudioClip> sfxCache = new HashMap<>();
     private final Map<String, Media> bgmCache = new HashMap<>();
@@ -25,25 +26,22 @@ public class AudioManager {
 
     private AudioManager() {
         VolumeSettings settings = VolumeSettings.getInstance();
-        
+
         // Create a reactive binding for BGM volume
         bgmVolumeBinding = Bindings.createDoubleBinding(
-            () -> settings.getMasterVolume() * settings.getMusicVolume(),
-            settings.masterVolumeProperty(),
-            settings.musicVolumeProperty()
-        );
+                () -> settings.getMasterVolume() * settings.getMusicVolume(),
+                settings.masterVolumeProperty(),
+                settings.musicVolumeProperty());
     }
 
     public static AudioManager getInstance() {
-        if (instance == null) {
-            instance = new AudioManager();
-        }
-        return instance;
+        return INSTANCE;
     }
 
     /**
      * Plays background music from the given resource path.
      * The music will loop indefinitely.
+     * 
      * @param resourcePath path to the audio file (e.g. "/audio/bgm.mp3")
      */
     public void playBgm(String resourcePath) {
@@ -66,7 +64,7 @@ public class AudioManager {
                 bgmPlayer.dispose();
                 bgmPlayer = null;
             }
-            
+
             try {
                 URL url = getClass().getResource(resourcePath);
                 System.out.println("[AudioManager] Resource URL: " + url);
@@ -76,20 +74,22 @@ public class AudioManager {
                 }
 
                 Media media = bgmCache.computeIfAbsent(resourcePath, path -> new Media(url.toExternalForm()));
-                
+
                 bgmPlayer = new MediaPlayer(media);
                 bgmPlayer.setCycleCount(MediaPlayer.INDEFINITE); // Loop forever
                 bgmPlayer.volumeProperty().bind(bgmVolumeBinding);
-                
+
                 bgmPlayer.setOnError(() -> {
                     System.err.println("[AudioManager] MediaPlayer error: " + bgmPlayer.getError());
                     if (bgmPlayer.getError() != null) {
                         bgmPlayer.getError().printStackTrace();
                     }
-                    
-                    // Fallback to /audio/bgm.mp3 if /audio/menu-bgm.mp3 or /audio/endgame-bgm.mp3 fails to play
+
+                    // Fallback to /audio/bgm.mp3 if /audio/menu-bgm.mp3 or /audio/endgame-bgm.mp3
+                    // fails to play
                     if ("/audio/menu-bgm.mp3".equals(resourcePath) || "/audio/endgame-bgm.mp3".equals(resourcePath)) {
-                        System.out.println("[AudioManager] Failed to play " + resourcePath + ". Falling back to /audio/bgm.mp3");
+                        System.out.println(
+                                "[AudioManager] Failed to play " + resourcePath + ". Falling back to /audio/bgm.mp3");
                         Platform.runLater(() -> playBgm("/audio/bgm.mp3"));
                     }
                 });
@@ -148,6 +148,7 @@ public class AudioManager {
     /**
      * Plays a sound effect once from the given resource path.
      * Files are cached after the first load for faster playback.
+     * 
      * @param resourcePath path to the audio file (e.g. "/audio/click.wav")
      */
     public void playSfx(String resourcePath) {
@@ -160,7 +161,7 @@ public class AudioManager {
                 }
                 return new AudioClip(url.toExternalForm());
             });
-            
+
             if (clip != null) {
                 VolumeSettings settings = VolumeSettings.getInstance();
                 double effectiveVolume = settings.getMasterVolume() * settings.getSfxVolume();
@@ -170,6 +171,5 @@ public class AudioManager {
             System.err.println("Failed to play SFX: " + e.getMessage());
         }
     }
-
 
 }

@@ -62,7 +62,6 @@ public final class GameSnapshotJsonMapper {
      * @throws IllegalArgumentException if {@code version} is unsupported or a
      *                                  required field is invalid
      */
-    @SuppressWarnings("unchecked")
     private static GameSnapshot fromRootMap(Map<String, Object> root) {
         int version = asInt(root.get("version"), "version");
         if (version < 1 || version > GameSnapshot.CURRENT_FORMAT_VERSION) {
@@ -178,7 +177,8 @@ public final class GameSnapshotJsonMapper {
                         return new GameSnapshot.Structure(
                                 asString(s.get("vertexId"), "structure.vertexId"),
                                 asInt(s.get("ownerId"), "structure.ownerId"),
-                                enumValue(typeName, org.bananarepublic.api.model.Structure.Type.class, "structure.type"));
+                                enumValue(typeName, org.bananarepublic.api.model.Structure.Type.class,
+                                        "structure.type"));
                     })
                     .toList();
         }
@@ -262,7 +262,6 @@ public final class GameSnapshotJsonMapper {
     /**
      * Parses development card counts keyed by save id string.
      */
-    @SuppressWarnings("unchecked")
     private static Map<String, Integer> parseDevCardMap(Object value) {
         if (value == null) {
             return Map.of();
@@ -507,9 +506,11 @@ public final class GameSnapshotJsonMapper {
                 case 'n' -> parseLiteral("null", null);
                 default -> {
                     if (c == '-' || Character.isDigit(c)) {
+
                         yield parseNumber();
                     }
                     throw new JsonParseException("Unexpected character '" + c + "'", index);
+
                 }
             };
         }

@@ -32,11 +32,11 @@ public final class GameSnapshotCapture {
     /**
      * Captures the full game state for persistence.
      *
-     * @param context            live game engine
-     * @param phase              UI / flow phase to store
-     * @param timerSecondsLeft   trade/build timer seconds remaining
+     * @param context               live game engine
+     * @param phase                 UI / flow phase to store
+     * @param timerSecondsLeft      trade/build timer seconds remaining
      * @param devCardBoughtThisTurn whether a dev card was bought this turn
-     * @param robberPhaseComplete whether robber resolution finished
+     * @param robberPhaseComplete   whether robber resolution finished
      * @return immutable snapshot
      */
     public static GameSnapshot capture(
@@ -50,7 +50,8 @@ public final class GameSnapshotCapture {
         List<GameSnapshot.Player> players = capturePlayers(context);
         GameSnapshot.Placements placements = capturePlacements(board);
         GameSnapshot.SpecialAwards awards = captureAwards(context);
-        GameSnapshot.Turn turn = captureTurn(context, phase, timerSecondsLeft, devCardBoughtThisTurn, robberPhaseComplete);
+        GameSnapshot.Turn turn = captureTurn(context, phase, timerSecondsLeft, devCardBoughtThisTurn,
+                robberPhaseComplete);
         Map<ResourceType, Integer> bank = captureBank(context);
         Map<String, Integer> deck = captureDeck(context);
         GameSnapshot.Meta meta = new GameSnapshot.Meta("standard", "MID_TURN");

@@ -21,7 +21,8 @@ public final class GameSnapshotLoader {
      *
      * @param path absolute or relative path to a {@code .json} save file
      * @return parsed immutable snapshot
-     * @throws SaveLoadException if the file is missing, JSON is invalid, or schema checks fail
+     * @throws SaveLoadException if the file is missing, JSON is invalid, or schema
+     *                           checks fail
      * @throws IOException       if the file cannot be read
      */
     public static GameSnapshot load(Path path) throws SaveLoadException, IOException {
@@ -83,6 +84,8 @@ public final class GameSnapshotLoader {
     }
 
     /**
+     * <<<<<<< HEAD
+     * 
      * @deprecated use {@link SavePaths#DEFAULT_EXAMPLE_FILE}
      */
     @Deprecated
@@ -95,7 +98,12 @@ public final class GameSnapshotLoader {
     public static final String SAVES_DIR_NAME = SavePaths.SAVES_DIR_NAME;
 
     /**
-     * Checked exception for load/parse failures (invalid JSON, bad version, missing fields).
+     * Checked exception for load/parse failures (invalid JSON, bad version, missing
+     * fields).
+     * =======
+     * Checked exception for load/parse failures (invalid JSON, bad version, missing
+     * fields).
+     * >>>>>>> main
      */
     public static class SaveLoadException extends Exception {
 

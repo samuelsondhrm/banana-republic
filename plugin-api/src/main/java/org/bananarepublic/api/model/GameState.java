@@ -1,7 +1,6 @@
 package org.bananarepublic.api.model;
 
 import java.util.Collection;
-import java.util.List;
 import java.util.Optional;
 
 import org.bananarepublic.api.board.Board;
