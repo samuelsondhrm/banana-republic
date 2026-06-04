@@ -2,6 +2,7 @@ package org.bananarepublic.viewmodel;
 
 import javafx.beans.property.*;
 import org.bananarepublic.api.model.Player;
+import org.bananarepublic.api.model.PlayerStrategy;
 import org.bananarepublic.api.model.ResourceType;
 
 /**
@@ -10,7 +11,7 @@ import org.bananarepublic.api.model.ResourceType;
 public class PlayerViewModel {
 
     private final Player corePlayer;
-
+    // private final PlayerStrategy botStrategy;
     private final StringProperty name;
     private final StringProperty colorId;
     private final IntegerProperty publicVp;
@@ -120,6 +121,7 @@ public class PlayerViewModel {
     public BooleanProperty isActiveProperty() {
         return isActive;
     }
+
 
     public int getTotalVp() {
         return corePlayer.getSecretPoints();

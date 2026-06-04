@@ -33,9 +33,54 @@ public final class PluginLoader {
                         "Plugin class '" + className + "' does not implement " + pluginInterface.getName());
             }
             return pluginInterface.cast(clazz.getDeclaredConstructor().newInstance());
+        } catch (ClassNotFoundException cnfe) {
+            try (java.util.jar.JarFile jar = new java.util.jar.JarFile(jarFile)) {
+                java.util.Enumeration<java.util.jar.JarEntry> entries = jar.entries();
+                while (entries.hasMoreElements()) {
+                    java.util.jar.JarEntry entry = entries.nextElement();
+                    if (entry.isDirectory() || !entry.getName().endsWith(".class")) {
+                        continue;
+                    }
+                    String name = entry.getName().substring(0, entry.getName().length() - 6).replace('/', '.');
+                    try {
+                        Class<?> clazz = Class.forName(name, true, classLoader);
+                        if (pluginInterface.isAssignableFrom(clazz) && !clazz.isInterface() && !java.lang.reflect.Modifier.isAbstract(clazz.getModifiers())) {
+                            return pluginInterface.cast(clazz.getDeclaredConstructor().newInstance());
+                        }
+                    } catch (Throwable t) {
+                    }
+                }
+            }
+            classLoader.close();
+            throw cnfe;
         } catch (Exception e) {
             classLoader.close();
             throw e;
         }
+    }
+
+    public static <T> T loadPlugin(File jarFile, Class<T> pluginInterface) throws Exception {
+        URL[] urls = { jarFile.toURI().toURL() };
+        URLClassLoader classLoader = new URLClassLoader(urls, PluginLoader.class.getClassLoader());
+        try (java.util.jar.JarFile jar = new java.util.jar.JarFile(jarFile)) {
+            java.util.Enumeration<java.util.jar.JarEntry> entries = jar.entries();
+            while (entries.hasMoreElements()) {
+                java.util.jar.JarEntry entry = entries.nextElement();
+                if (entry.isDirectory() || !entry.getName().endsWith(".class")) {
+                    continue;
+                }
+                String className = entry.getName().substring(0, entry.getName().length() - 6).replace('/', '.');
+                try {
+                    Class<?> clazz = Class.forName(className, true, classLoader);
+                    if (pluginInterface.isAssignableFrom(clazz) && !clazz.isInterface() && !java.lang.reflect.Modifier.isAbstract(clazz.getModifiers())) {
+                        return pluginInterface.cast(clazz.getDeclaredConstructor().newInstance());
+                    }
+                } catch (Throwable t) {
+                    // Ignore
+                }
+            }
+        }
+        classLoader.close();
+        throw new ClassNotFoundException("No class implementing " + pluginInterface.getName() + " found in " + jarFile.getName());
     }
 }

@@ -19,6 +19,10 @@ import org.bananarepublic.core.game.GameContext;
 
 import java.util.List;
 import java.util.Map;
+import java.io.File;
+import org.bananarepublic.controller.DefaultGameSetup.PlayerConfig;
+import org.bananarepublic.api.model.PlayerStrategy;
+import org.bananarepublic.loader.PluginLoader;
 
 /**
  * Central ViewModel bridging Core (Mediator) and JavaFX View.
@@ -52,6 +56,8 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
     private final TurnTimer timer;
     private java.util.function.Consumer<List<PlayerViewModel>> onStealTargetsFound;
 
+    private final Map<Integer, PlayerStrategy> botStrategies = new java.util.HashMap<>();
+
     public ObservableList<PlayerViewModel> getPlayers() {
         return playerViewModels;
     }
@@ -70,6 +76,51 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
         this.timer.setOnTimeUp(() -> Platform.runLater(this::endTurn));
         this.board = (ConcreteBoard) gameState.getBoard();
         initializer.initialize(this);
+    }
+
+    public void initializeBotStrategies(List<PlayerConfig> configs) {
+        for (int i = 0; i < configs.size(); i++) {
+            PlayerConfig cfg = configs.get(i);
+            if (cfg.type() != null && !cfg.type().equals("Human")) {
+                try {
+                    int playerId = i;
+                    File jarFile = new File("plugins/" + cfg.type().toLowerCase());
+                    if (!jarFile.exists()) {
+                        jarFile = new File("main/plugins/" + cfg.type().toLowerCase());
+                    }
+                    if (!jarFile.exists()) {
+                        jarFile = new File("../plugins/" + cfg.type().toLowerCase());
+                    }
+                    
+                    String botJarName = cfg.type();
+                    if (botJarName.toLowerCase().endsWith(".jar")) {
+                        botJarName = botJarName.substring(0, botJarName.length() - 4);
+                    }
+                    String botClassNameOnly = "";
+                    if (botJarName.length() > 0) {
+                        botClassNameOnly = botJarName.substring(0, 1).toUpperCase() + botJarName.substring(1).toLowerCase();
+                        if (botClassNameOnly.endsWith("bot")) {
+                            botClassNameOnly = botClassNameOnly.substring(0, botClassNameOnly.length() - 3) + "Bot";
+                        }
+                    }
+                    String botClassName = "org.bananarepublic.plugin.bot." + botClassNameOnly;
+
+                    PlayerStrategy strategy = null;
+                    try {
+                        strategy = PluginLoader.loadPlugin(jarFile, botClassName, PlayerStrategy.class);
+                    } catch (Exception e) {
+                        strategy = PluginLoader.loadPlugin(jarFile, PlayerStrategy.class);
+                    }
+                    botStrategies.put(playerId, strategy);
+                } catch (Exception e) {
+                    System.err.println("Failed to load bot strategy for player " + cfg.name() + ": " + e.getMessage());
+                }
+            }
+        }
+    }
+
+    public Map<Integer, PlayerStrategy> getBotStrategies() {
+        return botStrategies;
     }
 
     // ========== COMMANDS ==========
@@ -312,7 +363,7 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
 
     // ========== SYNC ==========
 
-    void syncFromState(boolean isTurnChange) {
+    public void syncFromState(boolean isTurnChange) {
         if (gameState == null)
             return;
 
@@ -349,7 +400,7 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
         });
     }
 
-    void syncFromState() {
+    public void syncFromState() {
         syncFromState(false);
     }
 
@@ -449,6 +500,10 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
 
     public GameContext getGameContext() {
         return (GameContext) gameState;
+    }
+
+    public GameState getGameState() {
+        return gameState;
     }
 
     public ConcreteBoard getBoard() {
