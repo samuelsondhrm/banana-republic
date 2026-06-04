@@ -62,9 +62,7 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
 
     // ========== CONSTRUCTORS ==========
 
-    /**
-     * Real mode — wraps a live GameState.
-     */
+
     public GameViewModel(GameState gameState) {
         this.gameState = gameState;
         this.initializer = new StateInitializer();
