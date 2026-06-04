@@ -114,7 +114,6 @@ public class ConcreteConstruction implements Construction {
             state.getSetup().nextTurn();
 
             if (!isSetupPhase()) {
-                // Setup completed
                 state.setCurrentPlayerIndex(0);
                 state.setTurnCounter(1);
             } else {
