@@ -24,12 +24,11 @@ import java.io.IOException;
  */
 public class ManagePluginsController extends BaseController {
 
-    // Dummy list of plugins
-    // TODO: Remove, ganti jadi tanda + biar user load sendiri aja,
-    // atau gantinya dibuat autodetect dari folder plugins/
-    public static final ObservableList<String> dummyPlugins = FXCollections.observableArrayList(
-            "GREEDYBOT.JAR",
-            "AGGRESSIVEBOT.JAR");
+    public static final ObservableList<String> dummyPlugins = FXCollections.observableArrayList();
+
+    static {
+        scanPluginsFolder();
+    }
 
     @FXML
     private ListView<String> pluginListView;
@@ -40,8 +39,33 @@ public class ManagePluginsController extends BaseController {
     @FXML
     private Button backBtn;
 
+    public static void scanPluginsFolder() {
+        dummyPlugins.clear();
+        java.io.File pluginsDir = new java.io.File("plugins");
+        if (!pluginsDir.exists() || !pluginsDir.isDirectory()) {
+            pluginsDir = new java.io.File("main/plugins");
+        }
+        if (!pluginsDir.exists() || !pluginsDir.isDirectory()) {
+            pluginsDir = new java.io.File("../plugins");
+        }
+        if (pluginsDir.exists() && pluginsDir.isDirectory()) {
+            java.io.File[] files = pluginsDir.listFiles((dir, name) -> name.toLowerCase().endsWith(".jar"));
+            if (files != null) {
+                for (java.io.File file : files) {
+                    dummyPlugins.add(file.getName().toUpperCase());
+                }
+            }
+        }
+        // If still empty, add default dummies so it's not empty/broken
+        if (dummyPlugins.isEmpty()) {
+            dummyPlugins.addAll("GREEDYBOT.JAR", "AGGRESSIVEBOT.JAR");
+        }
+    }
+
     @FXML
     public void initialize() {
+        scanPluginsFolder();
+
         // Bind the list view to the dummy plugins list
         pluginListView.setItems(dummyPlugins);
 
@@ -101,7 +125,19 @@ public class ManagePluginsController extends BaseController {
             ConfirmationPopupController controller = loader.getController();
             controller.init(
                     "Are you sure you want to delete\n" + item.toUpperCase() + "?",
-                    () -> dummyPlugins.remove(item));
+                    () -> {
+                        dummyPlugins.remove(item);
+                        java.io.File pluginsDir = new java.io.File("plugins");
+                        if (!pluginsDir.exists() || !pluginsDir.isDirectory()) {
+                            pluginsDir = new java.io.File("main/plugins");
+                        }
+                        if (pluginsDir.exists() && pluginsDir.isDirectory()) {
+                            java.io.File file = new java.io.File(pluginsDir, item.toLowerCase());
+                            if (file.exists()) {
+                                file.delete();
+                            }
+                        }
+                    });
 
             root.getChildren().add(popup);
         } catch (IOException e) {

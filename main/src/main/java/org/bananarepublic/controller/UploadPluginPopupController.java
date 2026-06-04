@@ -90,6 +90,29 @@ public class UploadPluginPopupController extends BaseController {
             return;
         }
 
+        try {
+            java.io.File destDir = new java.io.File("plugins");
+            if (!destDir.exists() || !destDir.isDirectory()) {
+                destDir = new java.io.File("main/plugins");
+            }
+            if (!destDir.exists()) {
+                destDir.mkdirs();
+            }
+            java.io.File destFile = new java.io.File(destDir, name.toLowerCase());
+            java.nio.file.Files.copy(selectedJarFile.toPath(), destFile.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+
+            if (destDir.getPath().equals("plugins")) {
+                java.io.File mainPluginsDir = new java.io.File("main/plugins");
+                if (mainPluginsDir.exists() && mainPluginsDir.isDirectory()) {
+                    java.nio.file.Files.copy(selectedJarFile.toPath(), new java.io.File(mainPluginsDir, name.toLowerCase()).toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                }
+            }
+        } catch (java.io.IOException e) {
+            showError("Failed to copy plugin: " + e.getMessage());
+            e.printStackTrace();
+            return;
+        }
+
         ManagePluginsController.dummyPlugins.add(name);
         closePopup();
     }

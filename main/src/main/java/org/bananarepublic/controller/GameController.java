@@ -2,6 +2,8 @@ package org.bananarepublic.controller;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import org.bananarepublic.api.model.PlayerStrategy;
+import javafx.animation.PauseTransition;
 import javafx.scene.Parent;
 import javafx.scene.image.Image;
 import javafx.scene.control.Label;
@@ -174,13 +176,44 @@ public class GameController extends BaseController {
                         .filter(p -> p.getPlayerId() == newId.intValue())
                         .findFirst().orElse(null);
                 if (nextPlayer != null) {
-                    showTurnTransitionOverlay(
-                            "Turn Complete",
-                            nextPlayer.nameProperty().get(),
-                            nextPlayer.colorIdProperty().get());
+                    PlayerStrategy strategy = gameVM.getBotStrategies().get(newId.intValue());
+                    if (strategy != null) {
+                        showTurnTransitionOverlay(
+                                "Turn Complete (Bot)",
+                                nextPlayer.nameProperty().get(),
+                                nextPlayer.colorIdProperty().get(),
+                                () -> triggerBotTurn(strategy)
+                        );
+                    } else {
+                        showTurnTransitionOverlay(
+                                "Turn Complete",
+                                nextPlayer.nameProperty().get(),
+                                nextPlayer.colorIdProperty().get());
+                    }
                 }
             }
         });
+
+        // Trigger bot turn if the starting player is a Bot
+        int initialPlayerId = gameVM.currentPlayerIdProperty().get();
+        if (initialPlayerId != -1) {
+            PlayerStrategy strategy = gameVM.getBotStrategies().get(initialPlayerId);
+            if (strategy != null) {
+                PlayerViewModel firstPlayer = gameVM.getPlayerViewModels().stream()
+                        .filter(p -> p.getPlayerId() == initialPlayerId)
+                        .findFirst().orElse(null);
+                if (firstPlayer != null) {
+                    javafx.application.Platform.runLater(() -> {
+                        showTurnTransitionOverlay(
+                                "Turn Start (Bot)",
+                                firstPlayer.nameProperty().get(),
+                                firstPlayer.colorIdProperty().get(),
+                                () -> triggerBotTurn(strategy)
+                        );
+                    });
+                }
+            }
+        }
 
         // Debug key: Shift+S to preview StealPopup with dummy players
         rootPane.sceneProperty().addListener((obs, oldScene, newScene) -> {
@@ -530,6 +563,20 @@ public class GameController extends BaseController {
 
             rootPane.getChildren().add(overlay);
             org.bananarepublic.viewmodel.AudioManager.getInstance().playSfx("/audio/turn-sfx.mp3");
+
+            if (message.contains("Bot")) {
+                PauseTransition pause = new PauseTransition(Duration.seconds(1));
+                pause.setOnFinished(e -> {
+                    rootPane.getChildren().remove(overlay);
+                    if (playerHandBox != null) {
+                        playerHandBox.setVisible(true);
+                    }
+                    if (customCallback != null) {
+                        customCallback.run();
+                    }
+                });
+                pause.play();
+            }
         } catch (IOException e) {
             System.err.println("Error showing TurnTransitionOverlay: " + e.getMessage());
             e.printStackTrace();
@@ -538,6 +585,23 @@ public class GameController extends BaseController {
 
     private void showTurnTransitionOverlay(String message, String playerName, String playerColorHex) {
         showTurnTransitionOverlay(message, playerName, playerColorHex, null);
+    }
+
+    private void triggerBotTurn(PlayerStrategy strategy) {
+        rootPane.setDisable(true);
+        new Thread(() -> {
+            try {
+                strategy.takeTurn(gameVM.getGameState());
+            } catch (Exception e) {
+                System.err.println("Error running bot turn strategy: " + e.getMessage());
+                e.printStackTrace();
+            } finally {
+                javafx.application.Platform.runLater(() -> {
+                    gameVM.syncFromState();
+                    rootPane.setDisable(false);
+                });
+            }
+        }).start();
     }
 
     private void bindToViewModel() {

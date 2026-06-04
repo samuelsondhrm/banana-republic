@@ -174,7 +174,7 @@ public class PlayerSettingsController extends BaseController {
                 name3.getText().trim(), name4.getText().trim() };
         Color[] fxColors = { (Color) color1.getFill(), (Color) color2.getFill(),
                 (Color) color3.getFill(), (Color) color4.getFill() };
-
+        String[] types = { type1.getValue(), type2.getValue(), type3.getValue(), type4.getValue() };
         List<DefaultGameSetup.PlayerConfig> configs = new ArrayList<>();
         for (int i = 0; i < playerCount; i++) {
             String hex = String.format("#%02X%02X%02X",
@@ -182,13 +182,13 @@ public class PlayerSettingsController extends BaseController {
                     (int) (fxColors[i].getGreen() * 255),
                     (int) (fxColors[i].getBlue() * 255));
             String colorName = CardUIHelper.getColorName(hex);
-            configs.add(new DefaultGameSetup.PlayerConfig(names[i], hex, colorName));
+            configs.add(new DefaultGameSetup.PlayerConfig(names[i], hex, colorName, types[i]));
         }
 
         GameState gameState = new GameContext(new DefaultGameSetup(configs));
         GameViewModel gvm = new GameViewModel(gameState);
+        gvm.initializeBotStrategies(configs);
         AppSession.getInstance().setGameViewModel(gvm);
-
         SceneRouter.getInstance().navigateTo(SceneRouter.Screen.GAME);
     }
 
