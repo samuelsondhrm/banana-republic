@@ -401,7 +401,7 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
             }
 
             isTradePhase.set(gameState.isTradePhase());
-            canEndTurn.set((gameState.isSetupPhase() || isTradePhase.get()) && !gameState.isGameOver());
+            canEndTurn.set(isTradePhase.get() && !gameState.isGameOver());
 
             gameState.getWinner().ifPresent(winner -> canDeclareVictory.set(winner.getId() == currentPlayerId.get()));
             boardUpdated.set(!boardUpdated.get());
