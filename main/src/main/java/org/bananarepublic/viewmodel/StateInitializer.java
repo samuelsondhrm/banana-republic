@@ -226,6 +226,29 @@ public class StateInitializer implements GameViewModelInitializer {
         Player current = vm.getGameContext().getCurrentPlayer();
         vm.getGameContext().movePurpleNimon(current, vm.getBoard(), targetTile.coordinate());
         vm.syncFromState();
+
+        // Cari pemain yang punya struktur di tile target (kecuali pemain aktif dan yang tidak memiliki resource)
+        List<Player> stealCandidates = vm.getBoard().getVertices(targetTile).stream()
+                .filter(v -> v.getStructure() != null)
+                .map(v -> v.getStructure().getOwner())
+                .filter(p -> p.getId() != current.getId() && p.getTotalResourceCount() > 0)
+                .distinct()
+                .toList();
+
+        if (!stealCandidates.isEmpty() && vm.getOnStealTargetsFound() != null) {
+            List<PlayerViewModel> targetVMs = stealCandidates.stream()
+                    .map(p -> vm.getPlayerViewModels().stream()
+                            .filter(pvm -> pvm.getPlayerId() == p.getId())
+                            .findFirst().orElse(null))
+                    .filter(java.util.Objects::nonNull)
+                    .toList();
+
+            if (!targetVMs.isEmpty()) {
+                vm.getOnStealTargetsFound().accept(targetVMs);
+                return;
+            }
+        }
+
         vm.interactionModeProperty().set(BoardInteractionMode.IDLE);
     }
 
