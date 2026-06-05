@@ -33,6 +33,11 @@ public class DicePanelController {
         this.onDiceClicked = callback;
     }
 
+    public void bindDisableState(javafx.beans.property.BooleanProperty canRollDice) {
+        dice1Box.disableProperty().bind(canRollDice.not());
+        dice2Box.disableProperty().bind(canRollDice.not());
+    }
+
     public void renderDiceFace(int index, int value) {
         StackPane targetBox = (index == 1) ? dice1Box : dice2Box;
         targetBox.getChildren().clear();

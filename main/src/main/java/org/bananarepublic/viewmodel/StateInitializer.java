@@ -89,6 +89,10 @@ public class StateInitializer implements GameViewModelInitializer {
 
     @Override
     public void rollDice(GameViewModel vm, Integer manualD1, Integer manualD2) {
+        if (!vm.canRollDiceProperty().get()) {
+            vm.getLogbookViewModel().addEntry("Dice rolling is not allowed at this time.");
+            return;
+        }
         try {
             Response<org.bananarepublic.api.model.DiceResult> response = (manualD1 != null && manualD2 != null)
                     ? vm.getGameContext().rollDice(manualD1, manualD2)
@@ -222,6 +226,29 @@ public class StateInitializer implements GameViewModelInitializer {
         Player current = vm.getGameContext().getCurrentPlayer();
         vm.getGameContext().movePurpleNimon(current, vm.getBoard(), targetTile.coordinate());
         vm.syncFromState();
+
+        // Cari pemain yang punya struktur di tile target (kecuali pemain aktif dan yang tidak memiliki resource)
+        List<Player> stealCandidates = vm.getBoard().getVertices(targetTile).stream()
+                .filter(v -> v.getStructure() != null)
+                .map(v -> v.getStructure().getOwner())
+                .filter(p -> p.getId() != current.getId() && p.getTotalResourceCount() > 0)
+                .distinct()
+                .toList();
+
+        if (!stealCandidates.isEmpty() && vm.getOnStealTargetsFound() != null) {
+            List<PlayerViewModel> targetVMs = stealCandidates.stream()
+                    .map(p -> vm.getPlayerViewModels().stream()
+                            .filter(pvm -> pvm.getPlayerId() == p.getId())
+                            .findFirst().orElse(null))
+                    .filter(java.util.Objects::nonNull)
+                    .toList();
+
+            if (!targetVMs.isEmpty()) {
+                vm.getOnStealTargetsFound().accept(targetVMs);
+                return;
+            }
+        }
+
         vm.interactionModeProperty().set(BoardInteractionMode.IDLE);
     }
 
@@ -261,6 +288,11 @@ public class StateInitializer implements GameViewModelInitializer {
 
     @Override
     public boolean canPlaceRoadAt(GameViewModel vm, Edge edge) {
-        return !edge.hasRoad();
+        if (edge.hasRoad()) return false;
+        if (vm.getGameContext().isSetupPhase()) {
+            Player current = vm.getGameContext().getCurrentPlayer();
+            return vm.getGameContext().getValidRoadPlacements(current).contains(edge);
+        }
+        return true;
     }
 }

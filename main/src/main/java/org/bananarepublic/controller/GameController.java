@@ -160,7 +160,12 @@ public class GameController extends BaseController {
             });
             dicePanelController.renderDiceFace(1, 6);
             dicePanelController.renderDiceFace(2, 6);
-            dicePanelController.setOnDiceClicked(() -> showDicePopup());
+            dicePanelController.setOnDiceClicked(() -> {
+                if (gameVM.canRollDiceProperty().get()) {
+                    showDicePopup();
+                }
+            });
+            dicePanelController.bindDisableState(gameVM.canRollDiceProperty());
         }
 
         // Set up hook for steal targets
@@ -224,6 +229,9 @@ public class GameController extends BaseController {
         });
 
         org.bananarepublic.viewmodel.AudioManager.getInstance().playBgm("/audio/bgm.mp3");
+
+        // Trigger initial sync to initialize all observable states correctly
+        javafx.application.Platform.runLater(() -> gameVM.syncFromState());
     }
 
     @FXML
