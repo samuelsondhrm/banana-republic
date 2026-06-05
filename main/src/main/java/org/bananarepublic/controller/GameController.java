@@ -229,6 +229,9 @@ public class GameController extends BaseController {
         });
 
         org.bananarepublic.viewmodel.AudioManager.getInstance().playBgm("/audio/bgm.mp3");
+
+        // Trigger initial sync to initialize all observable states correctly
+        javafx.application.Platform.runLater(() -> gameVM.syncFromState());
     }
 
     @FXML
