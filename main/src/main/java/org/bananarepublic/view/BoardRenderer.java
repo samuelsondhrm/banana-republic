@@ -40,9 +40,6 @@ public class BoardRenderer {
     private final BoardInteractionHandler interactionHandler;
     private double centerOffsetX, centerOffsetY;
 
-    // TODO: Unused attribute, lgs hapus aja
-    private ConcreteBoard board;
-
     private javafx.beans.value.ChangeListener<BoardInteractionMode> modeListener;
 
     private final List<Node> bgLayer = new ArrayList<>();
@@ -60,7 +57,6 @@ public class BoardRenderer {
     }
 
     public void render(ConcreteBoard board, Pane container) {
-        this.board = board;
         container.getChildren().clear();
         bgLayer.clear();
         harborLayer.clear();
@@ -119,11 +115,6 @@ public class BoardRenderer {
             double hx = mx + dx * 60;
             double hy = my + dy * 60;
 
-            System.out.println("[DEBUG Render Harbor] Index: " + i +
-                    " | p1: (" + p1[0] + "," + p1[1] + ")" +
-                    " | p2: (" + p2[0] + "," + p2[1] + ")" +
-                    " | Ship Center: (" + hx + "," + hy + ")");
-
             Line l1 = new Line(p1[0], p1[1], hx, hy);
             l1.setStroke(Color.web("#8b5a2b"));
             l1.setStrokeWidth(4);
@@ -150,9 +141,6 @@ public class BoardRenderer {
             y = -y;
             x += centerOffsetX;
             y += centerOffsetY;
-
-            System.out.println("[DEBUG Render Tile] Coordinate: " + q + "," + r +
-                    " | Center pixel: (" + x + "," + y + ")");
 
             Polygon hexBg = new Polygon();
             double w = Math.sqrt(3) / 2 * LAYOUT_SIZE;
@@ -545,60 +533,4 @@ public class BoardRenderer {
         return pane;
     }
 
-    // TODO: Ini ga kepake?
-    private double[][] getVisualHarborPoints(int index, double offsetX, double offsetY) {
-        int q = 0, r = 0, angle1 = 0, angle2 = 0;
-        switch (index % 7) {
-            case 0:
-                q = 0;
-                r = 2;
-                angle1 = 210;
-                angle2 = 270;
-                break;
-            case 1:
-                q = 2;
-                r = 2;
-                angle1 = 270;
-                angle2 = 330;
-                break;
-            case 2:
-                q = 4;
-                r = 0;
-                angle1 = 330;
-                angle2 = 30;
-                break;
-            case 3:
-                q = 4;
-                r = -2;
-                angle1 = 30;
-                angle2 = 90;
-                break;
-            case 4:
-                q = 2;
-                r = -2;
-                angle1 = 90;
-                angle2 = 150;
-                break;
-            case 5:
-                q = 0;
-                r = 0;
-                angle1 = 150;
-                angle2 = 210;
-                break;
-            case 6:
-                q = 0;
-                r = 1;
-                angle1 = 150;
-                angle2 = 210;
-                break;
-        }
-
-        double cx = LAYOUT_SIZE * Math.sqrt(3) * (q + r / 2.0) + offsetX;
-        double cy = -(LAYOUT_SIZE * 3.0 / 2.0 * r) + offsetY;
-        double p1x = cx + LAYOUT_SIZE * Math.cos(Math.toRadians(angle1));
-        double p1y = cy + LAYOUT_SIZE * Math.sin(Math.toRadians(angle1));
-        double p2x = cx + LAYOUT_SIZE * Math.cos(Math.toRadians(angle2));
-        double p2y = cy + LAYOUT_SIZE * Math.sin(Math.toRadians(angle2));
-        return new double[][] { { p1x, p1y }, { p2x, p2y } };
-    }
 }
