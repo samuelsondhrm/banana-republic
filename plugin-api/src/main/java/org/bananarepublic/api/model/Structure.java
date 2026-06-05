@@ -79,10 +79,6 @@ public class Structure {
         return type;
     }
 
-    public Type type() {
-        return type;
-    }
-
     public void upgrade() {
         if (type == Type.WATCH_TOWER) {
             type = Type.LABORATORY;

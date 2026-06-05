@@ -261,7 +261,7 @@ public class BoardRenderer {
             } else {
                 Structure s = vertex.getStructure();
                 String colorName = CardUIHelper.getColorName(s.getOwner().getColor());
-                boolean isLab = s.type() == Structure.Type.LABORATORY;
+                boolean isLab = s.getType() == Structure.Type.LABORATORY;
                 String assetName = (isLab ? "Lab-" : "Pos-") + colorName + ".png";
                 double size = isLab ? 60.0 : 50.0; // Ukuran asset post dan lab
 
@@ -319,7 +319,7 @@ public class BoardRenderer {
                     circle.setFill(Color.web(s.getOwner().getColor()));
                     circle.setStroke(Color.WHITE);
                     circle.setStrokeWidth(2);
-                    boolean isLab = s.type() == Structure.Type.LABORATORY;
+                    boolean isLab = s.getType() == Structure.Type.LABORATORY;
                     circle.setRadius(isLab ? 24.0 : 19.0);
                 }
                 break;

@@ -5,11 +5,11 @@ import org.bananarepublic.api.model.Player;
 import org.bananarepublic.api.model.ResourceType;
 import org.bananarepublic.api.model.Response;
 import org.bananarepublic.api.model.TradeOffer;
-import org.bananarepublic.api.game.Trade;
+import org.bananarepublic.api.model.TradeState;
 
 import java.util.Map;
 
-public class ConcreteTrade implements Trade {
+public class ConcreteTrade implements TradeState {
     private final GameContextState state;
 
     // TODO: Unused attributes, hapus aja kalau ga perlu

@@ -7,8 +7,6 @@ import org.bananarepublic.api.board.VertexPos;
 public interface BoardMediator {
     VertexPos promptInitialStructurePlacement(Player player);
 
-    EdgePos promptInitialRoadPlacement(Player player);
-
     VertexPos promptStructurePlacement(Player player);
 
     EdgePos promptRoadPlacement(Player player);
