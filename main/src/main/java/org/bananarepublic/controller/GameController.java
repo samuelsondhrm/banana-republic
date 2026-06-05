@@ -606,7 +606,8 @@ public class GameController extends BaseController {
         buildPosBtn.disableProperty().bind(gameVM.canBuildPostProperty().not());
         buildLabBtn.disableProperty().bind(gameVM.canBuildLabProperty().not());
         devCardBtn.disableProperty().bind(gameVM.canBuyDevCardProperty().not());
-        revealSecretBtn.disableProperty().bind(gameVM.canDeclareVictoryProperty().not());
+        revealSecretBtn.visibleProperty().bind(gameVM.canDeclareVictoryProperty());
+        revealSecretBtn.managedProperty().bind(gameVM.canDeclareVictoryProperty());
         tradeBtn.disableProperty().bind(gameVM.isTradePhaseProperty().not());
         endTurnBtn.disableProperty().bind(gameVM.canEndTurnProperty().not());
 

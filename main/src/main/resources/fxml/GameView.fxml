@@ -34,7 +34,7 @@
         </VBox>
 
         <VBox spacing="8.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0">
-            <Button fx:id="revealSecretBtn" styleClass="wood-button, victory-btn" text="REVEAL SECRET &amp; DECLARE VICTORY" visible="true" onAction="#handleRevealSecret" />
+            <Button fx:id="revealSecretBtn" styleClass="wood-button, victory-btn" text="REVEAL SECRET &amp; DECLARE VICTORY" visible="false" managed="false" onAction="#handleRevealSecret" />
             <HBox fx:id="playerHandBox" spacing="10.0" styleClass="wood-panel, hand-panel" style="-fx-background-image: url('/assets/trade-card-deck.png'); -fx-background-size: 100% 100%; -fx-background-color: transparent; -fx-background-insets: 0; -fx-border-color: transparent;">
                 <Pane prefWidth="50" prefHeight="75">
                     <ImageView fitWidth="50" fitHeight="75"><Image url="@../assets/wood-card.png"/></ImageView>

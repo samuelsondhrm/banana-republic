@@ -206,22 +206,28 @@ public class SettingsPopupController extends BaseController {
                     if (closeCallback != null)
                         closeCallback.run();
                 } else {
-                    // Filled slot -> Ask for overwrite
-                    Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-                    alert.setTitle("Overwrite Save");
-                    alert.setHeaderText(null);
-                    alert.setContentText("Do you want to overwrite this save file?");
-                    ButtonType btnYes = new ButtonType("Yes");
-                    ButtonType btnNo = new ButtonType("No", ButtonBar.ButtonData.CANCEL_CLOSE);
-                    alert.getButtonTypes().setAll(btnYes, btnNo);
+                    // Filled slot -> Ask for overwrite using custom ConfirmationPopup
+                    try {
+                        javafx.scene.layout.StackPane root = (javafx.scene.layout.StackPane) saveSlotList.getScene().getRoot();
+                        javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
+                                getClass().getResource("/fxml/popups/ConfirmationPopup.fxml"));
+                        javafx.scene.Parent popup = loader.load();
 
-                    Optional<ButtonType> result = alert.showAndWait();
-                    if (result.isPresent() && result.get() == btnYes) {
-                        System.out.println("Save slot selected (Overwrite): " + idx);
-                        if (listener != null)
-                            listener.onSaveRequested(idx);
-                        if (closeCallback != null)
-                            closeCallback.run();
+                        ConfirmationPopupController controller = loader.getController();
+                        controller.init(
+                                "Do you want to overwrite this save file?",
+                                () -> {
+                                    System.out.println("Save slot selected (Overwrite): " + idx);
+                                    if (listener != null)
+                                        listener.onSaveRequested(idx);
+                                    if (closeCallback != null)
+                                        closeCallback.run();
+                                });
+
+                        root.getChildren().add(popup);
+                    } catch (java.io.IOException ex) {
+                        System.err.println("SettingsPopupController: Error loading confirmation popup: " + ex.getMessage());
+                        ex.printStackTrace();
                     }
                 }
             }
