@@ -261,6 +261,11 @@ public class StateInitializer implements GameViewModelInitializer {
 
     @Override
     public boolean canPlaceRoadAt(GameViewModel vm, Edge edge) {
-        return !edge.hasRoad();
+        if (edge.hasRoad()) return false;
+        if (vm.getGameContext().isSetupPhase()) {
+            Player current = vm.getGameContext().getCurrentPlayer();
+            return vm.getGameContext().getValidRoadPlacements(current).contains(edge);
+        }
+        return true;
     }
 }
