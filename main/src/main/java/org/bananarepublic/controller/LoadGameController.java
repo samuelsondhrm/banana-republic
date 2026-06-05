@@ -234,11 +234,10 @@ public class LoadGameController extends BaseController {
                             GameSnapshot snapshot = GameSaveService.loadFromSlot(slotIndex);
                             GameContext context = GameSnapshotRestore.restore(snapshot);
 
-                            // TODO: The constructor GameViewModel(GameContext, GameSnapshot.Turn) is
-                            // undefined
-
-                            // GameViewModel gvm = new GameViewModel(context, snapshot.turn());
                             GameViewModel gvm = new GameViewModel(context);
+                            if (snapshot.turn() != null) {
+                                gvm.getTimer().setSecondsRemaining(snapshot.turn().timerSecondsLeft());
+                            }
 
                             AppSession.getInstance().setGameViewModel(gvm);
                             SceneRouter.getInstance().navigateTo(SceneRouter.Screen.GAME);
