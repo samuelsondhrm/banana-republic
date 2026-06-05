@@ -146,6 +146,10 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
         initializer.buildRoad(this, startVertexId, endVertexId);
     }
 
+    public void buyDevCard() {
+        initializer.buyDevCard(this);
+    }
+
     public void setOnStealTargetsFound(java.util.function.Consumer<List<PlayerViewModel>> callback) {
         this.onStealTargetsFound = callback;
     }

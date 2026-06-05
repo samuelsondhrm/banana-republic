@@ -201,6 +201,23 @@ public class StateInitializer implements GameViewModelInitializer {
     }
 
     @Override
+    public void buyDevCard(GameViewModel vm) {
+        try {
+            Player current = vm.getGameContext().getCurrentPlayer();
+            Response<org.bananarepublic.api.model.DevelopmentCard> response = vm.getGameContext().buyDevelopmentCard(current);
+            if (response.isSuccess()) {
+                AudioManager.getInstance().playSfx("/audio/trade-sfx.mp3");
+                vm.syncFromState();
+                vm.getLogbookViewModel().addEntry("Bought a development card: " + response.getValue().map(c -> c.getCardName()).orElse("Unknown"));
+            } else {
+                vm.getLogbookViewModel().addEntry("Buy dev card failed: " + response.message());
+            }
+        } catch (Exception e) {
+            vm.getLogbookViewModel().addEntry("Error buying development card: " + e.getMessage());
+        }
+    }
+
+    @Override
     public void moveRobber(GameViewModel vm, Tile targetTile) {
         Player current = vm.getGameContext().getCurrentPlayer();
         vm.getGameContext().movePurpleNimon(current, vm.getBoard(), targetTile.coordinate());

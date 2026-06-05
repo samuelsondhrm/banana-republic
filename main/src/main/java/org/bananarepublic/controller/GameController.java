@@ -875,6 +875,12 @@ public class GameController extends BaseController {
     }
 
     @FXML
+    private void handleDevCard() {
+        playClickSfx();
+        gameVM.buyDevCard();
+    }
+
+    @FXML
     private void handleEndTurn() {
         playClickSfx();
         gameVM.endTurn();
