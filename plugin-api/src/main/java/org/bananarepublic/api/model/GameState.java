@@ -28,4 +28,6 @@ public interface GameState extends
     Optional<Player> getPlayerById(int id);
 
     DiceResult getDiceResult();
+
+    boolean isTradePhase();
 }
