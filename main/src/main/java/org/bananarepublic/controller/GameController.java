@@ -932,26 +932,15 @@ public class GameController extends BaseController {
 
                 @Override
                 public void onPluginLoadRequested(java.io.File file) {
-                    javafx.scene.control.TextInputDialog dialog = new javafx.scene.control.TextInputDialog(
-                            "org.bananarepublic.plugin.bot.ExampleBot");
-                    dialog.setTitle("Load Bot Strategy");
-                    dialog.setHeaderText("Enter the bot class name:");
-                    dialog.setContentText("Fully-qualified class name:");
+                    try {
+                        org.bananarepublic.api.model.DevelopmentCard card = org.bananarepublic.loader.PluginLoader.loadPlugin(
+                                file, org.bananarepublic.api.model.DevelopmentCard.class);
 
-                    dialog.showAndWait().ifPresent(className -> {
-                        try {
-                            PlayerStrategy strategy = org.bananarepublic.loader.PluginLoader.loadPlugin(
-                                    file, className, PlayerStrategy.class);
-
-                            AppSession.getInstance().setLoadedBotStrategy(strategy);
-                            gameVM.getLogbookViewModel().addEntry("Bot plugin loaded: " + className);
-                        } catch (ClassCastException e) {
-                            gameVM.getLogbookViewModel()
-                                    .addEntry("❌ Plugin does not implement PlayerStrategy: " + className);
-                        } catch (Exception e) {
-                            gameVM.getLogbookViewModel().addEntry("❌ Plugin load failed: " + e.getMessage());
-                        }
-                    });
+                        gameVM.getGameContext().getCardDeck().add(card);
+                        gameVM.getLogbookViewModel().addEntry("Card plugin loaded: " + card.getCardName());
+                    } catch (Exception e) {
+                        gameVM.getLogbookViewModel().addEntry("Card plugin load failed: " + e.getMessage());
+                    }
                     rootPane.getChildren().remove(popup);
                 }
 
