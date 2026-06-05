@@ -923,7 +923,7 @@ public class GameController extends BaseController {
                                 gameVM.getTimer().getSecondsRemaining(),
                                 false,
                                 true);
-                        gameVM.getLogbookViewModel().addEntry("Game saved to slot " + slotIndex);
+                        gameVM.getLogbookViewModel().addEntry("Game saved to slot " + (slotIndex + 1));
                     } catch (Exception e) {
                         gameVM.getLogbookViewModel().addEntry("Save failed: " + e.getMessage());
                     }

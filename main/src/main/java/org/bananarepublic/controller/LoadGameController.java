@@ -227,7 +227,7 @@ public class LoadGameController extends BaseController {
 
             ConfirmationPopupController controller = loader.getController();
             controller.init(
-                    "Are you sure you want to load\nslot " + slotIndex + "?",
+                    "Are you sure you want to load\nslot " + (slotIndex + 1) + "?",
                     () -> {
                         try {
 
