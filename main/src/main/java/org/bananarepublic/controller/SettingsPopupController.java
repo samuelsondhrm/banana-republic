@@ -72,12 +72,24 @@ public class SettingsPopupController extends BaseController {
     private SettingsPopupListener listener;
     private Runnable closeCallback;
 
+    // Keep track of initial volumes when volume tab is loaded/reloaded
+    private double initialMasterVolume;
+    private double initialMusicVolume;
+    private double initialSfxVolume;
+    private boolean volumeApplied = false;
+
     public void setCloseCallback(Runnable closeCallback) {
         this.closeCallback = closeCallback;
     }
 
     @FXML
     private void onOverlayClicked() {
+        if (!volumeApplied) {
+            org.bananarepublic.viewmodel.VolumeSettings settings = org.bananarepublic.viewmodel.VolumeSettings.getInstance();
+            settings.setMasterVolume(initialMasterVolume);
+            settings.setMusicVolume(initialMusicVolume);
+            settings.setSfxVolume(initialSfxVolume);
+        }
         if (closeCallback != null)
             closeCallback.run();
     }
@@ -318,24 +330,50 @@ public class SettingsPopupController extends BaseController {
     private void initVolumeTab() {
         org.bananarepublic.viewmodel.VolumeSettings settings = org.bananarepublic.viewmodel.VolumeSettings
                 .getInstance();
-        setupSlider(masterSlider, masterLabel, settings.getMasterVolume() * 100.0);
-        setupSlider(musicSlider, musicLabel, settings.getMusicVolume() * 100.0);
-        setupSlider(sfxSlider, sfxLabel, settings.getSfxVolume() * 100.0);
+        initialMasterVolume = settings.getMasterVolume();
+        initialMusicVolume = settings.getMusicVolume();
+        initialSfxVolume = settings.getSfxVolume();
+        setupSlider(masterSlider, masterLabel, initialMasterVolume * 100.0);
+        setupSlider(musicSlider, musicLabel, initialMusicVolume * 100.0);
+        setupSlider(sfxSlider, sfxLabel, initialSfxVolume * 100.0);
     }
 
     private void setupSlider(Slider slider, Label label, double initialValue) {
         slider.setValue(initialValue);
         label.setText(String.format("%.0f%%", initialValue));
 
-        // Add listener for real-time label updates
+        javafx.application.Platform.runLater(() -> {
+            javafx.scene.Node track = slider.lookup(".track");
+            if (track != null) {
+                track.setStyle("-fx-background-color: linear-gradient(to right, #ffedc3 0%, #ffedc3 " + initialValue + "%, #5d3f1c " + initialValue + "%, #5d3f1c 100%);");
+            }
+        });
+
+        // Add listener for real-time label updates and VolumeSettings updates
         slider.valueProperty().addListener((obs, oldVal, newVal) -> {
             label.setText(String.format("%.0f%%", newVal.doubleValue()));
+            
+            // Highlight track up to thumb position
+            javafx.scene.Node track = slider.lookup(".track");
+            if (track != null) {
+                track.setStyle("-fx-background-color: linear-gradient(to right, #ffedc3 0%, #ffedc3 " + newVal.doubleValue() + "%, #5d3f1c " + newVal.doubleValue() + "%, #5d3f1c 100%);");
+            }
+
+            org.bananarepublic.viewmodel.VolumeSettings settings = org.bananarepublic.viewmodel.VolumeSettings.getInstance();
+            if (slider == masterSlider) {
+                settings.setMasterVolume(newVal.doubleValue() / 100.0);
+            } else if (slider == musicSlider) {
+                settings.setMusicVolume(newVal.doubleValue() / 100.0);
+            } else if (slider == sfxSlider) {
+                settings.setSfxVolume(newVal.doubleValue() / 100.0);
+            }
         });
     }
 
     @FXML
     private void onApplyVolume() {
         playClickSfx();
+        volumeApplied = true;
         System.out.println("Volume applied: Master=" + masterSlider.getValue() +
                 ", Music=" + musicSlider.getValue() +
                 ", SFX=" + sfxSlider.getValue());
@@ -352,9 +390,12 @@ public class SettingsPopupController extends BaseController {
         playClickSfx();
         org.bananarepublic.viewmodel.VolumeSettings settings = org.bananarepublic.viewmodel.VolumeSettings
                 .getInstance();
-        masterSlider.setValue(settings.getMasterVolume() * 100.0);
-        musicSlider.setValue(settings.getMusicVolume() * 100.0);
-        sfxSlider.setValue(settings.getSfxVolume() * 100.0);
+        settings.setMasterVolume(initialMasterVolume);
+        settings.setMusicVolume(initialMusicVolume);
+        settings.setSfxVolume(initialSfxVolume);
+        masterSlider.setValue(initialMasterVolume * 100.0);
+        musicSlider.setValue(initialMusicVolume * 100.0);
+        sfxSlider.setValue(initialSfxVolume * 100.0);
         System.out.println("Volume settings reset to saved values.");
     }
 
