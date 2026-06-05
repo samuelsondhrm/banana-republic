@@ -11,6 +11,8 @@ import java.util.Map;
 
 public class ConcreteTrade implements Trade {
     private final GameContextState state;
+
+    // TODO: Unused attributes, hapus aja kalau ga perlu
     private TradeOffer activeOffer = null;
     private Player activeProposer = null;
 

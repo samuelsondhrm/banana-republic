@@ -2,7 +2,6 @@ package org.bananarepublic.controller;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import org.bananarepublic.api.model.PlayerStrategy;
 import javafx.animation.PauseTransition;
 import javafx.scene.Parent;
 import javafx.scene.image.Image;
@@ -182,8 +181,7 @@ public class GameController extends BaseController {
                                 "Turn Complete (Bot)",
                                 nextPlayer.nameProperty().get(),
                                 nextPlayer.colorIdProperty().get(),
-                                () -> triggerBotTurn(strategy)
-                        );
+                                () -> triggerBotTurn(strategy));
                     } else {
                         showTurnTransitionOverlay(
                                 "Turn Complete",
@@ -208,8 +206,7 @@ public class GameController extends BaseController {
                                 "Turn Start (Bot)",
                                 firstPlayer.nameProperty().get(),
                                 firstPlayer.colorIdProperty().get(),
-                                () -> triggerBotTurn(strategy)
-                        );
+                                () -> triggerBotTurn(strategy));
                     });
                 }
             }

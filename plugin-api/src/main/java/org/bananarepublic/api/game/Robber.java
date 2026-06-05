@@ -8,5 +8,6 @@ import org.bananarepublic.api.model.Response;
 
 public interface Robber {
     Response<Void> movePurpleNimon(Player player, Board board, Hex target);
+
     Response<ResourceType> robPurpleNimon(Player robber, Player robbed);
 }

@@ -15,16 +15,17 @@ import java.util.Optional;
  * <p>
  * Extends segregated interfaces for SOLID Interface Segregation.
  */
-public interface GameState extends 
-        CardEffectContext, 
-        TradeState, 
-        Turn, 
-        Construction, 
-        Production, 
-        DevelopmentCardAction, 
-        Robber, 
+public interface GameState extends
+        CardEffectContext,
+        TradeState,
+        Turn,
+        Construction,
+        Production,
+        DevelopmentCardAction,
+        Robber,
         Achievement {
 
     Optional<Player> getPlayerById(int id);
+
     DiceResult getDiceResult();
 }

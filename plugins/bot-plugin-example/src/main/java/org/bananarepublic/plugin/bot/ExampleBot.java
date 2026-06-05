@@ -1,6 +1,5 @@
 package org.bananarepublic.plugin.bot;
 
-import org.bananarepublic.api.model.DiceResult;
 import org.bananarepublic.api.model.GameState;
 import org.bananarepublic.api.model.PlayerStrategy;
 import org.bananarepublic.api.model.Response;

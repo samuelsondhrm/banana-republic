@@ -68,7 +68,6 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
 
     // ========== CONSTRUCTORS ==========
 
-
     public GameViewModel(GameState gameState) {
         this.gameState = gameState;
         this.initializer = new StateInitializer();
@@ -91,14 +90,15 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
                     if (!jarFile.exists()) {
                         jarFile = new File("../plugins/" + cfg.type().toLowerCase());
                     }
-                    
+
                     String botJarName = cfg.type();
                     if (botJarName.toLowerCase().endsWith(".jar")) {
                         botJarName = botJarName.substring(0, botJarName.length() - 4);
                     }
                     String botClassNameOnly = "";
                     if (botJarName.length() > 0) {
-                        botClassNameOnly = botJarName.substring(0, 1).toUpperCase() + botJarName.substring(1).toLowerCase();
+                        botClassNameOnly = botJarName.substring(0, 1).toUpperCase()
+                                + botJarName.substring(1).toLowerCase();
                         if (botClassNameOnly.endsWith("bot")) {
                             botClassNameOnly = botClassNameOnly.substring(0, botClassNameOnly.length() - 3) + "Bot";
                         }

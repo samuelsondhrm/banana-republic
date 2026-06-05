@@ -44,7 +44,8 @@ public final class PluginLoader {
                     String name = entry.getName().substring(0, entry.getName().length() - 6).replace('/', '.');
                     try {
                         Class<?> clazz = Class.forName(name, true, classLoader);
-                        if (pluginInterface.isAssignableFrom(clazz) && !clazz.isInterface() && !java.lang.reflect.Modifier.isAbstract(clazz.getModifiers())) {
+                        if (pluginInterface.isAssignableFrom(clazz) && !clazz.isInterface()
+                                && !java.lang.reflect.Modifier.isAbstract(clazz.getModifiers())) {
                             return pluginInterface.cast(clazz.getDeclaredConstructor().newInstance());
                         }
                     } catch (Throwable t) {
@@ -72,7 +73,8 @@ public final class PluginLoader {
                 String className = entry.getName().substring(0, entry.getName().length() - 6).replace('/', '.');
                 try {
                     Class<?> clazz = Class.forName(className, true, classLoader);
-                    if (pluginInterface.isAssignableFrom(clazz) && !clazz.isInterface() && !java.lang.reflect.Modifier.isAbstract(clazz.getModifiers())) {
+                    if (pluginInterface.isAssignableFrom(clazz) && !clazz.isInterface()
+                            && !java.lang.reflect.Modifier.isAbstract(clazz.getModifiers())) {
                         return pluginInterface.cast(clazz.getDeclaredConstructor().newInstance());
                     }
                 } catch (Throwable t) {
@@ -81,6 +83,7 @@ public final class PluginLoader {
             }
         }
         classLoader.close();
-        throw new ClassNotFoundException("No class implementing " + pluginInterface.getName() + " found in " + jarFile.getName());
+        throw new ClassNotFoundException(
+                "No class implementing " + pluginInterface.getName() + " found in " + jarFile.getName());
     }
 }
