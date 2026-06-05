@@ -387,7 +387,7 @@
   -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.25), 5, 0, 0, 3);
 }
 
-.save-slot-row:hover .save-card-btn,
+.save-card-btn:hover,
 .save-card-btn:focused {
   -fx-background-color: #724921, #b78853;
 }
@@ -400,7 +400,7 @@
   -fx-cursor: hand;
 }
 
-.save-slot-row:hover .save-card-title,
+.save-card-btn:hover .save-card-title,
 .save-card-btn:focused .save-card-title {
   -fx-text-fill: #ffffff;
 }
@@ -412,7 +412,7 @@
   -fx-cursor: hand;
 }
 
-.save-slot-row:hover .save-card-time,
+.save-card-btn:hover .save-card-time,
 .save-card-btn:focused .save-card-time {
   -fx-text-fill: #ffedc3;
 }
@@ -427,11 +427,6 @@
   -fx-pref-width: 540;
   -fx-pref-height: 76;
   -fx-opacity: 0.8;
-}
-
-.save-slot-row:hover .menu-icon {
-  -fx-opacity: 1.0;
-  -fx-translate-x: 0;
 }
 
 
@@ -580,7 +575,7 @@
   -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.25), 5, 0, 0, 3);
 }
 
-.save-slot-row:hover .save-card-btn,
+.save-card-btn:hover,
 .save-card-btn:focused {
   -fx-background-color: #724921, #b78853;
 }
@@ -593,7 +588,7 @@
   -fx-cursor: hand;
 }
 
-.save-slot-row:hover .save-card-title,
+.save-card-btn:hover .save-card-title,
 .save-card-btn:focused .save-card-title {
   -fx-text-fill: #ffffff;
 }
@@ -605,7 +600,7 @@
   -fx-cursor: hand;
 }
 
-.save-slot-row:hover .save-card-time,
+.save-card-btn:hover .save-card-time,
 .save-card-btn:focused .save-card-time {
   -fx-text-fill: #ffedc3;
 }
@@ -620,11 +615,6 @@
   -fx-pref-width: 540;
   -fx-pref-height: 76;
   -fx-opacity: 0.8;
-}
-
-.save-slot-row:hover .menu-icon {
-  -fx-opacity: 1.0;
-  -fx-translate-x: 0;
 }
 
 
@@ -986,5 +976,29 @@
   -fx-background-color: linear-gradient(to right, #a4764b, #d19f68, #ffe8a1, #d19f68, #a4764b);
   -fx-background-radius: 8px;
   -fx-effect: dropshadow(three-pass-box, rgba(209, 159, 104, 0.8), 10, 0.4, 0, 0);
+}
+
+.delete-btn {
+  -fx-background-color: transparent;
+  -fx-cursor: hand;
+  -fx-pref-width: 30;
+  -fx-pref-height: 30;
+  -fx-min-width: 30;
+  -fx-max-width: 30;
+  -fx-alignment: center;
+  -fx-padding: 0;
+}
+
+.delete-icon {
+  -fx-shape: "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z";
+  -fx-background-color: #8d6e63;
+  -fx-min-width: 14;
+  -fx-min-height: 18;
+  -fx-max-width: 14;
+  -fx-max-height: 18;
+}
+
+.delete-btn:hover .delete-icon {
+  -fx-background-color: #d32f2f;
 }
 

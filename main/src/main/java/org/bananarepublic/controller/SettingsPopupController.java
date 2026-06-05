@@ -10,14 +10,15 @@ import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 
 import java.io.File;
+import org.bananarepublic.data.SavePaths;
+import org.bananarepublic.data.GameSaveService;
+import org.bananarepublic.data.GameSnapshot;
 import java.util.List;
 import java.util.Optional;
 
 /**
  * Controller for the Settings Popup.
  * Handles the 3 tabs: Save Game, Load Card Plugin, and Volume.
- * Uses dummy data and relies on SettingsPopupListener to communicate with the
- * backend.
  * Conforms to Single Responsibility Principle (only UI logic) and Dependency
  * Inversion (depends on interface).
  */
@@ -140,11 +141,23 @@ public class SettingsPopupController extends BaseController {
     // SAVE GAME TAB
 
     private void initSaveTab() {
-        ObservableList<SaveSlot> slots = FXCollections.observableArrayList(
-                new SaveSlot("Save 01", "28/05/2026 13:40"),
-                new SaveSlot("Save 02", "27/05/2026 19:20"),
-                new SaveSlot("Save 03", "26/05/2026 11:05"),
-                new SaveSlot("Empty Slot", ""));
+        ObservableList<SaveSlot> slots = FXCollections.observableArrayList();
+        for (int i = 0; i < SavePaths.SLOT_COUNT; i++) {
+            if (GameSaveService.slotExists(i)) {
+                String timestampStr = "Unknown Date";
+                try {
+                    GameSnapshot snapshot = GameSaveService.loadFromSlot(i);
+                    if (snapshot.timestamp() != null && !snapshot.timestamp().isBlank()) {
+                        timestampStr = formatTimestamp(snapshot.timestamp());
+                    }
+                } catch (Exception e) {
+                    System.err.println("Failed to read snapshot metadata for slot " + i + ": " + e.getMessage());
+                }
+                slots.add(new SaveSlot("Save " + String.format("%02d", i + 1), timestampStr));
+            } else {
+                slots.add(new SaveSlot("Empty Slot", ""));
+            }
+        }
         saveSlotList.setItems(slots);
 
         // Custom Cell Factory to render the dummy slots
@@ -337,5 +350,30 @@ public class SettingsPopupController extends BaseController {
         musicSlider.setValue(settings.getMusicVolume() * 100.0);
         sfxSlider.setValue(settings.getSfxVolume() * 100.0);
         System.out.println("Volume settings reset to saved values.");
+    }
+
+    private String formatTimestamp(String isoString) {
+        try {
+            java.time.LocalDateTime dateTime;
+            if (isoString.contains("T")) {
+                int tIdx = isoString.indexOf('T');
+                String datePart = isoString.substring(0, tIdx);
+                String timePart = isoString.substring(tIdx + 1);
+                if (timePart.contains("+")) {
+                    timePart = timePart.substring(0, timePart.indexOf('+'));
+                } else if (timePart.contains("-")) {
+                    timePart = timePart.substring(0, timePart.lastIndexOf('-'));
+                } else if (timePart.endsWith("Z")) {
+                    timePart = timePart.substring(0, timePart.length() - 1);
+                }
+                dateTime = java.time.LocalDateTime.parse(datePart + "T" + timePart);
+            } else {
+                return isoString;
+            }
+            java.time.format.DateTimeFormatter formatter = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+            return dateTime.format(formatter);
+        } catch (Exception e) {
+            return isoString;
+        }
     }
 }
