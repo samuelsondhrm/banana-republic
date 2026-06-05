@@ -71,6 +71,17 @@ public final class GameSaveService {
     }
 
     /**
+     * Deletes the save file in the specified slot.
+     *
+     * @param slotIndex slot index
+     * @return true if the file was deleted, false otherwise
+     * @throws IOException if an I/O error occurs
+     */
+    public static boolean deleteSlot(int slotIndex) throws IOException {
+        return Files.deleteIfExists(SavePaths.slotFile(slotIndex));
+    }
+
+    /**
      * Lists existing slot files with metadata.
      *
      * @return slot descriptors for slots that exist on disk

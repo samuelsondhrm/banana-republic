@@ -41,6 +41,7 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
     private final BooleanProperty canBuildLab = new SimpleBooleanProperty(false);
     private final BooleanProperty canBuyDevCard = new SimpleBooleanProperty(false);
     private final BooleanProperty isTradePhase = new SimpleBooleanProperty(false);
+    private final BooleanProperty canEndTurn = new SimpleBooleanProperty(false);
     private final BooleanProperty canDeclareVictory = new SimpleBooleanProperty(false);
     private final BooleanProperty boardUpdated = new SimpleBooleanProperty(false);
     private final ObjectProperty<BoardInteractionMode> interactionMode = new SimpleObjectProperty<>(
@@ -143,6 +144,10 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
 
     public void buildRoad(String startVertexId, String endVertexId) {
         initializer.buildRoad(this, startVertexId, endVertexId);
+    }
+
+    public void buyDevCard() {
+        initializer.buyDevCard(this);
     }
 
     public void setOnStealTargetsFound(java.util.function.Consumer<List<PlayerViewModel>> callback) {
@@ -395,6 +400,9 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
                 bankViewModel.setCount(r, gameState.getBank().getResourceCount(r));
             }
 
+            isTradePhase.set(gameState.isTradePhase());
+            canEndTurn.set((gameState.isSetupPhase() || isTradePhase.get()) && !gameState.isGameOver());
+
             gameState.getWinner().ifPresent(winner -> canDeclareVictory.set(winner.getId() == currentPlayerId.get()));
             boardUpdated.set(!boardUpdated.get());
         });
@@ -452,6 +460,10 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
 
     public BooleanProperty isTradePhaseProperty() {
         return isTradePhase;
+    }
+
+    public BooleanProperty canEndTurnProperty() {
+        return canEndTurn;
     }
 
     public BooleanProperty canDeclareVictoryProperty() {

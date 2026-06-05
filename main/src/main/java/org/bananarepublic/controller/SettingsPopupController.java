@@ -10,14 +10,15 @@ import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 
 import java.io.File;
+import org.bananarepublic.data.SavePaths;
+import org.bananarepublic.data.GameSaveService;
+import org.bananarepublic.data.GameSnapshot;
 import java.util.List;
 import java.util.Optional;
 
 /**
  * Controller for the Settings Popup.
  * Handles the 3 tabs: Save Game, Load Card Plugin, and Volume.
- * Uses dummy data and relies on SettingsPopupListener to communicate with the
- * backend.
  * Conforms to Single Responsibility Principle (only UI logic) and Dependency
  * Inversion (depends on interface).
  */
@@ -71,12 +72,24 @@ public class SettingsPopupController extends BaseController {
     private SettingsPopupListener listener;
     private Runnable closeCallback;
 
+    // Keep track of initial volumes when volume tab is loaded/reloaded
+    private double initialMasterVolume;
+    private double initialMusicVolume;
+    private double initialSfxVolume;
+    private boolean volumeApplied = false;
+
     public void setCloseCallback(Runnable closeCallback) {
         this.closeCallback = closeCallback;
     }
 
     @FXML
     private void onOverlayClicked() {
+        if (!volumeApplied) {
+            org.bananarepublic.viewmodel.VolumeSettings settings = org.bananarepublic.viewmodel.VolumeSettings.getInstance();
+            settings.setMasterVolume(initialMasterVolume);
+            settings.setMusicVolume(initialMusicVolume);
+            settings.setSfxVolume(initialSfxVolume);
+        }
         if (closeCallback != null)
             closeCallback.run();
     }
@@ -140,11 +153,23 @@ public class SettingsPopupController extends BaseController {
     // SAVE GAME TAB
 
     private void initSaveTab() {
-        ObservableList<SaveSlot> slots = FXCollections.observableArrayList(
-                new SaveSlot("Save 01", "28/05/2026 13:40"),
-                new SaveSlot("Save 02", "27/05/2026 19:20"),
-                new SaveSlot("Save 03", "26/05/2026 11:05"),
-                new SaveSlot("Empty Slot", ""));
+        ObservableList<SaveSlot> slots = FXCollections.observableArrayList();
+        for (int i = 0; i < SavePaths.SLOT_COUNT; i++) {
+            if (GameSaveService.slotExists(i)) {
+                String timestampStr = "Unknown Date";
+                try {
+                    GameSnapshot snapshot = GameSaveService.loadFromSlot(i);
+                    if (snapshot.timestamp() != null && !snapshot.timestamp().isBlank()) {
+                        timestampStr = formatTimestamp(snapshot.timestamp());
+                    }
+                } catch (Exception e) {
+                    System.err.println("Failed to read snapshot metadata for slot " + i + ": " + e.getMessage());
+                }
+                slots.add(new SaveSlot("Save " + String.format("%02d", i + 1), timestampStr));
+            } else {
+                slots.add(new SaveSlot("Empty Slot", ""));
+            }
+        }
         saveSlotList.setItems(slots);
 
         // Custom Cell Factory to render the dummy slots
@@ -193,22 +218,28 @@ public class SettingsPopupController extends BaseController {
                     if (closeCallback != null)
                         closeCallback.run();
                 } else {
-                    // Filled slot -> Ask for overwrite
-                    Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-                    alert.setTitle("Overwrite Save");
-                    alert.setHeaderText(null);
-                    alert.setContentText("Do you want to overwrite this save file?");
-                    ButtonType btnYes = new ButtonType("Yes");
-                    ButtonType btnNo = new ButtonType("No", ButtonBar.ButtonData.CANCEL_CLOSE);
-                    alert.getButtonTypes().setAll(btnYes, btnNo);
+                    // Filled slot -> Ask for overwrite using custom ConfirmationPopup
+                    try {
+                        javafx.scene.layout.StackPane root = (javafx.scene.layout.StackPane) saveSlotList.getScene().getRoot();
+                        javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
+                                getClass().getResource("/fxml/popups/ConfirmationPopup.fxml"));
+                        javafx.scene.Parent popup = loader.load();
 
-                    Optional<ButtonType> result = alert.showAndWait();
-                    if (result.isPresent() && result.get() == btnYes) {
-                        System.out.println("Save slot selected (Overwrite): " + idx);
-                        if (listener != null)
-                            listener.onSaveRequested(idx);
-                        if (closeCallback != null)
-                            closeCallback.run();
+                        ConfirmationPopupController controller = loader.getController();
+                        controller.init(
+                                "Do you want to overwrite this save file?",
+                                () -> {
+                                    System.out.println("Save slot selected (Overwrite): " + idx);
+                                    if (listener != null)
+                                        listener.onSaveRequested(idx);
+                                    if (closeCallback != null)
+                                        closeCallback.run();
+                                });
+
+                        root.getChildren().add(popup);
+                    } catch (java.io.IOException ex) {
+                        System.err.println("SettingsPopupController: Error loading confirmation popup: " + ex.getMessage());
+                        ex.printStackTrace();
                     }
                 }
             }
@@ -299,24 +330,50 @@ public class SettingsPopupController extends BaseController {
     private void initVolumeTab() {
         org.bananarepublic.viewmodel.VolumeSettings settings = org.bananarepublic.viewmodel.VolumeSettings
                 .getInstance();
-        setupSlider(masterSlider, masterLabel, settings.getMasterVolume() * 100.0);
-        setupSlider(musicSlider, musicLabel, settings.getMusicVolume() * 100.0);
-        setupSlider(sfxSlider, sfxLabel, settings.getSfxVolume() * 100.0);
+        initialMasterVolume = settings.getMasterVolume();
+        initialMusicVolume = settings.getMusicVolume();
+        initialSfxVolume = settings.getSfxVolume();
+        setupSlider(masterSlider, masterLabel, initialMasterVolume * 100.0);
+        setupSlider(musicSlider, musicLabel, initialMusicVolume * 100.0);
+        setupSlider(sfxSlider, sfxLabel, initialSfxVolume * 100.0);
     }
 
     private void setupSlider(Slider slider, Label label, double initialValue) {
         slider.setValue(initialValue);
         label.setText(String.format("%.0f%%", initialValue));
 
-        // Add listener for real-time label updates
+        javafx.application.Platform.runLater(() -> {
+            javafx.scene.Node track = slider.lookup(".track");
+            if (track != null) {
+                track.setStyle("-fx-background-color: linear-gradient(to right, #ffedc3 0%, #ffedc3 " + initialValue + "%, #5d3f1c " + initialValue + "%, #5d3f1c 100%);");
+            }
+        });
+
+        // Add listener for real-time label updates and VolumeSettings updates
         slider.valueProperty().addListener((obs, oldVal, newVal) -> {
             label.setText(String.format("%.0f%%", newVal.doubleValue()));
+            
+            // Highlight track up to thumb position
+            javafx.scene.Node track = slider.lookup(".track");
+            if (track != null) {
+                track.setStyle("-fx-background-color: linear-gradient(to right, #ffedc3 0%, #ffedc3 " + newVal.doubleValue() + "%, #5d3f1c " + newVal.doubleValue() + "%, #5d3f1c 100%);");
+            }
+
+            org.bananarepublic.viewmodel.VolumeSettings settings = org.bananarepublic.viewmodel.VolumeSettings.getInstance();
+            if (slider == masterSlider) {
+                settings.setMasterVolume(newVal.doubleValue() / 100.0);
+            } else if (slider == musicSlider) {
+                settings.setMusicVolume(newVal.doubleValue() / 100.0);
+            } else if (slider == sfxSlider) {
+                settings.setSfxVolume(newVal.doubleValue() / 100.0);
+            }
         });
     }
 
     @FXML
     private void onApplyVolume() {
         playClickSfx();
+        volumeApplied = true;
         System.out.println("Volume applied: Master=" + masterSlider.getValue() +
                 ", Music=" + musicSlider.getValue() +
                 ", SFX=" + sfxSlider.getValue());
@@ -333,9 +390,37 @@ public class SettingsPopupController extends BaseController {
         playClickSfx();
         org.bananarepublic.viewmodel.VolumeSettings settings = org.bananarepublic.viewmodel.VolumeSettings
                 .getInstance();
-        masterSlider.setValue(settings.getMasterVolume() * 100.0);
-        musicSlider.setValue(settings.getMusicVolume() * 100.0);
-        sfxSlider.setValue(settings.getSfxVolume() * 100.0);
+        settings.setMasterVolume(initialMasterVolume);
+        settings.setMusicVolume(initialMusicVolume);
+        settings.setSfxVolume(initialSfxVolume);
+        masterSlider.setValue(initialMasterVolume * 100.0);
+        musicSlider.setValue(initialMusicVolume * 100.0);
+        sfxSlider.setValue(initialSfxVolume * 100.0);
         System.out.println("Volume settings reset to saved values.");
+    }
+
+    private String formatTimestamp(String isoString) {
+        try {
+            java.time.LocalDateTime dateTime;
+            if (isoString.contains("T")) {
+                int tIdx = isoString.indexOf('T');
+                String datePart = isoString.substring(0, tIdx);
+                String timePart = isoString.substring(tIdx + 1);
+                if (timePart.contains("+")) {
+                    timePart = timePart.substring(0, timePart.indexOf('+'));
+                } else if (timePart.contains("-")) {
+                    timePart = timePart.substring(0, timePart.lastIndexOf('-'));
+                } else if (timePart.endsWith("Z")) {
+                    timePart = timePart.substring(0, timePart.length() - 1);
+                }
+                dateTime = java.time.LocalDateTime.parse(datePart + "T" + timePart);
+            } else {
+                return isoString;
+            }
+            java.time.format.DateTimeFormatter formatter = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+            return dateTime.format(formatter);
+        } catch (Exception e) {
+            return isoString;
+        }
     }
 }

@@ -34,7 +34,7 @@
         </VBox>
 
         <VBox spacing="8.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0">
-            <Button fx:id="revealSecretBtn" styleClass="wood-button, victory-btn" text="REVEAL SECRET &amp; DECLARE VICTORY" visible="true" onAction="#handleRevealSecret" />
+            <Button fx:id="revealSecretBtn" styleClass="wood-button, victory-btn" text="REVEAL SECRET &amp; DECLARE VICTORY" visible="false" managed="false" onAction="#handleRevealSecret" />
             <HBox fx:id="playerHandBox" spacing="10.0" styleClass="wood-panel, hand-panel" style="-fx-background-image: url('/assets/trade-card-deck.png'); -fx-background-size: 100% 100%; -fx-background-color: transparent; -fx-background-insets: 0; -fx-border-color: transparent;">
                 <Pane prefWidth="50" prefHeight="75">
                     <ImageView fitWidth="50" fitHeight="75"><Image url="@../assets/wood-card.png"/></ImageView>
@@ -95,7 +95,7 @@
 
             <HBox styleClass="wood-panel, actions-panel" spacing="10.0">
                 <Button fx:id="tradeBtn" styleClass="action-square-btn, trade-icon" onAction="#handleTrade" />
-                <StackPane fx:id="devCardWrapper"><Button fx:id="devCardBtn" styleClass="action-square-btn, devcard-icon" /></StackPane>
+                <StackPane fx:id="devCardWrapper"><Button fx:id="devCardBtn" styleClass="action-square-btn, devcard-icon" onAction="#handleDevCard" /></StackPane>
                 <StackPane fx:id="buildPipeWrapper"><Button fx:id="buildPipeBtn" styleClass="action-square-btn, pipe-icon" onAction="#handleBuildPipe"/></StackPane>
                 <StackPane fx:id="buildPosWrapper"><Button fx:id="buildPosBtn" styleClass="action-square-btn, pos-icon" onAction="#handleBuildPos"/></StackPane>
                 <StackPane fx:id="buildLabWrapper"><Button fx:id="buildLabBtn" styleClass="action-square-btn, lab-icon" onAction="#handleBuildLab"/></StackPane>

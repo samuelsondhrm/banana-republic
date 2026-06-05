@@ -35,6 +35,8 @@ public interface GameViewModelInitializer {
 
     void buildRoad(GameViewModel vm, String startVertexId, String endVertexId);
 
+    void buyDevCard(GameViewModel vm);
+
     void moveRobber(GameViewModel vm, Tile targetTile);
 
     void stealFrom(GameViewModel vm, int targetPlayerId);
