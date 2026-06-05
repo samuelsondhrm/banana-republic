@@ -63,7 +63,10 @@ public class StealPopupController {
             nameLabel.setStyle(
                     "-fx-font-family: 'Cinzel'; -fx-font-size: 16px; -fx-text-fill: #3d2b1f; -fx-font-weight: bold;");
 
-            playerBox.getChildren().addAll(avatar, nameLabel);
+            Label resourceLabel = new Label(player.resourceCountProperty().get() + " cards");
+            resourceLabel.setStyle("-fx-font-family: 'Cinzel'; -fx-font-size: 13px; -fx-text-fill: #6b4c2a;");
+
+            playerBox.getChildren().addAll(avatar, nameLabel, resourceLabel);
 
             playerBox.setOnMouseClicked(e -> {
                 selectPlayer(playerBox, avatar, player);
