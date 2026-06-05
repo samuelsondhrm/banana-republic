@@ -607,6 +607,8 @@ public class GameController extends BaseController {
         buildLabBtn.disableProperty().bind(gameVM.canBuildLabProperty().not());
         devCardBtn.disableProperty().bind(gameVM.canBuyDevCardProperty().not());
         revealSecretBtn.disableProperty().bind(gameVM.canDeclareVictoryProperty().not());
+        tradeBtn.disableProperty().bind(gameVM.isTradePhaseProperty().not());
+        endTurnBtn.disableProperty().bind(gameVM.canEndTurnProperty().not());
 
         gameVM.boardUpdatedProperty().addListener((obs, oldVal, newVal) -> {
             BoardRenderer renderer = new BoardRenderer(gameVM);

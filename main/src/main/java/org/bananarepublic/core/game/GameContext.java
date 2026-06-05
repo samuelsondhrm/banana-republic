@@ -50,6 +50,7 @@ public class GameContext implements GameState, GameContextState {
     private Setup setup = null;
     private final List<DevelopmentCard> boughtThisTurn = new ArrayList<>();
     private boolean playedDevCardThisTurn = false;
+    private boolean rolledThisTurn = false;
 
     // Delegate slices
     private final Turn turnDelegate;
@@ -131,6 +132,7 @@ public class GameContext implements GameState, GameContextState {
             }
         }
         this.lastDiceResult = dice;
+        this.rolledThisTurn = (dice != null && dice.total() > 0);
         this.gameOver = markGameOver;
     }
 
@@ -332,12 +334,20 @@ public class GameContext implements GameState, GameContextState {
 
     @Override
     public Response<DiceResult> rollDice() {
-        return productionDelegate.rollDice();
+        Response<DiceResult> res = productionDelegate.rollDice();
+        if (res.isSuccess()) {
+            this.rolledThisTurn = true;
+        }
+        return res;
     }
 
     @Override
     public Response<DiceResult> rollDice(int d1, int d2) {
-        return productionDelegate.rollDice(d1, d2);
+        Response<DiceResult> res = productionDelegate.rollDice(d1, d2);
+        if (res.isSuccess()) {
+            this.rolledThisTurn = true;
+        }
+        return res;
     }
 
     @Override
@@ -372,7 +382,11 @@ public class GameContext implements GameState, GameContextState {
 
     @Override
     public Response<Void> endTurn() {
-        return turnDelegate.endTurn();
+        Response<Void> res = turnDelegate.endTurn();
+        if (res.isSuccess()) {
+            this.rolledThisTurn = false;
+        }
+        return res;
     }
 
     @Override
@@ -441,5 +455,10 @@ public class GameContext implements GameState, GameContextState {
 
     public List<DevelopmentCard> getDevelopmentCardDeck() {
         return cardDeck;
+    }
+
+    @Override
+    public boolean isTradePhase() {
+        return rolledThisTurn && !isSetupPhase() && !isGameOver();
     }
 }
