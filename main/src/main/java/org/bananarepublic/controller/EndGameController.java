@@ -82,20 +82,16 @@ public class EndGameController {
 
         for (PlayerViewModel pvm : gameVM.getPlayerViewModels()) {
 
-            // int kartuSpesial = (pvm.hasLongestRoadProperty().get() ? 1 : 0)
-            // + (pvm.hasLargestArmyProperty().get() ? 1 : 0);
+            int kartuSpesial = (pvm.hasLongestRoadProperty().get() ? 1 : 0)
+                    + (pvm.hasLargestArmyProperty().get() ? 1 : 0);
 
-            // TODO: FIX The method postsBuiltProperty() is undefined for the type
-            // PlayerViewModel
-            // TODO: FIX The method labsBuiltProperty() is undefined for the type
-            // PlayerViewModel
-            // scores.add(new PlayerScore(
-            // pvm.nameProperty().get(),
-            // pvm.colorIdProperty().get(),
-            // pvm.postsBuiltProperty().get(),
-            // pvm.labsBuiltProperty().get(),
-            // kartuSpesial,
-            // pvm.secretVpProperty().get()));
+            scores.add(new PlayerScore(
+                    pvm.nameProperty().get(),
+                    pvm.colorIdProperty().get(),
+                    pvm.postsPlacedProperty().get(),
+                    pvm.labsPlacedProperty().get(),
+                    kartuSpesial,
+                    pvm.secretVpProperty().get()));
         }
 
         // Sort descending based on total score
