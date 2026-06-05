@@ -42,6 +42,7 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
     private final BooleanProperty canBuyDevCard = new SimpleBooleanProperty(false);
     private final BooleanProperty isTradePhase = new SimpleBooleanProperty(false);
     private final BooleanProperty canEndTurn = new SimpleBooleanProperty(false);
+    private final BooleanProperty canRollDice = new SimpleBooleanProperty(false);
     private final BooleanProperty canDeclareVictory = new SimpleBooleanProperty(false);
     private final BooleanProperty boardUpdated = new SimpleBooleanProperty(false);
     private final ObjectProperty<BoardInteractionMode> interactionMode = new SimpleObjectProperty<>(
@@ -402,6 +403,7 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
 
             isTradePhase.set(gameState.isTradePhase());
             canEndTurn.set(isTradePhase.get() && !gameState.isGameOver());
+            canRollDice.set(!gameState.isTradePhase() && !gameState.isSetupPhase() && !gameState.isGameOver());
 
             gameState.getWinner().ifPresent(winner -> canDeclareVictory.set(winner.getId() == currentPlayerId.get()));
             boardUpdated.set(!boardUpdated.get());
@@ -464,6 +466,10 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
 
     public BooleanProperty canEndTurnProperty() {
         return canEndTurn;
+    }
+
+    public BooleanProperty canRollDiceProperty() {
+        return canRollDice;
     }
 
     public BooleanProperty canDeclareVictoryProperty() {

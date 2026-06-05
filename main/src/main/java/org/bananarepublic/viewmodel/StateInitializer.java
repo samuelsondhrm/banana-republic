@@ -89,6 +89,10 @@ public class StateInitializer implements GameViewModelInitializer {
 
     @Override
     public void rollDice(GameViewModel vm, Integer manualD1, Integer manualD2) {
+        if (!vm.canRollDiceProperty().get()) {
+            vm.getLogbookViewModel().addEntry("Dice rolling is not allowed at this time.");
+            return;
+        }
         try {
             Response<org.bananarepublic.api.model.DiceResult> response = (manualD1 != null && manualD2 != null)
                     ? vm.getGameContext().rollDice(manualD1, manualD2)
