@@ -180,6 +180,11 @@ public class ConcreteConstruction implements Construction {
 
             // If it is the player's 2nd watch tower, distribute initial resources
             // Since they start with 5 and just placed their 2nd one, postsLeft is 3.
+
+            // TODO: possibly bug (?)
+            // handle andai bank kehabisan resource (edge case)
+            // resource dibagi di AKHIR saja, jangan setiap setelah membangun pos
+
             if (builder.numPosts() == 3) {
                 for (Tile tile : state.getConcreteBoard().getTiles()) {
                     if (tile.type() != Tile.Type.DESERT && state.getConcreteBoard().getVertices(tile).contains(v)) {

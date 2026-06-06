@@ -61,6 +61,26 @@ public class GameContext implements GameState, GameContextState {
     private final Achievement achievementDelegate;
     private final TradeState tradeDelegate;
 
+    // TODO: DESIGN FIX
+    // Problem: DIP Violation
+    // Jujur agak ngaco ini GameContext initialize turnDelegate dll, tapi turn
+    // megang GameContext juga
+    // Mending jangan gini bg, displit bener aja: data sendiri, behavior sendiri
+
+    // Split gini ja: GameData (pure data class, define di plugin API, bisa buat
+    // interface kl perlu)
+    // Data pegang board, players, bank, cardHolder, etc.
+    // sama data global lain yg dirasa perlu terdefinisi di plugin API
+    // Signature bisa pake builder pattern:
+    // GameData.buildBoard().buildPlayer().buildBank etc.
+    // Dia ngasih method yg getA getB getC etc.
+
+    // All delegates nerima/depends on GameData, jadi bisa dapet getter/setter
+    // Signature jadinya misal ConcreteTurn(GameData data);
+    // GameContext jadinya ga nge hardcode new ConcreteTrade() etc. tapi accept itu
+    // bisa pake GameContext(Construction c, ...) atau pake builder pattern juga
+    // biar ga ribet
+
     public GameContext(GameSetup initializer) {
         this.board = new ConcreteBoard(initializer.setupBoardGenerator());
         this.players = initializer.setupPlayers(this.board);

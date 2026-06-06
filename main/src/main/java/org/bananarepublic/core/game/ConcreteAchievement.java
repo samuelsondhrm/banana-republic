@@ -24,6 +24,11 @@ public class ConcreteAchievement implements Achievement {
         return Optional.ofNullable(state.getRawLargestArmyHolder());
     }
 
+    // TODO: FIX BUG behavior
+    // jujur gw kelupaan, tp intinya coba baca spek kl misal terjadi tie
+    // Contoh: awalnya P1 dapet 7 road, P2 punya 5 road only
+    // trus ada pembangunan di tengah sehingga road P1 jd 5, handle case itu
+
     @Override
     public void updateAchievements() {
         Player longestRoadHolder = state.getRawLongestRoadHolder();

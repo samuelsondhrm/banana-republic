@@ -16,6 +16,17 @@ public class ConcreteTrade implements TradeState {
     private TradeOffer activeOffer = null;
     private Player activeProposer = null;
 
+    // TODO; DESIGN ISSUE FIX
+    // jujur agak ngaco ini ada TradeOffer active offer di TradeState
+    // bakal race condition kl ada double counter trade (coba bayangin)
+
+    // or kl ga race condition pun ini menurutku salah konsep
+    // trader ini service/mediator, jgn state namanya
+    // jd harusnya stateless, jgn nyimpen data (GameData yg nyimpen data)
+    // kan di OfferTrade, Reject, Counter dll. itu udah ada trade yg dikasih
+    // ga usah disimpen lg sebagai atribut di sini, pass aja itu ke view/model
+    // TODO: rencananya kasih mediator ke ViewModel/Controller
+
     public ConcreteTrade(GameContextState state) {
         this.state = state;
     }
@@ -31,6 +42,10 @@ public class ConcreteTrade implements TradeState {
                 return Response.err("Proposer does not have enough " + entry.getKey() + " to offer");
             }
         }
+
+        // TODO: VALIDATION
+        // Pastikan same type ga bisa trade (e.g. 2 pisang dapet 1 pisang (ngaco jir))
+
         this.activeOffer = trade;
         this.activeProposer = proposer;
         return Response.ok("Trade offer proposed successfully");

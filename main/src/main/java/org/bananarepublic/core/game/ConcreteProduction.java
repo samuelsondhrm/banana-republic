@@ -41,6 +41,15 @@ public class ConcreteProduction implements Production {
 
     @Override
     public Response<Void> gatherResource(int diceNumber, Board board) {
+        if (diceNumber == 7)
+            return Response.err("Harusnya pindahin pencuri bang");
+        // TODO: handle case diceNumber = 7
+        // Pikir: apakah viewmodel/controller yg validasi trus manggil movePurpleNimon,
+        // atau kita yg handle di sini dan panggil itu?
+        // Note: perhatikan bahwa kita perlu prompt ke user mau dipindah ke mana
+        // Bisa utilization Response.err, kasih error code buat call itu atau buat
+        // mediator baru
+
         List<Tile> tiles = board.getTiles().stream()
                 .filter(tile -> tile.number() == diceNumber && !tile.hasPurpleNimon())
                 .toList();
@@ -68,6 +77,15 @@ public class ConcreteProduction implements Production {
                         .map(vertex -> vertex.getStructure().getOwner())
                         .distinct()
                         .collect(Collectors.toList());
+
+                // TODO: BUG FIX
+                // Kalau begini, nanti bisa jadi ada resource lain yang ga kekasih karena early
+                // return.
+                // Contoh: Bank ada 3 Wood, 6 Banana, roll dice 2 (ada 3 player), harus ngasih 6
+                // per player
+                // Ketika iterasi sampai di 4 Wood bakal early return, tapi 6 banana harusnya
+                // dikasih
+                // Solusi: break/kasih boolean. Jangan lupa di Response.err kasih keterangan
 
                 if (affectedPlayers.size() > 1) {
                     return Response.err("Bank does not have enough resources to distribute");

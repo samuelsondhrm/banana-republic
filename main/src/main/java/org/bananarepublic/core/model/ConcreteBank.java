@@ -9,8 +9,8 @@ import org.bananarepublic.api.model.Player;
 import org.bananarepublic.api.model.ResourceType;
 
 public class ConcreteBank implements Bank {
-    Map<ResourceType, Integer> supply;
-    int bankRate = 4;
+    private Map<ResourceType, Integer> supply;
+    private int bankRate = 4;
 
     public ConcreteBank() {
         this.supply = new HashMap<>();
