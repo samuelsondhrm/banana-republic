@@ -19,7 +19,6 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.image.ImageView;
 import javafx.scene.image.Image;
@@ -53,7 +52,8 @@ public class LoadGameController extends BaseController {
                         timestampStr = formatTimestamp(snapshot.timestamp());
                     }
                 } catch (Exception e) {
-                    System.err.println("Failed to read snapshot metadata for slot " + slotIndex + ": " + e.getMessage());
+                    System.err
+                            .println("Failed to read snapshot metadata for slot " + slotIndex + ": " + e.getMessage());
                 }
 
                 HBox row = new HBox();
@@ -75,7 +75,8 @@ public class LoadGameController extends BaseController {
 
                 Button btn = new Button();
                 btn.getStyleClass().add("save-card-btn");
-                btn.setStyle("-fx-background-image: url('/assets/save-item-wood-texture.png'); -fx-background-size: 100% 100%; -fx-background-color: transparent; -fx-border-color: transparent;");
+                btn.setStyle(
+                        "-fx-background-image: url('/assets/save-item-wood-texture.png'); -fx-background-size: 100% 100%; -fx-background-color: transparent; -fx-border-color: transparent;");
                 btn.setPrefWidth(540.0);
                 btn.setPrefHeight(76.0);
                 btn.setMinHeight(76.0);
@@ -88,15 +89,13 @@ public class LoadGameController extends BaseController {
                 });
 
                 indicator.opacityProperty().bind(
-                    javafx.beans.binding.Bindings.when(btn.hoverProperty())
-                        .then(1.0)
-                        .otherwise(0.0)
-                );
+                        javafx.beans.binding.Bindings.when(btn.hoverProperty())
+                                .then(1.0)
+                                .otherwise(0.0));
                 indicator.translateXProperty().bind(
-                    javafx.beans.binding.Bindings.when(btn.hoverProperty())
-                        .then(0.0)
-                        .otherwise(-12.0)
-                );
+                        javafx.beans.binding.Bindings.when(btn.hoverProperty())
+                                .then(0.0)
+                                .otherwise(-12.0));
 
                 HBox graphicContainer = new HBox();
                 graphicContainer.setAlignment(Pos.CENTER_LEFT);
@@ -174,7 +173,8 @@ public class LoadGameController extends BaseController {
                 emptyCard.setAlignment(Pos.CENTER_LEFT);
 
                 Label emptyLabel = new Label("SLOT " + (slotIndex + 1) + " (EMPTY)");
-                emptyLabel.setStyle("-fx-text-fill: #8d6e63; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 0 0 0 20;");
+                emptyLabel.setStyle(
+                        "-fx-text-fill: #8d6e63; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 0 0 0 20;");
                 emptyCard.getChildren().add(emptyLabel);
 
                 Pane space2 = new Pane();
@@ -206,7 +206,8 @@ public class LoadGameController extends BaseController {
             } else {
                 return isoString;
             }
-            java.time.format.DateTimeFormatter formatter = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+            java.time.format.DateTimeFormatter formatter = java.time.format.DateTimeFormatter
+                    .ofPattern("dd/MM/yyyy HH:mm:ss");
             return dateTime.format(formatter);
         } catch (Exception e) {
             return isoString;

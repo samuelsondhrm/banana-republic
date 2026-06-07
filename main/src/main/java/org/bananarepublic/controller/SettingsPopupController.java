@@ -14,7 +14,6 @@ import org.bananarepublic.data.SavePaths;
 import org.bananarepublic.data.GameSaveService;
 import org.bananarepublic.data.GameSnapshot;
 import java.util.List;
-import java.util.Optional;
 
 /**
  * Controller for the Settings Popup.
@@ -85,7 +84,8 @@ public class SettingsPopupController extends BaseController {
     @FXML
     private void onOverlayClicked() {
         if (!volumeApplied) {
-            org.bananarepublic.viewmodel.VolumeSettings settings = org.bananarepublic.viewmodel.VolumeSettings.getInstance();
+            org.bananarepublic.viewmodel.VolumeSettings settings = org.bananarepublic.viewmodel.VolumeSettings
+                    .getInstance();
             settings.setMasterVolume(initialMasterVolume);
             settings.setMusicVolume(initialMusicVolume);
             settings.setSfxVolume(initialSfxVolume);
@@ -220,7 +220,8 @@ public class SettingsPopupController extends BaseController {
                 } else {
                     // Filled slot -> Ask for overwrite using custom ConfirmationPopup
                     try {
-                        javafx.scene.layout.StackPane root = (javafx.scene.layout.StackPane) saveSlotList.getScene().getRoot();
+                        javafx.scene.layout.StackPane root = (javafx.scene.layout.StackPane) saveSlotList.getScene()
+                                .getRoot();
                         javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
                                 getClass().getResource("/fxml/popups/ConfirmationPopup.fxml"));
                         javafx.scene.Parent popup = loader.load();
@@ -238,7 +239,8 @@ public class SettingsPopupController extends BaseController {
 
                         root.getChildren().add(popup);
                     } catch (java.io.IOException ex) {
-                        System.err.println("SettingsPopupController: Error loading confirmation popup: " + ex.getMessage());
+                        System.err.println(
+                                "SettingsPopupController: Error loading confirmation popup: " + ex.getMessage());
                         ex.printStackTrace();
                     }
                 }
@@ -345,21 +347,24 @@ public class SettingsPopupController extends BaseController {
         javafx.application.Platform.runLater(() -> {
             javafx.scene.Node track = slider.lookup(".track");
             if (track != null) {
-                track.setStyle("-fx-background-color: linear-gradient(to right, #ffedc3 0%, #ffedc3 " + initialValue + "%, #5d3f1c " + initialValue + "%, #5d3f1c 100%);");
+                track.setStyle("-fx-background-color: linear-gradient(to right, #ffedc3 0%, #ffedc3 " + initialValue
+                        + "%, #5d3f1c " + initialValue + "%, #5d3f1c 100%);");
             }
         });
 
         // Add listener for real-time label updates and VolumeSettings updates
         slider.valueProperty().addListener((obs, oldVal, newVal) -> {
             label.setText(String.format("%.0f%%", newVal.doubleValue()));
-            
+
             // Highlight track up to thumb position
             javafx.scene.Node track = slider.lookup(".track");
             if (track != null) {
-                track.setStyle("-fx-background-color: linear-gradient(to right, #ffedc3 0%, #ffedc3 " + newVal.doubleValue() + "%, #5d3f1c " + newVal.doubleValue() + "%, #5d3f1c 100%);");
+                track.setStyle("-fx-background-color: linear-gradient(to right, #ffedc3 0%, #ffedc3 "
+                        + newVal.doubleValue() + "%, #5d3f1c " + newVal.doubleValue() + "%, #5d3f1c 100%);");
             }
 
-            org.bananarepublic.viewmodel.VolumeSettings settings = org.bananarepublic.viewmodel.VolumeSettings.getInstance();
+            org.bananarepublic.viewmodel.VolumeSettings settings = org.bananarepublic.viewmodel.VolumeSettings
+                    .getInstance();
             if (slider == masterSlider) {
                 settings.setMasterVolume(newVal.doubleValue() / 100.0);
             } else if (slider == musicSlider) {
@@ -417,7 +422,8 @@ public class SettingsPopupController extends BaseController {
             } else {
                 return isoString;
             }
-            java.time.format.DateTimeFormatter formatter = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+            java.time.format.DateTimeFormatter formatter = java.time.format.DateTimeFormatter
+                    .ofPattern("dd/MM/yyyy HH:mm");
             return dateTime.format(formatter);
         } catch (Exception e) {
             return isoString;

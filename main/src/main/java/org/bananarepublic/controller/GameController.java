@@ -940,8 +940,9 @@ public class GameController extends BaseController {
                 @Override
                 public void onPluginLoadRequested(java.io.File file) {
                     try {
-                        org.bananarepublic.api.model.DevelopmentCard card = org.bananarepublic.loader.PluginLoader.loadPlugin(
-                                file, org.bananarepublic.api.model.DevelopmentCard.class);
+                        org.bananarepublic.api.model.DevelopmentCard card = org.bananarepublic.loader.PluginLoader
+                                .loadPlugin(
+                                        file, org.bananarepublic.api.model.DevelopmentCard.class);
 
                         gameVM.getGameContext().getCardDeck().add(card);
                         gameVM.getLogbookViewModel().addEntry("Card plugin loaded: " + card.getCardName());

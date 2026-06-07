@@ -220,11 +220,13 @@ public class StateInitializer implements GameViewModelInitializer {
     public void buyDevCard(GameViewModel vm) {
         try {
             Player current = vm.getGameContext().getCurrentPlayer();
-            Response<org.bananarepublic.api.model.DevelopmentCard> response = vm.getGameContext().buyDevelopmentCard(current);
+            Response<org.bananarepublic.api.model.DevelopmentCard> response = vm.getGameContext()
+                    .buyDevelopmentCard(current);
             if (response.isSuccess()) {
                 AudioManager.getInstance().playSfx("/audio/trade-sfx.mp3");
                 vm.syncFromState();
-                vm.getLogbookViewModel().addEntry("Bought a development card: " + response.getValue().map(c -> c.getCardName()).orElse("Unknown"));
+                vm.getLogbookViewModel().addEntry("Bought a development card: "
+                        + response.getValue().map(c -> c.getCardName()).orElse("Unknown"));
             } else {
                 vm.getLogbookViewModel().addEntry("Buy dev card failed: " + response.message());
             }
@@ -239,7 +241,8 @@ public class StateInitializer implements GameViewModelInitializer {
         vm.getGameContext().movePurpleNimon(current, vm.getBoard(), targetTile.coordinate());
         vm.syncFromState();
 
-        // Cari pemain yang punya struktur di tile target (kecuali pemain aktif dan yang tidak memiliki resource)
+        // Cari pemain yang punya struktur di tile target (kecuali pemain aktif dan yang
+        // tidak memiliki resource)
         List<Player> stealCandidates = vm.getBoard().getVertices(targetTile).stream()
                 .filter(v -> v.getStructure() != null)
                 .map(v -> v.getStructure().getOwner())
@@ -300,7 +303,8 @@ public class StateInitializer implements GameViewModelInitializer {
 
     @Override
     public boolean canPlaceRoadAt(GameViewModel vm, Edge edge) {
-        if (edge.hasRoad()) return false;
+        if (edge.hasRoad())
+            return false;
         if (vm.getGameContext().isSetupPhase()) {
             Player current = vm.getGameContext().getCurrentPlayer();
             return vm.getGameContext().getValidRoadPlacements(current).contains(edge);
