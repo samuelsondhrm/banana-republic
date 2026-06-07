@@ -11,6 +11,12 @@ import org.bananarepublic.ui.viewmodel.PlayerViewModel;
 public class PlayerCardController {
 
     /**
+     * Constructs a new PlayerCardController.
+     */
+    public PlayerCardController() {
+    }
+
+    /**
      * The color indicator.
      */
     @FXML

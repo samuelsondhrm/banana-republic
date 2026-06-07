@@ -12,6 +12,12 @@ import javafx.scene.shape.Circle;
 public class DicePanelController {
 
     /**
+     * Constructs a new DicePanelController.
+     */
+    public DicePanelController() {
+    }
+
+    /**
      * The dice1 box.
      */
     @FXML

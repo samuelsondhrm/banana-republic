@@ -14,6 +14,11 @@ import java.util.Map;
  * class.
  */
 public class TradeIncomingPopupController extends BaseController {
+    /**
+     * Constructs a new TradeIncomingPopupController.
+     */
+    public TradeIncomingPopupController() {
+    }
 
     /**
      * The root pane.

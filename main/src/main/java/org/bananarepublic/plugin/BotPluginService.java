@@ -14,6 +14,12 @@ import org.bananarepublic.core.setup.DefaultGameSetup.PlayerConfig;
  */
 public final class BotPluginService {
     /**
+     * Constructs a new BotPluginService.
+     */
+    public BotPluginService() {
+    }
+
+    /**
      * Load strategies.
      *
      * @param configs the configs

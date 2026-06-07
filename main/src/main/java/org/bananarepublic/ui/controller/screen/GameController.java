@@ -51,6 +51,11 @@ import org.bananarepublic.plugin.CardPluginService;
  * GameController represents the Game controller class.
  */
 public class GameController extends BaseController {
+    /**
+     * Constructs a new GameController.
+     */
+    public GameController() {
+    }
 
     /**
      * The game vm.

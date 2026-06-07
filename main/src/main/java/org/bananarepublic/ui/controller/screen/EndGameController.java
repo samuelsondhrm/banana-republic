@@ -26,6 +26,11 @@ import java.util.Comparator;
  * dependencies.
  */
 public class EndGameController {
+    /**
+     * Constructs a new EndGameController.
+     */
+    public EndGameController() {
+    }
 
     /**
      * The winner circle.

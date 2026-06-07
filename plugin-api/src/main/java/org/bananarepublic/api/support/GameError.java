@@ -2,6 +2,9 @@ package org.bananarepublic.api.support;
 
 /**
  * GameError represents the Game error record.
+ *
+ * @param message the error message
+ * @param code    the error code
  */
 public record GameError(String message, ErrorCode code) {
     /**

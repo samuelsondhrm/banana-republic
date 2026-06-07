@@ -19,6 +19,11 @@ import java.util.Map;
  * TradePopupController represents the Trade popup controller class.
  */
 public class TradePopupController extends BaseController {
+    /**
+     * Constructs a new TradePopupController.
+     */
+    public TradePopupController() {
+    }
 
     /**
      * The root pane.

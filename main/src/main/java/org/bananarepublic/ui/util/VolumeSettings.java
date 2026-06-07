@@ -42,11 +42,6 @@ public class VolumeSettings {
         return INSTANCE;
     }
 
-    /**
-     * Master volume property.
-     *
-     * @return the master volume property value
-     */
     public DoubleProperty masterVolumeProperty() {
         return masterVolume;
     }
@@ -69,11 +64,6 @@ public class VolumeSettings {
         masterVolume.set(volume);
     }
 
-    /**
-     * Bgm volume property.
-     *
-     * @return the bgm volume property value
-     */
     public DoubleProperty bgmVolumeProperty() {
         return bgmVolume;
     }
@@ -96,11 +86,6 @@ public class VolumeSettings {
         bgmVolume.set(volume);
     }
 
-    /**
-     * Sfx volume property.
-     *
-     * @return the sfx volume property value
-     */
     public DoubleProperty sfxVolumeProperty() {
         return sfxVolume;
     }

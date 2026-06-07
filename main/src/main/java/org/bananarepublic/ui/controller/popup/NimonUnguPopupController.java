@@ -8,6 +8,11 @@ import javafx.scene.layout.StackPane;
  * NimonUnguPopupController represents the Nimon ungu popup controller class.
  */
 public class NimonUnguPopupController {
+    /**
+     * Constructs a new NimonUnguPopupController.
+     */
+    public NimonUnguPopupController() {
+    }
 
     /**
      * The root pane.

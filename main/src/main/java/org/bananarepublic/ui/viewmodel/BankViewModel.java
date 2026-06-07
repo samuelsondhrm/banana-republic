@@ -14,6 +14,9 @@ import java.util.Map;
  */
 public class BankViewModel {
 
+    /**
+     * Resource count properties keyed by resource type.
+     */
     private final Map<ResourceType, IntegerProperty> counts = new EnumMap<>(ResourceType.class);
 
     /**

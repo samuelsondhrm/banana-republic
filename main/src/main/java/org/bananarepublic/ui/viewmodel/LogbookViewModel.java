@@ -11,6 +11,12 @@ import javafx.collections.ObservableList;
 public class LogbookViewModel {
 
     /**
+     * Constructs a new LogbookViewModel.
+     */
+    public LogbookViewModel() {
+    }
+
+    /**
      * The entries.
      */
     private final ObservableList<String> entries = FXCollections.observableArrayList();
@@ -18,6 +24,8 @@ public class LogbookViewModel {
     /**
      * Adds a log entry. Called from GameViewModel after actions.
      * Must be called on JavaFX Application Thread.
+     *
+     * @param message the log message to add
      */
     public void addEntry(String message) {
         entries.add(0, message);

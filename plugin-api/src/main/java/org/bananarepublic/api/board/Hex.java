@@ -118,12 +118,7 @@ public class Hex {
          */
         SOUTH_WEST(-1, 1, 0),
         /**
-         * South_east.
-         *
-         * @param 0 the 0
-         * @param 1 the 1
-         * @param 1 the 1
-         * @return the south_east value
+         * The south_east enum constant.
          */
         SOUTH_EAST(0, 1, -1);
 

@@ -84,6 +84,8 @@ public class DefaultBoardGenerator implements BoardGenerator {
      * order.
      * An edge (hex, orientation) is a border edge if the adjacent hex is outside
      * the grid.
+     *
+     * @return ordered coast edge positions around the board
      */
     private List<EdgePos> getOrderedCoastEdges() {
         Set<Hex> hexSet = new HashSet<>();

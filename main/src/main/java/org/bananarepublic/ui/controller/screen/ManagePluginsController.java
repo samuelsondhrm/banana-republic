@@ -60,6 +60,12 @@ public class ManagePluginsController extends BaseController {
         availablePlugins.remove(name);
     }
 
+    /**
+     * Constructs a new ManagePluginsController.
+     */
+    public ManagePluginsController() {
+    }
+
     static {
         scanPluginsFolder();
     }

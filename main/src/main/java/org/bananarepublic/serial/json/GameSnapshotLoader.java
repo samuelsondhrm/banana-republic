@@ -71,6 +71,9 @@ public final class GameSnapshotLoader {
     }
 
     /**
+     * Resolves the directory that stores save files.
+     *
+     * @return path to the saves directory
      * @deprecated use {@link SavePaths#resolveSavesDirectory()}
      */
     @Deprecated
@@ -79,6 +82,10 @@ public final class GameSnapshotLoader {
     }
 
     /**
+     * Resolves a save file path by file name.
+     *
+     * @param fileName the save file name
+     * @return path to the save file
      * @deprecated use {@link SavePaths#resolveFile(String)}
      */
     @Deprecated

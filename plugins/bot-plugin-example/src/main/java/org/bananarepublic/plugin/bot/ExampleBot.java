@@ -11,6 +11,12 @@ import org.bananarepublic.api.plugin.bot.command.RollDiceCommand;
  */
 public class ExampleBot implements PlayerStrategy {
     /**
+     * Constructs a new ExampleBot.
+     */
+    public ExampleBot() {
+    }
+
+    /**
      * Choose turn.
      *
      * @param view the view

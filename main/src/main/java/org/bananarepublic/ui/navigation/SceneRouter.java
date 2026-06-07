@@ -164,6 +164,9 @@ public class SceneRouter {
     /**
      * Loads FXML with an elegant fallback placeholder to prevent app crashes
      * when FXML templates have not been created yet during development.
+     *
+     * @param path the FXML resource path
+     * @return loaded FXML root or a placeholder root on failure
      */
     private Parent loadFXML(String path) {
         try {
@@ -196,6 +199,9 @@ public class SceneRouter {
 
     /**
      * Maps Screen enum to their respective FXML resource path.
+     *
+     * @param screen the screen to resolve
+     * @return FXML resource path for the screen
      */
     private String getFXMLPathForScreen(Screen screen) {
         switch (screen) {

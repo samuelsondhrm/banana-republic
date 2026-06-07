@@ -17,9 +17,7 @@ public enum StandardDevCard implements DevelopmentCard {
      */
     PROGRESS("Progress", "Placeholder progress card."),
     /**
-     * Victory_point.
-     *
-     * @return the victory_point value
+     * The victory point enum constant.
      */
     VICTORY_POINT("Victory Point", "Hidden victory point.");
 

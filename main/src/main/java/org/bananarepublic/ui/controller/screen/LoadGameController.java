@@ -30,6 +30,11 @@ import javafx.geometry.Pos;
  * Controller for the LoadGame pre-game screen.
  */
 public class LoadGameController extends BaseController {
+    /**
+     * Constructs a new LoadGameController.
+     */
+    public LoadGameController() {
+    }
 
     /**
      * The back btn.

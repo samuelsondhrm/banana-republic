@@ -119,6 +119,10 @@ public class RoadGraph {
     /**
      * Returns true if the vertex has a structure owned by a player other than
      * {@code owner}.
+     *
+     * @param vertex the vertex to inspect
+     * @param owner  the road owner whose route is being evaluated
+     * @return {@code true} when another player's structure blocks the route
      */
     private boolean isBlockedByOther(Vertex vertex, Player owner) {
         if (vertex.getStructure() == null)

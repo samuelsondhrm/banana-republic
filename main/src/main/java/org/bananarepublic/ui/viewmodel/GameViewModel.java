@@ -670,65 +670,30 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
 
     // ========== PROPERTY GETTERS ==========
 
-    /**
-     * Board updated property.
-     *
-     * @return the board updated property value
-     */
     public BooleanProperty boardUpdatedProperty() {
         return boardUpdated;
     }
 
-    /**
-     * Dice result1 property.
-     *
-     * @return the dice result1 property value
-     */
     public IntegerProperty diceResult1Property() {
         return diceResult1;
     }
 
-    /**
-     * Dice result2 property.
-     *
-     * @return the dice result2 property value
-     */
     public IntegerProperty diceResult2Property() {
         return diceResult2;
     }
 
-    /**
-     * Can build road property.
-     *
-     * @return the can build road property value
-     */
     public BooleanProperty canBuildRoadProperty() {
         return canBuildRoad;
     }
 
-    /**
-     * Can build post property.
-     *
-     * @return the can build post property value
-     */
     public BooleanProperty canBuildPostProperty() {
         return canBuildPost;
     }
 
-    /**
-     * Can build lab property.
-     *
-     * @return the can build lab property value
-     */
     public BooleanProperty canBuildLabProperty() {
         return canBuildLab;
     }
 
-    /**
-     * Can buy dev card property.
-     *
-     * @return the can buy dev card property value
-     */
     public BooleanProperty canBuyDevCardProperty() {
         return canBuyDevCard;
     }
@@ -742,47 +707,22 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
         return isTradePhase;
     }
 
-    /**
-     * Can end turn property.
-     *
-     * @return the can end turn property value
-     */
     public BooleanProperty canEndTurnProperty() {
         return canEndTurn;
     }
 
-    /**
-     * Can roll dice property.
-     *
-     * @return the can roll dice property value
-     */
     public BooleanProperty canRollDiceProperty() {
         return canRollDice;
     }
 
-    /**
-     * Can declare victory property.
-     *
-     * @return the can declare victory property value
-     */
     public BooleanProperty canDeclareVictoryProperty() {
         return canDeclareVictory;
     }
 
-    /**
-     * Game over property.
-     *
-     * @return the game over property value
-     */
     public BooleanProperty gameOverProperty() {
         return gameOver;
     }
 
-    /**
-     * Board changed property.
-     *
-     * @return the board changed property value
-     */
     public BooleanProperty boardChangedProperty() {
         return boardChanged;
     }
@@ -794,29 +734,14 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
         boardChanged.set(!boardChanged.get());
     }
 
-    /**
-     * Interaction mode property.
-     *
-     * @return the interaction mode property value
-     */
     public ObjectProperty<BoardInteractionMode> interactionModeProperty() {
         return interactionMode;
     }
 
-    /**
-     * Current player name property.
-     *
-     * @return the current player name property value
-     */
     public StringProperty currentPlayerNameProperty() {
         return currentPlayerName;
     }
 
-    /**
-     * Current player id property.
-     *
-     * @return the current player id property value
-     */
     public IntegerProperty currentPlayerIdProperty() {
         return currentPlayerId;
     }

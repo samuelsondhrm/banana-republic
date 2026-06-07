@@ -9,6 +9,11 @@ import javafx.scene.layout.Pane;
  * sepenuhnya secara terpusat oleh JavaFX CSS Engine.
  */
 public class StartMenuController {
+    /**
+     * Constructs a new StartMenuController.
+     */
+    public StartMenuController() {
+    }
 
     /**
      * The background pane.

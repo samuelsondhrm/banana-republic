@@ -19,6 +19,11 @@ import org.bananarepublic.ui.viewmodel.PlayerViewModel;
  * StealPopupController represents the Steal popup controller class.
  */
 public class StealPopupController {
+    /**
+     * Constructs a new StealPopupController.
+     */
+    public StealPopupController() {
+    }
 
     /**
      * The root pane.

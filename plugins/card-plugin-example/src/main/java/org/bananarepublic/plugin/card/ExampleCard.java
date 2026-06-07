@@ -11,6 +11,12 @@ import org.bananarepublic.api.domain.ResourceType;
 public class ExampleCard implements DevelopmentCard {
 
     /**
+     * Constructs a new ExampleCard.
+     */
+    public ExampleCard() {
+    }
+
+    /**
      * Gets the card name.
      *
      * @return the get card name value

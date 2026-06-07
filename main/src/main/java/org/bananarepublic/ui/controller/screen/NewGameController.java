@@ -10,6 +10,11 @@ import org.bananarepublic.ui.navigation.SceneRouter;
  * NewGameController represents the New game controller class.
  */
 public class NewGameController extends BaseController {
+    /**
+     * Constructs a new NewGameController.
+     */
+    public NewGameController() {
+    }
 
     /**
      * The btn3 p.

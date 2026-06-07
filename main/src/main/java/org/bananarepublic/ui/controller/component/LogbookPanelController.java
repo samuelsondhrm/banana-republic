@@ -9,6 +9,12 @@ import javafx.scene.control.ListView;
 public class LogbookPanelController {
 
     /**
+     * Constructs a new LogbookPanelController.
+     */
+    public LogbookPanelController() {
+    }
+
+    /**
      * The logbook list.
      */
     @FXML

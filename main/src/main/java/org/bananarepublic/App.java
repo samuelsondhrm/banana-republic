@@ -13,6 +13,12 @@ import org.bananarepublic.ui.navigation.SceneRouter;
  */
 public class App extends Application {
     /**
+     * Constructs a new App.
+     */
+    public App() {
+    }
+
+    /**
      * Start.
      *
      * @param primaryStage the primary stage

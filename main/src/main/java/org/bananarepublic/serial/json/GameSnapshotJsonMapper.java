@@ -263,6 +263,9 @@ public final class GameSnapshotJsonMapper {
 
     /**
      * Parses development card counts keyed by save id string.
+     *
+     * @param value JSON value containing development card counts
+     * @return map of development card save ids to counts
      */
     private static Map<String, Integer> parseDevCardMap(Object value) {
         if (value == null) {
@@ -435,6 +438,8 @@ public final class GameSnapshotJsonMapper {
     private static final class JsonParseException extends RuntimeException {
 
         /**
+         * Creates a parse exception for an error at an unspecified position.
+         *
          * @param message error without index
          */
         JsonParseException(String message) {
@@ -442,6 +447,8 @@ public final class GameSnapshotJsonMapper {
         }
 
         /**
+         * Creates a parse exception for an error at a known source position.
+         *
          * @param message error description
          * @param index   character index in the source string
          */
@@ -466,6 +473,8 @@ public final class GameSnapshotJsonMapper {
         private int index;
 
         /**
+         * Creates a parser for the supplied JSON text.
+         *
          * @param json source text
          */
         private SimpleJsonParser(String json) {
@@ -703,6 +712,8 @@ public final class GameSnapshotJsonMapper {
         }
 
         /**
+         * Checks whether the current character matches the expected character.
+         *
          * @param c character to check at current position (ignoring whitespace)
          * @return {@code true} if the next non-whitespace character equals {@code c}
          */

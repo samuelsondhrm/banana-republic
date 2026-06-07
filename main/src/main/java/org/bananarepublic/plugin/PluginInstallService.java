@@ -8,6 +8,12 @@ import java.util.List;
  */
 public final class PluginInstallService {
     /**
+     * Constructs a new PluginInstallService.
+     */
+    public PluginInstallService() {
+    }
+
+    /**
      * List installed plugin names.
      *
      * @return the list installed plugin names value

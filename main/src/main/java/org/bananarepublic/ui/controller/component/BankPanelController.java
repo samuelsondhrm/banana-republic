@@ -10,6 +10,12 @@ import org.bananarepublic.ui.viewmodel.BankViewModel;
 public class BankPanelController {
 
     /**
+     * Constructs a new BankPanelController.
+     */
+    public BankPanelController() {
+    }
+
+    /**
      * The bank wood label.
      */
     @FXML

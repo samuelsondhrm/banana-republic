@@ -20,6 +20,11 @@ import java.util.List;
  * class.
  */
 public class PlayerSelectPopupController {
+    /**
+     * Constructs a new PlayerSelectPopupController.
+     */
+    public PlayerSelectPopupController() {
+    }
 
     /**
      * The root pane.

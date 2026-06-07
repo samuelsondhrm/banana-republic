@@ -26,6 +26,11 @@ import java.util.List;
  * Inversion (depends on interface).
  */
 public class SettingsPopupController extends BaseController {
+    /**
+     * Constructs a new SettingsPopupController.
+     */
+    public SettingsPopupController() {
+    }
 
     // --- TAB NAVIGATION ---
     /**
@@ -180,6 +185,8 @@ public class SettingsPopupController extends BaseController {
 
     /**
      * Sets the listener for backend interactions.
+     *
+     * @param listener the settings popup listener
      */
     public void setListener(SettingsPopupListener listener) {
         this.listener = listener;

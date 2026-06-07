@@ -21,10 +21,13 @@ public final class PluginLoader {
      * Caller bertanggung jawab ke ref dari instance yang di-return (plis)
      * URLClassLoader tetap terbuka untuk menjaga lifetime plugin.
      *
+     * @param <T>             the expected plugin type
      * @param jarFile         nama file .jar yang berisi plugin
      * @param className       fully-qualified class name dari implementasi plugin
      * @param pluginInterface interface plugin yang diharapkan (misal
      *                        {@code GreedyBot.class})
+     * @return loaded plugin instance
+     * @throws Exception          if loading or constructing the plugin fails
      * @throws ClassCastException jika kelas yang dimuat tidak mengimplementasikan
      *                            {@code pluginInterface}
      */
@@ -69,6 +72,7 @@ public final class PluginLoader {
     /**
      * Load plugin.
      *
+     * @param <T>             the expected plugin type
      * @param jarFile         the jar file
      * @param pluginInterface the plugin interface
      * @return the load plugin value

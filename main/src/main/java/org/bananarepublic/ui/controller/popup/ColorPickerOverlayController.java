@@ -12,6 +12,11 @@ import java.util.function.Consumer;
  * class.
  */
 public class ColorPickerOverlayController {
+    /**
+     * Constructs a new ColorPickerOverlayController.
+     */
+    public ColorPickerOverlayController() {
+    }
 
     /**
      * The color red.

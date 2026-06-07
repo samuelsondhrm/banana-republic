@@ -32,6 +32,11 @@ import org.bananarepublic.core.engine.GameEngineFactory;
  * PlayerSettingsController represents the Player settings controller class.
  */
 public class PlayerSettingsController extends BaseController {
+    /**
+     * Constructs a new PlayerSettingsController.
+     */
+    public PlayerSettingsController() {
+    }
 
     /**
      * The row4.

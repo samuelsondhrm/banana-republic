@@ -10,6 +10,12 @@ import org.bananarepublic.api.plugin.loader.PluginLoader;
  */
 public final class CardPluginService {
     /**
+     * Constructs a new CardPluginService.
+     */
+    public CardPluginService() {
+    }
+
+    /**
      * Load card.
      *
      * @param file the file

@@ -11,6 +11,11 @@ import org.bananarepublic.ui.controller.base.BaseController;
  * Supports custom message setup and lambda function executions.
  */
 public class ConfirmationPopupController extends BaseController {
+    /**
+     * Constructs a new ConfirmationPopupController.
+     */
+    public ConfirmationPopupController() {
+    }
 
     /**
      * The popup root.

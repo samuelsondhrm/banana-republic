@@ -27,6 +27,8 @@ public final class SnapshotBoardGenerator implements BoardGenerator {
     private final long harborSeed;
 
     /**
+     * Constructs a board generator from saved map data.
+     *
      * @param mapConfig  saved map layout
      * @param harborSeed seed for default harbors when the save has an empty harbor
      *                   list
@@ -73,6 +75,9 @@ public final class SnapshotBoardGenerator implements BoardGenerator {
     /**
      * Parses tile key {@code "q,r"} (legacy {@code "x,y"} axial keys are treated as
      * q,r).
+     *
+     * @param key the saved tile key
+     * @return parsed hex coordinate
      */
     static Hex parseTileKey(String key) {
         String[] parts = key.split(",");
@@ -86,6 +91,9 @@ public final class SnapshotBoardGenerator implements BoardGenerator {
 
     /**
      * Parses vertex id {@code "q,r,ORIENTATION"}.
+     *
+     * @param id the saved vertex id
+     * @return parsed vertex position
      */
     static VertexPos parseVertexId(String id) {
         String[] parts = id.split(",");

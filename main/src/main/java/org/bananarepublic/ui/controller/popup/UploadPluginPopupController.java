@@ -16,6 +16,11 @@ import org.bananarepublic.ui.controller.screen.ManagePluginsController;
  * Handles dummy plugin addition in the UI layer.
  */
 public class UploadPluginPopupController extends BaseController {
+    /**
+     * Constructs a new UploadPluginPopupController.
+     */
+    public UploadPluginPopupController() {
+    }
 
     /**
      * The popup root.

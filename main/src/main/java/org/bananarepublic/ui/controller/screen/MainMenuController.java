@@ -12,6 +12,11 @@ import org.bananarepublic.ui.navigation.SceneRouter;
  * exit.
  */
 public class MainMenuController extends BaseController {
+    /**
+     * Constructs a new MainMenuController.
+     */
+    public MainMenuController() {
+    }
 
     /**
      * The new game btn.

@@ -7,6 +7,11 @@ import javafx.scene.control.ComboBox;
  * DicePopupController represents the Dice popup controller class.
  */
 public class DicePopupController {
+    /**
+     * Constructs a new DicePopupController.
+     */
+    public DicePopupController() {
+    }
 
     /**
      * The d1 combo.

@@ -143,101 +143,46 @@ public class PlayerViewModel {
         return corePlayer;
     }
 
-    /**
-     * Name property.
-     *
-     * @return the name property value
-     */
     public StringProperty nameProperty() {
         return name;
     }
 
-    /**
-     * Color id property.
-     *
-     * @return the color id property value
-     */
     public StringProperty colorIdProperty() {
         return colorId;
     }
 
-    /**
-     * Public vp property.
-     *
-     * @return the public vp property value
-     */
     public IntegerProperty publicVpProperty() {
         return publicVp;
     }
 
-    /**
-     * Secret vp property.
-     *
-     * @return the secret vp property value
-     */
     public IntegerProperty secretVpProperty() {
         return secretVp;
     }
 
-    /**
-     * Roads placed property.
-     *
-     * @return the roads placed property value
-     */
     public IntegerProperty roadsPlacedProperty() {
         return roadsPlaced;
     }
 
-    /**
-     * Posts placed property.
-     *
-     * @return the posts placed property value
-     */
     public IntegerProperty postsPlacedProperty() {
         return postsPlaced;
     }
 
-    /**
-     * Labs placed property.
-     *
-     * @return the labs placed property value
-     */
     public IntegerProperty labsPlacedProperty() {
         return labsPlaced;
     }
 
-    /**
-     * Resource count property.
-     *
-     * @return the resource count property value
-     */
     public IntegerProperty resourceCountProperty() {
         return resourceCount;
     }
 
-    /**
-     * Dev card count property.
-     *
-     * @return the dev card count property value
-     */
     public IntegerProperty devCardCountProperty() {
         return devCardCount;
     }
 
-    /**
-     * Checks if the longest road property.
-     *
-     * @return the has longest road property value
-     */
     public BooleanProperty hasLongestRoadProperty() {
         return hasLongestRoad;
     }
 
-    /**
-     * Checks if the largest army property.
-     *
-     * @return the has largest army property value
-     */
     public BooleanProperty hasLargestArmyProperty() {
         return hasLargestArmy;
     }

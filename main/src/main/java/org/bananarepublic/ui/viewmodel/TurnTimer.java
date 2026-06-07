@@ -46,11 +46,6 @@ public class TurnTimer {
         this.onTimeUpAction = onTimeUpAction;
     }
 
-    /**
-     * Seconds remaining property.
-     *
-     * @return the seconds remaining property value
-     */
     public IntegerProperty secondsRemainingProperty() {
         return secondsRemaining;
     }

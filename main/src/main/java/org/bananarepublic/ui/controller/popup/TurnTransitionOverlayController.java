@@ -13,6 +13,11 @@ import javafx.scene.shape.Circle;
  * controller class.
  */
 public class TurnTransitionOverlayController {
+    /**
+     * Constructs a new TurnTransitionOverlayController.
+     */
+    public TurnTransitionOverlayController() {
+    }
 
     /**
      * The root pane.

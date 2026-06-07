@@ -15,6 +15,11 @@ import org.bananarepublic.ui.navigation.SceneRouter;
  * handshakes.
  */
 public class SplashLoadingController {
+    /**
+     * Constructs a new SplashLoadingController.
+     */
+    public SplashLoadingController() {
+    }
 
     /**
      * The root pane.

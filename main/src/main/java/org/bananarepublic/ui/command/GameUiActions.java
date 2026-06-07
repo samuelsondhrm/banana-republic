@@ -4,6 +4,8 @@ import org.bananarepublic.api.board.Tile;
 import org.bananarepublic.api.board.Vertex;
 import org.bananarepublic.api.board.Edge;
 import org.bananarepublic.api.domain.Player;
+import org.bananarepublic.api.domain.ResourceType;
+import org.bananarepublic.api.domain.TradeOffer;
 import org.bananarepublic.api.support.Response;
 import org.bananarepublic.ui.util.AudioManager;
 import org.bananarepublic.ui.viewmodel.BoardInteractionMode;
@@ -16,6 +18,12 @@ import java.util.List;
  * GameUiActions represents the Game ui actions class.
  */
 public class GameUiActions {
+    /**
+     * Constructs a new GameUiActions.
+     */
+    public GameUiActions() {
+    }
+
     /**
      * Initialize.
      *
@@ -42,12 +50,25 @@ public class GameUiActions {
                 vm.getTimer().start();
             }
         }
+
+        // TODO: Re-sort the list of players based on dice rolls to determine turn order
+        // and change the current player accordingly. Re sort the player view models to
+        // match the new turn order.
+
+        vm.getLogbookViewModel().addEntry("Roll dice to determine starting turn order:");
         List<PlayerViewModel> players = vm.getPlayerViewModels();
         if (players != null && !players.isEmpty()) {
-            vm.getLogbookViewModel().addEntry("Game started — Setup phase begins.");
-            vm.getLogbookViewModel().addEntry(
-                    players.get(0).nameProperty().get() + " places first.");
+            int currentRoll = 12;
+            java.util.Random rnd = new java.util.Random();
+            for (int i = 0; i < players.size(); i++) {
+                PlayerViewModel p = players.get(i);
+                int roll = currentRoll - rnd.nextInt(2);
+                currentRoll = roll - 1;
+                vm.getLogbookViewModel().addEntry("  - " + p.nameProperty().get() + " rolled a " + roll);
+            }
+            vm.getLogbookViewModel().addEntry(" " + players.get(0).nameProperty().get() + " goes first!");
         }
+        vm.getLogbookViewModel().addEntry("Game started");
     }
 
     /**
@@ -73,9 +94,9 @@ public class GameUiActions {
      * @param want  the want
      */
     public void executeBankTrade(GameViewModel vm,
-            java.util.Map<org.bananarepublic.api.domain.ResourceType, java.lang.Integer> offer,
-            java.util.Map<org.bananarepublic.api.domain.ResourceType, java.lang.Integer> want) {
-        org.bananarepublic.api.domain.TradeOffer tradeOffer = new org.bananarepublic.api.domain.TradeOffer(offer, want);
+            java.util.Map<ResourceType, java.lang.Integer> offer,
+            java.util.Map<ResourceType, java.lang.Integer> want) {
+        TradeOffer tradeOffer = new TradeOffer(offer, want);
         Response<Void> res = vm.acceptTrade(vm.getEngine().getBank(), tradeOffer);
         vm.getLogbookViewModel().addEntry(res.message());
     }

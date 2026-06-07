@@ -14,9 +14,7 @@ public class Structure {
          */
         WATCH_TOWER("Pos Pantau"),
         /**
-         * Laboratory.
-         *
-         * @return the laboratory value
+         * The laboratory enum constant.
          */
         LABORATORY("Laboratorium");
 
@@ -60,9 +58,9 @@ public class Structure {
     /**
      * Create a structure with the given owner
      * 
-     * @param owner
-     * @param harbor
-     * @param type
+     * @param owner  the player that owns the structure
+     * @param harbor the harbor attached to the structure, or {@code null}
+     * @param type   the structure type
      */
     public Structure(Type type, Player owner, Harbor harbor) {
         this.type = type;
@@ -73,8 +71,8 @@ public class Structure {
     /**
      * Default to watch tower
      * 
-     * @param owner
-     * @param harbor
+     * @param owner  the player that owns the structure
+     * @param harbor the harbor attached to the structure, or {@code null}
      */
     public Structure(Player owner, Harbor harbor) {
         this.owner = owner;

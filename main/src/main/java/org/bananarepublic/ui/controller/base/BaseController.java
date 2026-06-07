@@ -5,6 +5,12 @@ package org.bananarepublic.ui.controller.base;
  */
 public abstract class BaseController {
     /**
+     * Constructs a new BaseController.
+     */
+    protected BaseController() {
+    }
+
+    /**
      * Play click sfx.
      */
     protected void playClickSfx() {

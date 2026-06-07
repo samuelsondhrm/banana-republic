@@ -21,6 +21,12 @@ import java.util.Map;
 public class CounterOfferPopupController extends BaseController {
 
     /**
+     * Constructs a new CounterOfferPopupController.
+     */
+    public CounterOfferPopupController() {
+    }
+
+    /**
      * The root pane.
      */
     @FXML

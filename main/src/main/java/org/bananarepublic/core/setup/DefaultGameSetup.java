@@ -32,6 +32,11 @@ public class DefaultGameSetup implements GameSetup {
 
     /**
      * PlayerConfig represents the Player config record.
+     *
+     * @param id    the player id
+     * @param name  the player display name
+     * @param color the player color id
+     * @param type  the player controller type
      */
     public static record PlayerConfig(int id, String name, String color, String type) {
     }

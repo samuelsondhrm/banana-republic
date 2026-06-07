@@ -14,6 +14,8 @@ import java.util.Optional;
  *   Response.err("message")        // failure with UNKNOWN code
  *   Response.err(new GameError(…)) // failure with specific ErrorCode
  * </pre>
+ *
+ * @param <T> the payload type returned by a successful response
  */
 public final class Response<T> {
     /**
@@ -45,6 +47,7 @@ public final class Response<T> {
     /**
      * Ok.
      *
+     * @param <T>     the payload type
      * @param data    the data
      * @param message the message
      * @return the ok value
@@ -56,6 +59,7 @@ public final class Response<T> {
     /**
      * Ok.
      *
+     * @param <T>     the payload type
      * @param message the message
      * @return the ok value
      */
@@ -66,6 +70,7 @@ public final class Response<T> {
     /**
      * Err.
      *
+     * @param <T>     the payload type
      * @param message the message
      * @return the err value
      */
@@ -76,6 +81,7 @@ public final class Response<T> {
     /**
      * Err.
      *
+     * @param <T>   the payload type
      * @param error the error
      * @return the err value
      */

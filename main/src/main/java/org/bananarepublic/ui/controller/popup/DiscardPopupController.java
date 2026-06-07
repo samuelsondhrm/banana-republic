@@ -18,6 +18,11 @@ import java.util.Map;
  * DiscardPopupController represents the Discard popup controller class.
  */
 public class DiscardPopupController {
+    /**
+     * Constructs a new DiscardPopupController.
+     */
+    public DiscardPopupController() {
+    }
 
     /**
      * The root pane.
