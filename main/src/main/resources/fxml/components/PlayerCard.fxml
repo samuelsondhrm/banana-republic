@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox styleClass="wood-panel, player-card" style="-fx-background-image: url('/assets/player-wood-texture.png'); -fx-background-size: 100% 100%; -fx-background-color: transparent; -fx-background-insets: 0; -fx-border-color: transparent;" spacing="8.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.controller.components.PlayerCardController">
+<VBox styleClass="wood-panel, player-card" style="-fx-background-image: url('/assets/player-wood-texture.png'); -fx-background-size: 100% 100%; -fx-background-color: transparent; -fx-background-insets: 0; -fx-border-color: transparent;" spacing="8.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.ui.controller.component.PlayerCardController">
 
     <HBox alignment="CENTER_LEFT" spacing="10.0">
         <Region fx:id="colorIndicator" styleClass="player-color-indicator" />

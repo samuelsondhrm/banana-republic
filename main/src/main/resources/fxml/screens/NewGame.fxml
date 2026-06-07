@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.StackPane?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.controller.NewGameController">
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.ui.controller.screen.NewGameController">
     <ImageView fitHeight="80.0" preserveRatio="true">
         <Image url="@../../assets/new-game-header.png" />
     </ImageView>

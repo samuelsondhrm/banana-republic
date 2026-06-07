@@ -13,7 +13,7 @@
 <StackPane fx:id="rootPane" 
            xmlns="http://javafx.com/javafx/17" 
            xmlns:fx="http://javafx.com/fxml/1" 
-           fx:controller="org.bananarepublic.controller.TradeIncomingPopupController"
+           fx:controller="org.bananarepublic.ui.controller.popup.TradeIncomingPopupController"
            style="-fx-background-color: rgba(0,0,0,0.7);">
 
     <StackPane prefWidth="550.0" prefHeight="130.0" maxWidth="550" maxHeight="130">

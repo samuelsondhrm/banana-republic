@@ -10,7 +10,7 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.control.Label?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.controller.PlayerSettingsController">
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.bananarepublic.ui.controller.screen.PlayerSettingsController">
     <ImageView fitHeight="80.0" preserveRatio="true">
         <Image url="@../../assets/player-settings-header.png" />
     </ImageView>

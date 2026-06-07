@@ -13,7 +13,7 @@
 <StackPane fx:id="rootPane" 
            xmlns="http://javafx.com/javafx/17" 
            xmlns:fx="http://javafx.com/fxml/1" 
-           fx:controller="org.bananarepublic.controller.PlayerSelectPopupController"
+           fx:controller="org.bananarepublic.ui.controller.popup.PlayerSelectPopupController"
            style="-fx-background-color: rgba(0,0,0,0.6);" 
            stylesheets="@../../css/style.css">
 
