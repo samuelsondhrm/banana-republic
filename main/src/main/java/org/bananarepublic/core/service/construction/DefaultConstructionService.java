@@ -14,8 +14,6 @@ import org.bananarepublic.core.engine.GameData;
 
 import java.util.Collection;
 import java.util.List;
-import java.util.Map;
-import java.util.HashMap;
 
 public class DefaultConstructionService implements ConstructionService {
     private final GameData state;
@@ -118,7 +116,7 @@ public class DefaultConstructionService implements ConstructionService {
             if (!isSetupPhase()) {
                 state.setCurrentPlayerIndex(0);
                 state.setTurnCounter(1);
-                distributeInitialResources(bank);
+                distributeInitialResources(builder, state.getSetup().getLastBuiltPost(), bank);
             } else {
                 int nextPlayerId = state.getSetup().getCurrentPlayerID();
                 for (int i = 0; i < state.getPlayers().size(); i++) {
