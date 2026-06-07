@@ -33,8 +33,6 @@ public class TradePopupController extends BaseController {
     @FXML
     private Button tradePlayerBtn;
 
-    // TODO: Unused attribute, hapus aja kalau ga perlu
-    private GameViewModel gameVM;
     private PlayerViewModel activePlayer;
     private final Map<ResourceType, Integer> wantSelection = new HashMap<>();
     private final Map<ResourceType, Integer> offerSelection = new HashMap<>();
@@ -49,7 +47,6 @@ public class TradePopupController extends BaseController {
     }
 
     public void init(GameViewModel gameVM, TradeCallback callback) {
-        this.gameVM = gameVM;
         this.callback = callback;
 
         int activeId = gameVM.currentPlayerIdProperty().get();
