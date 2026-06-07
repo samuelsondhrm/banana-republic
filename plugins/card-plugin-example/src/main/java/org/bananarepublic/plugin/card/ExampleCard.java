@@ -1,9 +1,9 @@
 package org.bananarepublic.plugin.card;
 
-import org.bananarepublic.api.model.CardEffectScope;
-import org.bananarepublic.api.model.DevelopmentCard;
-import org.bananarepublic.api.model.Player;
-import org.bananarepublic.api.model.ResourceType;
+import org.bananarepublic.api.plugin.card.CardEffectScope;
+import org.bananarepublic.api.domain.DevelopmentCard;
+import org.bananarepublic.api.domain.Player;
+import org.bananarepublic.api.domain.ResourceType;
 
 public class ExampleCard implements DevelopmentCard {
 
