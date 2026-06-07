@@ -118,7 +118,7 @@ public class UploadPluginPopupController extends BaseController {
             name = name + ".JAR";
         }
 
-        if (ManagePluginsController.dummyPlugins.contains(name)) {
+        if (ManagePluginsController.getAvailablePlugins().contains(name)) {
             showError("A plugin with name '" + name + "' is already registered!");
             return;
         }
@@ -154,7 +154,7 @@ public class UploadPluginPopupController extends BaseController {
             return;
         }
 
-        ManagePluginsController.dummyPlugins.add(name);
+        ManagePluginsController.registerPlugin(name);
         closePopup();
     }
 

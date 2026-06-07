@@ -80,7 +80,7 @@ public class PlayerSettingsController extends BaseController {
         int playerCount = GameSetupContext.getInstance().getPlayerCount();
 
         ObservableList<String> types = FXCollections.observableArrayList("Human");
-        types.addAll(ManagePluginsController.dummyPlugins);
+        types.addAll(ManagePluginsController.getAvailablePlugins());
 
         List<ComboBox<String>> typeBoxes = List.of(type1, type2, type3, type4);
         TextField[] nameFields = new TextField[] { name1, name2, name3, name4 };

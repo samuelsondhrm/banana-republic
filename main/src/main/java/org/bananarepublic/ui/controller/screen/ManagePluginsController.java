@@ -27,9 +27,38 @@ import java.io.IOException;
 public class ManagePluginsController extends BaseController {
 
     /**
-     * The dummy plugins.
+     * The available plugins.
      */
-    public static final ObservableList<String> dummyPlugins = FXCollections.observableArrayList();
+    private static final ObservableList<String> availablePlugins = FXCollections.observableArrayList();
+
+    /**
+     * Gets the available plugins.
+     *
+     * @return the available plugins value
+     */
+    public static ObservableList<String> getAvailablePlugins() {
+        return FXCollections.unmodifiableObservableList(availablePlugins);
+    }
+
+    /**
+     * Register a plugin.
+     *
+     * @param name the plugin name
+     */
+    public static void registerPlugin(String name) {
+        if (!availablePlugins.contains(name)) {
+            availablePlugins.add(name);
+        }
+    }
+
+    /**
+     * Unregister a plugin.
+     *
+     * @param name the plugin name
+     */
+    public static void unregisterPlugin(String name) {
+        availablePlugins.remove(name);
+    }
 
     static {
         scanPluginsFolder();
@@ -57,7 +86,7 @@ public class ManagePluginsController extends BaseController {
      * Scan plugins folder.
      */
     public static void scanPluginsFolder() {
-        dummyPlugins.clear();
+        availablePlugins.clear();
         java.io.File pluginsDir = new java.io.File("plugins");
         if (!pluginsDir.exists() || !pluginsDir.isDirectory()) {
             pluginsDir = new java.io.File("main/plugins");
@@ -69,13 +98,9 @@ public class ManagePluginsController extends BaseController {
             java.io.File[] files = pluginsDir.listFiles((dir, name) -> name.toLowerCase().endsWith(".jar"));
             if (files != null) {
                 for (java.io.File file : files) {
-                    dummyPlugins.add(file.getName().toUpperCase());
+                    availablePlugins.add(file.getName().toUpperCase());
                 }
             }
-        }
-        // If still empty, add default dummies so it's not empty/broken
-        if (dummyPlugins.isEmpty()) {
-            dummyPlugins.addAll("GREEDYBOT.JAR", "AGGRESSIVEBOT.JAR");
         }
     }
 
@@ -86,8 +111,8 @@ public class ManagePluginsController extends BaseController {
     public void initialize() {
         scanPluginsFolder();
 
-        // Bind the list view to the dummy plugins list
-        pluginListView.setItems(dummyPlugins);
+        // Bind the list view to the available plugins list
+        pluginListView.setItems(availablePlugins);
 
         // Setup custom ListCell
         pluginListView.setCellFactory(lv -> new ListCell<String>() {
@@ -151,7 +176,7 @@ public class ManagePluginsController extends BaseController {
             controller.init(
                     "Are you sure you want to delete\n" + item.toUpperCase() + "?",
                     () -> {
-                        dummyPlugins.remove(item);
+                        availablePlugins.remove(item);
                         java.io.File pluginsDir = new java.io.File("plugins");
                         if (!pluginsDir.exists() || !pluginsDir.isDirectory()) {
                             pluginsDir = new java.io.File("main/plugins");
