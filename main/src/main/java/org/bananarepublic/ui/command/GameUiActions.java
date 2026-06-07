@@ -7,6 +7,7 @@ import org.bananarepublic.api.domain.Player;
 import org.bananarepublic.api.domain.ResourceType;
 import org.bananarepublic.api.domain.TradeOffer;
 import org.bananarepublic.api.support.Response;
+import org.bananarepublic.core.setup.StartingOrderResolver;
 import org.bananarepublic.ui.util.AudioManager;
 import org.bananarepublic.ui.viewmodel.BoardInteractionMode;
 import org.bananarepublic.ui.viewmodel.GameViewModel;
@@ -46,27 +47,31 @@ public class GameUiActions {
             vm.currentPlayerNameProperty().set(current.getName());
             vm.currentPlayerIdProperty().set(current.getId());
             vm.updateBuildPermissions(current);
-            if (!vm.getEngine().isSetupPhase() && !vm.getEngine().isGameOver()) {
-                vm.getTimer().start();
-            }
         }
 
-        // TODO: Re-sort the list of players based on dice rolls to determine turn order
-        // and change the current player accordingly. Re sort the player view models to
-        // match the new turn order.
-
+        List<StartingOrderResolver.PlayerRoll> startingRollHistory = vm.getEngine().getStartingRollHistory();
+        if (startingRollHistory.isEmpty()) {
+            vm.getLogbookViewModel().addEntry("Game started");
+            return;
+        }
         vm.getLogbookViewModel().addEntry("Roll dice to determine starting turn order:");
+        for (StartingOrderResolver.PlayerRoll roll : startingRollHistory) {
+            StringBuilder line = new StringBuilder("  - ")
+                    .append(roll.playerName())
+                    .append(" rolled ")
+                    .append(roll.rolls().getFirst());
+            if (roll.hadTieReroll()) {
+                line.append(" (tie rerolls:");
+                for (int i = 1; i < roll.rolls().size(); i++) {
+                    line.append(i == 1 ? " " : ", ").append(roll.rolls().get(i));
+                }
+                line.append(")");
+            }
+            vm.getLogbookViewModel().addEntry(line.toString());
+        }
         List<PlayerViewModel> players = vm.getPlayerViewModels();
         if (players != null && !players.isEmpty()) {
-            int currentRoll = 12;
-            java.util.Random rnd = new java.util.Random();
-            for (int i = 0; i < players.size(); i++) {
-                PlayerViewModel p = players.get(i);
-                int roll = currentRoll - rnd.nextInt(2);
-                currentRoll = roll - 1;
-                vm.getLogbookViewModel().addEntry("  - " + p.nameProperty().get() + " rolled a " + roll);
-            }
-            vm.getLogbookViewModel().addEntry(" " + players.get(0).nameProperty().get() + " goes first!");
+            vm.getLogbookViewModel().addEntry(players.get(0).nameProperty().get() + " goes first!");
         }
         vm.getLogbookViewModel().addEntry("Game started");
     }
@@ -196,6 +201,9 @@ public class GameUiActions {
                 // Gather resources
                 vm.getEngine().gatherResource(dice.total(), vm.getBoard());
                 vm.syncFromState();
+                if (dice.total() != 7) {
+                    vm.getTimer().start();
+                }
                 vm.getLogbookViewModel().addEntry("Rolled " + dice.total() + " (" + dice.d1() + "+" + dice.d2() + ")");
             } else {
                 vm.getLogbookViewModel().addEntry("Roll failed: " + response.message());
@@ -366,6 +374,9 @@ public class GameUiActions {
         }
 
         vm.interactionModeProperty().set(BoardInteractionMode.IDLE);
+        if (vm.getEngine().isTradePhase()) {
+            vm.getTimer().start();
+        }
     }
 
     /**
@@ -381,6 +392,9 @@ public class GameUiActions {
                     target);
             vm.getLogbookViewModel().addEntry(response.message());
             vm.syncFromState();
+            if (vm.getEngine().isTradePhase()) {
+                vm.getTimer().start();
+            }
         });
     }
 

@@ -43,6 +43,15 @@ public class Setup {
     }
 
     /**
+     * Returns whether the current setup turn is in the reverse second round.
+     *
+     * @return {@code true} during the second setup placement round
+     */
+    public boolean isSecondRound() {
+        return currentTurn >= setupOrder.size() / 2 && currentTurn < setupOrder.size();
+    }
+
+    /**
      * Sets the last built post.
      *
      * @param v the v

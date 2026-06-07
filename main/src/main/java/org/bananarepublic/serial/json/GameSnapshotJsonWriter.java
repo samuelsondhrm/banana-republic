@@ -78,7 +78,22 @@ public final class GameSnapshotJsonWriter {
         indent(sb, indent + 1).append("\"robberTileKey\": ");
         appendJsonString(sb, map.robberTileKey());
         sb.append(",\n");
-        indent(sb, indent + 1).append("\"harbors\": []\n");
+        indent(sb, indent + 1).append("\"harbors\": [\n");
+        for (int i = 0; i < map.harbors().size(); i++) {
+            GameSnapshot.HarborConfig harbor = map.harbors().get(i);
+            indent(sb, indent + 2).append("{ ");
+            appendStringInline(sb, "type", harbor.type().name());
+            sb.append(", ");
+            appendStringInline(sb, "vertexId0", harbor.vertexId0());
+            sb.append(", ");
+            appendStringInline(sb, "vertexId1", harbor.vertexId1());
+            sb.append(" }");
+            if (i < map.harbors().size() - 1) {
+                sb.append(",");
+            }
+            sb.append("\n");
+        }
+        indent(sb, indent + 1).append("]\n");
         indent(sb, indent).append("}");
     }
 

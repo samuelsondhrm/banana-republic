@@ -235,7 +235,7 @@ public class DefaultConstructionService implements ConstructionService {
             builder.addStructure(watchTower);
             state.getSetup().setLastBuiltPost(v);
 
-            if (builder.numPosts() == 3) {
+            if (state.getSetup().isSecondRound()) {
                 distributeInitialResources(builder, v, bank);
             }
             return Response.ok("Watch tower built successfully in setup");

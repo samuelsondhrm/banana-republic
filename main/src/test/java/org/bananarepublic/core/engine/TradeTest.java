@@ -46,14 +46,12 @@ public class TradeTest {
      */
     @BeforeEach
     void setUp() {
-        board = new DefaultBoard(new DefaultBoardGenerator(42L));
-        player1 = new DefaultPlayer(0, "Alice", "#C0392B", board);
-        player2 = new DefaultPlayer(1, "Bob", "#2980B9", board);
-
         GameSetup setup = new GameSetup() {
             @Override
             public List<Player> setupPlayers(Board b) {
-                return List.of(player1, player2);
+                return List.of(
+                        new DefaultPlayer(0, "Alice", "#C0392B", b),
+                        new DefaultPlayer(1, "Bob", "#2980B9", b));
             }
 
             @Override
@@ -67,6 +65,12 @@ public class TradeTest {
             }
         };
         game = GameEngineFactory.create(setup);
+        board = game.getConcreteBoard();
+        player1 = (DefaultPlayer) game.getCurrentPlayer();
+        player2 = (DefaultPlayer) game.getPlayers().stream()
+                .filter(player -> !player.equals(player1))
+                .findFirst()
+                .orElseThrow();
     }
 
     @Test

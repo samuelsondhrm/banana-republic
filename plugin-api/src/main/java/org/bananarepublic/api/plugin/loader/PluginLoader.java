@@ -70,6 +70,33 @@ public final class PluginLoader {
     }
 
     /**
+     * Loads a plugin class by exact fully qualified class name.
+     *
+     * @param <T>             the expected plugin type
+     * @param jarFile         plugin jar file
+     * @param className       fully qualified class name to load
+     * @param pluginInterface expected plugin interface
+     * @return loaded plugin instance
+     * @throws Exception if loading or constructing the plugin fails
+     */
+    public static <T> T loadPluginExact(File jarFile, String className, Class<T> pluginInterface)
+            throws Exception {
+        URL[] urls = { jarFile.toURI().toURL() };
+        URLClassLoader classLoader = new URLClassLoader(urls, PluginLoader.class.getClassLoader());
+        try {
+            Class<?> clazz = Class.forName(className, true, classLoader);
+            if (!pluginInterface.isAssignableFrom(clazz)) {
+                throw new ClassCastException(
+                        "Plugin class '" + className + "' does not implement " + pluginInterface.getName());
+            }
+            return pluginInterface.cast(clazz.getDeclaredConstructor().newInstance());
+        } catch (Exception e) {
+            classLoader.close();
+            throw e;
+        }
+    }
+
+    /**
      * Load plugin.
      *
      * @param <T>             the expected plugin type

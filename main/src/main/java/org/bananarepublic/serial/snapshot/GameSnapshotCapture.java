@@ -12,6 +12,7 @@ import org.bananarepublic.api.board.Hex;
 import org.bananarepublic.api.board.Tile;
 import org.bananarepublic.api.board.Vertex;
 import org.bananarepublic.api.domain.DevelopmentCard;
+import org.bananarepublic.api.domain.Harbor;
 import org.bananarepublic.api.domain.Player;
 import org.bananarepublic.api.domain.ResourceType;
 import org.bananarepublic.api.domain.Structure;
@@ -19,7 +20,6 @@ import org.bananarepublic.core.board.DefaultBoard;
 import org.bananarepublic.core.engine.GameEngine;
 import org.bananarepublic.core.player.DefaultBank;
 import org.bananarepublic.core.card.SpecialCard;
-import org.bananarepublic.core.card.StandardDevCard;
 
 /**
  * Builds a {@link GameSnapshot} from a live {@link GameEngine}.
@@ -87,7 +87,14 @@ public final class GameSnapshotCapture {
         }
         Hex robber = board.getPurpleNimonPosition();
         String robberKey = robber == null ? "0,0" : robber.q() + "," + robber.r();
-        return new GameSnapshot.MapConfig(tiles, robberKey, List.of());
+        List<GameSnapshot.HarborConfig> harbors = new ArrayList<>();
+        for (Harbor harbor : board.getHarbors()) {
+            harbors.add(new GameSnapshot.HarborConfig(
+                    harbor.getType(),
+                    DefaultBoard.vertexPosToId(harbor.getV0()),
+                    DefaultBoard.vertexPosToId(harbor.getV1())));
+        }
+        return new GameSnapshot.MapConfig(tiles, robberKey, harbors);
     }
 
     /**
@@ -131,15 +138,13 @@ public final class GameSnapshotCapture {
     private static Map<String, Integer> captureDevCards(Player player) {
         Map<String, Integer> counts = new LinkedHashMap<>();
         for (DevelopmentCard card : player.getCards()) {
-            String id;
             if (card instanceof SpecialCard sc) {
+                String id;
                 id = sc.getType().name();
-            } else if (card instanceof StandardDevCard std) {
-                id = std.toSaveId();
+                counts.merge(id, 1, Integer::sum);
             } else {
-                id = card.getClass().getSimpleName();
+                counts.merge(DevelopmentCardSaveIds.toSaveId(card), 1, Integer::sum);
             }
-            counts.merge(id, 1, Integer::sum);
         }
         return counts;
     }
@@ -242,13 +247,7 @@ public final class GameSnapshotCapture {
     private static Map<String, Integer> captureDeck(GameEngine context) {
         Map<String, Integer> counts = new LinkedHashMap<>();
         for (DevelopmentCard card : context.getDevelopmentCardDeck()) {
-            String id;
-            if (card instanceof StandardDevCard std) {
-                id = std.toSaveId();
-            } else {
-                id = card.getClass().getSimpleName();
-            }
-            counts.merge(id, 1, Integer::sum);
+            counts.merge(DevelopmentCardSaveIds.toSaveId(card), 1, Integer::sum);
         }
         return counts;
     }
