@@ -14,9 +14,12 @@ import org.bananarepublic.api.game.Construction;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
 
 public class ConcreteConstruction implements Construction {
     private final GameContextState state;
+    private final Map<Integer, Vertex> secondWatchTowerVertices = new HashMap<>();
 
     public ConcreteConstruction(GameContextState state) {
         this.state = state;
@@ -116,6 +119,7 @@ public class ConcreteConstruction implements Construction {
             if (!isSetupPhase()) {
                 state.setCurrentPlayerIndex(0);
                 state.setTurnCounter(1);
+                distributeInitialResources(bank);
             } else {
                 int nextPlayerId = state.getSetup().getCurrentPlayerID();
                 for (int i = 0; i < state.getPlayers().size(); i++) {
@@ -178,23 +182,9 @@ public class ConcreteConstruction implements Construction {
             builder.addStructure(watchTower);
             state.getSetup().setLastBuiltPost(v);
 
-            // If it is the player's 2nd watch tower, distribute initial resources
-            // Since they start with 5 and just placed their 2nd one, postsLeft is 3.
-
-            // TODO: possibly bug (?)
-            // handle andai bank kehabisan resource (edge case)
-            // resource dibagi di AKHIR saja, jangan setiap setelah membangun pos
-
+            // Record the 2nd watch tower vertex to distribute resources at the end of setup
             if (builder.numPosts() == 3) {
-                for (Tile tile : state.getConcreteBoard().getTiles()) {
-                    if (tile.type() != Tile.Type.DESERT && state.getConcreteBoard().getVertices(tile).contains(v)) {
-                        ResourceType r = tile.type().toResource();
-                        if (r != null && bank.hasResource(r, 1)) {
-                            bank.takeResource(r, 1);
-                            builder.addResource(r, 1);
-                        }
-                    }
-                }
+                secondWatchTowerVertices.put(builder.getId(), v);
             }
             return Response.ok("Watch tower built successfully in setup");
         }
@@ -246,5 +236,56 @@ public class ConcreteConstruction implements Construction {
         v.getStructure().upgrade();
 
         return Response.ok("Laboratory upgraded successfully");
+    }
+
+    private void distributeInitialResources(Bank bank) {
+        Map<ResourceType, Map<Player, Integer>> requests = new HashMap<>();
+        for (ResourceType rt : ResourceType.values()) {
+            requests.put(rt, new HashMap<>());
+        }
+
+        for (Player player : state.getPlayers()) {
+            Vertex secondPost = secondWatchTowerVertices.get(player.getId());
+            if (secondPost == null) {
+                continue;
+            }
+            for (Tile tile : state.getConcreteBoard().getTiles()) {
+                if (tile.type() != Tile.Type.DESERT && state.getConcreteBoard().getVertices(tile).contains(secondPost)) {
+                    ResourceType r = tile.type().toResource();
+                    if (r != null) {
+                        requests.get(r).merge(player, 1, Integer::sum);
+                    }
+                }
+            }
+        }
+
+        for (ResourceType r : ResourceType.values()) {
+            Map<Player, Integer> playerRequests = requests.get(r);
+            if (playerRequests.isEmpty()) {
+                continue;
+            }
+
+            int totalRequired = playerRequests.values().stream().mapToInt(Integer::intValue).sum();
+            if (bank.getResourceCount(r) >= totalRequired) {
+                for (Map.Entry<Player, Integer> entry : playerRequests.entrySet()) {
+                    Player p = entry.getKey();
+                    int amount = entry.getValue();
+                    bank.takeResource(r, amount);
+                    p.addResource(r, amount);
+                }
+            } else {
+                if (playerRequests.size() > 1) {
+                } else if (playerRequests.size() == 1) {
+                    Player p = playerRequests.keySet().iterator().next();
+                    int available = bank.getResourceCount(r);
+                    if (available > 0) {
+                        bank.takeResource(r, available);
+                        p.addResource(r, available);
+                    }
+                }
+            }
+        }
+
+        secondWatchTowerVertices.clear();
     }
 }
