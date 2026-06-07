@@ -2,10 +2,9 @@ package org.bananarepublic.controller;
 
 import java.io.IOException;
 
-import org.bananarepublic.core.game.GameContext;
+import org.bananarepublic.core.game.GameEngine;
 import org.bananarepublic.data.GameSaveService;
 import org.bananarepublic.data.GameSnapshot;
-import org.bananarepublic.data.GameSnapshotRestore;
 import org.bananarepublic.data.SavePaths;
 import org.bananarepublic.view.SceneRouter;
 import org.bananarepublic.viewmodel.GameViewModel;
@@ -233,9 +232,9 @@ public class LoadGameController extends BaseController {
                         try {
 
                             GameSnapshot snapshot = GameSaveService.loadFromSlot(slotIndex);
-                            GameContext context = GameSnapshotRestore.restore(snapshot);
+                            GameEngine engine = GameSaveService.restore(snapshot);
 
-                            GameViewModel gvm = new GameViewModel(context);
+                            GameViewModel gvm = new GameViewModel(engine);
                             if (snapshot.turn() != null) {
                                 gvm.getTimer().setSecondsRemaining(snapshot.turn().timerSecondsLeft());
                             }

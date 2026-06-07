@@ -8,14 +8,13 @@ import javafx.collections.ObservableList;
 import org.bananarepublic.api.board.Tile;
 import org.bananarepublic.api.board.Vertex;
 import org.bananarepublic.api.board.Edge;
-import org.bananarepublic.api.model.GameState;
 import org.bananarepublic.api.model.Player;
 import org.bananarepublic.api.model.ResourceType;
 import org.bananarepublic.api.model.Response;
 import org.bananarepublic.api.model.TradeOffer;
 import org.bananarepublic.api.model.Bank;
 import org.bananarepublic.core.board.ConcreteBoard;
-import org.bananarepublic.core.game.GameContext;
+import org.bananarepublic.core.game.GameEngine;
 
 import java.util.List;
 import java.util.Map;
@@ -30,7 +29,7 @@ import org.bananarepublic.loader.PluginLoader;
  */
 public class GameViewModel implements org.bananarepublic.view.BoardInteractionHandler {
 
-    private final GameState gameState;
+    private final GameEngine engine;
     private final GameViewModelInitializer initializer;
     private final ConcreteBoard board;
 
@@ -70,12 +69,12 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
 
     // ========== CONSTRUCTORS ==========
 
-    public GameViewModel(GameState gameState) {
-        this.gameState = gameState;
+    public GameViewModel(GameEngine engine) {
+        this.engine = engine;
         this.initializer = new StateInitializer();
         this.timer = new TurnTimer(90);
         this.timer.setOnTimeUp(() -> Platform.runLater(this::endTurn));
-        this.board = (ConcreteBoard) gameState.getBoard();
+        this.board = engine.getConcreteBoard();
         initializer.initialize(this);
     }
 
@@ -298,41 +297,41 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
     // ========== TRADE ACTIONS ==========
 
     public Bank getBank() {
-        return gameState.getBank();
+        return engine.getBank();
     }
 
     public Response<Void> offerTrade(Player proposer, TradeOffer trade) {
-        Response<Void> res = gameState.offerTrade(proposer, trade);
+        Response<Void> res = engine.offerTrade(proposer, trade);
         syncFromState();
         return res;
     }
 
     public Response<Void> offerTrade(Player proposer, TradeOffer trade, Bank bank) {
-        Response<Void> res = gameState.offerTrade(proposer, trade, bank);
+        Response<Void> res = engine.offerTrade(proposer, trade, bank);
         syncFromState();
         return res;
     }
 
     public Response<Void> counterTrade(Player originalProposer, TradeOffer counter, Player proposer) {
-        Response<Void> res = gameState.counterTrade(originalProposer, counter, proposer);
+        Response<Void> res = engine.counterTrade(originalProposer, counter, proposer);
         syncFromState();
         return res;
     }
 
     public Response<Void> acceptTrade(Player acceptor, TradeOffer trade) {
-        Response<Void> res = gameState.acceptTrade(acceptor, trade);
+        Response<Void> res = engine.acceptTrade(acceptor, trade);
         syncFromState();
         return res;
     }
 
     public Response<Void> acceptTrade(Bank acceptor, TradeOffer trade) {
-        Response<Void> res = gameState.acceptTrade(acceptor, trade);
+        Response<Void> res = engine.acceptTrade(acceptor, trade);
         syncFromState();
         return res;
     }
 
     public Response<Void> rejectTrade(Player proposer, TradeOffer trade) {
-        Response<Void> res = gameState.rejectTrade(proposer, trade);
+        Response<Void> res = engine.rejectTrade(proposer, trade);
         syncFromState();
         return res;
     }
@@ -370,11 +369,11 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
     // ========== SYNC ==========
 
     public void syncFromState(boolean isTurnChange) {
-        if (gameState == null)
+        if (engine == null)
             return;
 
         Platform.runLater(() -> {
-            Player current = gameState.getCurrentPlayer();
+            Player current = engine.getCurrentPlayer();
             if (current != null) {
                 boolean turnChanged = (currentPlayerId.get() != current.getId());
                 currentPlayerName.set(current.getName());
@@ -383,7 +382,7 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
 
                 if (isTurnChange || turnChanged) {
                     timer.stop();
-                    if (!gameState.isSetupPhase() && !gameState.isGameOver()) {
+                    if (!engine.isSetupPhase() && !engine.isGameOver()) {
                         timer.start();
                     }
                 }
@@ -391,21 +390,21 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
 
             for (PlayerViewModel pvm : playerViewModels) {
                 pvm.updateFromCore();
-                gameState.getLongestRoadHolder()
+                engine.getLongestRoadHolder()
                         .ifPresent(h -> pvm.setHasLongestRoad(h.getId() == pvm.getPlayerId()));
-                gameState.getLargestArmyHolder()
+                engine.getLargestArmyHolder()
                         .ifPresent(h -> pvm.setHasLargestArmy(h.getId() == pvm.getPlayerId()));
             }
 
             for (ResourceType r : ResourceType.values()) {
-                bankViewModel.setCount(r, gameState.getBank().getResourceCount(r));
+                bankViewModel.setCount(r, engine.getBank().getResourceCount(r));
             }
 
-            isTradePhase.set(gameState.isTradePhase());
-            canEndTurn.set(isTradePhase.get() && !gameState.isGameOver());
-            canRollDice.set(!gameState.isTradePhase() && !gameState.isSetupPhase() && !gameState.isGameOver());
+            isTradePhase.set(engine.isTradePhase());
+            canEndTurn.set(isTradePhase.get() && !engine.isGameOver());
+            canRollDice.set(!engine.isTradePhase() && !engine.isSetupPhase() && !engine.isGameOver());
 
-            gameState.getWinner().ifPresent(winner -> canDeclareVictory.set(winner.getId() == currentPlayerId.get()));
+            engine.getWinner().ifPresent(winner -> canDeclareVictory.set(winner.getId() == currentPlayerId.get()));
             boardUpdated.set(!boardUpdated.get());
         });
     }
@@ -415,10 +414,8 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
     }
 
     void updateBuildPermissions(Player player) {
-        if (gameState != null && gameState.isSetupPhase()) {
-            org.bananarepublic.core.game.Setup setupObj = ((org.bananarepublic.core.game.GameContext) gameState)
-                    .getSetup();
-            boolean hasPlacedPost = setupObj.getLastBuiltPost() != null;
+        if (engine != null && engine.isSetupPhase()) {
+            boolean hasPlacedPost = engine.hasPendingSetupRoad();
             canBuildPost.set(player.numPosts() > 0 && !hasPlacedPost);
             canBuildRoad.set(player.numRoads() > 0 && hasPlacedPost);
             canBuildLab.set(false);
@@ -516,12 +513,8 @@ public class GameViewModel implements org.bananarepublic.view.BoardInteractionHa
         return timer;
     }
 
-    public GameContext getGameContext() {
-        return (GameContext) gameState;
-    }
-
-    public GameState getGameState() {
-        return gameState;
+    public GameEngine getEngine() {
+        return engine;
     }
 
     public ConcreteBoard getBoard() {

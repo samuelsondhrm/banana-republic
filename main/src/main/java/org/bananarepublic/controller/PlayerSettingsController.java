@@ -20,9 +20,9 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import org.bananarepublic.api.model.GameState;
 import org.bananarepublic.core.game.DefaultGameSetup;
-import org.bananarepublic.core.game.GameContext;
+import org.bananarepublic.core.game.GameEngine;
+import org.bananarepublic.core.game.GameEngineFactory;
 
 public class PlayerSettingsController extends BaseController {
 
@@ -185,8 +185,8 @@ public class PlayerSettingsController extends BaseController {
             configs.add(new DefaultGameSetup.PlayerConfig(i, names[i], hex, types[i]));
         }
 
-        GameState gameState = new GameContext(new DefaultGameSetup(configs, new java.util.Random().nextLong()));
-        GameViewModel gvm = new GameViewModel(gameState);
+        GameEngine engine = GameEngineFactory.create(new DefaultGameSetup(configs, new java.util.Random().nextLong()));
+        GameViewModel gvm = new GameViewModel(engine);
         gvm.initializeBotStrategies(configs);
         AppSession.getInstance().setGameViewModel(gvm);
         SceneRouter.getInstance().navigateTo(SceneRouter.Screen.GAME);

@@ -125,9 +125,9 @@ public class GameController extends BaseController {
             configs.add(new org.bananarepublic.core.game.DefaultGameSetup.PlayerConfig(1, "Gro", "#2980B9", "Blue"));
             configs.add(
                     new org.bananarepublic.core.game.DefaultGameSetup.PlayerConfig(2, "Stewart", "#E67E22", "Orange"));
-            org.bananarepublic.api.model.GameState defaultState = new org.bananarepublic.core.game.GameContext(
-                    new org.bananarepublic.core.game.DefaultGameSetup(configs, 42L));
-            gameVM = new GameViewModel(defaultState);
+            org.bananarepublic.core.game.GameEngine engine = org.bananarepublic.core.game.GameEngineFactory
+                    .create(new org.bananarepublic.core.game.DefaultGameSetup(configs, 42L));
+            gameVM = new GameViewModel(engine);
         }
 
         renderOceanBackground();
@@ -377,7 +377,7 @@ public class GameController extends BaseController {
             TradeOffer trade = new TradeOffer(player1Give, player1Want);
             Response<Void> res = gameVM.acceptTrade(p2.getCorePlayer(), trade);
             if (!res.isSuccess()) {
-                System.err.println("Trade accept failed in GameContext: " + res.message());
+                System.err.println("Trade accept failed in GameEngine: " + res.message());
             }
         }
     }
@@ -596,7 +596,7 @@ public class GameController extends BaseController {
         rootPane.setDisable(true);
         new Thread(() -> {
             try {
-                strategy.takeTurn(gameVM.getGameState());
+                gameVM.getEngine().executeBotTurn(strategy);
             } catch (Exception e) {
                 System.err.println("Error running bot turn strategy: " + e.getMessage());
                 e.printStackTrace();
@@ -925,7 +925,7 @@ public class GameController extends BaseController {
                                 : org.bananarepublic.data.GameSnapshot.TurnPhase.ROLL_DICE;
                         org.bananarepublic.data.GameSaveService.saveGameToSlot(
                                 slotIndex,
-                                gameVM.getGameContext(),
+                                gameVM.getEngine(),
                                 phase,
                                 gameVM.getTimer().getSecondsRemaining(),
                                 false,
@@ -944,7 +944,7 @@ public class GameController extends BaseController {
                                 .loadPlugin(
                                         file, org.bananarepublic.api.model.DevelopmentCard.class);
 
-                        gameVM.getGameContext().getCardDeck().add(card);
+                        gameVM.getEngine().addDevelopmentCardToDeck(card);
                         gameVM.getLogbookViewModel().addEntry("Card plugin loaded: " + card.getCardName());
                     } catch (Exception e) {
                         gameVM.getLogbookViewModel().addEntry("Card plugin load failed: " + e.getMessage());

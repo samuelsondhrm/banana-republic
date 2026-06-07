@@ -5,7 +5,7 @@ import org.bananarepublic.api.model.PlayerStrategy;
 
 /**
  * Application-level singleton holding the current GameViewModel.
- * Renamed from GameContext to avoid collision with core.game.GameContext.
+ * Application-level session holder for the active game view model.
  */
 public class AppSession {
     private static final AppSession instance = new AppSession();
