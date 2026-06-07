@@ -154,7 +154,7 @@ public class BoardRenderer {
             hexBg.setFill(Color.web("#d19f68"));
             bgLayer.add(hexBg);
 
-            String assetName = tile.type() != null ? tile.type().getAssetFile() : "desert-tile.png";
+            String assetName = tile.type() != null ? getAssetFile(tile.type()) : "desert-tile.png";
             ImageView tileView = new ImageView();
             try {
                 Image img = new Image(getClass().getResourceAsStream("/assets/" + assetName));
@@ -531,6 +531,25 @@ public class BoardRenderer {
 
         pane.getChildren().add(contentBox);
         return pane;
+    }
+
+    private String getAssetFile(Tile.Type type) {
+        switch (type) {
+            case DESERT:
+                return "desert-tile.png";
+            case FIELD:
+                return "wheat-field-tile.png";
+            case FOREST:
+                return "forest-tile.png";
+            case GARDEN:
+                return "banana-field-tile.png";
+            case HILL:
+                return "brick-hill-tile.png";
+            case MOUNTAIN:
+                return "ore-mine-tile.png";
+            default:
+                return "";
+        }
     }
 
 }

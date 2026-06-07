@@ -35,7 +35,6 @@ public class CounterOfferPopupController extends BaseController {
     private Button submitBtn;
 
     private PlayerViewModel counterPlayer; // the player making the counter offer
-    private PlayerViewModel proposerPlayer; // the player who proposed the original trade
     private final Map<ResourceType, Integer> wantSelection = new HashMap<>();
     private final Map<ResourceType, Integer> offerSelection = new HashMap<>();
     private CounterOfferCallback callback;
@@ -54,7 +53,6 @@ public class CounterOfferPopupController extends BaseController {
                                                                // (want)
             CounterOfferCallback callback) {
         this.counterPlayer = counterPlayer;
-        this.proposerPlayer = proposerPlayer;
         this.callback = callback;
 
         if (counterPlayerCircle != null && counterPlayer.colorIdProperty().get() != null) {
