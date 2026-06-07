@@ -118,6 +118,42 @@ class GameTest {
     }
 
     /**
+     * Setup phase ends correctly without throwing NullPointerException and transitions to regular play.
+     */
+    @Test
+    void setupEndDoesNotThrowNpe() {
+        GameEngine game = newGame(4);
+        DefaultBoard board = game.getConcreteBoard();
+
+        for (int turn = 0; turn < 8; turn++) {
+            Player currentPlayer = game.getCurrentPlayer();
+
+            // Get valid vertex for watch tower
+            List<Vertex> validVertices = new ArrayList<>(game.getValidPostPlacements(currentPlayer));
+            assertFalse(validVertices.isEmpty());
+            Vertex targetVertex = validVertices.get(0);
+
+            // Build watch tower
+            Response<Void> wtResponse = game.buildWatchTower(currentPlayer, board, targetVertex, game.getBank());
+            assertTrue(wtResponse.isSuccess());
+
+            // Get valid edge for road
+            List<Edge> validEdges = new ArrayList<>(game.getValidRoadPlacements(currentPlayer));
+            assertFalse(validEdges.isEmpty());
+            Edge targetEdge = validEdges.get(0);
+
+            // Build road
+            Response<Void> roadResponse = game.buildRoad(currentPlayer, board, targetEdge, game.getBank());
+            assertTrue(roadResponse.isSuccess());
+        }
+
+        // Verify the game transitions to main phase correctly
+        assertFalse(game.isSetupPhase());
+        assertEquals(1, game.getTurnCounter());
+        assertEquals(0, game.getCurrentPlayerIndex());
+    }
+
+    /**
      * Purple nimon can only rob adjacent players.
      */
     @Test

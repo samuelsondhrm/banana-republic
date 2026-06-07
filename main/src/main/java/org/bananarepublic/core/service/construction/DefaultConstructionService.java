@@ -164,7 +164,6 @@ public class DefaultConstructionService implements ConstructionService {
             if (!isSetupPhase()) {
                 state.setCurrentPlayerIndex(0);
                 state.setTurnCounter(1);
-                distributeInitialResources(builder, state.getSetup().getLastBuiltPost(), bank);
             } else {
                 int nextPlayerId = state.getSetup().getCurrentPlayerID();
                 for (int i = 0; i < state.getPlayers().size(); i++) {
