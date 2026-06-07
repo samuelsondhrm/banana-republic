@@ -536,7 +536,7 @@ public class GameData implements GameEngineView, BotGameView {
     @Override
     public Optional<Player> getWinner() {
         return players.stream()
-                .filter(player -> player.getSecretPoints() >= 10)
+                .filter(player -> player.getPublicPoints() + player.getSecretPoints() >= 10)
                 .findFirst();
     }
 

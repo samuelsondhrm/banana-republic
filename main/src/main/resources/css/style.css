@@ -1002,3 +1002,15 @@
   -fx-background-color: #d32f2f;
 }
 
+.setup-phase-label {
+  -fx-font-family: "Cinzel Bold", "Cinzel", serif;
+  -fx-font-size: 14px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #ffedc3;
+  -fx-background-color: #795548;
+  -fx-background-radius: 12;
+  -fx-padding: 8 24 8 24;
+  -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.3), 3, 0, 0, 2);
+  -fx-alignment: center;
+}
+

@@ -171,6 +171,11 @@ public class GameController extends BaseController {
     @FXML
     private Label turnLabel;
     /**
+     * The setup phase label.
+     */
+    @FXML
+    private Label setupPhaseLabel;
+    /**
      * The trade btn.
      */
     @FXML
@@ -284,6 +289,7 @@ public class GameController extends BaseController {
 
         // Set up listener for turn transition overlay
         gameVM.currentPlayerIdProperty().addListener((obs, oldId, newId) -> {
+            if (oldId.intValue() == -1) return;
             if (newId.intValue() != -1) {
                 PlayerViewModel nextPlayer = gameVM.getPlayerViewModels().stream()
                         .filter(p -> p.getPlayerId() == newId.intValue())
@@ -803,6 +809,23 @@ public class GameController extends BaseController {
      * Bind to view model.
      */
     private void bindToViewModel() {
+        setupPhaseLabel.visibleProperty().bind(Bindings.createBooleanBinding(
+                () -> gameVM.getEngine().isSetupPhase(),
+                gameVM.boardUpdatedProperty()
+        ));
+        setupPhaseLabel.managedProperty().bind(setupPhaseLabel.visibleProperty());
+
+        setupPhaseLabel.setText(gameVM.getEngine().hasPendingSetupRoad()
+                ? "Now build a road adjacent to your watch tower"
+                : "Place your watch tower on any empty vertex");
+
+        gameVM.boardUpdatedProperty().addListener((obs, o, n) -> {
+            boolean hasPost = gameVM.getEngine().hasPendingSetupRoad();
+            setupPhaseLabel.setText(hasPost
+                    ? "Now build a road adjacent to your watch tower"
+                    : "Place your watch tower on any empty vertex");
+        });
+
         buildPipeBtn.disableProperty().bind(gameVM.canBuildRoadProperty().not());
         buildPosBtn.disableProperty().bind(gameVM.canBuildPostProperty().not());
         buildLabBtn.disableProperty().bind(gameVM.canBuildLabProperty().not());
@@ -1199,14 +1222,14 @@ public class GameController extends BaseController {
                 }
 
                 @Override
-                public void onVolumeApplyRequested(double master, double music, double sfx) {
+                public void onVolumeApplyRequested(double master, double bgm, double sfx) {
                     org.bananarepublic.ui.util.VolumeSettings settings = org.bananarepublic.ui.util.VolumeSettings
                             .getInstance();
                     settings.setMasterVolume(master / 100.0);
-                    settings.setMusicVolume(music / 100.0);
+                    settings.setBgmVolume(bgm / 100.0);
                     settings.setSfxVolume(sfx / 100.0);
                     System.out
-                            .println("Volume applied and saved: Master=" + master + " Music=" + music + " SFX=" + sfx);
+                            .println("Volume applied and saved: Master=" + master + " BGM=" + bgm + " SFX=" + sfx);
                     rootPane.getChildren().remove(popup);
                 }
             });

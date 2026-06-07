@@ -22,6 +22,8 @@
 
         <Button fx:id="settingsBtn" styleClass="icon-btn, settings-icon" onAction="#handleSettingsClick" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="20.0" />
 
+        <Label fx:id="setupPhaseLabel" styleClass="setup-phase-label" AnchorPane.topAnchor="20.0" AnchorPane.leftAnchor="100.0" AnchorPane.rightAnchor="380.0" alignment="CENTER" visible="false" />
+
         <Pane fx:id="mapContainer" AnchorPane.bottomAnchor="140.0" AnchorPane.leftAnchor="60.0" AnchorPane.rightAnchor="340.0" AnchorPane.topAnchor="60.0" styleClass="map-container" />
 
         <VBox spacing="10.0" prefWidth="280.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0" AnchorPane.bottomAnchor="20.0">

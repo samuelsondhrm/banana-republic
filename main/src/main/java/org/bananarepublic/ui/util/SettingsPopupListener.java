@@ -26,8 +26,8 @@ public interface SettingsPopupListener {
      * Called when the user clicks 'APPLY CHANGES' in the Volume tab.
      * 
      * @param master master volume level (0.0 to 100.0)
-     * @param music  music volume level (0.0 to 100.0)
+     * @param bgm    bgm volume level (0.0 to 100.0)
      * @param sfx    sfx volume level (0.0 to 100.0)
      */
-    void onVolumeApplyRequested(double master, double music, double sfx);
+    void onVolumeApplyRequested(double master, double bgm, double sfx);
 }

@@ -354,19 +354,9 @@ public class DefaultPlayer implements Player {
      */
     @Override
     public int getSecretPoints() {
-        int points = structures.stream()
-                .mapToInt(Structure::getPoint)
-                .sum();
-
+        int points = 0;
         for (DevelopmentCard card : cards) {
-            if (card instanceof SpecialCard sc) {
-                if (sc.getType() == SpecialCard.Type.LONGEST_ROAD
-                        || sc.getType() == SpecialCard.Type.LARGEST_ARMY) {
-                    points += 2;
-                } else if (sc.getType() == SpecialCard.Type.VICTORY_POINT) {
-                    points += 1;
-                }
-            } else if (card instanceof VictoryPointCard) {
+            if (card instanceof VictoryPointCard) {
                 points += 1;
             }
         }

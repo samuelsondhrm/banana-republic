@@ -118,6 +118,81 @@ class GameTest {
     }
 
     /**
+     * Setup phase ends correctly without throwing NullPointerException and transitions to regular play.
+     */
+    @Test
+    void setupEndDoesNotThrowNpe() {
+        GameEngine game = newGame(4);
+        DefaultBoard board = game.getConcreteBoard();
+
+        for (int turn = 0; turn < 8; turn++) {
+            Player currentPlayer = game.getCurrentPlayer();
+
+            // Get valid vertex for watch tower
+            List<Vertex> validVertices = new ArrayList<>(game.getValidPostPlacements(currentPlayer));
+            assertFalse(validVertices.isEmpty());
+            Vertex targetVertex = validVertices.get(0);
+
+            // Build watch tower
+            Response<Void> wtResponse = game.buildWatchTower(currentPlayer, board, targetVertex, game.getBank());
+            assertTrue(wtResponse.isSuccess());
+
+            // Get valid edge for road
+            List<Edge> validEdges = new ArrayList<>(game.getValidRoadPlacements(currentPlayer));
+            assertFalse(validEdges.isEmpty());
+            Edge targetEdge = validEdges.get(0);
+
+            // Build road
+            Response<Void> roadResponse = game.buildRoad(currentPlayer, board, targetEdge, game.getBank());
+            assertTrue(roadResponse.isSuccess());
+        }
+
+        // Verify the game transitions to main phase correctly
+        assertFalse(game.isSetupPhase());
+        assertEquals(1, game.getTurnCounter());
+        assertEquals(0, game.getCurrentPlayerIndex());
+    }
+
+    /**
+     * Victory point calculations and winner checks work correctly with secret points.
+     */
+    @Test
+    void secretPointsAndWinnerCalculation() {
+        GameEngine game = newGame(2);
+        Player p1 = game.getPlayers().get(0);
+
+        // Initially 0 public points (no structures) and 0 secret points
+        assertEquals(0, p1.getPublicPoints());
+        assertEquals(0, p1.getSecretPoints());
+        assertFalse(game.getWinner().isPresent());
+
+        // Add structures (1 watch tower = 1 point)
+        Structure wt = new Structure(Structure.Type.WATCH_TOWER, p1, null);
+        p1.addStructure(wt);
+        assertEquals(1, p1.getPublicPoints());
+        assertEquals(0, p1.getSecretPoints());
+
+        // Add secret victory point card
+        p1.addCard(org.bananarepublic.core.card.VictoryPointCard.INSTANCE);
+        assertEquals(1, p1.getPublicPoints());
+        assertEquals(1, p1.getSecretPoints());
+
+        // Should not win yet (total is 2)
+        assertFalse(game.getWinner().isPresent());
+
+        // Bring total points to 10: 9 public points + 1 secret point
+        for (int i = 0; i < 8; i++) {
+            p1.addStructure(new Structure(Structure.Type.WATCH_TOWER, p1, null));
+        }
+        assertEquals(9, p1.getPublicPoints());
+        assertEquals(1, p1.getSecretPoints());
+
+        // P1 should now be the winner
+        assertTrue(game.getWinner().isPresent());
+        assertEquals(p1, game.getWinner().get());
+    }
+
+    /**
      * Purple nimon can only rob adjacent players.
      */
     @Test
