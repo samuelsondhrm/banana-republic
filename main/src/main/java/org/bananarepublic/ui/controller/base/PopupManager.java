@@ -13,18 +13,45 @@ import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
 
+/**
+ * PopupManager represents the Popup manager class.
+ */
 public class PopupManager {
 
+    /**
+     * The root pane.
+     */
     private final StackPane rootPane;
+    /**
+     * The game vm.
+     */
     private final GameViewModel gameVM;
+    /**
+     * The player hand box.
+     */
     private final javafx.scene.layout.HBox playerHandBox;
 
+    /**
+     * Constructs a new PopupManager.
+     *
+     * @param rootPane the root pane
+     * @param gameVM the game vm
+     * @param playerHandBox the player hand box
+     */
     public PopupManager(StackPane rootPane, GameViewModel gameVM, javafx.scene.layout.HBox playerHandBox) {
         this.rootPane = rootPane;
         this.gameVM = gameVM;
         this.playerHandBox = playerHandBox;
     }
 
+    /**
+     * Show turn transition.
+     *
+     * @param msg the msg
+     * @param name the name
+     * @param colorHex the color hex
+     * @param onReady the on ready
+     */
     public void showTurnTransition(String msg, String name, String colorHex, Runnable onReady) {
         try {
             if (playerHandBox != null) {
@@ -51,6 +78,12 @@ public class PopupManager {
         }
     }
 
+    /**
+     * Show discard.
+     *
+     * @param player the player
+     * @param onDone the on done
+     */
     public void showDiscard(PlayerViewModel player, Runnable onDone) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/popups/DiscardPopup.fxml"));
@@ -74,6 +107,11 @@ public class PopupManager {
         }
     }
 
+    /**
+     * Show steal.
+     *
+     * @param targets the targets
+     */
     public void showSteal(List<PlayerViewModel> targets) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/popups/StealPopup.fxml"));
@@ -94,6 +132,11 @@ public class PopupManager {
         }
     }
 
+    /**
+     * Show nimon ungu.
+     *
+     * @param onOk the on ok
+     */
     public void showNimonUngu(Runnable onOk) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/popups/NimonUnguPopup.fxml"));
@@ -113,6 +156,9 @@ public class PopupManager {
         }
     }
 
+    /**
+     * Show trade.
+     */
     public void showTrade() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/popups/TradePopup.fxml"));
@@ -173,6 +219,13 @@ public class PopupManager {
         }
     }
 
+    /**
+     * Checks if the player capable of trading.
+     *
+     * @param player the player
+     * @param want the want
+     * @return the is player capable of trading value
+     */
     private boolean isPlayerCapableOfTrading(PlayerViewModel player, Map<ResourceType, Integer> want) {
         for (Map.Entry<ResourceType, Integer> entry : want.entrySet()) {
             ResourceType type = entry.getKey();
@@ -186,6 +239,13 @@ public class PopupManager {
         return true;
     }
 
+    /**
+     * Show player select popup.
+     *
+     * @param offer the offer
+     * @param want the want
+     * @param capablePlayers the capable players
+     */
     private void showPlayerSelectPopup(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want,
             List<PlayerViewModel> capablePlayers) {
         try {
@@ -212,6 +272,16 @@ public class PopupManager {
         }
     }
 
+    /**
+     * Show trade incoming popup.
+     *
+     * @param proposerName the proposer name
+     * @param responderName the responder name
+     * @param responderColorHex the responder color hex
+     * @param offer the offer
+     * @param want the want
+     * @param targetPlayer the target player
+     */
     private void showTradeIncomingPopup(String proposerName, String responderName, String responderColorHex,
             Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want,
             PlayerViewModel targetPlayer) {
@@ -262,6 +332,14 @@ public class PopupManager {
         });
     }
 
+    /**
+     * Show counter offer popup.
+     *
+     * @param counterPlayer the counter player
+     * @param initialWantByProposer the initial want by proposer
+     * @param initialOfferByProposer the initial offer by proposer
+     * @param proposerName the proposer name
+     */
     private void showCounterOfferPopup(PlayerViewModel counterPlayer,
             Map<ResourceType, Integer> initialWantByProposer,
             Map<ResourceType, Integer> initialOfferByProposer,
@@ -299,6 +377,13 @@ public class PopupManager {
         }
     }
 
+    /**
+     * Show trade result popup.
+     *
+     * @param title the title
+     * @param message the message
+     * @param onOk the on ok
+     */
     private void showTradeResultPopup(String title, String message, Runnable onOk) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/popups/TradeResultPopup.fxml"));
@@ -313,6 +398,17 @@ public class PopupManager {
         }
     }
 
+    /**
+     * Show trade result popup with counter offer.
+     *
+     * @param counterPlayerName the counter player name
+     * @param counterPlayerColorHex the counter player color hex
+     * @param myPlayerColorHex the my player color hex
+     * @param offer the offer
+     * @param want the want
+     * @param proposerName the proposer name
+     * @param responderName the responder name
+     */
     private void showTradeResultPopupWithCounterOffer(String counterPlayerName,
             String counterPlayerColorHex,
             String myPlayerColorHex,
@@ -362,6 +458,9 @@ public class PopupManager {
         }
     }
 
+    /**
+     * Show dice popup.
+     */
     public void showDicePopup() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/screens/DicePopup.fxml"));

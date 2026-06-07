@@ -8,28 +8,67 @@ import org.bananarepublic.api.domain.Player;
  * Built-in development cards stored in the deck and player hands.
  */
 public enum StandardDevCard implements DevelopmentCard {
+    /**
+     * The knight enum constant.
+     */
     KNIGHT("Knight", "Move Purple Nimon and steal a resource."),
+    /**
+     * The progress enum constant.
+     */
     PROGRESS("Progress", "Placeholder progress card."),
+    /**
+     * Victory_point.
+     *
+     * @return the victory_point value
+     */
     VICTORY_POINT("Victory Point", "Hidden victory point.");
 
+    /**
+     * The card name.
+     */
     private final String cardName;
+    /**
+     * The description.
+     */
     private final String description;
 
+    /**
+     * Constructs a new StandardDevCard.
+     *
+     * @param cardName the card name
+     * @param description the description
+     */
     StandardDevCard(String cardName, String description) {
         this.cardName = cardName;
         this.description = description;
     }
 
+    /**
+     * Gets the card name.
+     *
+     * @return the get card name value
+     */
     @Override
     public String getCardName() {
         return cardName;
     }
 
+    /**
+     * Gets the description.
+     *
+     * @return the get description value
+     */
     @Override
     public String getDescription() {
         return description;
     }
 
+    /**
+     * Apply effect.
+     *
+     * @param scope the scope
+     * @param target the target
+     */
     @Override
     public void applyEffect(CardEffectScope scope, Player target) {
         // Card-specific effects are handled by the game engine when played.

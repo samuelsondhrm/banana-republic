@@ -19,13 +19,31 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * TradeTest represents the Trade test class.
+ */
 public class TradeTest {
 
+    /**
+     * The board.
+     */
     private DefaultBoard board;
+    /**
+     * The player1.
+     */
     private DefaultPlayer player1;
+    /**
+     * The player2.
+     */
     private DefaultPlayer player2;
+    /**
+     * The game.
+     */
     private GameEngine game;
 
+    /**
+     * Sets the up.
+     */
     @BeforeEach
     void setUp() {
         board = new DefaultBoard(new DefaultBoardGenerator(42L));

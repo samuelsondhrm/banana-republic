@@ -31,17 +31,29 @@ import javafx.geometry.Pos;
  */
 public class LoadGameController extends BaseController {
 
+    /**
+     * The back btn.
+     */
     @FXML
     private Button backBtn;
 
+    /**
+     * The slots container.
+     */
     @FXML
     private VBox slotsContainer;
 
+    /**
+     * Initialize.
+     */
     @FXML
     public void initialize() {
         populateSlots();
     }
 
+    /**
+     * Populate slots.
+     */
     private void populateSlots() {
         slotsContainer.getChildren().clear();
         for (int i = 0; i < SavePaths.SLOT_COUNT; i++) {
@@ -190,6 +202,12 @@ public class LoadGameController extends BaseController {
         }
     }
 
+    /**
+     * Format timestamp.
+     *
+     * @param isoString the iso string
+     * @return the format timestamp value
+     */
     private String formatTimestamp(String isoString) {
         try {
             java.time.LocalDateTime dateTime;
@@ -216,6 +234,11 @@ public class LoadGameController extends BaseController {
         }
     }
 
+    /**
+     * Show load confirmation.
+     *
+     * @param slotIndex the slot index
+     */
     private void showLoadConfirmation(int slotIndex) {
         try {
             if (!GameSaveService.slotExists(slotIndex)) {
@@ -257,6 +280,11 @@ public class LoadGameController extends BaseController {
         }
     }
 
+    /**
+     * Show delete confirmation.
+     *
+     * @param slotIndex the slot index
+     */
     private void showDeleteConfirmation(int slotIndex) {
         try {
             StackPane root = (StackPane) backBtn.getScene().getRoot();
@@ -284,6 +312,9 @@ public class LoadGameController extends BaseController {
         }
     }
 
+    /**
+     * Handle back.
+     */
     @FXML
     private void handleBack() {
         playClickSfx();

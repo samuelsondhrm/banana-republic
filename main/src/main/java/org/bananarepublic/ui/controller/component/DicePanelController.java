@@ -6,15 +6,30 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
+/**
+ * DicePanelController represents the Dice panel controller class.
+ */
 public class DicePanelController {
 
+    /**
+     * The dice1 box.
+     */
     @FXML
     private StackPane dice1Box;
+    /**
+     * The dice2 box.
+     */
     @FXML
     private StackPane dice2Box;
 
+    /**
+     * The on dice clicked.
+     */
     private Runnable onDiceClicked;
 
+    /**
+     * Initialize.
+     */
     @FXML
     public void initialize() {
         dice1Box.setOnMouseClicked(e -> {
@@ -29,15 +44,31 @@ public class DicePanelController {
         // Render initial dummy face
     }
 
+    /**
+     * Sets the on dice clicked.
+     *
+     * @param callback the callback
+     */
     public void setOnDiceClicked(Runnable callback) {
         this.onDiceClicked = callback;
     }
 
+    /**
+     * Bind disable state.
+     *
+     * @param canRollDice the can roll dice
+     */
     public void bindDisableState(javafx.beans.property.BooleanProperty canRollDice) {
         dice1Box.disableProperty().bind(canRollDice.not());
         dice2Box.disableProperty().bind(canRollDice.not());
     }
 
+    /**
+     * Render dice face.
+     *
+     * @param index the index
+     * @param value the value
+     */
     public void renderDiceFace(int index, int value) {
         StackPane targetBox = (index == 1) ? dice1Box : dice2Box;
         targetBox.getChildren().clear();

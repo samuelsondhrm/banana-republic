@@ -9,35 +9,86 @@ import org.bananarepublic.ui.controller.base.BaseController;
 import org.bananarepublic.ui.util.CardUIHelper;
 import java.util.Map;
 
+/**
+ * TradeIncomingPopupController represents the Trade incoming popup controller class.
+ */
 public class TradeIncomingPopupController extends BaseController {
 
+    /**
+     * The root pane.
+     */
     @FXML
     private StackPane rootPane;
+    /**
+     * The proposer player circle.
+     */
     @FXML
     private StackPane proposerPlayerCircle;
+    /**
+     * The responder player circle.
+     */
     @FXML
     private StackPane responderPlayerCircle;
+    /**
+     * The offer box.
+     */
     @FXML
     private HBox offerBox;
+    /**
+     * The want box.
+     */
     @FXML
     private HBox wantBox;
+    /**
+     * The edit btn.
+     */
     @FXML
     private Button editBtn;
+    /**
+     * The reject btn.
+     */
     @FXML
     private Button rejectBtn;
+    /**
+     * The accept btn.
+     */
     @FXML
     private Button acceptBtn;
 
+    /**
+     * The callback.
+     */
     private IncomingTradeCallback callback;
 
+    /**
+     * IncomingTradeCallback represents the Incoming trade callback interface.
+     */
     public interface IncomingTradeCallback {
+        /**
+         * On accept.
+         */
         void onAccept();
 
+        /**
+         * On reject.
+         */
         void onReject();
 
+        /**
+         * On counter offer.
+         */
         void onCounterOffer();
     }
 
+    /**
+     * Init.
+     *
+     * @param proposerColorHex the proposer color hex
+     * @param responderColorHex the responder color hex
+     * @param offer the offer
+     * @param want the want
+     * @param callback the callback
+     */
     public void init(String proposerColorHex, String responderColorHex,
             Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want,
             IncomingTradeCallback callback) {
@@ -70,6 +121,9 @@ public class TradeIncomingPopupController extends BaseController {
         }
     }
 
+    /**
+     * Handle accept.
+     */
     @FXML
     private void handleAccept() {
         playClickSfx();
@@ -78,6 +132,9 @@ public class TradeIncomingPopupController extends BaseController {
         closePopup();
     }
 
+    /**
+     * Handle reject.
+     */
     @FXML
     private void handleReject() {
         playClickSfx();
@@ -86,6 +143,9 @@ public class TradeIncomingPopupController extends BaseController {
         closePopup();
     }
 
+    /**
+     * Handle counter offer.
+     */
     @FXML
     private void handleCounterOffer() {
         playClickSfx();
@@ -94,6 +154,9 @@ public class TradeIncomingPopupController extends BaseController {
         closePopup();
     }
 
+    /**
+     * Close popup.
+     */
     private void closePopup() {
         if (rootPane != null && rootPane.getParent() instanceof StackPane) {
             StackPane parent = (StackPane) rootPane.getParent();

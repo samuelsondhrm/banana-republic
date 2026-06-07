@@ -6,22 +6,40 @@ import org.bananarepublic.app.GameSetupContext;
 import org.bananarepublic.ui.controller.base.BaseController;
 import org.bananarepublic.ui.navigation.SceneRouter;
 
+/**
+ * NewGameController represents the New game controller class.
+ */
 public class NewGameController extends BaseController {
 
+    /**
+     * The btn3 p.
+     */
     @FXML
     private Button btn3P;
 
+    /**
+     * The btn4 p.
+     */
     @FXML
     private Button btn4P;
 
+    /**
+     * The continue btn.
+     */
     @FXML
     private Button continueBtn;
 
+    /**
+     * Initialize.
+     */
     @FXML
     public void initialize() {
         updateSelectionState();
     }
 
+    /**
+     * Handle select3 p.
+     */
     @FXML
     private void handleSelect3P() {
         playClickSfx();
@@ -29,6 +47,9 @@ public class NewGameController extends BaseController {
         updateSelectionState();
     }
 
+    /**
+     * Handle select4 p.
+     */
     @FXML
     private void handleSelect4P() {
         playClickSfx();
@@ -36,6 +57,9 @@ public class NewGameController extends BaseController {
         updateSelectionState();
     }
 
+    /**
+     * Update selection state.
+     */
     private void updateSelectionState() {
         int count = GameSetupContext.getInstance().getPlayerCount();
 
@@ -51,12 +75,18 @@ public class NewGameController extends BaseController {
         continueBtn.setDisable(count == 0);
     }
 
+    /**
+     * Handle continue.
+     */
     @FXML
     private void handleContinue() {
         playClickSfx();
         SceneRouter.getInstance().navigateTo(SceneRouter.Screen.PLAYER_SETTINGS);
     }
 
+    /**
+     * Handle back.
+     */
     @FXML
     private void handleBack() {
         playClickSfx();

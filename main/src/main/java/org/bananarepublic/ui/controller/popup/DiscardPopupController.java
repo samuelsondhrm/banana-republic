@@ -14,34 +14,84 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * DiscardPopupController represents the Discard popup controller class.
+ */
 public class DiscardPopupController {
 
+    /**
+     * The root pane.
+     */
     @FXML
     private StackPane rootPane;
 
+    /**
+     * The message label.
+     */
     @FXML
     private Label messageLabel;
 
+    /**
+     * The slots container.
+     */
     @FXML
     private HBox slotsContainer;
 
+    /**
+     * The hand cards container.
+     */
     @FXML
     private HBox handCardsContainer;
 
+    /**
+     * The discard btn.
+     */
     @FXML
     private Button discardBtn;
 
+    /**
+     * The player.
+     */
     private PlayerViewModel player;
+    /**
+     * The target discard count.
+     */
     private int targetDiscardCount;
+    /**
+     * The current selection.
+     */
     private final Map<ResourceType, Integer> currentSelection = new HashMap<>();
+    /**
+     * The hand counts.
+     */
     private final Map<ResourceType, Integer> handCounts = new HashMap<>();
+    /**
+     * The discarded cards list.
+     */
     private final List<ResourceType> discardedCardsList = new ArrayList<>();
+    /**
+     * The callback.
+     */
     private DiscardCallback callback;
 
+    /**
+     * DiscardCallback represents the Discard callback interface.
+     */
     public interface DiscardCallback {
+        /**
+         * On discard selected.
+         *
+         * @param selection the selection
+         */
         void onDiscardSelected(Map<ResourceType, Integer> selection);
     }
 
+    /**
+     * Init.
+     *
+     * @param player the player
+     * @param callback the callback
+     */
     public void init(PlayerViewModel player, DiscardCallback callback) {
         this.player = player;
         this.callback = callback;
@@ -64,6 +114,9 @@ public class DiscardPopupController {
         renderUI();
     }
 
+    /**
+     * Render ui.
+     */
     private void renderUI() {
         renderSlots();
         renderHandDeck();
@@ -73,6 +126,9 @@ public class DiscardPopupController {
         discardBtn.setDisable(discardedCardsList.size() != targetDiscardCount);
     }
 
+    /**
+     * Render slots.
+     */
     private void renderSlots() {
         slotsContainer.getChildren().clear();
         for (int i = 0; i < targetDiscardCount; i++) {
@@ -90,6 +146,9 @@ public class DiscardPopupController {
         }
     }
 
+    /**
+     * Render hand deck.
+     */
     private void renderHandDeck() {
         handCardsContainer.getChildren().clear();
         for (ResourceType type : ResourceType.values()) {
@@ -108,6 +167,11 @@ public class DiscardPopupController {
         }
     }
 
+    /**
+     * Create empty slot.
+     *
+     * @return the create empty slot value
+     */
     private StackPane createEmptySlot() {
         StackPane slot = new StackPane();
         slot.setPrefSize(50, 75);
@@ -118,6 +182,14 @@ public class DiscardPopupController {
         return slot;
     }
 
+    /**
+     * Create card node.
+     *
+     * @param type the type
+     * @param isHandDeck the is hand deck
+     * @param count the count
+     * @return the create card node value
+     */
     private Node createCardNode(ResourceType type, boolean isHandDeck, int count) {
         StackPane cardPane = new StackPane();
         cardPane.setPrefSize(50, 75);
@@ -158,6 +230,11 @@ public class DiscardPopupController {
         return cardPane;
     }
 
+    /**
+     * Handle hand card click.
+     *
+     * @param type the type
+     */
     private void handleHandCardClick(ResourceType type) {
         if (discardedCardsList.size() >= targetDiscardCount) {
             return;
@@ -172,6 +249,11 @@ public class DiscardPopupController {
         }
     }
 
+    /**
+     * Handle slot card click.
+     *
+     * @param index the index
+     */
     private void handleSlotCardClick(int index) {
         if (index >= 0 && index < discardedCardsList.size()) {
             ResourceType type = discardedCardsList.remove(index);
@@ -181,6 +263,12 @@ public class DiscardPopupController {
         }
     }
 
+    /**
+     * Gets the asset for type.
+     *
+     * @param type the type
+     * @return the get asset for type value
+     */
     private String getAssetForType(ResourceType type) {
         switch (type) {
             case WOOD:
@@ -198,6 +286,9 @@ public class DiscardPopupController {
         }
     }
 
+    /**
+     * Handle discard.
+     */
     @FXML
     private void handleDiscard() {
         org.bananarepublic.ui.util.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
@@ -207,6 +298,9 @@ public class DiscardPopupController {
         closePopup();
     }
 
+    /**
+     * Close popup.
+     */
     private void closePopup() {
         if (rootPane != null && rootPane.getParent() instanceof StackPane) {
             StackPane parent = (StackPane) rootPane.getParent();

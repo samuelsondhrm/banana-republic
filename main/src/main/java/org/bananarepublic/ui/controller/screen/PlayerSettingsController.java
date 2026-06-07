@@ -28,23 +28,53 @@ import org.bananarepublic.core.setup.DefaultGameSetup;
 import org.bananarepublic.core.engine.GameEngine;
 import org.bananarepublic.core.engine.GameEngineFactory;
 
+/**
+ * PlayerSettingsController represents the Player settings controller class.
+ */
 public class PlayerSettingsController extends BaseController {
 
+    /**
+     * The row4.
+     */
     @FXML
     private HBox row1, row2, row3, row4;
+    /**
+     * The color4.
+     */
     @FXML
     private Circle color1, color2, color3, color4;
+    /**
+     * The name4.
+     */
     @FXML
     private TextField name1, name2, name3, name4;
+    /**
+     * The type4.
+     */
     @FXML
     private ComboBox<String> type1, type2, type3, type4;
+    /**
+     * The continue btn.
+     */
     @FXML
     private Button continueBtn;
 
+    /**
+     * The color picker popup.
+     */
     private Popup colorPickerPopup;
+    /**
+     * The color picker controller.
+     */
     private ColorPickerOverlayController colorPickerController;
+    /**
+     * The active circle.
+     */
     private Circle activeCircle;
 
+    /**
+     * Initialize.
+     */
     @FXML
     public void initialize() {
         int playerCount = GameSetupContext.getInstance().getPlayerCount();
@@ -89,6 +119,9 @@ public class PlayerSettingsController extends BaseController {
         setupPopup();
     }
 
+    /**
+     * Setup popup.
+     */
     private void setupPopup() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/screens/ColorPickerOverlay.fxml"));
@@ -103,6 +136,9 @@ public class PlayerSettingsController extends BaseController {
         }
     }
 
+    /**
+     * Validate form.
+     */
     private void validateForm() {
         int playerCount = GameSetupContext.getInstance().getPlayerCount();
         boolean valid = !name1.getText().trim().isEmpty() &&
@@ -116,6 +152,11 @@ public class PlayerSettingsController extends BaseController {
         continueBtn.setDisable(!valid);
     }
 
+    /**
+     * Gets the used colors.
+     *
+     * @return the get used colors value
+     */
     private Set<Color> getUsedColors() {
         Set<Color> used = new HashSet<>();
         used.add((Color) color1.getFill());
@@ -128,6 +169,11 @@ public class PlayerSettingsController extends BaseController {
         return used;
     }
 
+    /**
+     * Show color picker.
+     *
+     * @param sourceCircle the source circle
+     */
     private void showColorPicker(Circle sourceCircle) {
         if (colorPickerPopup == null)
             return;
@@ -146,30 +192,45 @@ public class PlayerSettingsController extends BaseController {
         colorPickerPopup.show(sourceCircle.getScene().getWindow(), pt.getX() + 30, pt.getY() - 30);
     }
 
+    /**
+     * Handle pick color1.
+     */
     @FXML
     private void handlePickColor1() {
         playClickSfx();
         showColorPicker(color1);
     }
 
+    /**
+     * Handle pick color2.
+     */
     @FXML
     private void handlePickColor2() {
         playClickSfx();
         showColorPicker(color2);
     }
 
+    /**
+     * Handle pick color3.
+     */
     @FXML
     private void handlePickColor3() {
         playClickSfx();
         showColorPicker(color3);
     }
 
+    /**
+     * Handle pick color4.
+     */
     @FXML
     private void handlePickColor4() {
         playClickSfx();
         showColorPicker(color4);
     }
 
+    /**
+     * Handle continue.
+     */
     @FXML
     private void handleContinue() {
         playClickSfx();
@@ -196,12 +257,21 @@ public class PlayerSettingsController extends BaseController {
         SceneRouter.getInstance().navigateTo(SceneRouter.Screen.GAME);
     }
 
+    /**
+     * Handle back.
+     */
     @FXML
     private void handleBack() {
         playClickSfx();
         SceneRouter.getInstance().navigateTo(SceneRouter.Screen.NEW_GAME);
     }
 
+    /**
+     * Format bot name.
+     *
+     * @param jarName the jar name
+     * @return the format bot name value
+     */
     private String formatBotName(String jarName) {
         String botName = jarName;
         if (botName.toLowerCase().endsWith(".jar")) {
@@ -216,6 +286,14 @@ public class PlayerSettingsController extends BaseController {
         return botName;
     }
 
+    /**
+     * Gets the unique bot name.
+     *
+     * @param baseName the base name
+     * @param allFields the all fields
+     * @param currentField the current field
+     * @return the get unique bot name value
+     */
     private String getUniqueBotName(String baseName, TextField[] allFields, TextField currentField) {
         String finalName = baseName;
         int suffix = 2;
@@ -226,6 +304,14 @@ public class PlayerSettingsController extends BaseController {
         return finalName;
     }
 
+    /**
+     * Checks if the name used.
+     *
+     * @param name the name
+     * @param allFields the all fields
+     * @param excludeField the exclude field
+     * @return the is name used value
+     */
     private boolean isNameUsed(String name, TextField[] allFields, TextField excludeField) {
         for (TextField field : allFields) {
             if (field != excludeField && field.getText().trim().equalsIgnoreCase(name)) {

@@ -56,6 +56,9 @@ public class DefaultBoard implements Board {
      */
     private final List<Harbor> harbors;
 
+    /**
+     * The purple nimon position.
+     */
     private Hex purpleNimonPosition;
 
     /**
@@ -126,6 +129,11 @@ public class DefaultBoard implements Board {
 
     }
 
+    /**
+     * Validate generated board.
+     *
+     * @param tileCollection the tile collection
+     */
     private void validateGeneratedBoard(Collection<Tile> tileCollection) {
         if (tileCollection.size() != 19) {
             throw new IllegalArgumentException("A standard board must contain exactly 19 tiles");
@@ -175,6 +183,13 @@ public class DefaultBoard implements Board {
         }
     }
 
+    /**
+     * Require count.
+     *
+     * @param counts the counts
+     * @param type the type
+     * @param expected the expected
+     */
     private void requireCount(Map<Tile.Type, Integer> counts, Tile.Type type, int expected) {
         int actual = counts.getOrDefault(type, 0);
         if (actual != expected) {
@@ -182,6 +197,11 @@ public class DefaultBoard implements Board {
         }
     }
 
+    /**
+     * Validate harbors.
+     *
+     * @param harbors the harbors
+     */
     private void validateHarbors(List<Harbor> harbors) {
         if (harbors.size() != 9) {
             throw new IllegalArgumentException("A standard board must contain exactly 9 harbors");
@@ -207,6 +227,11 @@ public class DefaultBoard implements Board {
         }
     }
 
+    /**
+     * Gets the purple nimon position.
+     *
+     * @return the get purple nimon position value
+     */
     public Hex getPurpleNimonPosition() {
         return purpleNimonPosition;
     }
@@ -448,20 +473,43 @@ public class DefaultBoard implements Board {
                 .toList();
     }
 
+    /**
+     * Gets the harbors.
+     *
+     * @return the get harbors value
+     */
     public List<Harbor> getHarbors() {
         return harbors;
     }
 
     // === String ID helpers for BoardRenderer ===
 
+    /**
+     * Vertex pos to id.
+     *
+     * @param pos the pos
+     * @return the vertex pos to id value
+     */
     public static String vertexPosToId(VertexPos pos) {
         return pos.coordinate().q() + "," + pos.coordinate().r() + "," + pos.orientation().name();
     }
 
+    /**
+     * Edge pos to id.
+     *
+     * @param pos the pos
+     * @return the edge pos to id value
+     */
     public static String edgePosToId(EdgePos pos) {
         return pos.coordinate().q() + "," + pos.coordinate().r() + "," + pos.orientation().name();
     }
 
+    /**
+     * Gets the vertex by id.
+     *
+     * @param id the id
+     * @return the get vertex by id value
+     */
     public Vertex getVertexById(String id) {
         String[] parts = id.split(",");
         int q = Integer.parseInt(parts[0]);
@@ -470,6 +518,12 @@ public class DefaultBoard implements Board {
         return vertices.get(new VertexPos(new Hex(q, r), orientation));
     }
 
+    /**
+     * Gets the edge by id.
+     *
+     * @param id the id
+     * @return the get edge by id value
+     */
     public Edge getEdgeById(String id) {
         String[] parts = id.split(",");
         int q = Integer.parseInt(parts[0]);
@@ -478,6 +532,12 @@ public class DefaultBoard implements Board {
         return edges.get(new EdgePos(new Hex(q, r), orientation));
     }
 
+    /**
+     * Gets the tile by id.
+     *
+     * @param id the id
+     * @return the get tile by id value
+     */
     public Tile getTileById(String id) {
         String[] parts = id.split(",");
         int q = Integer.parseInt(parts[0]);
@@ -485,6 +545,12 @@ public class DefaultBoard implements Board {
         return tiles.get(new Hex(q, r));
     }
 
+    /**
+     * Gets the adjacent edges.
+     *
+     * @param edge the edge
+     * @return the get adjacent edges value
+     */
     @Override
     public List<Edge> getAdjacentEdges(Edge edge) {
         return getEndpoints(edge).stream()

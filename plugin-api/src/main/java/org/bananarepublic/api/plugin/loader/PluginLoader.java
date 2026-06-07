@@ -4,8 +4,14 @@ import java.io.File;
 import java.net.URL;
 import java.net.URLClassLoader;
 
+/**
+ * PluginLoader represents the Plugin loader class.
+ */
 public final class PluginLoader {
 
+    /**
+     * Constructs a new PluginLoader.
+     */
     private PluginLoader() {
     }
 
@@ -60,6 +66,14 @@ public final class PluginLoader {
         }
     }
 
+    /**
+     * Load plugin.
+     *
+     * @param jarFile the jar file
+     * @param pluginInterface the plugin interface
+     * @return the load plugin value
+     * @throws Exception if an error occurs
+     */
     public static <T> T loadPlugin(File jarFile, Class<T> pluginInterface) throws Exception {
         URL[] urls = { jarFile.toURI().toURL() };
         URLClassLoader classLoader = new URLClassLoader(urls, PluginLoader.class.getClassLoader());

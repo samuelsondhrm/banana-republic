@@ -9,15 +9,36 @@ import org.bananarepublic.core.engine.GameData;
 
 import java.util.Map;
 
+/**
+ * DefaultTradeService represents the Default trade service class.
+ */
 public class DefaultTradeService implements TradeService {
+    /**
+     * The state.
+     */
     private final GameData state;
 
+    /**
+     * The active proposer.
+     */
     private Player activeProposer = null;
 
+    /**
+     * Constructs a new DefaultTradeService.
+     *
+     * @param state the state
+     */
     public DefaultTradeService(GameData state) {
         this.state = state;
     }
 
+    /**
+     * Offer trade.
+     *
+     * @param proposer the proposer
+     * @param trade the trade
+     * @return the offer trade value
+     */
     @Override
     public Response<Void> offerTrade(Player proposer, TradeOffer trade) {
         if (proposer == null) {
@@ -41,6 +62,14 @@ public class DefaultTradeService implements TradeService {
         return Response.ok("Trade offer proposed successfully");
     }
 
+    /**
+     * Offer trade.
+     *
+     * @param proposer the proposer
+     * @param trade the trade
+     * @param bank the bank
+     * @return the offer trade value
+     */
     @Override
     public Response<Void> offerTrade(Player proposer, TradeOffer trade, Bank bank) {
         Player currentPlayer = state.getPlayers().get(state.getCurrentPlayerIndex());
@@ -50,6 +79,14 @@ public class DefaultTradeService implements TradeService {
         return acceptTrade(bank, trade);
     }
 
+    /**
+     * Counter trade.
+     *
+     * @param originalProposer the original proposer
+     * @param counter the counter
+     * @param proposer the proposer
+     * @return the counter trade value
+     */
     @Override
     public Response<Void> counterTrade(Player originalProposer, TradeOffer counter, Player proposer) {
         if (originalProposer == null || proposer == null) {
@@ -76,6 +113,13 @@ public class DefaultTradeService implements TradeService {
         return Response.ok("Counter offer proposed successfully");
     }
 
+    /**
+     * Accept trade.
+     *
+     * @param acceptor the acceptor
+     * @param trade the trade
+     * @return the accept trade value
+     */
     @Override
     public Response<Void> acceptTrade(Player acceptor, TradeOffer trade) {
         if (acceptor == null) {
@@ -122,6 +166,13 @@ public class DefaultTradeService implements TradeService {
         return Response.ok("Trade accepted and executed successfully");
     }
 
+    /**
+     * Accept trade.
+     *
+     * @param acceptor the acceptor
+     * @param trade the trade
+     * @return the accept trade value
+     */
     @Override
     public Response<Void> acceptTrade(Bank acceptor, TradeOffer trade) {
         Player proposer = state.getPlayers().get(state.getCurrentPlayerIndex());
@@ -196,12 +247,25 @@ public class DefaultTradeService implements TradeService {
         return Response.ok("Bank trade executed successfully");
     }
 
+    /**
+     * Reject trade.
+     *
+     * @param proposer the proposer
+     * @param trade the trade
+     * @return the reject trade value
+     */
     @Override
     public Response<Void> rejectTrade(Player proposer, TradeOffer trade) {
         this.activeProposer = null;
         return Response.ok("Trade rejected successfully");
     }
 
+    /**
+     * Validate trade shape.
+     *
+     * @param trade the trade
+     * @return the validate trade shape value
+     */
     private Response<Void> validateTradeShape(TradeOffer trade) {
         if (trade == null) {
             return Response.err("Trade offer is required");
@@ -228,6 +292,13 @@ public class DefaultTradeService implements TradeService {
         return Response.ok("Trade is valid");
     }
 
+    /**
+     * Validate positive resources.
+     *
+     * @param resources the resources
+     * @param label the label
+     * @return the validate positive resources value
+     */
     private Response<Void> validatePositiveResources(Map<ResourceType, Integer> resources, String label) {
         for (Map.Entry<ResourceType, Integer> entry : resources.entrySet()) {
             if (entry.getKey() == null) {
@@ -240,6 +311,14 @@ public class DefaultTradeService implements TradeService {
         return Response.ok("Resources are valid");
     }
 
+    /**
+     * Validate player can pay.
+     *
+     * @param player the player
+     * @param resources the resources
+     * @param label the label
+     * @return the validate player can pay value
+     */
     private Response<Void> validatePlayerCanPay(Player player, Map<ResourceType, Integer> resources, String label) {
         for (Map.Entry<ResourceType, Integer> entry : resources.entrySet()) {
             if (player.getResourceCount(entry.getKey()) < entry.getValue()) {

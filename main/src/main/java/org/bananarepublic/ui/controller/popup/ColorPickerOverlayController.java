@@ -7,19 +7,43 @@ import javafx.scene.paint.Color;
 import java.util.Set;
 import java.util.function.Consumer;
 
+/**
+ * ColorPickerOverlayController represents the Color picker overlay controller class.
+ */
 public class ColorPickerOverlayController {
 
+    /**
+     * The color red.
+     */
     @FXML
     private Circle colorRed;
+    /**
+     * The color blue.
+     */
     @FXML
     private Circle colorBlue;
+    /**
+     * The color orange.
+     */
     @FXML
     private Circle colorOrange;
+    /**
+     * The color green.
+     */
     @FXML
     private Circle colorGreen;
 
+    /**
+     * The on color picked.
+     */
     private Consumer<Color> onColorPicked;
 
+    /**
+     * Init.
+     *
+     * @param usedColors the used colors
+     * @param onColorPicked the on color picked
+     */
     public void init(Set<Color> usedColors, Consumer<Color> onColorPicked) {
         this.onColorPicked = onColorPicked;
 
@@ -36,26 +60,43 @@ public class ColorPickerOverlayController {
         colorGreen.setOpacity(colorGreen.isDisabled() ? 0.3 : 1.0);
     }
 
+    /**
+     * Handle pick red.
+     */
     @FXML
     private void handlePickRed() {
         pickColor(Color.web("#C0392B"));
     }
 
+    /**
+     * Handle pick blue.
+     */
     @FXML
     private void handlePickBlue() {
         pickColor(Color.web("#2980B9"));
     }
 
+    /**
+     * Handle pick orange.
+     */
     @FXML
     private void handlePickOrange() {
         pickColor(Color.web("#E67E22"));
     }
 
+    /**
+     * Handle pick green.
+     */
     @FXML
     private void handlePickGreen() {
         pickColor(Color.web("#27AE60"));
     }
 
+    /**
+     * Pick color.
+     *
+     * @param color the color
+     */
     private void pickColor(Color color) {
         org.bananarepublic.ui.util.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         if (onColorPicked != null) {

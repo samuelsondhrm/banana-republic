@@ -13,13 +13,32 @@ import org.bananarepublic.core.engine.GameData;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * DefaultRobberService represents the Default robber service class.
+ */
 public class DefaultRobberService implements RobberService {
+    /**
+     * The state.
+     */
     private final GameData state;
 
+    /**
+     * Constructs a new DefaultRobberService.
+     *
+     * @param state the state
+     */
     public DefaultRobberService(GameData state) {
         this.state = state;
     }
 
+    /**
+     * Move purple nimon.
+     *
+     * @param player the player
+     * @param b the b
+     * @param target the target
+     * @return the move purple nimon value
+     */
     @Override
     public Response<Void> movePurpleNimon(Player player, Board b, Hex target) {
         Tile targetTile = b.getTile(target).orElse(null);
@@ -44,6 +63,13 @@ public class DefaultRobberService implements RobberService {
         return Response.ok("Purple Nimon moved successfully");
     }
 
+    /**
+     * Rob purple nimon.
+     *
+     * @param robber the robber
+     * @param robbed the robbed
+     * @return the rob purple nimon value
+     */
     @Override
     public Response<ResourceType> robPurpleNimon(Player robber, Player robbed) {
         if (robber.equals(robbed)) {

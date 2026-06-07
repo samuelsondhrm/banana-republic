@@ -15,13 +15,29 @@ import org.bananarepublic.core.engine.GameData;
 import java.util.Collection;
 import java.util.List;
 
+/**
+ * DefaultConstructionService represents the Default construction service class.
+ */
 public class DefaultConstructionService implements ConstructionService {
+    /**
+     * The state.
+     */
     private final GameData state;
 
+    /**
+     * Constructs a new DefaultConstructionService.
+     *
+     * @param state the state
+     */
     public DefaultConstructionService(GameData state) {
         this.state = state;
     }
 
+    /**
+     * Checks if the setup phase.
+     *
+     * @return the is setup phase value
+     */
     private boolean isSetupPhase() {
         if (state.getSetup() == null) {
             return false;
@@ -34,6 +50,12 @@ public class DefaultConstructionService implements ConstructionService {
         }
     }
 
+    /**
+     * Gets the valid post placements.
+     *
+     * @param player the player
+     * @return the get valid post placements value
+     */
     @Override
     public Collection<Vertex> getValidPostPlacements(Player player) {
         if (isSetupPhase()) {
@@ -47,6 +69,12 @@ public class DefaultConstructionService implements ConstructionService {
                 .toList();
     }
 
+    /**
+     * Gets the valid road placements.
+     *
+     * @param player the player
+     * @return the get valid road placements value
+     */
     @Override
     public Collection<Edge> getValidRoadPlacements(Player player) {
         if (isSetupPhase()) {
@@ -73,6 +101,12 @@ public class DefaultConstructionService implements ConstructionService {
                 .toList();
     }
 
+    /**
+     * Gets the valid lab placements.
+     *
+     * @param player the player
+     * @return the get valid lab placements value
+     */
     @Override
     public Collection<Vertex> getValidLabPlacements(Player player) {
         return state.getConcreteBoard().getVertices().stream()
@@ -82,6 +116,11 @@ public class DefaultConstructionService implements ConstructionService {
                 .toList();
     }
 
+    /**
+     * Gets the valid initial placements.
+     *
+     * @return the get valid initial placements value
+     */
     @Override
     public Collection<Vertex> getValidInitialPlacements() {
         return state.getConcreteBoard().getVertices().stream()
@@ -90,6 +129,15 @@ public class DefaultConstructionService implements ConstructionService {
                 .toList();
     }
 
+    /**
+     * Build road.
+     *
+     * @param builder the builder
+     * @param b the b
+     * @param e the e
+     * @param bank the bank
+     * @return the build road value
+     */
     @Override
     public Response<Void> buildRoad(Player builder, Board b, Edge e, Bank bank) {
         if (builder.numRoads() <= 0) {
@@ -153,6 +201,15 @@ public class DefaultConstructionService implements ConstructionService {
         return Response.ok("Road built successfully");
     }
 
+    /**
+     * Build watch tower.
+     *
+     * @param builder the builder
+     * @param b the b
+     * @param v the v
+     * @param bank the bank
+     * @return the build watch tower value
+     */
     @Override
     public Response<Void> buildWatchTower(Player builder, Board b, Vertex v, Bank bank) {
         if (builder.numPosts() <= 0) {
@@ -211,6 +268,14 @@ public class DefaultConstructionService implements ConstructionService {
         return Response.ok("Watch tower built successfully");
     }
 
+    /**
+     * Upgrade lab.
+     *
+     * @param builder the builder
+     * @param b the b
+     * @param v the v
+     * @return the upgrade lab value
+     */
     @Override
     public Response<Void> upgradeLab(Player builder, Board b, Vertex v) {
         if (builder.numLabs() <= 0) {
@@ -234,6 +299,13 @@ public class DefaultConstructionService implements ConstructionService {
         return Response.ok("Laboratory upgraded successfully");
     }
 
+    /**
+     * Distribute initial resources.
+     *
+     * @param builder the builder
+     * @param secondPost the second post
+     * @param bank the bank
+     */
     private void distributeInitialResources(Player builder, Vertex secondPost, Bank bank) {
         for (Tile tile : state.getConcreteBoard().getAdjacentTiles(secondPost)) {
             ResourceType resourceType = tile.type().toResource();

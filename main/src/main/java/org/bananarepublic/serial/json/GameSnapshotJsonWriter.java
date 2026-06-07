@@ -10,6 +10,9 @@ import java.util.Map;
  */
 public final class GameSnapshotJsonWriter {
 
+    /**
+     * Constructs a new GameSnapshotJsonWriter.
+     */
     private GameSnapshotJsonWriter() {
     }
 
@@ -47,6 +50,13 @@ public final class GameSnapshotJsonWriter {
         return sb.toString();
     }
 
+    /**
+     * Append map config.
+     *
+     * @param sb the sb
+     * @param map the map
+     * @param indent the indent
+     */
     private static void appendMapConfig(StringBuilder sb, GameSnapshot.MapConfig map, int indent) {
         indent(sb, indent).append("\"mapConfig\": {\n");
         indent(sb, indent + 1).append("\"tiles\": [\n");
@@ -72,6 +82,13 @@ public final class GameSnapshotJsonWriter {
         indent(sb, indent).append("}");
     }
 
+    /**
+     * Append players.
+     *
+     * @param sb the sb
+     * @param players the players
+     * @param indent the indent
+     */
     private static void appendPlayers(StringBuilder sb, java.util.List<GameSnapshot.Player> players, int indent) {
         indent(sb, indent).append("\"players\": [\n");
         for (int i = 0; i < players.size(); i++) {
@@ -108,6 +125,13 @@ public final class GameSnapshotJsonWriter {
         indent(sb, indent).append("]");
     }
 
+    /**
+     * Append placements.
+     *
+     * @param sb the sb
+     * @param placements the placements
+     * @param indent the indent
+     */
     private static void appendPlacements(StringBuilder sb, GameSnapshot.Placements placements, int indent) {
         indent(sb, indent).append("\"placements\": {\n");
         indent(sb, indent + 1).append("\"structures\": [\n");
@@ -143,6 +167,13 @@ public final class GameSnapshotJsonWriter {
         indent(sb, indent).append("}");
     }
 
+    /**
+     * Append special awards.
+     *
+     * @param sb the sb
+     * @param awards the awards
+     * @param indent the indent
+     */
     private static void appendSpecialAwards(StringBuilder sb, GameSnapshot.SpecialAwards awards, int indent) {
         indent(sb, indent).append("\"specialAwards\": {\n");
         indent(sb, indent + 1).append("\"longestRoadHolderId\": ");
@@ -154,6 +185,13 @@ public final class GameSnapshotJsonWriter {
         indent(sb, indent).append("}");
     }
 
+    /**
+     * Append turn.
+     *
+     * @param sb the sb
+     * @param turn the turn
+     * @param indent the indent
+     */
     private static void appendTurn(StringBuilder sb, GameSnapshot.Turn turn, int indent) {
         indent(sb, indent).append("\"turn\": {\n");
         appendField(sb, "currentPlayerIndex", turn.currentPlayerIndex(), indent + 1);
@@ -175,6 +213,13 @@ public final class GameSnapshotJsonWriter {
         indent(sb, indent).append("}");
     }
 
+    /**
+     * Append meta.
+     *
+     * @param sb the sb
+     * @param meta the meta
+     * @param indent the indent
+     */
     private static void appendMeta(StringBuilder sb, GameSnapshot.Meta meta, int indent) {
         indent(sb, indent).append("\"meta\": {\n");
         appendStringField(sb, "mapGeneratorId", meta.mapGeneratorId(), indent + 1);
@@ -184,6 +229,14 @@ public final class GameSnapshotJsonWriter {
         indent(sb, indent).append("}");
     }
 
+    /**
+     * Append resource map.
+     *
+     * @param sb the sb
+     * @param name the name
+     * @param map the map
+     * @param indent the indent
+     */
     private static void appendResourceMap(StringBuilder sb, String name, Map<ResourceType, Integer> map, int indent) {
         indent(sb, indent).append("\"").append(name).append("\": {\n");
         ResourceType[] types = ResourceType.values();
@@ -199,6 +252,14 @@ public final class GameSnapshotJsonWriter {
         indent(sb, indent).append("}");
     }
 
+    /**
+     * Append string int map.
+     *
+     * @param sb the sb
+     * @param name the name
+     * @param map the map
+     * @param indent the indent
+     */
     private static void appendStringIntMap(StringBuilder sb, String name, Map<String, Integer> map, int indent) {
         indent(sb, indent).append("\"").append(name).append("\": {\n");
         int i = 0;
@@ -214,28 +275,72 @@ public final class GameSnapshotJsonWriter {
         indent(sb, indent).append("}");
     }
 
+    /**
+     * Append field.
+     *
+     * @param sb the sb
+     * @param name the name
+     * @param value the value
+     * @param indent the indent
+     */
     private static void appendField(StringBuilder sb, String name, int value, int indent) {
         indent(sb, indent).append("\"").append(name).append("\": ").append(value);
     }
 
+    /**
+     * Append field inline.
+     *
+     * @param sb the sb
+     * @param name the name
+     * @param value the value
+     */
     private static void appendFieldInline(StringBuilder sb, String name, int value) {
         sb.append("\"").append(name).append("\": ").append(value);
     }
 
+    /**
+     * Append string field.
+     *
+     * @param sb the sb
+     * @param name the name
+     * @param value the value
+     * @param indent the indent
+     */
     private static void appendStringField(StringBuilder sb, String name, String value, int indent) {
         indent(sb, indent).append("\"").append(name).append("\": ");
         appendJsonString(sb, value);
     }
 
+    /**
+     * Append string inline.
+     *
+     * @param sb the sb
+     * @param name the name
+     * @param value the value
+     */
     private static void appendStringInline(StringBuilder sb, String name, String value) {
         sb.append("\"").append(name).append("\": ");
         appendJsonString(sb, value);
     }
 
+    /**
+     * Append boolean field.
+     *
+     * @param sb the sb
+     * @param name the name
+     * @param value the value
+     * @param indent the indent
+     */
     private static void appendBooleanField(StringBuilder sb, String name, boolean value, int indent) {
         indent(sb, indent).append("\"").append(name).append("\": ").append(value);
     }
 
+    /**
+     * Append nullable int.
+     *
+     * @param sb the sb
+     * @param value the value
+     */
     private static void appendNullableInt(StringBuilder sb, Integer value) {
         if (value == null) {
             sb.append("null");
@@ -244,10 +349,22 @@ public final class GameSnapshotJsonWriter {
         }
     }
 
+    /**
+     * Append json string.
+     *
+     * @param sb the sb
+     * @param value the value
+     */
     private static void appendJsonString(StringBuilder sb, String value) {
         sb.append("\"").append(escape(value)).append("\"");
     }
 
+    /**
+     * Escape.
+     *
+     * @param value the value
+     * @return the escape value
+     */
     private static String escape(String value) {
         if (value == null) {
             return "";
@@ -260,6 +377,13 @@ public final class GameSnapshotJsonWriter {
                 .replace("\t", "\\t");
     }
 
+    /**
+     * Indent.
+     *
+     * @param sb the sb
+     * @param level the level
+     * @return the indent value
+     */
     private static StringBuilder indent(StringBuilder sb, int level) {
         sb.append("  ".repeat(Math.max(0, level)));
         return sb;

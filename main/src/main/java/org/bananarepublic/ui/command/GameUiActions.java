@@ -12,7 +12,15 @@ import org.bananarepublic.ui.viewmodel.PlayerViewModel;
 
 import java.util.List;
 
+/**
+ * GameUiActions represents the Game ui actions class.
+ */
 public class GameUiActions {
+    /**
+     * Initialize.
+     *
+     * @param vm the vm
+     */
     public void initialize(GameViewModel vm) {
         if (vm.getEngine() == null)
             return;
@@ -50,6 +58,11 @@ public class GameUiActions {
         vm.getLogbookViewModel().addEntry("Game started");
     }
 
+    /**
+     * Declare victory.
+     *
+     * @param vm the vm
+     */
     public void declareVictory(GameViewModel vm) {
         vm.getLogbookViewModel().addEntry("🏆 Victory declared!");
         org.bananarepublic.ui.util.AudioManager.getInstance().stopBgm();
@@ -60,12 +73,28 @@ public class GameUiActions {
         }
     }
 
+    /**
+     * Execute bank trade.
+     *
+     * @param vm the vm
+     * @param offer the offer
+     * @param want the want
+     */
     public void executeBankTrade(GameViewModel vm,
             java.util.Map<org.bananarepublic.api.domain.ResourceType, java.lang.Integer> offer,
             java.util.Map<org.bananarepublic.api.domain.ResourceType, java.lang.Integer> want) {
         // Real mode bank trade execution when implemented in the engine
     }
 
+    /**
+     * Execute player trade.
+     *
+     * @param vm the vm
+     * @param proposerName the proposer name
+     * @param responderName the responder name
+     * @param offer the offer
+     * @param want the want
+     */
     public void executePlayerTrade(GameViewModel vm, java.lang.String proposerName, java.lang.String responderName,
             java.util.Map<org.bananarepublic.api.domain.ResourceType, java.lang.Integer> offer,
             java.util.Map<org.bananarepublic.api.domain.ResourceType, java.lang.Integer> want) {
@@ -73,10 +102,26 @@ public class GameUiActions {
         vm.performResourceExchange(proposerName, responderName, offer, want);
     }
 
+    /**
+     * Reject player trade.
+     *
+     * @param vm the vm
+     * @param proposerName the proposer name
+     * @param responderName the responder name
+     */
     public void rejectPlayerTrade(GameViewModel vm, java.lang.String proposerName, java.lang.String responderName) {
         vm.getLogbookViewModel().addEntry("Trade rejected by " + responderName);
     }
 
+    /**
+     * Execute counter offer accept.
+     *
+     * @param vm the vm
+     * @param proposerName the proposer name
+     * @param responderName the responder name
+     * @param offer the offer
+     * @param want the want
+     */
     public void executeCounterOfferAccept(GameViewModel vm, java.lang.String proposerName,
             java.lang.String responderName,
             java.util.Map<org.bananarepublic.api.domain.ResourceType, java.lang.Integer> offer,
@@ -86,15 +131,36 @@ public class GameUiActions {
         vm.performResourceExchange(proposerName, responderName, offer, want);
     }
 
+    /**
+     * Reject counter offer.
+     *
+     * @param vm the vm
+     * @param proposerName the proposer name
+     * @param responderName the responder name
+     */
     public void rejectCounterOffer(GameViewModel vm, java.lang.String proposerName, java.lang.String responderName) {
         vm.getLogbookViewModel()
                 .addEntry("Trade rejected (counter offer) between " + proposerName + " and " + responderName);
     }
 
+    /**
+     * Log counter offer reply.
+     *
+     * @param vm the vm
+     * @param proposerName the proposer name
+     * @param responderName the responder name
+     */
     public void logCounterOfferReply(GameViewModel vm, java.lang.String proposerName, java.lang.String responderName) {
         vm.getLogbookViewModel().addEntry("Trade counter offer replied with another counter");
     }
 
+    /**
+     * Roll dice.
+     *
+     * @param vm the vm
+     * @param manualD1 the manual d1
+     * @param manualD2 the manual d2
+     */
     public void rollDice(GameViewModel vm, Integer manualD1, Integer manualD2) {
         if (!vm.canRollDiceProperty().get()) {
             vm.getLogbookViewModel().addEntry("Dice rolling is not allowed at this time.");
@@ -124,6 +190,12 @@ public class GameUiActions {
         }
     }
 
+    /**
+     * Build post.
+     *
+     * @param vm the vm
+     * @param vertexId the vertex id
+     */
     public void buildPost(GameViewModel vm, String vertexId) {
         try {
             Vertex vertex = vm.getBoard().getVertexById(vertexId);
@@ -148,6 +220,12 @@ public class GameUiActions {
         vm.interactionModeProperty().set(BoardInteractionMode.IDLE);
     }
 
+    /**
+     * Build lab.
+     *
+     * @param vm the vm
+     * @param vertexId the vertex id
+     */
     public void buildLab(GameViewModel vm, String vertexId) {
         try {
             Vertex vertex = vm.getBoard().getVertexById(vertexId);
@@ -171,6 +249,13 @@ public class GameUiActions {
         vm.interactionModeProperty().set(BoardInteractionMode.IDLE);
     }
 
+    /**
+     * Build road.
+     *
+     * @param vm the vm
+     * @param startVertexId the start vertex id
+     * @param endVertexId the end vertex id
+     */
     public void buildRoad(GameViewModel vm, String startVertexId, String endVertexId) {
         try {
             Vertex v0 = vm.getBoard().getVertexById(startVertexId);
@@ -208,6 +293,11 @@ public class GameUiActions {
         vm.interactionModeProperty().set(BoardInteractionMode.IDLE);
     }
 
+    /**
+     * Buy dev card.
+     *
+     * @param vm the vm
+     */
     public void buyDevCard(GameViewModel vm) {
         try {
             Player current = vm.getEngine().getCurrentPlayer();
@@ -226,6 +316,12 @@ public class GameUiActions {
         }
     }
 
+    /**
+     * Move robber.
+     *
+     * @param vm the vm
+     * @param targetTile the target tile
+     */
     public void moveRobber(GameViewModel vm, Tile targetTile) {
         Player current = vm.getEngine().getCurrentPlayer();
         vm.getEngine().movePurpleNimon(current, vm.getBoard(), targetTile.coordinate());
@@ -257,6 +353,12 @@ public class GameUiActions {
         vm.interactionModeProperty().set(BoardInteractionMode.IDLE);
     }
 
+    /**
+     * Steal from.
+     *
+     * @param vm the vm
+     * @param targetPlayerId the target player id
+     */
     public void stealFrom(GameViewModel vm, int targetPlayerId) {
         vm.getEngine().getPlayerById(targetPlayerId).ifPresent(target -> {
             Player current = vm.getEngine().getCurrentPlayer();
@@ -267,6 +369,11 @@ public class GameUiActions {
         });
     }
 
+    /**
+     * End turn.
+     *
+     * @param vm the vm
+     */
     public void endTurn(GameViewModel vm) {
         vm.getTimer().stop();
         Response<Void> response = vm.getEngine().endTurn();
@@ -275,18 +382,39 @@ public class GameUiActions {
         vm.getLogbookViewModel().addEntry(response.message());
     }
 
+    /**
+     * Can place post at.
+     *
+     * @param vm the vm
+     * @param vertex the vertex
+     * @return the can place post at value
+     */
     public boolean canPlacePostAt(GameViewModel vm, Vertex vertex) {
         if (vertex.hasStructure())
             return false;
         return vm.getBoard().getAdjacentVertices(vertex).stream().allMatch(Vertex::isEmpty);
     }
 
+    /**
+     * Can place lab at.
+     *
+     * @param vm the vm
+     * @param vertex the vertex
+     * @return the can place lab at value
+     */
     public boolean canPlaceLabAt(GameViewModel vm, Vertex vertex) {
         return vertex.getStructure() != null
                 && vertex.getStructure().getType() == org.bananarepublic.api.domain.Structure.Type.WATCH_TOWER
                 && vertex.getStructure().getOwner().getId() == vm.currentPlayerIdProperty().get();
     }
 
+    /**
+     * Can place road at.
+     *
+     * @param vm the vm
+     * @param edge the edge
+     * @return the can place road at value
+     */
     public boolean canPlaceRoadAt(GameViewModel vm, Edge edge) {
         if (edge.hasRoad())
             return false;

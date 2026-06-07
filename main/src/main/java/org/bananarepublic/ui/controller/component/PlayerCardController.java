@@ -5,28 +5,64 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.Region;
 import org.bananarepublic.ui.viewmodel.PlayerViewModel;
 
+/**
+ * PlayerCardController represents the Player card controller class.
+ */
 public class PlayerCardController {
 
+    /**
+     * The color indicator.
+     */
     @FXML
     private Region colorIndicator;
+    /**
+     * The name label.
+     */
     @FXML
     private Label nameLabel;
+    /**
+     * The vp label.
+     */
     @FXML
     private Label vpLabel;
+    /**
+     * The roads label.
+     */
     @FXML
     private Label roadsLabel;
+    /**
+     * The posts label.
+     */
     @FXML
     private Label postsLabel;
+    /**
+     * The labs label.
+     */
     @FXML
     private Label labsLabel;
+    /**
+     * The resource label.
+     */
     @FXML
     private Label resourceLabel;
+    /**
+     * The dev card label.
+     */
     @FXML
     private Label devCardLabel;
+    /**
+     * The current turn badge.
+     */
     @FXML
     private Label currentTurnBadge;
 
     // Binds all labels to the given PlayerViewModel via JavaFX property binding.
+    /**
+     * Bind.
+     *
+     * @param pvm the pvm
+     * @param currentPlayerIdProperty the current player id property
+     */
     public void bind(PlayerViewModel pvm, javafx.beans.property.IntegerProperty currentPlayerIdProperty) {
         colorIndicator.setStyle(
                 "-fx-background-color: " + pvm.colorIdProperty().get() + "; " +

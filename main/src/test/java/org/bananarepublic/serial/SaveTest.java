@@ -28,11 +28,22 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+/**
+ * SaveTest represents the Save test class.
+ */
 class SaveTest {
 
+    /**
+     * The temp dir.
+     */
     @TempDir
     Path tempDir;
 
+    /**
+     * Json round trip preserves player count.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     void jsonRoundTripPreservesPlayerCount() throws Exception {
         System.setProperty(SavePaths.SAVES_DIR_PROPERTY, tempDir.toString());
@@ -52,6 +63,11 @@ class SaveTest {
         assertEquals(original.mapConfig().tiles().size(), parsed.mapConfig().tiles().size());
     }
 
+    /**
+     * Export repository example save.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     void exportRepositoryExampleSave() throws Exception {
         if (!"true".equals(System.getProperty("export.example"))) {
@@ -68,6 +84,11 @@ class SaveTest {
         Files.writeString(out, GameSnapshotJsonWriter.toJson(snapshot), StandardCharsets.UTF_8);
     }
 
+    /**
+     * Save and load slot.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     void saveAndLoadSlot() throws Exception {
         System.setProperty(SavePaths.SAVES_DIR_PROPERTY, tempDir.toString());
@@ -81,7 +102,16 @@ class SaveTest {
         assertNotNull(restored.getConcreteBoard().getPurpleNimonPosition());
     }
 
+    /**
+     * TestGameSetup represents the Test game setup class.
+     */
     private static final class TestGameSetup implements GameSetup {
+        /**
+         * Setup players.
+         *
+         * @param board the board
+         * @return the setup players value
+         */
         @Override
         public List<Player> setupPlayers(Board board) {
             return List.of(
@@ -89,11 +119,21 @@ class SaveTest {
                     new DefaultPlayer(1, "Bob", "#2980B9", board));
         }
 
+        /**
+         * Setup board generator.
+         *
+         * @return the setup board generator value
+         */
         @Override
         public BoardGenerator setupBoardGenerator() {
             return new DefaultBoardGenerator(42L);
         }
 
+        /**
+         * Setup development cards.
+         *
+         * @return the setup development cards value
+         */
         @Override
         public List<DevelopmentCard> setupDevelopmentCards() {
             List<DevelopmentCard> deck = new ArrayList<>();

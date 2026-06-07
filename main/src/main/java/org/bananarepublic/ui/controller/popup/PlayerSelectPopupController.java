@@ -15,25 +15,57 @@ import org.bananarepublic.ui.viewmodel.PlayerViewModel;
 
 import java.util.List;
 
+/**
+ * PlayerSelectPopupController represents the Player select popup controller class.
+ */
 public class PlayerSelectPopupController {
 
+    /**
+     * The root pane.
+     */
     @FXML
     private StackPane rootPane;
 
+    /**
+     * The players container.
+     */
     @FXML
     private HBox playersContainer;
 
+    /**
+     * The confirm button.
+     */
     @FXML
     private Button confirmButton;
 
+    /**
+     * The close callback.
+     */
     private Runnable closeCallback;
+    /**
+     * The selection callback.
+     */
     private PlayerSelectionCallback selectionCallback;
+    /**
+     * The selected player.
+     */
     private PlayerViewModel selectedPlayer = null;
 
+    /**
+     * PlayerSelectionCallback represents the Player selection callback interface.
+     */
     public interface PlayerSelectionCallback {
+        /**
+         * On player selected.
+         *
+         * @param player the player
+         */
         void onPlayerSelected(PlayerViewModel player);
     }
 
+    /**
+     * Initialize.
+     */
     @FXML
     public void initialize() {
         // Change checkmark button opacity to look disabled when disable = true
@@ -43,14 +75,29 @@ public class PlayerSelectPopupController {
         confirmButton.setOpacity(0.5); // Initial state
     }
 
+    /**
+     * Sets the close callback.
+     *
+     * @param callback the callback
+     */
     public void setCloseCallback(Runnable callback) {
         this.closeCallback = callback;
     }
 
+    /**
+     * Sets the selection callback.
+     *
+     * @param callback the callback
+     */
     public void setSelectionCallback(PlayerSelectionCallback callback) {
         this.selectionCallback = callback;
     }
 
+    /**
+     * Sets the players.
+     *
+     * @param players the players
+     */
     public void setPlayers(List<PlayerViewModel> players) {
         playersContainer.getChildren().clear();
         selectedPlayer = null;
@@ -86,6 +133,13 @@ public class PlayerSelectPopupController {
         }
     }
 
+    /**
+     * Select player.
+     *
+     * @param playerBox the player box
+     * @param avatar the avatar
+     * @param player the player
+     */
     private void selectPlayer(VBox playerBox, Circle avatar, PlayerViewModel player) {
         org.bananarepublic.ui.util.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         this.selectedPlayer = player;
@@ -115,6 +169,9 @@ public class PlayerSelectPopupController {
         avatar.setEffect(glow);
     }
 
+    /**
+     * Handle confirm click.
+     */
     @FXML
     private void handleConfirmClick() {
         org.bananarepublic.ui.util.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
@@ -124,6 +181,9 @@ public class PlayerSelectPopupController {
         closePopup();
     }
 
+    /**
+     * Handle close.
+     */
     @FXML
     private void handleClose() {
         org.bananarepublic.ui.util.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
@@ -133,6 +193,9 @@ public class PlayerSelectPopupController {
         closePopup();
     }
 
+    /**
+     * Close popup.
+     */
     private void closePopup() {
         if (rootPane != null && rootPane.getParent() instanceof StackPane) {
             StackPane parent = (StackPane) rootPane.getParent();

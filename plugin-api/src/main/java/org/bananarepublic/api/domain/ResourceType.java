@@ -15,18 +15,40 @@ public enum ResourceType {
     /** Pisang (Banana) resource */
     BANANA("Banana", "a banana");
 
+    /**
+     * The name.
+     */
     private final String name;
+    /**
+     * The description.
+     */
     private final String description;
 
+    /**
+     * Constructs a new ResourceType.
+     *
+     * @param name the name
+     * @param description the description
+     */
     private ResourceType(String name, String description) {
         this.name = name;
         this.description = description;
     }
 
+    /**
+     * To fancy string.
+     *
+     * @return the to fancy string value
+     */
     public String toFancyString() {
         return description;
     }
 
+    /**
+     * To string.
+     *
+     * @return the to string value
+     */
     @Override
     public String toString() {
         return this.name;

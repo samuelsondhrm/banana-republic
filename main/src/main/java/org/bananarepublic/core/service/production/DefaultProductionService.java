@@ -14,13 +14,29 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * DefaultProductionService represents the Default production service class.
+ */
 public class DefaultProductionService implements ProductionService {
+    /**
+     * The state.
+     */
     private final GameData state;
 
+    /**
+     * Constructs a new DefaultProductionService.
+     *
+     * @param state the state
+     */
     public DefaultProductionService(GameData state) {
         this.state = state;
     }
 
+    /**
+     * Roll dice.
+     *
+     * @return the roll dice value
+     */
     @Override
     public Response<DiceResult> rollDice() {
         int d1 = state.getRandom().nextInt(6) + 1;
@@ -31,6 +47,13 @@ public class DefaultProductionService implements ProductionService {
                 "Rolled dice: " + d1 + " and " + d2 + " (Total: " + lastDiceResult.total() + ")");
     }
 
+    /**
+     * Roll dice.
+     *
+     * @param d1 the d1
+     * @param d2 the d2
+     * @return the roll dice value
+     */
     @Override
     public Response<DiceResult> rollDice(int d1, int d2) {
         DiceResult lastDiceResult = new DiceResult(d1, d2);
@@ -39,6 +62,13 @@ public class DefaultProductionService implements ProductionService {
                 "Rolled dice: " + d1 + " and " + d2 + " (Total: " + lastDiceResult.total() + ")");
     }
 
+    /**
+     * Gather resource.
+     *
+     * @param diceNumber the dice number
+     * @param board the board
+     * @return the gather resource value
+     */
     @Override
     public Response<Void> gatherResource(int diceNumber, Board board) {
         if (diceNumber == 7)

@@ -24,12 +24,25 @@ public class Harbor {
         /** Pisang (Banana) specialized harbor: 2:1 trade ratio */
         BANANA("banana-icon.png");
 
+        /**
+         * The icon file.
+         */
         private final String iconFile;
 
+        /**
+         * Constructs a new Type.
+         *
+         * @param iconFile the icon file
+         */
         Type(String iconFile) {
             this.iconFile = iconFile;
         }
 
+        /**
+         * Gets the icon file.
+         *
+         * @return the get icon file value
+         */
         public String getIconFile() {
             return iconFile;
         }

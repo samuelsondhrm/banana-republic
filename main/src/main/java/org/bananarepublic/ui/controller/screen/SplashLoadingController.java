@@ -16,15 +16,27 @@ import org.bananarepublic.ui.navigation.SceneRouter;
  */
 public class SplashLoadingController {
 
+    /**
+     * The root pane.
+     */
     @FXML
     private VBox rootPane;
 
+    /**
+     * The progress bar.
+     */
     @FXML
     private ProgressBar progressBar;
 
+    /**
+     * The status label.
+     */
     @FXML
     private Label statusLabel;
 
+    /**
+     * Initialize.
+     */
     public void initialize() {
         // Progress bar loading animation
         javafx.animation.Timeline progressTimeline = new javafx.animation.Timeline(

@@ -6,6 +6,9 @@ import java.util.Objects;
  * Represents the position of an edge on the board.
  */
 public class EdgePos {
+    /**
+     * Orientation represents the Orientation enum.
+     */
     public enum Orientation {
         /**
          * 30/210 degrees from positive x-axis. Visually /
@@ -23,7 +26,13 @@ public class EdgePos {
         SOUTH_WEST
     }
 
+    /**
+     * The coordinate.
+     */
     private final Hex coordinate;
+    /**
+     * The orientation.
+     */
     private final Orientation orientation;
 
     /**
@@ -38,14 +47,30 @@ public class EdgePos {
         this.orientation = orientation;
     }
 
+    /**
+     * Coordinate.
+     *
+     * @return the coordinate value
+     */
     public Hex coordinate() {
         return coordinate;
     }
 
+    /**
+     * Orientation.
+     *
+     * @return the orientation value
+     */
     public Orientation orientation() {
         return orientation;
     }
 
+    /**
+     * Equals.
+     *
+     * @param other the other
+     * @return the equals value
+     */
     @Override
     public boolean equals(Object other) {
         if (this == other) {
@@ -57,6 +82,11 @@ public class EdgePos {
         return orientation == pos.orientation && Objects.equals(coordinate, pos.coordinate);
     }
 
+    /**
+     * Hash code.
+     *
+     * @return the hash code value
+     */
     @Override
     public int hashCode() {
         return Objects.hash(coordinate, orientation);

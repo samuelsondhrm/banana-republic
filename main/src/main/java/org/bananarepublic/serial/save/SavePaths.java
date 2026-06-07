@@ -33,6 +33,9 @@ public final class SavePaths {
     /** Demo / bundled example file name (repository {@code saves/} only). */
     public static final String DEFAULT_EXAMPLE_FILE = "example-game-v1.json";
 
+    /**
+     * Constructs a new SavePaths.
+     */
     private SavePaths() {
     }
 
@@ -117,6 +120,12 @@ public final class SavePaths {
         return resolveRepositorySavesDirectory().resolve(DEFAULT_EXAMPLE_FILE);
     }
 
+    /**
+     * Ensure directory.
+     *
+     * @param dir the dir
+     * @return the ensure directory value
+     */
     private static boolean ensureDirectory(Path dir) {
         try {
             Files.createDirectories(dir);

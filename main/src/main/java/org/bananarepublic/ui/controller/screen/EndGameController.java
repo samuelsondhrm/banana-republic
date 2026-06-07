@@ -27,33 +27,63 @@ import java.util.Comparator;
  */
 public class EndGameController {
 
+    /**
+     * The winner circle.
+     */
     @FXML
     private Circle winnerCircle;
 
+    /**
+     * The winner name label.
+     */
     @FXML
     private Label winnerNameLabel;
 
+    /**
+     * The crown image.
+     */
     @FXML
     private ImageView crownImage;
 
+    /**
+     * The scoreboard table.
+     */
     @FXML
     private TableView<PlayerScore> scoreboardTable;
 
+    /**
+     * The col player.
+     */
     @FXML
     private TableColumn<PlayerScore, String> colPlayer;
 
+    /**
+     * The col pos pantau.
+     */
     @FXML
     private TableColumn<PlayerScore, Integer> colPosPantau;
 
+    /**
+     * The col laboratorium.
+     */
     @FXML
     private TableColumn<PlayerScore, Integer> colLaboratorium;
 
+    /**
+     * The col kartu spesial.
+     */
     @FXML
     private TableColumn<PlayerScore, Integer> colKartuSpesial;
 
+    /**
+     * The col poin rahasia.
+     */
     @FXML
     private TableColumn<PlayerScore, Integer> colPoinRahasia;
 
+    /**
+     * The col total.
+     */
     @FXML
     private TableColumn<PlayerScore, Integer> colTotal;
 
@@ -78,6 +108,11 @@ public class EndGameController {
         delay.play();
     }
 
+    /**
+     * Load real data.
+     *
+     * @param gameVM the game vm
+     */
     private void loadRealData(GameViewModel gameVM) {
         ObservableList<PlayerScore> scores = FXCollections.observableArrayList();
 
@@ -170,14 +205,45 @@ public class EndGameController {
      * Calculates the total score internally upon instantiation.
      */
     public static class PlayerScore {
+        /**
+         * The player name.
+         */
         private final String playerName;
+        /**
+         * The color hex.
+         */
         private final String colorHex;
+        /**
+         * The pos pantau.
+         */
         private final int posPantau;
+        /**
+         * The laboratorium.
+         */
         private final int laboratorium;
+        /**
+         * The kartu spesial.
+         */
         private final int kartuSpesial;
+        /**
+         * The poin rahasia.
+         */
         private final int poinRahasia;
+        /**
+         * The total.
+         */
         private final int total;
 
+        /**
+         * Constructs a new PlayerScore.
+         *
+         * @param playerName the player name
+         * @param colorHex the color hex
+         * @param posPantau the pos pantau
+         * @param laboratorium the laboratorium
+         * @param kartuSpesial the kartu spesial
+         * @param poinRahasia the poin rahasia
+         */
         public PlayerScore(String playerName, String colorHex, int posPantau, int laboratorium, int kartuSpesial,
                 int poinRahasia) {
             this.playerName = playerName;
@@ -193,30 +259,65 @@ public class EndGameController {
         }
 
         // Standard getters required for PropertyValueFactory to work
+        /**
+         * Gets the player name.
+         *
+         * @return the get player name value
+         */
         public String getPlayerName() {
             return playerName;
         }
 
+        /**
+         * Gets the color hex.
+         *
+         * @return the get color hex value
+         */
         public String getColorHex() {
             return colorHex;
         }
 
+        /**
+         * Gets the pos pantau.
+         *
+         * @return the get pos pantau value
+         */
         public int getPosPantau() {
             return posPantau;
         }
 
+        /**
+         * Gets the laboratorium.
+         *
+         * @return the get laboratorium value
+         */
         public int getLaboratorium() {
             return laboratorium;
         }
 
+        /**
+         * Gets the kartu spesial.
+         *
+         * @return the get kartu spesial value
+         */
         public int getKartuSpesial() {
             return kartuSpesial;
         }
 
+        /**
+         * Gets the poin rahasia.
+         *
+         * @return the get poin rahasia value
+         */
         public int getPoinRahasia() {
             return poinRahasia;
         }
 
+        /**
+         * Gets the total.
+         *
+         * @return the get total value
+         */
         public int getTotal() {
             return total;
         }

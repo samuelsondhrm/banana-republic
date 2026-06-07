@@ -28,34 +28,99 @@ import org.bananarepublic.ui.viewmodel.BoardInteractionMode;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * BoardRenderer represents the Board renderer class.
+ */
 public class BoardRenderer {
 
+    /**
+     * The layout_size.
+     */
     private static final double LAYOUT_SIZE = 48.0;
+    /**
+     * The image_size.
+     */
     private static final double IMAGE_SIZE = 45.0;
 
+    /**
+     * The vertex_radius_idle.
+     */
     private static final double VERTEX_RADIUS_IDLE = 7.0;
+    /**
+     * The vertex_radius_active.
+     */
     private static final double VERTEX_RADIUS_ACTIVE = 11.0;
+    /**
+     * The edge_stroke_width.
+     */
     private static final double EDGE_STROKE_WIDTH = 5.0;
 
+    /**
+     * The interaction handler.
+     */
     private final BoardInteractionHandler interactionHandler;
+    /**
+     * The center offset y.
+     */
     private double centerOffsetX, centerOffsetY;
 
+    /**
+     * The mode listener.
+     */
     private javafx.beans.value.ChangeListener<BoardInteractionMode> modeListener;
 
+    /**
+     * The bg layer.
+     */
     private final List<Node> bgLayer = new ArrayList<>();
+    /**
+     * The harbor layer.
+     */
     private final List<Node> harborLayer = new ArrayList<>();
+    /**
+     * The tile layer.
+     */
     private final List<Node> tileLayer = new ArrayList<>();
+    /**
+     * The token layer.
+     */
     private final List<Node> tokenLayer = new ArrayList<>();
+    /**
+     * The nimon layer.
+     */
     private final javafx.scene.Group nimonLayer = new javafx.scene.Group();
+    /**
+     * The edge layer.
+     */
     private final List<Node> edgeLayer = new ArrayList<>();
+    /**
+     * The vertex layer.
+     */
     private final List<Node> vertexLayer = new ArrayList<>();
+    /**
+     * The struct layer.
+     */
     private final List<Node> structLayer = new ArrayList<>();
+    /**
+     * The tile click layer.
+     */
     private final List<Node> tileClickLayer = new ArrayList<>();
 
+    /**
+     * Constructs a new BoardRenderer.
+     *
+     * @param interactionHandler the interaction handler
+     */
     public BoardRenderer(BoardInteractionHandler interactionHandler) {
         this.interactionHandler = interactionHandler;
     }
 
+    /**
+     * Render.
+     *
+     * @param board the board
+     * @param container the container
+     */
     public void render(DefaultBoard board, Pane container) {
         container.getChildren().clear();
         bgLayer.clear();
@@ -94,6 +159,11 @@ public class BoardRenderer {
         interactionHandler.interactionModeProperty().addListener(modeListener);
     }
 
+    /**
+     * Render tiles and harbors.
+     *
+     * @param board the board
+     */
     private void renderTilesAndHarbors(DefaultBoard board) {
         List<Harbor> boardHarbors = board.getHarbors();
         for (int i = 0; i < boardHarbors.size(); i++) {
@@ -205,6 +275,11 @@ public class BoardRenderer {
         }
     }
 
+    /**
+     * Handle tile click.
+     *
+     * @param tile the tile
+     */
     private void handleTileClick(Tile tile) {
         BoardInteractionMode mode = interactionHandler.interactionModeProperty().get();
         if (mode == BoardInteractionMode.MOVING_ROBBER) {
@@ -214,10 +289,26 @@ public class BoardRenderer {
         }
     }
 
+    /**
+     * Vertex to pixel.
+     *
+     * @param vertex the vertex
+     * @param offsetX the offset x
+     * @param offsetY the offset y
+     * @return the vertex to pixel value
+     */
     private double[] vertexToPixel(Vertex vertex, double offsetX, double offsetY) {
         return vertexPosToPixel(vertex.position(), offsetX, offsetY);
     }
 
+    /**
+     * Vertex pos to pixel.
+     *
+     * @param position the position
+     * @param offsetX the offset x
+     * @param offsetY the offset y
+     * @return the vertex pos to pixel value
+     */
     private double[] vertexPosToPixel(VertexPos position, double offsetX, double offsetY) {
         int q = position.coordinate().q();
         int r = position.coordinate().r();
@@ -233,6 +324,11 @@ public class BoardRenderer {
             return new double[] { cx, cy - LAYOUT_SIZE };
     }
 
+    /**
+     * Render vertices.
+     *
+     * @param board the board
+     */
     private void renderVertices(DefaultBoard board) {
         int currentPlayerId = interactionHandler.currentPlayerIdProperty().get();
 
@@ -284,6 +380,13 @@ public class BoardRenderer {
         }
     }
 
+    /**
+     * Handle vertex click.
+     *
+     * @param vId the v id
+     * @param vertex the vertex
+     * @param playerId the player id
+     */
     private void handleVertexClick(String vId, Vertex vertex, int playerId) {
         BoardInteractionMode mode = interactionHandler.interactionModeProperty().get();
 
@@ -298,6 +401,12 @@ public class BoardRenderer {
         }
     }
 
+    /**
+     * Update vertex node visual.
+     *
+     * @param vId the v id
+     * @param vertex the vertex
+     */
     private void updateVertexNodeVisual(String vId, Vertex vertex) {
         for (Node node : vertexLayer) {
             if (node instanceof Circle && vId.equals(node.getId())) {
@@ -315,6 +424,12 @@ public class BoardRenderer {
         }
     }
 
+    /**
+     * Update edge node visual.
+     *
+     * @param pos the pos
+     * @param edge the edge
+     */
     private void updateEdgeNodeVisual(org.bananarepublic.api.board.EdgePos pos, Edge edge) {
         String eId = DefaultBoard.edgePosToId(pos);
         for (Node node : edgeLayer) {
@@ -329,6 +444,11 @@ public class BoardRenderer {
         }
     }
 
+    /**
+     * Render edges.
+     *
+     * @param board the board
+     */
     private void renderEdges(DefaultBoard board) {
         int currentPlayerId = interactionHandler.currentPlayerIdProperty().get();
 
@@ -361,6 +481,14 @@ public class BoardRenderer {
         }
     }
 
+    /**
+     * Handle edge click.
+     *
+     * @param edge the edge
+     * @param v0Id the v0 id
+     * @param v1Id the v1 id
+     * @param playerId the player id
+     */
     private void handleEdgeClick(Edge edge, String v0Id, String v1Id, int playerId) {
         BoardInteractionMode mode = interactionHandler.interactionModeProperty().get();
 
@@ -371,6 +499,13 @@ public class BoardRenderer {
         }
     }
 
+    /**
+     * Update interaction highlights.
+     *
+     * @param board the board
+     * @param container the container
+     * @param mode the mode
+     */
     private void updateInteractionHighlights(DefaultBoard board, Pane container, BoardInteractionMode mode) {
         nimonLayer.getChildren().clear();
         for (Tile tile : board.getTiles()) {
@@ -461,6 +596,12 @@ public class BoardRenderer {
         }
     }
 
+    /**
+     * Create number token.
+     *
+     * @param number the number
+     * @return the create number token value
+     */
     private StackPane createNumberToken(int number) {
         StackPane pane = new StackPane();
         pane.setPrefSize(36, 36);
@@ -487,6 +628,12 @@ public class BoardRenderer {
         return pane;
     }
 
+    /**
+     * Create harbor node.
+     *
+     * @param harbor the harbor
+     * @return the create harbor node value
+     */
     private StackPane createHarborNode(Harbor harbor) {
         StackPane pane = new StackPane();
         pane.setPrefSize(60, 60);
@@ -533,6 +680,12 @@ public class BoardRenderer {
         return pane;
     }
 
+    /**
+     * Gets the asset file.
+     *
+     * @param type the type
+     * @return the get asset file value
+     */
     private String getAssetFile(Tile.Type type) {
         switch (type) {
             case DESERT:

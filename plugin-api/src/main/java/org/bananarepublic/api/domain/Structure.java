@@ -5,16 +5,40 @@ package org.bananarepublic.api.domain;
  * Has owner (Player), location (Vertex), and type (StructureType)
  */
 public class Structure {
+    /**
+     * Type represents the Type enum.
+     */
     public enum Type {
+        /**
+         * The watch_tower enum constant.
+         */
         WATCH_TOWER("Pos Pantau"),
+        /**
+         * Laboratory.
+         *
+         * @return the laboratory value
+         */
         LABORATORY("Laboratorium");
 
+        /**
+         * The display name.
+         */
         private final String displayName;
 
+        /**
+         * Constructs a new Type.
+         *
+         * @param displayName the display name
+         */
         Type(String displayName) {
             this.displayName = displayName;
         }
 
+        /**
+         * Gets the display name.
+         *
+         * @return the get display name value
+         */
         public String getDisplayName() {
             return displayName;
         }
@@ -24,7 +48,13 @@ public class Structure {
      * Player who owns this structure
      */
     private Player owner;
+    /**
+     * The harbor.
+     */
     private final Harbor harbor;
+    /**
+     * The type.
+     */
     private Type type = Type.WATCH_TOWER;
 
     /**
@@ -60,10 +90,20 @@ public class Structure {
         return owner;
     }
 
+    /**
+     * Gets the harbor.
+     *
+     * @return the get harbor value
+     */
     public Harbor getHarbor() {
         return harbor;
     }
 
+    /**
+     * Gets the point.
+     *
+     * @return the get point value
+     */
     public int getPoint() {
         switch (type) {
             case WATCH_TOWER:
@@ -75,10 +115,18 @@ public class Structure {
         }
     }
 
+    /**
+     * Gets the type.
+     *
+     * @return the get type value
+     */
     public Type getType() {
         return type;
     }
 
+    /**
+     * Upgrade.
+     */
     public void upgrade() {
         if (type == Type.WATCH_TOWER) {
             type = Type.LABORATORY;

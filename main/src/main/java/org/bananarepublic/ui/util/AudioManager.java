@@ -16,14 +16,35 @@ import java.util.Map;
  * It listens to VolumeSettings to adjust the playback volumes automatically.
  */
 public class AudioManager {
+    /**
+     * The singleton instance.
+     */
     private static final AudioManager INSTANCE = new AudioManager();
 
+    /**
+     * The bgm player.
+     */
     private MediaPlayer bgmPlayer;
+    /**
+     * The sfx cache.
+     */
     private final Map<String, AudioClip> sfxCache = new HashMap<>();
+    /**
+     * The bgm cache.
+     */
     private final Map<String, Media> bgmCache = new HashMap<>();
+    /**
+     * The current bgm path.
+     */
     private String currentBgmPath;
+    /**
+     * The bgm volume binding.
+     */
     private final DoubleBinding bgmVolumeBinding;
 
+    /**
+     * Constructs a new AudioManager.
+     */
     private AudioManager() {
         VolumeSettings settings = VolumeSettings.getInstance();
 
@@ -34,6 +55,11 @@ public class AudioManager {
                 settings.musicVolumeProperty());
     }
 
+    /**
+     * Gets the instance.
+     *
+     * @return the get instance value
+     */
     public static AudioManager getInstance() {
         return INSTANCE;
     }

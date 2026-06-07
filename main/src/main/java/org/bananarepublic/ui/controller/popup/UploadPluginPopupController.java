@@ -17,35 +17,65 @@ import org.bananarepublic.ui.controller.screen.ManagePluginsController;
  */
 public class UploadPluginPopupController extends BaseController {
 
+    /**
+     * The popup root.
+     */
     @FXML
     private StackPane popupRoot;
 
+    /**
+     * The name field.
+     */
     @FXML
     private TextField nameField;
 
+    /**
+     * The file field.
+     */
     @FXML
     private TextField fileField;
 
+    /**
+     * The browse btn.
+     */
     @FXML
     private Button browseBtn;
 
+    /**
+     * The error label.
+     */
     @FXML
     private Label errorLabel;
 
+    /**
+     * The cancel btn.
+     */
     @FXML
     private Button cancelBtn;
 
+    /**
+     * The submit btn.
+     */
     @FXML
     private Button submitBtn;
 
+    /**
+     * The selected jar file.
+     */
     private File selectedJarFile;
 
+    /**
+     * Initialize.
+     */
     @FXML
     public void initialize() {
         errorLabel.setVisible(false);
         errorLabel.setManaged(false);
     }
 
+    /**
+     * Handle browse.
+     */
     @FXML
     private void handleBrowse() {
         playClickSfx();
@@ -62,12 +92,18 @@ public class UploadPluginPopupController extends BaseController {
         }
     }
 
+    /**
+     * Handle cancel.
+     */
     @FXML
     private void handleCancel() {
         playClickSfx();
         closePopup();
     }
 
+    /**
+     * Handle submit.
+     */
     @FXML
     private void handleSubmit() {
         playClickSfx();
@@ -122,17 +158,28 @@ public class UploadPluginPopupController extends BaseController {
         closePopup();
     }
 
+    /**
+     * Show error.
+     *
+     * @param msg the msg
+     */
     private void showError(String msg) {
         errorLabel.setText(msg);
         errorLabel.setVisible(true);
         errorLabel.setManaged(true);
     }
 
+    /**
+     * Clear error.
+     */
     private void clearError() {
         errorLabel.setVisible(false);
         errorLabel.setManaged(false);
     }
 
+    /**
+     * Close popup.
+     */
     private void closePopup() {
         if (popupRoot != null && popupRoot.getParent() instanceof StackPane) {
             StackPane parent = (StackPane) popupRoot.getParent();

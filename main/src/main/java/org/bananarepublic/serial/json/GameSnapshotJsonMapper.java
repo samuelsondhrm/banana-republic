@@ -456,7 +456,13 @@ public final class GameSnapshotJsonMapper {
      */
     private static final class SimpleJsonParser {
 
+        /**
+         * The json.
+         */
         private final String json;
+        /**
+         * The index.
+         */
         private int index;
 
         /**

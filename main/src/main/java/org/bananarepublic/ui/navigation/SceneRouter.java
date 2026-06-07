@@ -14,22 +14,61 @@ import java.net.URL;
  * across various screens in the Banana Republic application.
  */
 public class SceneRouter {
+    /**
+     * The singleton instance.
+     */
     private static final SceneRouter INSTANCE = new SceneRouter();
+    /**
+     * The primary stage.
+     */
     private Stage primaryStage;
+    /**
+     * The start menu root.
+     */
     private Parent startMenuRoot;
 
+    /**
+     * Screen represents the Screen enum.
+     */
     public enum Screen {
+        /**
+         * The splash_loading enum constant.
+         */
         SPLASH_LOADING,
+        /**
+         * The main_menu enum constant.
+         */
         MAIN_MENU,
+        /**
+         * The manage_plugins enum constant.
+         */
         MANAGE_PLUGINS,
+        /**
+         * The load_game enum constant.
+         */
         LOAD_GAME,
+        /**
+         * The new_game enum constant.
+         */
         NEW_GAME,
+        /**
+         * The player_settings enum constant.
+         */
         PLAYER_SETTINGS,
+        /**
+         * The game enum constant.
+         */
         GAME,
+        /**
+         * The end_game.
+         */
         END_GAME
     }
 
     // Private constructor for Singleton pattern
+    /**
+     * Constructs a new SceneRouter.
+     */
     private SceneRouter() {
     }
 

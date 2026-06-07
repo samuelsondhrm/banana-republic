@@ -9,7 +9,16 @@ import org.bananarepublic.api.plugin.bot.PlayerStrategy;
 import org.bananarepublic.api.plugin.loader.PluginLoader;
 import org.bananarepublic.core.setup.DefaultGameSetup.PlayerConfig;
 
+/**
+ * BotPluginService represents the Bot plugin service class.
+ */
 public final class BotPluginService {
+    /**
+     * Load strategies.
+     *
+     * @param configs the configs
+     * @return the load strategies value
+     */
     public Map<Integer, PlayerStrategy> loadStrategies(List<PlayerConfig> configs) {
         Map<Integer, PlayerStrategy> strategies = new HashMap<>();
         for (int i = 0; i < configs.size(); i++) {
@@ -26,6 +35,13 @@ public final class BotPluginService {
         return strategies;
     }
 
+    /**
+     * Load strategy.
+     *
+     * @param pluginName the plugin name
+     * @return the load strategy value
+     * @throws Exception if an error occurs
+     */
     private PlayerStrategy loadStrategy(String pluginName) throws Exception {
         File jarFile = PluginRegistry.resolvePluginJar(pluginName);
         String className = "org.bananarepublic.plugin.bot." + toBotClassName(pluginName);
@@ -36,6 +52,12 @@ public final class BotPluginService {
         }
     }
 
+    /**
+     * To bot class name.
+     *
+     * @param pluginName the plugin name
+     * @return the to bot class name value
+     */
     private String toBotClassName(String pluginName) {
         String botJarName = pluginName;
         if (botJarName.toLowerCase().endsWith(".jar")) {

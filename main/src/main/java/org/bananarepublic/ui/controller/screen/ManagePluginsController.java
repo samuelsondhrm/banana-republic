@@ -26,21 +26,36 @@ import java.io.IOException;
  */
 public class ManagePluginsController extends BaseController {
 
+    /**
+     * The dummy plugins.
+     */
     public static final ObservableList<String> dummyPlugins = FXCollections.observableArrayList();
 
     static {
         scanPluginsFolder();
     }
 
+    /**
+     * The plugin list view.
+     */
     @FXML
     private ListView<String> pluginListView;
 
+    /**
+     * The upload btn.
+     */
     @FXML
     private Button uploadBtn;
 
+    /**
+     * The back btn.
+     */
     @FXML
     private Button backBtn;
 
+    /**
+     * Scan plugins folder.
+     */
     public static void scanPluginsFolder() {
         dummyPlugins.clear();
         java.io.File pluginsDir = new java.io.File("plugins");
@@ -64,6 +79,9 @@ public class ManagePluginsController extends BaseController {
         }
     }
 
+    /**
+     * Initialize.
+     */
     @FXML
     public void initialize() {
         scanPluginsFolder();
@@ -117,6 +135,11 @@ public class ManagePluginsController extends BaseController {
         });
     }
 
+    /**
+     * Show delete confirmation.
+     *
+     * @param item the item
+     */
     private void showDeleteConfirmation(String item) {
         try {
             StackPane root = (StackPane) pluginListView.getScene().getRoot();
@@ -148,6 +171,9 @@ public class ManagePluginsController extends BaseController {
         }
     }
 
+    /**
+     * Handle upload.
+     */
     @FXML
     private void handleUpload() {
         playClickSfx();
@@ -161,6 +187,9 @@ public class ManagePluginsController extends BaseController {
         }
     }
 
+    /**
+     * Handle back.
+     */
     @FXML
     private void handleBack() {
         playClickSfx();

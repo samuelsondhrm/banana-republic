@@ -8,7 +8,16 @@ import javafx.stage.Screen;
 import javafx.stage.Stage;
 import org.bananarepublic.ui.navigation.SceneRouter;
 
+/**
+ * App represents the App class.
+ */
 public class App extends Application {
+    /**
+     * Start.
+     *
+     * @param primaryStage the primary stage
+     * @throws Exception if an error occurs
+     */
     @Override
     public void start(Stage primaryStage) throws Exception {
         // Set up the primary stage in SceneRouter singleton
@@ -37,6 +46,11 @@ public class App extends Application {
         });
     }
 
+    /**
+     * Main.
+     *
+     * @param args the args
+     */
     public static void main(String[] args) {
         launch(args);
     }

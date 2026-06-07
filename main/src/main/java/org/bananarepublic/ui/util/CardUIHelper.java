@@ -8,11 +8,23 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import org.bananarepublic.api.domain.ResourceType;
 
+/**
+ * CardUIHelper represents the Card ui helper class.
+ */
 public final class CardUIHelper {
 
+    /**
+     * Constructs a new CardUIHelper.
+     */
     private CardUIHelper() {
     } // utility class, no instantiation
 
+    /**
+     * Gets the card image path.
+     *
+     * @param type the type
+     * @return the get card image path value
+     */
     public static String getCardImagePath(ResourceType type) {
         switch (type) {
             case WOOD:
@@ -30,6 +42,15 @@ public final class CardUIHelper {
         }
     }
 
+    /**
+     * Build card stack.
+     *
+     * @param type the type
+     * @param count the count
+     * @param cardW the card w
+     * @param cardH the card h
+     * @return the build card stack value
+     */
     public static StackPane buildCardStack(ResourceType type, int count,
             double cardW, double cardH) {
         StackPane stack = new StackPane();
@@ -62,6 +83,12 @@ public final class CardUIHelper {
         return stack;
     }
 
+    /**
+     * Gets the color name.
+     *
+     * @param colorHex the color hex
+     * @return the get color name value
+     */
     public static String getColorName(String colorHex) {
         if (colorHex == null) {
             return "red";

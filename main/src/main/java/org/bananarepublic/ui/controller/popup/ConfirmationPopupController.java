@@ -12,18 +12,33 @@ import org.bananarepublic.ui.controller.base.BaseController;
  */
 public class ConfirmationPopupController extends BaseController {
 
+    /**
+     * The popup root.
+     */
     @FXML
     private StackPane popupRoot;
 
+    /**
+     * The message label.
+     */
     @FXML
     private Label messageLabel;
 
+    /**
+     * The yes btn.
+     */
     @FXML
     private Button yesBtn;
 
+    /**
+     * The no btn.
+     */
     @FXML
     private Button noBtn;
 
+    /**
+     * The on confirm.
+     */
     private Runnable onConfirm;
 
     /**
@@ -37,6 +52,9 @@ public class ConfirmationPopupController extends BaseController {
         this.onConfirm = onConfirm;
     }
 
+    /**
+     * Handle yes.
+     */
     @FXML
     private void handleYes() {
         playClickSfx();
@@ -46,12 +64,18 @@ public class ConfirmationPopupController extends BaseController {
         closePopup();
     }
 
+    /**
+     * Handle no.
+     */
     @FXML
     private void handleNo() {
         playClickSfx();
         closePopup();
     }
 
+    /**
+     * Close popup.
+     */
     private void closePopup() {
         if (popupRoot != null && popupRoot.getParent() instanceof StackPane) {
             StackPane parent = (StackPane) popupRoot.getParent();

@@ -17,7 +17,13 @@ import org.bananarepublic.core.board.DefaultBoardGenerator;
  */
 public final class SnapshotBoardGenerator implements BoardGenerator {
 
+    /**
+     * The map config.
+     */
     private final GameSnapshot.MapConfig mapConfig;
+    /**
+     * The harbor seed.
+     */
     private final long harborSeed;
 
     /**
@@ -30,6 +36,11 @@ public final class SnapshotBoardGenerator implements BoardGenerator {
         this.harborSeed = harborSeed;
     }
 
+    /**
+     * Generate tiles.
+     *
+     * @return the generate tiles value
+     */
     @Override
     public Collection<Tile> generateTiles() {
         List<Tile> tiles = new ArrayList<>();
@@ -40,6 +51,11 @@ public final class SnapshotBoardGenerator implements BoardGenerator {
         return tiles;
     }
 
+    /**
+     * Generate harbors.
+     *
+     * @return the generate harbors value
+     */
     @Override
     public List<Harbor> generateHarbors() {
         if (mapConfig.harbors() != null && !mapConfig.harbors().isEmpty()) {

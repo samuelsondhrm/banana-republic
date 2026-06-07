@@ -21,6 +21,9 @@ import java.util.Optional;
  */
 public final class GameSaveService {
 
+    /**
+     * Constructs a new GameSaveService.
+     */
     private GameSaveService() {
     }
 
@@ -65,6 +68,12 @@ public final class GameSaveService {
         return restore(loadFromSlot(slotIndex));
     }
 
+    /**
+     * Restore.
+     *
+     * @param snapshot the snapshot
+     * @return the restore value
+     */
     public static GameEngine restore(GameSnapshot snapshot) {
         return GameSnapshotRestore.restore(snapshot);
     }
@@ -130,6 +139,13 @@ public final class GameSaveService {
         saveToSlot(slotIndex, snapshot);
     }
 
+    /**
+     * Write atomic.
+     *
+     * @param target the target
+     * @param json the json
+     * @throws IOException if an error occurs
+     */
     private static void writeAtomic(Path target, String json) throws IOException {
         Files.createDirectories(target.getParent());
         Path temp = target.resolveSibling(target.getFileName().toString() + ".tmp");

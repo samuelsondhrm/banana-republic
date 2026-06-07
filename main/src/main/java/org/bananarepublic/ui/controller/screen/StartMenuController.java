@@ -10,9 +10,15 @@ import javafx.scene.layout.Pane;
  */
 public class StartMenuController {
 
+    /**
+     * The background pane.
+     */
     @FXML
     private Pane backgroundPane;
 
+    /**
+     * Initialize.
+     */
     @FXML
     public void initialize() {
         // Background loading is fully managed by CSS for robust multi-module compile

@@ -17,8 +17,17 @@ import java.util.Objects;
  *      Games: Hexagonal Grids - Cube Coordinates</a>
  */
 public class Hex {
+    /**
+     * The q.
+     */
     private final int q;
+    /**
+     * The r.
+     */
     private final int r;
+    /**
+     * The s.
+     */
     private final int s;
 
     /**
@@ -51,18 +60,36 @@ public class Hex {
         this(q, r, -q - r);
     }
 
+    /**
+     * Q.
+     *
+     * @return the q value
+     */
     public int q() {
         return q;
     }
 
+    /**
+     * R.
+     *
+     * @return the r value
+     */
     public int r() {
         return r;
     }
 
+    /**
+     * S.
+     *
+     * @return the s value
+     */
     public int s() {
         return s;
     }
 
+    /**
+     * The origin.
+     */
     public static final Hex ORIGIN = new Hex(0, 0, 0);
 
     /**
@@ -70,15 +97,48 @@ public class Hex {
      * Each direction is represented by its delta coordinates (dq, dr, ds).
      */
     public enum Direction {
+        /**
+         * The east enum constant.
+         */
         EAST(1, 0, -1),
+        /**
+         * The north_east enum constant.
+         */
         NORTH_EAST(1, -1, 0),
+        /**
+         * The north_west enum constant.
+         */
         NORTH_WEST(0, -1, 1),
+        /**
+         * The west enum constant.
+         */
         WEST(-1, 0, 1),
+        /**
+         * The south_west enum constant.
+         */
         SOUTH_WEST(-1, 1, 0),
+        /**
+         * South_east.
+         *
+         * @param 0 the 0
+         * @param 1 the 1
+         * @param 1 the 1
+         * @return the south_east value
+         */
         SOUTH_EAST(0, 1, -1);
 
+        /**
+         * The hex.
+         */
         private final Hex hex;
 
+        /**
+         * Constructs a new Direction.
+         *
+         * @param dq the dq
+         * @param dr the dr
+         * @param ds the ds
+         */
         Direction(int dq, int dr, int ds) {
             this.hex = new Hex(dq, dr, ds);
         }
@@ -94,6 +154,11 @@ public class Hex {
             return coord.add(hex);
         }
 
+        /**
+         * Gets the hex.
+         *
+         * @return the get hex value
+         */
         public Hex getHex() {
             return hex;
         }
@@ -157,6 +222,12 @@ public class Hex {
         return new Hex(q - x.q, r - x.r, s - x.s);
     }
 
+    /**
+     * Equals.
+     *
+     * @param other the other
+     * @return the equals value
+     */
     @Override
     public boolean equals(Object other) {
         if (this == other) {
@@ -168,11 +239,21 @@ public class Hex {
         return q == hex.q && r == hex.r && s == hex.s;
     }
 
+    /**
+     * Hash code.
+     *
+     * @return the hash code value
+     */
     @Override
     public int hashCode() {
         return Objects.hash(q, r, s);
     }
 
+    /**
+     * To string.
+     *
+     * @return the to string value
+     */
     @Override
     public String toString() {
         return q + "," + r;

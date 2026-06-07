@@ -7,12 +7,32 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 // utility class to manage the turn countdown timer that runs in a background thread
+/**
+ * TurnTimer represents the Turn timer class.
+ */
 public class TurnTimer {
+    /**
+     * The seconds remaining.
+     */
     private final IntegerProperty secondsRemaining = new SimpleIntegerProperty(0);
+    /**
+     * The timer.
+     */
     private Timer timer;
+    /**
+     * The on time up action.
+     */
     private Runnable onTimeUpAction;
+    /**
+     * The max seconds.
+     */
     private final int maxSeconds;
 
+    /**
+     * Constructs a new TurnTimer.
+     *
+     * @param maxSeconds the max seconds
+     */
     public TurnTimer(int maxSeconds) {
         this.maxSeconds = maxSeconds;
     }
@@ -26,10 +46,20 @@ public class TurnTimer {
         this.onTimeUpAction = onTimeUpAction;
     }
 
+    /**
+     * Seconds remaining property.
+     *
+     * @return the seconds remaining property value
+     */
     public IntegerProperty secondsRemainingProperty() {
         return secondsRemaining;
     }
 
+    /**
+     * Gets the seconds remaining.
+     *
+     * @return the get seconds remaining value
+     */
     public int getSecondsRemaining() {
         return secondsRemaining.get();
     }

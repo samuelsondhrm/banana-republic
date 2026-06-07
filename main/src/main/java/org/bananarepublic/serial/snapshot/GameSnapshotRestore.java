@@ -28,6 +28,9 @@ import org.bananarepublic.core.card.StandardDevCard;
  */
 public final class GameSnapshotRestore {
 
+    /**
+     * Constructs a new GameSnapshotRestore.
+     */
     private GameSnapshotRestore() {
     }
 
@@ -94,6 +97,12 @@ public final class GameSnapshotRestore {
         return engine;
     }
 
+    /**
+     * Apply dev cards in hand.
+     *
+     * @param player the player
+     * @param devCards the dev cards
+     */
     private static void applyDevCardsInHand(DefaultPlayer player, Map<String, Integer> devCards) {
         for (Map.Entry<String, Integer> entry : devCards.entrySet()) {
             int count = entry.getValue();
@@ -124,6 +133,13 @@ public final class GameSnapshotRestore {
         }
     }
 
+    /**
+     * Apply placements.
+     *
+     * @param board the board
+     * @param placements the placements
+     * @param playersById the players by id
+     */
     private static void applyPlacements(
             DefaultBoard board,
             GameSnapshot.Placements placements,
@@ -160,6 +176,12 @@ public final class GameSnapshotRestore {
         }
     }
 
+    /**
+     * Build deck.
+     *
+     * @param deckRemaining the deck remaining
+     * @return the build deck value
+     */
     private static List<DevelopmentCard> buildDeck(Map<String, Integer> deckRemaining) {
         List<DevelopmentCard> deck = new ArrayList<>();
         for (Map.Entry<String, Integer> entry : deckRemaining.entrySet()) {

@@ -8,10 +8,22 @@ import org.bananarepublic.api.domain.Bank;
 import org.bananarepublic.api.domain.Player;
 import org.bananarepublic.api.domain.ResourceType;
 
+/**
+ * DefaultBank represents the Default bank class.
+ */
 public class DefaultBank implements Bank {
+    /**
+     * The supply.
+     */
     private Map<ResourceType, Integer> supply;
+    /**
+     * The bank rate.
+     */
     private int bankRate = 4;
 
+    /**
+     * Constructs a new DefaultBank.
+     */
     public DefaultBank() {
         this.supply = new HashMap<>();
         supply.put(ResourceType.BRICK, 19);
@@ -21,11 +33,24 @@ public class DefaultBank implements Bank {
         supply.put(ResourceType.BANANA, 19);
     }
 
+    /**
+     * Checks if the resource.
+     *
+     * @param type the type
+     * @param amount the amount
+     * @return the has resource value
+     */
     @Override
     public boolean hasResource(ResourceType type, int amount) {
         return supply.getOrDefault(type, 0) >= amount;
     }
 
+    /**
+     * Take resource.
+     *
+     * @param type the type
+     * @param amount the amount
+     */
     @Override
     public void takeResource(ResourceType type, int amount) {
         if (!hasResource(type, amount)) {
@@ -34,11 +59,23 @@ public class DefaultBank implements Bank {
         supply.put(type, supply.get(type) - amount);
     }
 
+    /**
+     * Return resource.
+     *
+     * @param type the type
+     * @param amount the amount
+     */
     @Override
     public void returnResource(ResourceType type, int amount) {
         supply.put(type, supply.getOrDefault(type, 0) + amount);
     }
 
+    /**
+     * Gets the available supply.
+     *
+     * @param type the type
+     * @return the get available supply value
+     */
     public int getAvailableSupply(ResourceType type) {
         return supply.getOrDefault(type, 0);
     }
@@ -55,16 +92,34 @@ public class DefaultBank implements Bank {
         }
     }
 
+    /**
+     * Gets the resource count.
+     *
+     * @param type the type
+     * @return the get resource count value
+     */
     @Override
     public int getResourceCount(ResourceType type) {
         return supply.getOrDefault(type, 0);
     }
 
+    /**
+     * Gets the available resources.
+     *
+     * @return the get available resources value
+     */
     @Override
     public Map<ResourceType, Integer> getAvailableResources() {
         return Collections.unmodifiableMap(supply);
     }
 
+    /**
+     * Gets the trade ratio.
+     *
+     * @param player the player
+     * @param offered the offered
+     * @return the get trade ratio value
+     */
     @Override
     public int getTradeRatio(Player player, ResourceType offered) {
         // Check for harbor trade ratio first

@@ -14,9 +14,24 @@ package org.bananarepublic.ui.viewmodel;
  * Any mode ──[valid placement]──────────→ IDLE (action executed)
  */
 public enum BoardInteractionMode {
+    /**
+     * The idle enum constant.
+     */
     IDLE, // Default, tidak ada aksi
+    /**
+     * The placing_road enum constant.
+     */
     PLACING_ROAD, // Klik 1 edge yang valid untuk bangun jalan
+    /**
+     * The placing_post enum constant.
+     */
     PLACING_POST, // Klik vertex untuk bangun pos pantau
+    /**
+     * The placing_lab enum constant.
+     */
     PLACING_LAB, // Klik vertex (yang sudah ada pos) untuk upgrade
+    /**
+     * The moving_robber.
+     */
     MOVING_ROBBER // Klik hex untuk pindahkan Nimon Ungu
 }

@@ -15,39 +15,96 @@ import org.bananarepublic.ui.viewmodel.PlayerViewModel;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * TradePopupController represents the Trade popup controller class.
+ */
 public class TradePopupController extends BaseController {
 
+    /**
+     * The root pane.
+     */
     @FXML
     private StackPane rootPane;
 
+    /**
+     * The player color circle.
+     */
     @FXML
     private Circle playerColorCircle;
 
+    /**
+     * The want cards container.
+     */
     @FXML
     private HBox wantCardsContainer;
 
+    /**
+     * The offer cards container.
+     */
     @FXML
     private HBox offerCardsContainer;
 
     // --- Buttons ---
+    /**
+     * The trade bank btn.
+     */
     @FXML
     private Button tradeBankBtn;
+    /**
+     * The trade player btn.
+     */
     @FXML
     private Button tradePlayerBtn;
 
+    /**
+     * The active player.
+     */
     private PlayerViewModel activePlayer;
+    /**
+     * The want selection.
+     */
     private final Map<ResourceType, Integer> wantSelection = new HashMap<>();
+    /**
+     * The offer selection.
+     */
     private final Map<ResourceType, Integer> offerSelection = new HashMap<>();
+    /**
+     * The callback.
+     */
     private TradeCallback callback;
 
+    /**
+     * TradeCallback represents the Trade callback interface.
+     */
     public interface TradeCallback {
+        /**
+         * On trade to bank.
+         *
+         * @param offer the offer
+         * @param want the want
+         */
         void onTradeToBank(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want);
 
+        /**
+         * On trade to player.
+         *
+         * @param offer the offer
+         * @param want the want
+         */
         void onTradeToPlayer(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want);
 
+        /**
+         * On closed.
+         */
         void onClosed();
     }
 
+    /**
+     * Init.
+     *
+     * @param gameVM the game vm
+     * @param callback the callback
+     */
     public void init(GameViewModel gameVM, TradeCallback callback) {
         this.callback = callback;
 
@@ -72,6 +129,9 @@ public class TradePopupController extends BaseController {
         updateUI();
     }
 
+    /**
+     * Update ui.
+     */
     private void updateUI() {
         if (wantCardsContainer != null) {
             wantCardsContainer.getChildren().clear();
@@ -110,6 +170,12 @@ public class TradePopupController extends BaseController {
         tradePlayerBtn.setDisable(wantTotal == 0 || offerTotal == 0 || hasSameResourceTrade);
     }
 
+    /**
+     * Gets the sum.
+     *
+     * @param map the map
+     * @return the get sum value
+     */
     private int getSum(Map<ResourceType, Integer> map) {
         int sum = 0;
         for (int count : map.values()) {
@@ -119,113 +185,187 @@ public class TradePopupController extends BaseController {
     }
 
     // --- WANT Adjustments ---
+    /**
+     * Want kayu minus.
+     */
     @FXML
     private void wantKayuMinus() {
         adjustSelection(wantSelection, ResourceType.WOOD, -1, 99);
     }
 
+    /**
+     * Want kayu plus.
+     */
     @FXML
     private void wantKayuPlus() {
         adjustSelection(wantSelection, ResourceType.WOOD, 1, 99);
     }
 
+    /**
+     * Want batu minus.
+     */
     @FXML
     private void wantBatuMinus() {
         adjustSelection(wantSelection, ResourceType.BRICK, -1, 99);
     }
 
+    /**
+     * Want batu plus.
+     */
     @FXML
     private void wantBatuPlus() {
         adjustSelection(wantSelection, ResourceType.BRICK, 1, 99);
     }
 
+    /**
+     * Want gandum minus.
+     */
     @FXML
     private void wantGandumMinus() {
         adjustSelection(wantSelection, ResourceType.GRAIN, -1, 99);
     }
 
+    /**
+     * Want gandum plus.
+     */
     @FXML
     private void wantGandumPlus() {
         adjustSelection(wantSelection, ResourceType.GRAIN, 1, 99);
     }
 
+    /**
+     * Want bijih minus.
+     */
     @FXML
     private void wantBijihMinus() {
         adjustSelection(wantSelection, ResourceType.ORE, -1, 99);
     }
 
+    /**
+     * Want bijih plus.
+     */
     @FXML
     private void wantBijihPlus() {
         adjustSelection(wantSelection, ResourceType.ORE, 1, 99);
     }
 
+    /**
+     * Want pisang minus.
+     */
     @FXML
     private void wantPisangMinus() {
         adjustSelection(wantSelection, ResourceType.BANANA, -1, 99);
     }
 
+    /**
+     * Want pisang plus.
+     */
     @FXML
     private void wantPisangPlus() {
         adjustSelection(wantSelection, ResourceType.BANANA, 1, 99);
     }
 
     // --- OFFER Adjustments ---
+    /**
+     * Offer kayu minus.
+     */
     @FXML
     private void offerKayuMinus() {
         adjustSelection(offerSelection, ResourceType.WOOD, -1, getMaxResource(ResourceType.WOOD));
     }
 
+    /**
+     * Offer kayu plus.
+     */
     @FXML
     private void offerKayuPlus() {
         adjustSelection(offerSelection, ResourceType.WOOD, 1, getMaxResource(ResourceType.WOOD));
     }
 
+    /**
+     * Offer batu minus.
+     */
     @FXML
     private void offerBatuMinus() {
         adjustSelection(offerSelection, ResourceType.BRICK, -1, getMaxResource(ResourceType.BRICK));
     }
 
+    /**
+     * Offer batu plus.
+     */
     @FXML
     private void offerBatuPlus() {
         adjustSelection(offerSelection, ResourceType.BRICK, 1, getMaxResource(ResourceType.BRICK));
     }
 
+    /**
+     * Offer gandum minus.
+     */
     @FXML
     private void offerGandumMinus() {
         adjustSelection(offerSelection, ResourceType.GRAIN, -1, getMaxResource(ResourceType.GRAIN));
     }
 
+    /**
+     * Offer gandum plus.
+     */
     @FXML
     private void offerGandumPlus() {
         adjustSelection(offerSelection, ResourceType.GRAIN, 1, getMaxResource(ResourceType.GRAIN));
     }
 
+    /**
+     * Offer bijih minus.
+     */
     @FXML
     private void offerBijihMinus() {
         adjustSelection(offerSelection, ResourceType.ORE, -1, getMaxResource(ResourceType.ORE));
     }
 
+    /**
+     * Offer bijih plus.
+     */
     @FXML
     private void offerBijihPlus() {
         adjustSelection(offerSelection, ResourceType.ORE, 1, getMaxResource(ResourceType.ORE));
     }
 
+    /**
+     * Offer pisang minus.
+     */
     @FXML
     private void offerPisangMinus() {
         adjustSelection(offerSelection, ResourceType.BANANA, -1, getMaxResource(ResourceType.BANANA));
     }
 
+    /**
+     * Offer pisang plus.
+     */
     @FXML
     private void offerPisangPlus() {
         adjustSelection(offerSelection, ResourceType.BANANA, 1, getMaxResource(ResourceType.BANANA));
     }
 
+    /**
+     * Gets the max resource.
+     *
+     * @param type the type
+     * @return the get max resource value
+     */
     private int getMaxResource(ResourceType type) {
         if (activePlayer == null)
             return 0;
         return activePlayer.getResourceCount(type);
     }
 
+    /**
+     * Adjust selection.
+     *
+     * @param map the map
+     * @param type the type
+     * @param delta the delta
+     * @param maxVal the max val
+     */
     private void adjustSelection(Map<ResourceType, Integer> map, ResourceType type, int delta, int maxVal) {
         int current = map.get(type);
         int next = current + delta;
@@ -236,6 +376,9 @@ public class TradePopupController extends BaseController {
         }
     }
 
+    /**
+     * Handle trade bank.
+     */
     @FXML
     private void handleTradeBank() {
         playClickSfx();
@@ -244,6 +387,9 @@ public class TradePopupController extends BaseController {
         }
     }
 
+    /**
+     * Handle trade player.
+     */
     @FXML
     private void handleTradePlayer() {
         playClickSfx();
@@ -252,6 +398,9 @@ public class TradePopupController extends BaseController {
         }
     }
 
+    /**
+     * Handle close.
+     */
     @FXML
     private void handleClose() {
         playClickSfx();
@@ -261,6 +410,9 @@ public class TradePopupController extends BaseController {
         closePopup();
     }
 
+    /**
+     * Close popup.
+     */
     private void closePopup() {
         if (rootPane != null && rootPane.getParent() instanceof StackPane) {
             StackPane parent = (StackPane) rootPane.getParent();

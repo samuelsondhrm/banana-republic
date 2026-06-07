@@ -32,8 +32,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/**
+ * GameTest represents the Game test class.
+ */
 class GameTest {
 
+    /**
+     * Production shortage skips only short resource when multiple players affected.
+     */
     @Test
     void productionShortageSkipsOnlyShortResourceWhenMultiplePlayersAffected() {
         GameEngine game = newGame(3);
@@ -64,6 +70,9 @@ class GameTest {
         assertEquals(1, players.get(2).getResourceCount(unaffectedResource));
     }
 
+    /**
+     * Production shortage partially fills single affected player.
+     */
     @Test
     void productionShortagePartiallyFillsSingleAffectedPlayer() {
         GameEngine game = newGame(1);
@@ -85,6 +94,9 @@ class GameTest {
         assertEquals(0, game.getBank().getResourceCount(resource));
     }
 
+    /**
+     * Setup second post distribution does not overdraw bank.
+     */
     @Test
     void setupSecondPostDistributionDoesNotOverdrawBank() {
         GameEngine game = newGame(1);
@@ -105,6 +117,9 @@ class GameTest {
         assertEquals(0, player.getTotalResourceCount());
     }
 
+    /**
+     * Purple nimon can only rob adjacent players.
+     */
     @Test
     void purpleNimonCanOnlyRobAdjacentPlayers() {
         GameEngine game = newGame(3);
@@ -133,6 +148,9 @@ class GameTest {
         assertEquals(1, robber.getResourceCount(ResourceType.WOOD));
     }
 
+    /**
+     * Domestic trade rejects degenerate offers.
+     */
     @Test
     void domesticTradeRejectsDegenerateOffers() {
         GameEngine game = newGame(2);
@@ -155,6 +173,9 @@ class GameTest {
                 Map.of(ResourceType.WOOD, 1))).isSuccess());
     }
 
+    /**
+     * Edge adjacency returns edges connected by endpoint.
+     */
     @Test
     void edgeAdjacencyReturnsEdgesConnectedByEndpoint() {
         DefaultBoard board = new DefaultBoard(new DefaultBoardGenerator(42L));
@@ -172,6 +193,9 @@ class GameTest {
                 .allMatch(adjacent -> board.getEndpoints(adjacent).stream().anyMatch(endpoints::contains)));
     }
 
+    /**
+     * Achievements handle ties and holder reduction.
+     */
     @Test
     void achievementsHandleTiesAndHolderReduction() {
         AdjustablePlayer p1 = new AdjustablePlayer(0, "P1");
@@ -205,6 +229,9 @@ class GameTest {
         assertEquals(p2, game.getLargestArmyHolder().orElseThrow());
     }
 
+    /**
+     * Bot turn plan executes through game engine.
+     */
     @Test
     void botTurnPlanExecutesThroughGameEngine() {
         GameEngine game = newGame(1);
@@ -216,6 +243,12 @@ class GameTest {
         assertEquals(1, game.getTurnCounter());
     }
 
+    /**
+     * New game.
+     *
+     * @param playerCount the player count
+     * @return the new game value
+     */
     private GameEngine newGame(int playerCount) {
         return newGameWithFactory(board -> {
             List<Player> players = new ArrayList<>();
@@ -226,10 +259,22 @@ class GameTest {
         });
     }
 
+    /**
+     * New game.
+     *
+     * @param players the players
+     * @return the new game value
+     */
     private GameEngine newGame(List<Player> players) {
         return newGameWithFactory(board -> players);
     }
 
+    /**
+     * New game with factory.
+     *
+     * @param playerFactory the player factory
+     * @return the new game with factory value
+     */
     private GameEngine newGameWithFactory(java.util.function.Function<Board, List<Player>> playerFactory) {
         return GameEngineFactory.create(new GameSetup() {
             @Override
@@ -249,6 +294,12 @@ class GameTest {
         });
     }
 
+    /**
+     * Find two resource tiles with same roll.
+     *
+     * @param board the board
+     * @return the find two resource tiles with same roll value
+     */
     private List<Tile> findTwoResourceTilesWithSameRoll(DefaultBoard board) {
         Map<Integer, List<Tile>> byNumber = new HashMap<>();
         for (Tile tile : board.getTiles()) {
@@ -263,12 +314,25 @@ class GameTest {
                 .orElseThrow();
     }
 
+    /**
+     * Place structure.
+     *
+     * @param vertex the vertex
+     * @param player the player
+     * @param type the type
+     */
     private void placeStructure(Vertex vertex, Player player, Structure.Type type) {
         Structure structure = new Structure(type, player, null);
         vertex.setStructure(structure);
         player.addStructure(structure);
     }
 
+    /**
+     * Sets the bank supply.
+     *
+     * @param game the game
+     * @param overrides the overrides
+     */
     private void setBankSupply(GameEngine game, Map<ResourceType, Integer> overrides) {
         Map<ResourceType, Integer> supply = new EnumMap<>(ResourceType.class);
         for (ResourceType type : ResourceType.values()) {
@@ -277,19 +341,44 @@ class GameTest {
         ((DefaultBank) game.getBank()).replaceSupply(supply);
     }
 
+    /**
+     * AdjustablePlayer represents the Adjustable player class.
+     */
     private static class AdjustablePlayer extends DefaultPlayer {
+        /**
+         * The road length.
+         */
         int roadLength = 0;
+        /**
+         * The army count.
+         */
         int armyCount = 0;
 
+        /**
+         * Constructs a new AdjustablePlayer.
+         *
+         * @param id the id
+         * @param name the name
+         */
         AdjustablePlayer(int id, String name) {
             super(id, name, "#000000", new DefaultBoard(new DefaultBoardGenerator(42L)));
         }
 
+        /**
+         * Gets the road length.
+         *
+         * @return the get road length value
+         */
         @Override
         public int getRoadLength() {
             return roadLength;
         }
 
+        /**
+         * Gets the army count.
+         *
+         * @return the get army count value
+         */
         @Override
         public int getArmyCount() {
             return armyCount;

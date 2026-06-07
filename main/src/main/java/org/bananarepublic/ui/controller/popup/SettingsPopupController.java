@@ -28,63 +28,143 @@ import java.util.List;
 public class SettingsPopupController extends BaseController {
 
     // --- TAB NAVIGATION ---
+    /**
+     * The tab save game.
+     */
     @FXML
     private ToggleButton tabSaveGame;
+    /**
+     * The tab load plugin.
+     */
     @FXML
     private ToggleButton tabLoadPlugin;
+    /**
+     * The tab volume.
+     */
     @FXML
     private ToggleButton tabVolume;
+    /**
+     * The tab group.
+     */
     private ToggleGroup tabGroup;
 
     // CONTENT AREAS
+    /**
+     * The save game content.
+     */
     @FXML
     private VBox saveGameContent;
+    /**
+     * The load plugin content.
+     */
     @FXML
     private VBox loadPluginContent;
+    /**
+     * The volume content.
+     */
     @FXML
     private VBox volumeContent;
 
     // SAVE TAB COMPONENTS
+    /**
+     * The save slot list.
+     */
     @FXML
     private ListView<SaveSlot> saveSlotList;
 
     // PLUGIN TAB COMPONENTS
+    /**
+     * The plugin drop zone.
+     */
     @FXML
     private VBox pluginDropZone;
+    /**
+     * The selected plugin label.
+     */
     @FXML
     private Label selectedPluginLabel;
+    /**
+     * The plugin error label.
+     */
     @FXML
     private Label pluginErrorLabel;
+    /**
+     * The selected plugin file.
+     */
     private File selectedPluginFile;
 
     // VOLUME TAB COMPONENTS
+    /**
+     * The master slider.
+     */
     @FXML
     private Slider masterSlider;
+    /**
+     * The master label.
+     */
     @FXML
     private Label masterLabel;
+    /**
+     * The music slider.
+     */
     @FXML
     private Slider musicSlider;
+    /**
+     * The music label.
+     */
     @FXML
     private Label musicLabel;
+    /**
+     * The sfx slider.
+     */
     @FXML
     private Slider sfxSlider;
+    /**
+     * The sfx label.
+     */
     @FXML
     private Label sfxLabel;
 
     // CALLBACK LISTENER
+    /**
+     * The listener.
+     */
     private SettingsPopupListener listener;
+    /**
+     * The close callback.
+     */
     private Runnable closeCallback;
 
     // Keep track of initial volumes when volume tab is loaded/reloaded
+    /**
+     * The initial master volume.
+     */
     private double initialMasterVolume;
+    /**
+     * The initial music volume.
+     */
     private double initialMusicVolume;
+    /**
+     * The initial sfx volume.
+     */
     private double initialSfxVolume;
+    /**
+     * The volume applied.
+     */
     private boolean volumeApplied = false;
 
+    /**
+     * Sets the close callback.
+     *
+     * @param closeCallback the close callback
+     */
     public void setCloseCallback(Runnable closeCallback) {
         this.closeCallback = closeCallback;
     }
 
+    /**
+     * On overlay clicked.
+     */
     @FXML
     private void onOverlayClicked() {
         if (!volumeApplied) {
@@ -105,6 +185,9 @@ public class SettingsPopupController extends BaseController {
         this.listener = listener;
     }
 
+    /**
+     * Initialize.
+     */
     @FXML
     public void initialize() {
         // Setup Tab Navigation
@@ -122,24 +205,39 @@ public class SettingsPopupController extends BaseController {
 
     // TAB SWITCHING LOGIC
 
+    /**
+     * Show save game tab.
+     */
     @FXML
     private void showSaveGameTab() {
         playClickSfx();
         switchTab(saveGameContent, tabSaveGame);
     }
 
+    /**
+     * Show load plugin tab.
+     */
     @FXML
     private void showLoadPluginTab() {
         playClickSfx();
         switchTab(loadPluginContent, tabLoadPlugin);
     }
 
+    /**
+     * Show volume tab.
+     */
     @FXML
     private void showVolumeTab() {
         playClickSfx();
         switchTab(volumeContent, tabVolume);
     }
 
+    /**
+     * Switch tab.
+     *
+     * @param content the content
+     * @param activeTabButton the active tab button
+     */
     private void switchTab(VBox content, ToggleButton activeTabButton) {
         saveGameContent.setVisible(false);
         saveGameContent.setManaged(false);
@@ -156,6 +254,9 @@ public class SettingsPopupController extends BaseController {
 
     // SAVE GAME TAB
 
+    /**
+     * Init save tab.
+     */
     private void initSaveTab() {
         ObservableList<SaveSlot> slots = FXCollections.observableArrayList();
         for (int i = 0; i < SavePaths.SLOT_COUNT; i++) {
@@ -252,10 +353,25 @@ public class SettingsPopupController extends BaseController {
         });
     }
 
+    /**
+     * SaveSlot represents the Save slot class.
+     */
     public static class SaveSlot {
+        /**
+         * The name.
+         */
         String name;
+        /**
+         * The timestamp.
+         */
         String timestamp;
 
+        /**
+         * Constructs a new SaveSlot.
+         *
+         * @param name the name
+         * @param timestamp the timestamp
+         */
         public SaveSlot(String name, String timestamp) {
             this.name = name;
             this.timestamp = timestamp;
@@ -264,6 +380,9 @@ public class SettingsPopupController extends BaseController {
 
     // LOAD PLUGIN TAB
 
+    /**
+     * On browse file.
+     */
     @FXML
     private void onBrowseFile() {
         playClickSfx();
@@ -273,6 +392,11 @@ public class SettingsPopupController extends BaseController {
         handleSelectedFile(file);
     }
 
+    /**
+     * On drag over.
+     *
+     * @param event the event
+     */
     @FXML
     private void onDragOver(DragEvent event) {
         if (event.getDragboard().hasFiles()) {
@@ -281,6 +405,11 @@ public class SettingsPopupController extends BaseController {
         event.consume();
     }
 
+    /**
+     * On drag dropped.
+     *
+     * @param event the event
+     */
     @FXML
     private void onDragDropped(DragEvent event) {
         boolean success = false;
@@ -295,6 +424,11 @@ public class SettingsPopupController extends BaseController {
         event.consume();
     }
 
+    /**
+     * Handle selected file.
+     *
+     * @param file the file
+     */
     private void handleSelectedFile(File file) {
         pluginErrorLabel.setText("");
         if (file == null)
@@ -310,6 +444,9 @@ public class SettingsPopupController extends BaseController {
         }
     }
 
+    /**
+     * On apply plugin.
+     */
     @FXML
     private void onApplyPlugin() {
         playClickSfx();
@@ -322,6 +459,9 @@ public class SettingsPopupController extends BaseController {
         }
     }
 
+    /**
+     * On cancel plugin.
+     */
     @FXML
     private void onCancelPlugin() {
         playClickSfx();
@@ -333,6 +473,9 @@ public class SettingsPopupController extends BaseController {
 
     // VOLUME TAB
 
+    /**
+     * Init volume tab.
+     */
     private void initVolumeTab() {
         org.bananarepublic.ui.util.VolumeSettings settings = org.bananarepublic.ui.util.VolumeSettings
                 .getInstance();
@@ -344,6 +487,13 @@ public class SettingsPopupController extends BaseController {
         setupSlider(sfxSlider, sfxLabel, initialSfxVolume * 100.0);
     }
 
+    /**
+     * Setup slider.
+     *
+     * @param slider the slider
+     * @param label the label
+     * @param initialValue the initial value
+     */
     private void setupSlider(Slider slider, Label label, double initialValue) {
         slider.setValue(initialValue);
         label.setText(String.format("%.0f%%", initialValue));
@@ -379,6 +529,9 @@ public class SettingsPopupController extends BaseController {
         });
     }
 
+    /**
+     * On apply volume.
+     */
     @FXML
     private void onApplyVolume() {
         playClickSfx();
@@ -394,6 +547,9 @@ public class SettingsPopupController extends BaseController {
         }
     }
 
+    /**
+     * On cancel volume.
+     */
     @FXML
     private void onCancelVolume() {
         playClickSfx();
@@ -408,6 +564,12 @@ public class SettingsPopupController extends BaseController {
         System.out.println("Volume settings reset to saved values.");
     }
 
+    /**
+     * Format timestamp.
+     *
+     * @param isoString the iso string
+     * @return the format timestamp value
+     */
     private String formatTimestamp(String isoString) {
         try {
             java.time.LocalDateTime dateTime;

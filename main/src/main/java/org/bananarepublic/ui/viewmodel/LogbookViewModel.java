@@ -10,6 +10,9 @@ import javafx.collections.ObservableList;
  */
 public class LogbookViewModel {
 
+    /**
+     * The entries.
+     */
     private final ObservableList<String> entries = FXCollections.observableArrayList();
 
     /**
@@ -20,10 +23,18 @@ public class LogbookViewModel {
         entries.add(0, message);
     }
 
+    /**
+     * Gets the entries.
+     *
+     * @return the get entries value
+     */
     public ObservableList<String> getEntries() {
         return entries;
     }
 
+    /**
+     * Clear.
+     */
     public void clear() {
         entries.clear();
     }

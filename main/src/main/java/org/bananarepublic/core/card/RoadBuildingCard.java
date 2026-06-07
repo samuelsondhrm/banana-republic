@@ -10,21 +10,43 @@ import org.bananarepublic.api.domain.ResourceType;
  * Grants the player resources to build 2 roads (2 Wood and 2 Brick).
  */
 public class RoadBuildingCard implements DevelopmentCard {
+    /**
+     * The singleton instance.
+     */
     public static final RoadBuildingCard INSTANCE = new RoadBuildingCard();
 
+    /**
+     * Constructs a new RoadBuildingCard.
+     */
     private RoadBuildingCard() {
     }
 
+    /**
+     * Gets the card name.
+     *
+     * @return the get card name value
+     */
     @Override
     public String getCardName() {
         return "Pembangunan Jalan";
     }
 
+    /**
+     * Gets the description.
+     *
+     * @return the get description value
+     */
     @Override
     public String getDescription() {
         return "Memberikan sumber daya untuk membangun 2 jalan (2 Kayu dan 2 Bata).";
     }
 
+    /**
+     * Apply effect.
+     *
+     * @param scope the scope
+     * @param target the target
+     */
     @Override
     public void applyEffect(CardEffectScope scope, Player target) {
         // Add 2 WOOD and 2 BRICK from bank if available, otherwise add directly

@@ -10,15 +10,36 @@ import org.bananarepublic.core.engine.GameData;
 
 import java.util.List;
 
+/**
+ * DefaultDevelopmentCardService represents the Default development card service class.
+ */
 public class DefaultDevelopmentCardService implements DevelopmentCardService {
+    /**
+     * The state.
+     */
     private final GameData state;
+    /**
+     * The card effect scope.
+     */
     private final CardEffectScope cardEffectScope;
 
+    /**
+     * Constructs a new DefaultDevelopmentCardService.
+     *
+     * @param state the state
+     * @param cardEffectScope the card effect scope
+     */
     public DefaultDevelopmentCardService(GameData state, CardEffectScope cardEffectScope) {
         this.state = state;
         this.cardEffectScope = cardEffectScope;
     }
 
+    /**
+     * Buy development card.
+     *
+     * @param user the user
+     * @return the buy development card value
+     */
     @Override
     public Response<DevelopmentCard> buyDevelopmentCard(Player user) {
         if (!user.canBuyDevelopmentCard()) {
@@ -42,6 +63,13 @@ public class DefaultDevelopmentCardService implements DevelopmentCardService {
         return Response.ok(card, "Development card bought successfully");
     }
 
+    /**
+     * Use development card.
+     *
+     * @param user the user
+     * @param card the card
+     * @return the use development card value
+     */
     @Override
     public Response<Void> useDevelopmentCard(Player user, DevelopmentCard card) {
         Player currentPlayer = state.getPlayers().get(state.getCurrentPlayerIndex());
@@ -65,6 +93,11 @@ public class DefaultDevelopmentCardService implements DevelopmentCardService {
         return Response.ok("Development card used successfully");
     }
 
+    /**
+     * Gets the development card deck.
+     *
+     * @return the get development card deck value
+     */
     @Override
     public List<DevelopmentCard> getDevelopmentCardDeck() {
         return state.getCardDeck();

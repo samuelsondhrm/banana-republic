@@ -15,14 +15,33 @@ import org.bananarepublic.api.board.Tile;
 import org.bananarepublic.api.board.VertexPos;
 import org.bananarepublic.api.domain.Harbor;
 
+/**
+ * DefaultBoardGenerator represents the Default board generator class.
+ */
 public class DefaultBoardGenerator implements BoardGenerator {
+    /**
+     * The random.
+     */
     private final Random random;
+    /**
+     * The hex radius.
+     */
     private final int hexRadius = 2;
 
+    /**
+     * Constructs a new DefaultBoardGenerator.
+     *
+     * @param seed the seed
+     */
     public DefaultBoardGenerator(long seed) {
         this.random = new Random(seed);
     }
 
+    /**
+     * Generate tiles.
+     *
+     * @return the generate tiles value
+     */
     @Override
     public Collection<Tile> generateTiles() {
         List<Tile.Type> tileTypes = new ArrayList<>(Arrays.asList(
@@ -134,6 +153,12 @@ public class DefaultBoardGenerator implements BoardGenerator {
         return coastEdges;
     }
 
+    /**
+     * Gets the vertex coords.
+     *
+     * @param position the position
+     * @return the get vertex coords value
+     */
     private double[] getVertexCoords(VertexPos position) {
         int q = position.coordinate().q();
         int r = position.coordinate().r();
@@ -147,6 +172,12 @@ public class DefaultBoardGenerator implements BoardGenerator {
         return new double[] { cx, cy };
     }
 
+    /**
+     * Gets the vertices for edge.
+     *
+     * @param edge the edge
+     * @return the get vertices for edge value
+     */
     private VertexPos[] getVerticesForEdge(EdgePos edge) {
         Hex hex = edge.coordinate();
         VertexPos[] v = new VertexPos[2];
@@ -168,6 +199,11 @@ public class DefaultBoardGenerator implements BoardGenerator {
         return v;
     }
 
+    /**
+     * Generate harbors.
+     *
+     * @return the generate harbors value
+     */
     @Override
     public List<Harbor> generateHarbors() {
         List<EdgePos> coastEdges = getOrderedCoastEdges();

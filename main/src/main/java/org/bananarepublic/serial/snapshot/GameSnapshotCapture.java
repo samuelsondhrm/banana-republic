@@ -26,6 +26,9 @@ import org.bananarepublic.core.card.StandardDevCard;
  */
 public final class GameSnapshotCapture {
 
+    /**
+     * Constructs a new GameSnapshotCapture.
+     */
     private GameSnapshotCapture() {
     }
 
@@ -69,6 +72,12 @@ public final class GameSnapshotCapture {
                 meta);
     }
 
+    /**
+     * Capture map.
+     *
+     * @param board the board
+     * @return the capture map value
+     */
     private static GameSnapshot.MapConfig captureMap(DefaultBoard board) {
         List<GameSnapshot.Tile> tiles = new ArrayList<>();
         for (Tile tile : board.getTiles()) {
@@ -81,6 +90,12 @@ public final class GameSnapshotCapture {
         return new GameSnapshot.MapConfig(tiles, robberKey, List.of());
     }
 
+    /**
+     * Capture players.
+     *
+     * @param context the context
+     * @return the capture players value
+     */
     private static List<GameSnapshot.Player> capturePlayers(GameEngine context) {
         List<GameSnapshot.Player> result = new ArrayList<>();
         int activeIndex = context.getCurrentPlayerIndex();
@@ -107,6 +122,12 @@ public final class GameSnapshotCapture {
         return result;
     }
 
+    /**
+     * Capture dev cards.
+     *
+     * @param player the player
+     * @return the capture dev cards value
+     */
     private static Map<String, Integer> captureDevCards(Player player) {
         Map<String, Integer> counts = new LinkedHashMap<>();
         for (DevelopmentCard card : player.getCards()) {
@@ -123,6 +144,12 @@ public final class GameSnapshotCapture {
         return counts;
     }
 
+    /**
+     * Capture placements.
+     *
+     * @param board the board
+     * @return the capture placements value
+     */
     private static GameSnapshot.Placements capturePlacements(DefaultBoard board) {
         List<GameSnapshot.Structure> structures = new ArrayList<>();
         List<GameSnapshot.Road> roads = new ArrayList<>();
@@ -148,12 +175,28 @@ public final class GameSnapshotCapture {
         return new GameSnapshot.Placements(structures, roads);
     }
 
+    /**
+     * Capture awards.
+     *
+     * @param context the context
+     * @return the capture awards value
+     */
     private static GameSnapshot.SpecialAwards captureAwards(GameEngine context) {
         Integer longest = context.getLongestRoadHolder().map(Player::getId).orElse(null);
         Integer largest = context.getLargestArmyHolder().map(Player::getId).orElse(null);
         return new GameSnapshot.SpecialAwards(longest, largest);
     }
 
+    /**
+     * Capture turn.
+     *
+     * @param context the context
+     * @param phase the phase
+     * @param timerSecondsLeft the timer seconds left
+     * @param devCardBoughtThisTurn the dev card bought this turn
+     * @param robberPhaseComplete the robber phase complete
+     * @return the capture turn value
+     */
     private static GameSnapshot.Turn captureTurn(
             GameEngine context,
             GameSnapshot.TurnPhase phase,
@@ -170,6 +213,12 @@ public final class GameSnapshotCapture {
                 robberPhaseComplete);
     }
 
+    /**
+     * Capture bank.
+     *
+     * @param context the context
+     * @return the capture bank value
+     */
     private static Map<ResourceType, Integer> captureBank(GameEngine context) {
         Map<ResourceType, Integer> bank = new EnumMap<>(ResourceType.class);
         if (context.getBank() instanceof DefaultBank concreteBank) {
@@ -184,6 +233,12 @@ public final class GameSnapshotCapture {
         return bank;
     }
 
+    /**
+     * Capture deck.
+     *
+     * @param context the context
+     * @return the capture deck value
+     */
     private static Map<String, Integer> captureDeck(GameEngine context) {
         Map<String, Integer> counts = new LinkedHashMap<>();
         for (DevelopmentCard card : context.getDevelopmentCardDeck()) {

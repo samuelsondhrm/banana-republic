@@ -14,17 +14,39 @@ import org.bananarepublic.api.board.Edge;
 import org.bananarepublic.api.board.Vertex;
 import org.bananarepublic.api.domain.Player;
 
+/**
+ * RoadGraph represents the Road graph class.
+ */
 public class RoadGraph {
+    /**
+     * The board.
+     */
     private Board board;
+    /**
+     * The adjacency list.
+     */
     private Map<Vertex, List<Vertex>> adjacencyList;
+    /**
+     * The player roads.
+     */
     private List<Edge> playerRoads;
 
+    /**
+     * Constructs a new RoadGraph.
+     *
+     * @param board the board
+     */
     public RoadGraph(Board board) {
         this.board = board;
         adjacencyList = new HashMap<>();
         playerRoads = new ArrayList<>();
     }
 
+    /**
+     * Add.
+     *
+     * @param edge the edge
+     */
     void add(Edge edge) {
         playerRoads.add(edge);
         List<Vertex> endpoints = board.getEndpoints(edge);
@@ -63,6 +85,14 @@ public class RoadGraph {
         return maxLength;
     }
 
+    /**
+     * Dfs max road length.
+     *
+     * @param current the current
+     * @param owner the owner
+     * @param visitedEdges the visited edges
+     * @return the dfs max road length value
+     */
     private int dfsMaxRoadLength(Vertex current, Player owner, Set<Edge> visitedEdges) {
         if (isBlockedByOther(current, owner)) {
             return 0;
@@ -98,6 +128,11 @@ public class RoadGraph {
         return structureOwner != null && !structureOwner.equals(owner);
     }
 
+    /**
+     * Gets the player roads.
+     *
+     * @return the get player roads value
+     */
     public Collection<Edge> getPlayerRoads() {
         return Collections.unmodifiableList(playerRoads);
     }

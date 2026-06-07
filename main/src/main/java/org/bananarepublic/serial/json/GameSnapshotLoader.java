@@ -105,10 +105,21 @@ public final class GameSnapshotLoader {
      */
     public static class SaveLoadException extends Exception {
 
+        /**
+         * Constructs a new SaveLoadException.
+         *
+         * @param message the message
+         */
         public SaveLoadException(String message) {
             super(message);
         }
 
+        /**
+         * Constructs a new SaveLoadException.
+         *
+         * @param message the message
+         * @param cause the cause
+         */
         public SaveLoadException(String message, Throwable cause) {
             super(message, cause);
         }

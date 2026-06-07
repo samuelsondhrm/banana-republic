@@ -47,78 +47,183 @@ import org.bananarepublic.ui.controller.popup.*;
 import org.bananarepublic.api.plugin.bot.PlayerStrategy;
 import org.bananarepublic.plugin.CardPluginService;
 
+/**
+ * GameController represents the Game controller class.
+ */
 public class GameController extends BaseController {
 
+    /**
+     * The game vm.
+     */
     private GameViewModel gameVM;
+    /**
+     * The board renderer.
+     */
     private BoardRenderer boardRenderer;
 
+    /**
+     * The root pane.
+     */
     @FXML
     private StackPane rootPane;
+    /**
+     * The ocean background.
+     */
     @FXML
     private Pane oceanBackground;
 
+    /**
+     * The bank panel controller.
+     */
     @FXML
     private org.bananarepublic.ui.controller.component.BankPanelController bankPanelController;
+    /**
+     * The logbook panel controller.
+     */
     @FXML
     private org.bananarepublic.ui.controller.component.LogbookPanelController logbookPanelController;
+    /**
+     * The dice panel controller.
+     */
     @FXML
     private org.bananarepublic.ui.controller.component.DicePanelController dicePanelController;
 
+    /**
+     * The settings btn.
+     */
     @FXML
     private Button settingsBtn;
+    /**
+     * The map container.
+     */
     @FXML
     private Pane mapContainer;
 
+    /**
+     * The player cards v box.
+     */
     @FXML
     private VBox playerCardsVBox; // container player cards
 
+    /**
+     * The reveal secret btn.
+     */
     @FXML
     private Button revealSecretBtn;
+    /**
+     * The player hand box.
+     */
     @FXML
     private HBox playerHandBox;
+    /**
+     * The wood count label.
+     */
     @FXML
     private Label woodCountLabel;
+    /**
+     * The brick count label.
+     */
     @FXML
     private Label brickCountLabel;
+    /**
+     * The banana count label.
+     */
     @FXML
     private Label bananaCountLabel;
+    /**
+     * The wheat count label.
+     */
     @FXML
     private Label wheatCountLabel;
+    /**
+     * The ore count label.
+     */
     @FXML
     private Label oreCountLabel;
+    /**
+     * The dev card hand pane.
+     */
     @FXML
     private Pane devCardHandPane;
+    /**
+     * The dev card hand label.
+     */
     @FXML
     private Label devCardHandLabel;
+    /**
+     * The longest road hand pane.
+     */
     @FXML
     private Pane longestRoadHandPane;
+    /**
+     * The largest army hand pane.
+     */
     @FXML
     private Pane largestArmyHandPane;
+    /**
+     * The timer label.
+     */
     @FXML
     private Label timerLabel;
+    /**
+     * The turn label.
+     */
     @FXML
     private Label turnLabel;
+    /**
+     * The trade btn.
+     */
     @FXML
     private Button tradeBtn;
+    /**
+     * The dev card btn.
+     */
     @FXML
     private Button devCardBtn;
+    /**
+     * The dev card wrapper.
+     */
     @FXML
     private StackPane devCardWrapper;
+    /**
+     * The build pipe btn.
+     */
     @FXML
     private Button buildPipeBtn;
+    /**
+     * The build pipe wrapper.
+     */
     @FXML
     private StackPane buildPipeWrapper;
+    /**
+     * The build pos btn.
+     */
     @FXML
     private Button buildPosBtn;
+    /**
+     * The build pos wrapper.
+     */
     @FXML
     private StackPane buildPosWrapper;
+    /**
+     * The build lab btn.
+     */
     @FXML
     private Button buildLabBtn;
+    /**
+     * The build lab wrapper.
+     */
     @FXML
     private StackPane buildLabWrapper;
+    /**
+     * The end turn btn.
+     */
     @FXML
     private Button endTurnBtn;
 
+    /**
+     * Initialize.
+     */
     @FXML
     public void initialize() {
         // Ambil GameViewModel dari context
@@ -238,6 +343,9 @@ public class GameController extends BaseController {
         javafx.application.Platform.runLater(() -> gameVM.syncFromState());
     }
 
+    /**
+     * Handle trade.
+     */
     @FXML
     private void handleTrade() {
         playClickSfx();
@@ -329,6 +437,13 @@ public class GameController extends BaseController {
         }
     }
 
+    /**
+     * Checks if the player capable of trading.
+     *
+     * @param player the player
+     * @param want the want
+     * @return the is player capable of trading value
+     */
     private boolean isPlayerCapableOfTrading(PlayerViewModel player, Map<ResourceType, Integer> want) {
         for (Map.Entry<ResourceType, Integer> entry : want.entrySet()) {
             ResourceType type = entry.getKey();
@@ -342,6 +457,13 @@ public class GameController extends BaseController {
         return true;
     }
 
+    /**
+     * Show player select popup.
+     *
+     * @param offer the offer
+     * @param want the want
+     * @param capablePlayers the capable players
+     */
     private void showPlayerSelectPopup(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want,
             List<PlayerViewModel> capablePlayers) {
         try {
@@ -368,6 +490,14 @@ public class GameController extends BaseController {
         }
     }
 
+    /**
+     * Execute player trade.
+     *
+     * @param player1Name the player1 name
+     * @param player2Name the player2 name
+     * @param player1Give the player1 give
+     * @param player1Want the player1 want
+     */
     private void executePlayerTrade(String player1Name, String player2Name, Map<ResourceType, Integer> player1Give,
             Map<ResourceType, Integer> player1Want) {
         PlayerViewModel p1 = gameVM.getPlayerViewModels().stream()
@@ -386,6 +516,16 @@ public class GameController extends BaseController {
         }
     }
 
+    /**
+     * Show trade incoming popup.
+     *
+     * @param proposerName the proposer name
+     * @param responderName the responder name
+     * @param responderColorHex the responder color hex
+     * @param offer the offer
+     * @param want the want
+     * @param targetPlayer the target player
+     */
     private void showTradeIncomingPopup(String proposerName, String responderName, String responderColorHex,
             Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want,
             PlayerViewModel targetPlayer) {
@@ -445,6 +585,14 @@ public class GameController extends BaseController {
         });
     }
 
+    /**
+     * Show counter offer popup.
+     *
+     * @param counterPlayer the counter player
+     * @param initialWantByProposer the initial want by proposer
+     * @param initialOfferByProposer the initial offer by proposer
+     * @param proposerName the proposer name
+     */
     private void showCounterOfferPopup(PlayerViewModel counterPlayer,
             Map<ResourceType, Integer> initialWantByProposer,
             Map<ResourceType, Integer> initialOfferByProposer,
@@ -482,6 +630,13 @@ public class GameController extends BaseController {
         }
     }
 
+    /**
+     * Show trade result popup.
+     *
+     * @param title the title
+     * @param message the message
+     * @param onOk the on ok
+     */
     private void showTradeResultPopup(String title, String message, Runnable onOk) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/popups/TradeResultPopup.fxml"));
@@ -496,6 +651,17 @@ public class GameController extends BaseController {
         }
     }
 
+    /**
+     * Show trade result popup with counter offer.
+     *
+     * @param counterPlayerName the counter player name
+     * @param counterPlayerColorHex the counter player color hex
+     * @param myPlayerColorHex the my player color hex
+     * @param offer the offer
+     * @param want the want
+     * @param proposerName the proposer name
+     * @param responderName the responder name
+     */
     private void showTradeResultPopupWithCounterOffer(String counterPlayerName,
             String counterPlayerColorHex,
             String myPlayerColorHex,
@@ -551,6 +717,14 @@ public class GameController extends BaseController {
         }
     }
 
+    /**
+     * Show turn transition overlay.
+     *
+     * @param message the message
+     * @param playerName the player name
+     * @param playerColorHex the player color hex
+     * @param customCallback the custom callback
+     */
     private void showTurnTransitionOverlay(String message, String playerName, String playerColorHex,
             Runnable customCallback) {
         try {
@@ -592,10 +766,22 @@ public class GameController extends BaseController {
         }
     }
 
+    /**
+     * Show turn transition overlay.
+     *
+     * @param message the message
+     * @param playerName the player name
+     * @param playerColorHex the player color hex
+     */
     private void showTurnTransitionOverlay(String message, String playerName, String playerColorHex) {
         showTurnTransitionOverlay(message, playerName, playerColorHex, null);
     }
 
+    /**
+     * Trigger bot turn.
+     *
+     * @param strategy the strategy
+     */
     private void triggerBotTurn(PlayerStrategy strategy) {
         rootPane.setDisable(true);
         new Thread(() -> {
@@ -613,6 +799,9 @@ public class GameController extends BaseController {
         }).start();
     }
 
+    /**
+     * Bind to view model.
+     */
     private void bindToViewModel() {
         buildPipeBtn.disableProperty().bind(gameVM.canBuildRoadProperty().not());
         buildPosBtn.disableProperty().bind(gameVM.canBuildPostProperty().not());
@@ -648,6 +837,9 @@ public class GameController extends BaseController {
         bindHandDisplay();
     }
 
+    /**
+     * Bind hand display.
+     */
     private void bindHandDisplay() {
         Runnable refreshHand = () -> {
             PlayerViewModel active = gameVM.getPlayerViewModels().stream()
@@ -716,6 +908,9 @@ public class GameController extends BaseController {
         gameVM.currentPlayerIdProperty().addListener((obs, o, n) -> refreshHand.run());
     }
 
+    /**
+     * Setup tooltips.
+     */
     private void setupTooltips() {
         installGraphicTooltip(buildPipeWrapper, buildPipeBtn, "wood-card.png", 1, "brick-card.png", 1);
         installGraphicTooltip(buildPosWrapper, buildPosBtn, "wood-card.png", 1, "brick-card.png", 1, "wheat-card.png",
@@ -725,6 +920,13 @@ public class GameController extends BaseController {
         installTooltip(tradeBtn, "Trade (3:1 atau 2:1 di Pelabuhan)");
     }
 
+    /**
+     * Install graphic tooltip.
+     *
+     * @param wrapper the wrapper
+     * @param btn the btn
+     * @param args the args
+     */
     private void installGraphicTooltip(Node wrapper, Node btn, Object... args) {
         if (wrapper == null || btn == null)
             return;
@@ -798,6 +1000,12 @@ public class GameController extends BaseController {
         Tooltip.install(btn, tooltip);
     }
 
+    /**
+     * Gets the resource type by image.
+     *
+     * @param imageName the image name
+     * @return the get resource type by image value
+     */
     private ResourceType getResourceTypeByImage(String imageName) {
         if (imageName.contains("wood"))
             return ResourceType.WOOD;
@@ -812,6 +1020,12 @@ public class GameController extends BaseController {
         return null;
     }
 
+    /**
+     * Install tooltip.
+     *
+     * @param target the target
+     * @param text the text
+     */
     private void installTooltip(Node target, String text) {
         if (target == null)
             return;
@@ -822,6 +1036,9 @@ public class GameController extends BaseController {
         Tooltip.install(target, tooltip);
     }
 
+    /**
+     * Build player cards.
+     */
     private void buildPlayerCards() {
         if (playerCardsVBox != null) {
             playerCardsVBox.getChildren().clear();
@@ -839,6 +1056,9 @@ public class GameController extends BaseController {
         }
     }
 
+    /**
+     * Render ocean background.
+     */
     private void renderOceanBackground() {
         try {
             String assetPath = "/assets/water-tile.gif";
@@ -868,48 +1088,72 @@ public class GameController extends BaseController {
         }
     }
 
+    /**
+     * Handle build pipe.
+     */
     @FXML
     private void handleBuildPipe() {
         playClickSfx();
         gameVM.enterBuildRoadMode();
     }
 
+    /**
+     * Handle build pos.
+     */
     @FXML
     private void handleBuildPos() {
         playClickSfx();
         gameVM.enterBuildPostMode();
     }
 
+    /**
+     * Handle build lab.
+     */
     @FXML
     private void handleBuildLab() {
         playClickSfx();
         gameVM.enterBuildLabMode();
     }
 
+    /**
+     * Handle dev card.
+     */
     @FXML
     private void handleDevCard() {
         playClickSfx();
         gameVM.buyDevCard();
     }
 
+    /**
+     * Handle end turn.
+     */
     @FXML
     private void handleEndTurn() {
         playClickSfx();
         gameVM.endTurn();
     }
 
+    /**
+     * Handle reveal secret.
+     */
     @FXML
     private void handleRevealSecret() {
         playClickSfx();
         gameVM.declareVictory();
     }
 
+    /**
+     * Handle roll dice.
+     */
     @FXML
     private void handleRollDice() {
         playClickSfx();
         gameVM.rollDice();
     }
 
+    /**
+     * Handle settings click.
+     */
     @FXML
     private void handleSettingsClick() {
         playClickSfx();
@@ -974,6 +1218,9 @@ public class GameController extends BaseController {
         }
     }
 
+    /**
+     * Show dice popup.
+     */
     private void showDicePopup() {
         try {
             javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
@@ -1000,6 +1247,9 @@ public class GameController extends BaseController {
         }
     }
 
+    /**
+     * Show nimon ungu popup.
+     */
     private void showNimonUnguPopup() {
         try {
             javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
@@ -1019,6 +1269,9 @@ public class GameController extends BaseController {
         }
     }
 
+    /**
+     * Handle seven rolled.
+     */
     private void handleSevenRolled() {
         List<PlayerViewModel> discardQueue = new java.util.ArrayList<>();
         int activeId = gameVM.currentPlayerIdProperty().get();
@@ -1064,6 +1317,13 @@ public class GameController extends BaseController {
         }
     }
 
+    /**
+     * Process discard queue.
+     *
+     * @param queue the queue
+     * @param index the index
+     * @param onComplete the on complete
+     */
     private void processDiscardQueue(List<PlayerViewModel> queue, int index, Runnable onComplete) {
         if (index >= queue.size()) {
             if (onComplete != null) {
@@ -1095,6 +1355,12 @@ public class GameController extends BaseController {
         }
     }
 
+    /**
+     * Show discard popup.
+     *
+     * @param player the player
+     * @param onDiscardDone the on discard done
+     */
     private void showDiscardPopup(PlayerViewModel player, Runnable onDiscardDone) {
         try {
             javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
@@ -1119,6 +1385,11 @@ public class GameController extends BaseController {
         }
     }
 
+    /**
+     * Show steal popup.
+     *
+     * @param targets the targets
+     */
     private void showStealPopup(List<PlayerViewModel> targets) {
         try {
             javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(

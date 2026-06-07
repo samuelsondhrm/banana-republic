@@ -7,24 +7,51 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * DefaultAchievementService represents the Default achievement service class.
+ */
 public class DefaultAchievementService implements AchievementService {
+    /**
+     * The state.
+     */
     private final GameData state;
+    /**
+     * The tracked longest road length.
+     */
     private int trackedLongestRoadLength = 0;
 
+    /**
+     * Constructs a new DefaultAchievementService.
+     *
+     * @param state the state
+     */
     public DefaultAchievementService(GameData state) {
         this.state = state;
     }
 
+    /**
+     * Gets the longest road holder.
+     *
+     * @return the get longest road holder value
+     */
     @Override
     public Optional<Player> getLongestRoadHolder() {
         return Optional.ofNullable(state.getRawLongestRoadHolder());
     }
 
+    /**
+     * Gets the largest army holder.
+     *
+     * @return the get largest army holder value
+     */
     @Override
     public Optional<Player> getLargestArmyHolder() {
         return Optional.ofNullable(state.getRawLargestArmyHolder());
     }
 
+    /**
+     * Update achievements.
+     */
     @Override
     public void updateAchievements() {
         Player longestRoadHolder = state.getRawLongestRoadHolder();

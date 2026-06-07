@@ -15,33 +15,77 @@ import javafx.scene.Cursor;
 import java.util.List;
 import org.bananarepublic.ui.viewmodel.PlayerViewModel;
 
+/**
+ * StealPopupController represents the Steal popup controller class.
+ */
 public class StealPopupController {
 
+    /**
+     * The root pane.
+     */
     @FXML
     private StackPane rootPane;
 
+    /**
+     * The players container.
+     */
     @FXML
     private HBox playersContainer;
 
+    /**
+     * The confirm button.
+     */
     @FXML
     private Button confirmButton;
 
+    /**
+     * The close callback.
+     */
     private Runnable closeCallback;
+    /**
+     * The selection callback.
+     */
     private PlayerSelectionCallback selectionCallback;
+    /**
+     * The selected player.
+     */
     private PlayerViewModel selectedPlayer = null;
 
+    /**
+     * PlayerSelectionCallback represents the Player selection callback interface.
+     */
     public interface PlayerSelectionCallback {
+        /**
+         * On player selected.
+         *
+         * @param player the player
+         */
         void onPlayerSelected(PlayerViewModel player);
     }
 
+    /**
+     * Sets the close callback.
+     *
+     * @param callback the callback
+     */
     public void setCloseCallback(Runnable callback) {
         this.closeCallback = callback;
     }
 
+    /**
+     * Sets the selection callback.
+     *
+     * @param callback the callback
+     */
     public void setSelectionCallback(PlayerSelectionCallback callback) {
         this.selectionCallback = callback;
     }
 
+    /**
+     * Sets the players.
+     *
+     * @param players the players
+     */
     public void setPlayers(List<PlayerViewModel> players) {
         playersContainer.getChildren().clear();
 
@@ -76,6 +120,13 @@ public class StealPopupController {
         }
     }
 
+    /**
+     * Select player.
+     *
+     * @param playerBox the player box
+     * @param avatar the avatar
+     * @param player the player
+     */
     private void selectPlayer(VBox playerBox, Circle avatar, PlayerViewModel player) {
         org.bananarepublic.ui.util.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
         this.selectedPlayer = player;
@@ -101,6 +152,9 @@ public class StealPopupController {
         avatar.setEffect(glow);
     }
 
+    /**
+     * Handle confirm click.
+     */
     @FXML
     private void handleConfirmClick() {
         org.bananarepublic.ui.util.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");

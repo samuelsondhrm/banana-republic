@@ -12,57 +12,121 @@ import org.bananarepublic.ui.util.CardUIHelper;
 
 import java.util.Map;
 
+/**
+ * TradeResultPopupController represents the Trade result popup controller class.
+ */
 public class TradeResultPopupController extends BaseController {
 
+    /**
+     * The root pane.
+     */
     @FXML
     private StackPane rootPane;
 
+    /**
+     * The status box.
+     */
     @FXML
     private VBox statusBox;
 
+    /**
+     * The title label.
+     */
     @FXML
     private Label titleLabel;
 
+    /**
+     * The message label.
+     */
     @FXML
     private Label messageLabel;
 
     // --- Counter Offer specific layouts ---
+    /**
+     * The counter box.
+     */
     @FXML
     private VBox counterBox;
 
+    /**
+     * The counter title label.
+     */
     @FXML
     private Label counterTitleLabel;
 
+    /**
+     * The counter player circle.
+     */
     @FXML
     private StackPane counterPlayerCircle;
 
+    /**
+     * The my player circle.
+     */
     @FXML
     private StackPane myPlayerCircle;
 
+    /**
+     * The offer box.
+     */
     @FXML
     private HBox offerBox;
 
+    /**
+     * The want box.
+     */
     @FXML
     private HBox wantBox;
 
     // --- Buttons ---
+    /**
+     * The ok btn.
+     */
     @FXML
     private Button okBtn;
 
+    /**
+     * The counter btn.
+     */
     @FXML
     private Button counterBtn;
 
+    /**
+     * The reject btn.
+     */
     @FXML
     private Button rejectBtn;
 
+    /**
+     * The accept btn.
+     */
     @FXML
     private Button acceptBtn;
 
+    /**
+     * The on ok.
+     */
     private Runnable onOk;
+    /**
+     * The on accept.
+     */
     private Runnable onAccept;
+    /**
+     * The on reject.
+     */
     private Runnable onReject;
+    /**
+     * The on counter.
+     */
     private Runnable onCounter;
 
+    /**
+     * Setup status.
+     *
+     * @param title the title
+     * @param message the message
+     * @param onOk the on ok
+     */
     public void setupStatus(String title, String message, Runnable onOk) {
         this.onOk = onOk;
         titleLabel.setText(title);
@@ -79,6 +143,18 @@ public class TradeResultPopupController extends BaseController {
         }
     }
 
+    /**
+     * Setup counter offer.
+     *
+     * @param counterPlayerName the counter player name
+     * @param counterPlayerColorHex the counter player color hex
+     * @param myPlayerColorHex the my player color hex
+     * @param offer the offer
+     * @param want the want
+     * @param onAccept the on accept
+     * @param onReject the on reject
+     * @param onCounter the on counter
+     */
     public void setupCounterOffer(String counterPlayerName,
             String counterPlayerColorHex,
             String myPlayerColorHex,
@@ -121,6 +197,9 @@ public class TradeResultPopupController extends BaseController {
         }
     }
 
+    /**
+     * Handle ok.
+     */
     @FXML
     private void handleOk() {
         playClickSfx();
@@ -130,6 +209,9 @@ public class TradeResultPopupController extends BaseController {
         closePopup();
     }
 
+    /**
+     * Handle accept.
+     */
     @FXML
     private void handleAccept() {
         playClickSfx();
@@ -139,6 +221,9 @@ public class TradeResultPopupController extends BaseController {
         closePopup();
     }
 
+    /**
+     * Handle reject.
+     */
     @FXML
     private void handleReject() {
         playClickSfx();
@@ -148,6 +233,9 @@ public class TradeResultPopupController extends BaseController {
         closePopup();
     }
 
+    /**
+     * Handle counter.
+     */
     @FXML
     private void handleCounter() {
         playClickSfx();
@@ -157,6 +245,9 @@ public class TradeResultPopupController extends BaseController {
         closePopup();
     }
 
+    /**
+     * Close popup.
+     */
     private void closePopup() {
         if (rootPane != null && rootPane.getParent() instanceof StackPane) {
             StackPane parent = (StackPane) rootPane.getParent();
