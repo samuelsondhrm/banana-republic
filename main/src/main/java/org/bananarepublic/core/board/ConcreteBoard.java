@@ -112,10 +112,12 @@ public class ConcreteBoard implements Board {
         this.edges = Collections.unmodifiableMap(edgesMap);
         this.harbors = Collections.unmodifiableList(harbors);
 
-        // TODO: validate board generation rules
-
-        // TODO: add assertions/thows exceptions to check that harbor vertex positions
-        // are valid coastal vertices
+        // Validate harbor vertex positions
+        for (Harbor h : harbors) {
+            if (!verticesMap.containsKey(h.getV0()) || !verticesMap.containsKey(h.getV1())) {
+                throw new IllegalArgumentException("Harbor vertices must be valid vertices on the board");
+            }
+        }
 
         // Add PurpleNimon to desert tile
         tileCollection.stream()
