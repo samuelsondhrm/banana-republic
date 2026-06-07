@@ -43,8 +43,13 @@ public class ConcreteTrade implements TradeState {
             }
         }
 
-        // TODO: VALIDATION
-        // Pastikan same type ga bisa trade (e.g. 2 pisang dapet 1 pisang (ngaco jir))
+        for (ResourceType type : trade.getOffer().keySet()) {
+            int offerQty = trade.getOffer().getOrDefault(type, 0);
+            int requestQty = trade.getRequest().getOrDefault(type, 0);
+            if (offerQty > 0 && requestQty > 0) {
+                return Response.err("You cannot trade a resource for itself");
+            }
+        }
 
         this.activeOffer = trade;
         this.activeProposer = proposer;
@@ -61,6 +66,13 @@ public class ConcreteTrade implements TradeState {
         for (Map.Entry<ResourceType, Integer> entry : counter.getOffer().entrySet()) {
             if (proposer.getResourceCount(entry.getKey()) < entry.getValue()) {
                 return Response.err("Counter-proposer does not have enough " + entry.getKey() + " to offer");
+            }
+        }
+        for (ResourceType type : counter.getOffer().keySet()) {
+            int offerQty = counter.getOffer().getOrDefault(type, 0);
+            int requestQty = counter.getRequest().getOrDefault(type, 0);
+            if (offerQty > 0 && requestQty > 0) {
+                return Response.err("You cannot trade a resource for itself");
             }
         }
         this.activeOffer = counter;
@@ -154,12 +166,13 @@ public class ConcreteTrade implements TradeState {
         }
 
         for (ResourceType type : trade.getOffer().keySet()) {
-            if (trade.getRequest().containsKey(type)) {
+            int offerQty = trade.getOffer().getOrDefault(type, 0);
+            int requestQty = trade.getRequest().getOrDefault(type, 0);
+            if (offerQty > 0 && requestQty > 0) {
                 return Response.err("You cannot trade a resource for itself");
             }
         }
 
-        // Execute bank trade
         for (Map.Entry<ResourceType, Integer> entry : trade.getOffer().entrySet()) {
             proposer.removeResource(entry.getKey(), entry.getValue());
             acceptor.returnResource(entry.getKey(), entry.getValue());

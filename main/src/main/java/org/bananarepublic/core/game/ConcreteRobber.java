@@ -30,10 +30,14 @@ public class ConcreteRobber implements Robber {
             return Response.err("Purple Nimon is already in that position");
         }
 
-        if (currentPosition != null) {
-            b.getTile(currentPosition).ifPresent(tile -> tile.setPurpleNimon(false));
+        if (b instanceof org.bananarepublic.core.board.ConcreteBoard) {
+            ((org.bananarepublic.core.board.ConcreteBoard) b).setRobberTile(target);
+        } else {
+            if (currentPosition != null) {
+                b.getTile(currentPosition).ifPresent(tile -> tile.setPurpleNimon(false));
+            }
+            targetTile.setPurpleNimon(true);
         }
-        targetTile.setPurpleNimon(true);
 
         return Response.ok("Purple Nimon moved successfully");
     }

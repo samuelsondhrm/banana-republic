@@ -46,6 +46,7 @@ import org.bananarepublic.api.model.PlayerStrategy;
 public class GameController extends BaseController {
 
     private GameViewModel gameVM;
+    private BoardRenderer boardRenderer;
 
     @FXML
     private StackPane rootPane;
@@ -130,10 +131,10 @@ public class GameController extends BaseController {
         }
 
         renderOceanBackground();
+        this.boardRenderer = new BoardRenderer(gameVM);
         javafx.beans.value.ChangeListener<Number> resizeListener = (obs, oldVal, newVal) -> {
             if (mapContainer.getWidth() > 0 && mapContainer.getHeight() > 0) {
-                BoardRenderer renderer = new BoardRenderer(gameVM);
-                renderer.render(gameVM.getBoard(), mapContainer);
+                boardRenderer.render(gameVM.getBoard(), mapContainer);
             }
         };
         mapContainer.widthProperty().addListener(resizeListener);
@@ -141,8 +142,7 @@ public class GameController extends BaseController {
 
         // Fallback initial render
         javafx.application.Platform.runLater(() -> {
-            BoardRenderer renderer = new BoardRenderer(gameVM);
-            renderer.render(gameVM.getBoard(), mapContainer);
+            boardRenderer.render(gameVM.getBoard(), mapContainer);
         });
 
         bindToViewModel();
@@ -620,8 +620,7 @@ public class GameController extends BaseController {
         endTurnBtn.disableProperty().bind(gameVM.canEndTurnProperty().not());
 
         gameVM.boardUpdatedProperty().addListener((obs, oldVal, newVal) -> {
-            BoardRenderer renderer = new BoardRenderer(gameVM);
-            renderer.render(gameVM.getBoard(), mapContainer);
+            boardRenderer.render(gameVM.getBoard(), mapContainer);
         });
 
         gameVM.gameOverProperty().addListener((obs, oldV, newV) -> {
