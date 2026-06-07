@@ -21,7 +21,6 @@ import org.bananarepublic.core.player.DefaultBank;
 import org.bananarepublic.core.player.DefaultPlayer;
 import org.bananarepublic.serial.save.SaveIdNormalizer;
 import org.bananarepublic.core.card.SpecialCard;
-import org.bananarepublic.core.card.StandardDevCard;
 
 /**
  * Rebuilds a live {@link GameEngine} from a {@link GameSnapshot}.
@@ -123,7 +122,7 @@ public final class GameSnapshotRestore {
                 }
                 continue;
             }
-            StandardDevCard card = StandardDevCard.fromSaveId(entry.getKey());
+            DevelopmentCard card = DevelopmentCardSaveIds.fromSaveId(entry.getKey());
             if (card == null) {
                 continue;
             }
@@ -185,7 +184,7 @@ public final class GameSnapshotRestore {
     private static List<DevelopmentCard> buildDeck(Map<String, Integer> deckRemaining) {
         List<DevelopmentCard> deck = new ArrayList<>();
         for (Map.Entry<String, Integer> entry : deckRemaining.entrySet()) {
-            StandardDevCard card = StandardDevCard.fromSaveId(entry.getKey());
+            DevelopmentCard card = DevelopmentCardSaveIds.fromSaveId(entry.getKey());
             if (card == null) {
                 continue;
             }

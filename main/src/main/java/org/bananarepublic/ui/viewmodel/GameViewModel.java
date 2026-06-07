@@ -615,7 +615,7 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
 
                 if (isTurnChange || turnChanged) {
                     timer.stop();
-                    if (!engine.isSetupPhase() && !engine.isGameOver()) {
+                    if (engine.isTradePhase() && !engine.isGameOver()) {
                         timer.start();
                     }
                 }

@@ -37,6 +37,7 @@ import org.bananarepublic.core.service.production.ProductionService;
 import org.bananarepublic.core.service.robber.RobberService;
 import org.bananarepublic.core.service.trade.TradeService;
 import org.bananarepublic.core.service.turn.TurnService;
+import org.bananarepublic.core.setup.StartingOrderResolver;
 
 /**
  * GameEngine represents the Game engine class.
@@ -122,6 +123,15 @@ public class GameEngine implements GameCommands, GameEngineView, CardEffectScope
      */
     public BotGameView botView() {
         return data;
+    }
+
+    /**
+     * Returns the dice rolls used to determine the initial setup turn order.
+     *
+     * @return starting roll history
+     */
+    public List<StartingOrderResolver.PlayerRoll> getStartingRollHistory() {
+        return data.getStartingRollHistory();
     }
 
     /**

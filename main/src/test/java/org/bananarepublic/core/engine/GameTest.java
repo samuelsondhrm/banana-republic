@@ -20,6 +20,7 @@ import org.bananarepublic.core.board.DefaultBoard;
 import org.bananarepublic.core.board.DefaultBoardGenerator;
 import org.bananarepublic.core.player.DefaultBank;
 import org.bananarepublic.core.player.DefaultPlayer;
+import org.bananarepublic.core.setup.StartingOrderResolver;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -27,6 +28,7 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -102,19 +104,72 @@ class GameTest {
         GameEngine game = newGame(1);
         DefaultBoard board = game.getConcreteBoard();
         Player player = game.getPlayers().getFirst();
-        setBankSupply(game, Map.of());
+        setBankSupply(game, fullSupply(19));
 
-        Vertex first = board.getVertices().stream().findFirst().orElseThrow();
-        Vertex second = board.getVertices().stream()
-                .filter(Vertex::isEmpty)
-                .filter(v -> !v.equals(first))
-                .filter(v -> board.getAdjacentVertices(v).stream().noneMatch(adjacent -> adjacent.equals(first)))
+        Vertex first = game.getValidPostPlacements(player).stream().findFirst().orElseThrow();
+        assertTrue(game.buildWatchTower(player, board, first, game.getBank()).isSuccess());
+        assertEquals(0, player.getTotalResourceCount());
+
+        Edge firstRoad = game.getValidRoadPlacements(player).stream().findFirst().orElseThrow();
+        assertTrue(game.buildRoad(player, board, firstRoad, game.getBank()).isSuccess());
+
+        Vertex second = game.getValidPostPlacements(player).stream()
+                .filter(v -> board.getAdjacentTiles(v).stream().anyMatch(tile -> tile.type().toResource() != null))
                 .findFirst()
                 .orElseThrow();
 
-        assertTrue(game.buildWatchTower(player, board, first, game.getBank()).isSuccess());
         assertTrue(game.buildWatchTower(player, board, second, game.getBank()).isSuccess());
-        assertEquals(0, player.getTotalResourceCount());
+        assertTrue(player.getTotalResourceCount() > 0);
+    }
+
+    /**
+     * Starting-order dice history records tie rerolls for every affected player.
+     */
+    @Test
+    void startingOrderResolverRerollsTiesUntilFinalRollsAreUnique() {
+        DefaultBoard board = new DefaultBoard(new DefaultBoardGenerator(42L));
+        List<Player> players = List.of(
+                new DefaultPlayer(0, "P0", "#000000", board),
+                new DefaultPlayer(1, "P1", "#000000", board),
+                new DefaultPlayer(2, "P2", "#000000", board));
+
+        StartingOrderResolver.Result result = StartingOrderResolver.resolve(
+                players,
+                new FixedDieRandom(3, 4, 6, 4, 5, 5, 6, 6, 4, 4));
+
+        assertEquals(List.of(1, 2, 0), result.playersInOrder().stream().map(Player::getId).toList());
+        assertEquals(List.of(7), result.rollHistory().get(0).rolls());
+        assertEquals(List.of(10, 12), result.rollHistory().get(1).rolls());
+        assertEquals(List.of(10, 8), result.rollHistory().get(2).rolls());
+    }
+
+    /**
+     * Game setup order follows the background dice order forward, then reverse.
+     */
+    @Test
+    void gameDataSetupOrderUsesResolvedStartingOrder() {
+        GameData data = new GameData(new GameSetup() {
+            @Override
+            public List<Player> setupPlayers(Board board) {
+                return List.of(
+                        new DefaultPlayer(0, "P0", "#000000", board),
+                        new DefaultPlayer(1, "P1", "#000000", board),
+                        new DefaultPlayer(2, "P2", "#000000", board));
+            }
+
+            @Override
+            public BoardGenerator setupBoardGenerator() {
+                return new DefaultBoardGenerator(42L);
+            }
+
+            @Override
+            public List<DevelopmentCard> setupDevelopmentCards() {
+                return List.of();
+            }
+        }, new FixedDieRandom(3, 4, 6, 4, 5, 5, 6, 6, 4, 4));
+
+        assertEquals(List.of(1, 2, 0), data.getPlayers().stream().map(Player::getId).toList());
+        assertEquals(List.of(1, 2, 0, 0, 2, 1), data.getSetup().getSetupOrder());
     }
 
     /**
@@ -416,6 +471,57 @@ class GameTest {
             supply.put(type, overrides.getOrDefault(type, 0));
         }
         ((DefaultBank) game.getBank()).replaceSupply(supply);
+    }
+
+    /**
+     * Builds a resource supply map with the same count for every resource.
+     *
+     * @param count amount for each resource
+     * @return full supply map
+     */
+    private Map<ResourceType, Integer> fullSupply(int count) {
+        Map<ResourceType, Integer> supply = new EnumMap<>(ResourceType.class);
+        for (ResourceType type : ResourceType.values()) {
+            supply.put(type, count);
+        }
+        return supply;
+    }
+
+    /**
+     * FixedDieRandom returns exact die faces for deterministic dice tests.
+     */
+    private static final class FixedDieRandom extends Random {
+        /**
+         * The die faces.
+         */
+        private final int[] values;
+        /**
+         * The current index.
+         */
+        private int index = 0;
+
+        /**
+         * Constructs a new FixedDieRandom.
+         *
+         * @param values die faces to return
+         */
+        FixedDieRandom(int... values) {
+            this.values = values;
+        }
+
+        /**
+         * Returns the next fixed die face adjusted for Random.nextInt(6).
+         *
+         * @param bound upper bound
+         * @return zero-based die face
+         */
+        @Override
+        public int nextInt(int bound) {
+            if (bound != 6) {
+                return super.nextInt(bound);
+            }
+            return values[index++] - 1;
+        }
     }
 
     /**

@@ -17,6 +17,7 @@ import org.bananarepublic.core.board.DefaultBoard;
 import org.bananarepublic.core.player.DefaultBank;
 import org.bananarepublic.core.card.SpecialCard;
 import org.bananarepublic.core.setup.Setup;
+import org.bananarepublic.core.setup.StartingOrderResolver;
 
 /**
  * Mutable state holder shared by the core engine services and read-only plugin
@@ -94,6 +95,10 @@ public class GameData implements GameEngineView, BotGameView {
      * The rolled this turn.
      */
     private boolean rolledThisTurn = false;
+    /**
+     * The starting roll history.
+     */
+    private List<StartingOrderResolver.PlayerRoll> startingRollHistory = List.of();
 
     /**
      * Constructs a new GameData.
@@ -101,11 +106,25 @@ public class GameData implements GameEngineView, BotGameView {
      * @param initializer the initializer
      */
     GameData(GameSetup initializer) {
+        this(initializer, new Random());
+    }
+
+    /**
+     * Constructs a new GameData with a supplied random source.
+     *
+     * @param initializer the initializer
+     * @param random      random source for dice rolls and deck shuffling
+     */
+    GameData(GameSetup initializer, Random random) {
         this.board = new DefaultBoard(initializer.setupBoardGenerator());
-        this.players = new ArrayList<>(initializer.setupPlayers(this.board));
         this.bank = new DefaultBank();
         this.cardDeck = new ArrayList<>(initializer.setupDevelopmentCards());
-        this.random = new Random();
+        this.random = random;
+        StartingOrderResolver.Result order = StartingOrderResolver.resolve(
+                initializer.setupPlayers(this.board),
+                this.random);
+        this.players = new ArrayList<>(order.playersInOrder());
+        this.startingRollHistory = order.rollHistory();
         initializeSetupOrder();
     }
 
@@ -123,6 +142,15 @@ public class GameData implements GameEngineView, BotGameView {
         this.bank = bank;
         this.cardDeck = new ArrayList<>(deck);
         this.random = new Random();
+    }
+
+    /**
+     * Returns the background dice rolls used to determine setup turn order.
+     *
+     * @return starting roll history
+     */
+    public List<StartingOrderResolver.PlayerRoll> getStartingRollHistory() {
+        return startingRollHistory;
     }
 
     /**
