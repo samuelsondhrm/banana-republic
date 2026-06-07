@@ -1,12 +1,13 @@
-package org.bananarepublic.core.game;
+package org.bananarepublic.core.engine;
 
 import org.bananarepublic.api.board.Board;
 import org.bananarepublic.api.board.BoardGenerator;
 import org.bananarepublic.api.board.Vertex;
-import org.bananarepublic.api.model.*;
-import org.bananarepublic.core.board.ConcreteBoard;
+import org.bananarepublic.api.domain.*;
+import org.bananarepublic.api.support.Response;
+import org.bananarepublic.core.board.DefaultBoard;
 import org.bananarepublic.core.board.DefaultBoardGenerator;
-import org.bananarepublic.core.model.ConcretePlayer;
+import org.bananarepublic.core.player.DefaultPlayer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -20,16 +21,16 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class TradeTest {
 
-    private ConcreteBoard board;
-    private ConcretePlayer player1;
-    private ConcretePlayer player2;
-    private GameContext game;
+    private DefaultBoard board;
+    private DefaultPlayer player1;
+    private DefaultPlayer player2;
+    private GameEngine game;
 
     @BeforeEach
     void setUp() {
-        board = new ConcreteBoard(new DefaultBoardGenerator(42L));
-        player1 = new ConcretePlayer(0, "Alice", "#C0392B", board);
-        player2 = new ConcretePlayer(1, "Bob", "#2980B9", board);
+        board = new DefaultBoard(new DefaultBoardGenerator(42L));
+        player1 = new DefaultPlayer(0, "Alice", "#C0392B", board);
+        player2 = new DefaultPlayer(1, "Bob", "#2980B9", board);
 
         GameSetup setup = new GameSetup() {
             @Override
@@ -47,7 +48,7 @@ public class TradeTest {
                 return new ArrayList<>();
             }
         };
-        game = new GameContext(setup);
+        game = GameEngineFactory.create(setup);
     }
 
     @Test

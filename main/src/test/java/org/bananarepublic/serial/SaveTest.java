@@ -1,14 +1,21 @@
-package org.bananarepublic.data;
+package org.bananarepublic.serial;
 
 import org.bananarepublic.api.board.Board;
 import org.bananarepublic.api.board.BoardGenerator;
-import org.bananarepublic.api.model.DevelopmentCard;
-import org.bananarepublic.api.model.GameSetup;
-import org.bananarepublic.api.model.Player;
+import org.bananarepublic.api.domain.DevelopmentCard;
+import org.bananarepublic.api.domain.GameSetup;
+import org.bananarepublic.api.domain.Player;
 import org.bananarepublic.core.board.DefaultBoardGenerator;
-import org.bananarepublic.core.game.GameContext;
-import org.bananarepublic.core.model.ConcretePlayer;
-import org.bananarepublic.core.model.StandardDevCard;
+import org.bananarepublic.core.engine.GameEngine;
+import org.bananarepublic.core.engine.GameEngineFactory;
+import org.bananarepublic.core.player.DefaultPlayer;
+import org.bananarepublic.serial.json.GameSnapshotJsonMapper;
+import org.bananarepublic.serial.json.GameSnapshotJsonWriter;
+import org.bananarepublic.serial.save.GameSaveService;
+import org.bananarepublic.serial.save.SavePaths;
+import org.bananarepublic.serial.snapshot.GameSnapshot;
+import org.bananarepublic.serial.snapshot.GameSnapshotCapture;
+import org.bananarepublic.core.card.StandardDevCard;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -21,7 +28,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-class GameSaveRoundTripTest {
+class SaveTest {
 
     @TempDir
     Path tempDir;
@@ -30,7 +37,7 @@ class GameSaveRoundTripTest {
     void jsonRoundTripPreservesPlayerCount() throws Exception {
         System.setProperty(SavePaths.SAVES_DIR_PROPERTY, tempDir.toString());
 
-        GameContext context = new GameContext(new TestGameSetup());
+        GameEngine context = GameEngineFactory.create(new TestGameSetup());
         GameSnapshot original = GameSnapshotCapture.capture(
                 context,
                 GameSnapshot.TurnPhase.TRADE_BUILD,
@@ -50,7 +57,7 @@ class GameSaveRoundTripTest {
         if (!"true".equals(System.getProperty("export.example"))) {
             return;
         }
-        GameContext context = new GameContext(new TestGameSetup());
+        GameEngine context = GameEngineFactory.create(new TestGameSetup());
         GameSnapshot snapshot = GameSnapshotCapture.capture(
                 context,
                 GameSnapshot.TurnPhase.TRADE_BUILD,
@@ -65,11 +72,11 @@ class GameSaveRoundTripTest {
     void saveAndLoadSlot() throws Exception {
         System.setProperty(SavePaths.SAVES_DIR_PROPERTY, tempDir.toString());
 
-        GameContext context = new GameContext(new TestGameSetup());
+        GameEngine context = GameEngineFactory.create(new TestGameSetup());
         GameSaveService.saveGameToSlot(
                 0, context, GameSnapshot.TurnPhase.TRADE_BUILD, 45, false, true);
 
-        GameContext restored = GameSaveService.loadGameFromSlot(0);
+        GameEngine restored = GameSaveService.loadGameFromSlot(0);
         assertEquals(2, restored.getAllPlayers().size());
         assertNotNull(restored.getConcreteBoard().getPurpleNimonPosition());
     }
@@ -78,8 +85,8 @@ class GameSaveRoundTripTest {
         @Override
         public List<Player> setupPlayers(Board board) {
             return List.of(
-                    new ConcretePlayer(0, "Alice", "#C0392B", board),
-                    new ConcretePlayer(1, "Bob", "#2980B9", board));
+                    new DefaultPlayer(0, "Alice", "#C0392B", board),
+                    new DefaultPlayer(1, "Bob", "#2980B9", board));
         }
 
         @Override
