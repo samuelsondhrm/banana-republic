@@ -2,6 +2,7 @@ package org.bananarepublic.core.board;
 
 import java.util.Collection;
 import java.util.Collections;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -112,14 +113,10 @@ public class ConcreteBoard implements Board {
         this.edges = Collections.unmodifiableMap(edgesMap);
         this.harbors = Collections.unmodifiableList(harbors);
 
-        // Validate harbor vertex positions
-        for (Harbor h : harbors) {
-            if (!verticesMap.containsKey(h.getV0()) || !verticesMap.containsKey(h.getV1())) {
-                throw new IllegalArgumentException("Harbor vertices must be valid vertices on the board");
-            }
-        }
+        validateGeneratedBoard(tileCollection);
+        validateHarbors(this.harbors);
 
-        // Add PurpleNimon to desert tile
+        tileCollection.forEach(tile -> tile.setPurpleNimon(false));
         tileCollection.stream()
                 .filter(tile -> tile.type() == Tile.Type.DESERT)
                 .findAny().ifPresent(tile -> {
@@ -127,6 +124,87 @@ public class ConcreteBoard implements Board {
                     purpleNimonPosition = tile.coordinate();
                 });
 
+    }
+
+    private void validateGeneratedBoard(Collection<Tile> tileCollection) {
+        if (tileCollection.size() != 19) {
+            throw new IllegalArgumentException("A standard board must contain exactly 19 tiles");
+        }
+
+        Map<Tile.Type, Integer> typeCounts = new EnumMap<>(Tile.Type.class);
+        Map<Integer, Integer> tokenCounts = new HashMap<>();
+        int desertCount = 0;
+        int premarkedPurpleNimonCount = 0;
+
+        for (Tile tile : tileCollection) {
+            typeCounts.merge(tile.type(), 1, Integer::sum);
+            if (tile.type() == Tile.Type.DESERT) {
+                desertCount++;
+                if (tile.number() != 0) {
+                    throw new IllegalArgumentException("Desert tile must have token number 0");
+                }
+            } else {
+                if (tile.number() == 7 || tile.number() < 2 || tile.number() > 12) {
+                    throw new IllegalArgumentException("Invalid production token: " + tile.number());
+                }
+                tokenCounts.merge(tile.number(), 1, Integer::sum);
+            }
+            if (tile.hasPurpleNimon()) {
+                premarkedPurpleNimonCount++;
+            }
+        }
+
+        requireCount(typeCounts, Tile.Type.FOREST, 4);
+        requireCount(typeCounts, Tile.Type.HILL, 3);
+        requireCount(typeCounts, Tile.Type.FIELD, 4);
+        requireCount(typeCounts, Tile.Type.MOUNTAIN, 3);
+        requireCount(typeCounts, Tile.Type.GARDEN, 4);
+        requireCount(typeCounts, Tile.Type.DESERT, 1);
+
+        Map<Integer, Integer> expectedTokens = Map.of(
+                2, 1, 3, 2, 4, 2, 5, 2, 6, 2,
+                8, 2, 9, 2, 10, 2, 11, 2, 12, 1);
+        if (!tokenCounts.equals(expectedTokens)) {
+            throw new IllegalArgumentException("Invalid production token distribution: " + tokenCounts);
+        }
+        if (desertCount != 1) {
+            throw new IllegalArgumentException("A standard board must have exactly one desert");
+        }
+        if (premarkedPurpleNimonCount > 1) {
+            throw new IllegalArgumentException("Generated board cannot premark multiple Purple Nimon tiles");
+        }
+    }
+
+    private void requireCount(Map<Tile.Type, Integer> counts, Tile.Type type, int expected) {
+        int actual = counts.getOrDefault(type, 0);
+        if (actual != expected) {
+            throw new IllegalArgumentException("Expected " + expected + " " + type + " tiles but found " + actual);
+        }
+    }
+
+    private void validateHarbors(List<Harbor> harbors) {
+        if (harbors.size() != 9) {
+            throw new IllegalArgumentException("A standard board must contain exactly 9 harbors");
+        }
+
+        for (Harbor harbor : harbors) {
+            Vertex v0 = vertices.get(harbor.getV0());
+            Vertex v1 = vertices.get(harbor.getV1());
+            if (v0 == null || v1 == null) {
+                throw new IllegalArgumentException("Harbor references a vertex outside the board");
+            }
+            if (getAdjacentTiles(v0).size() >= 3 || getAdjacentTiles(v1).size() >= 3) {
+                throw new IllegalArgumentException("Harbor vertices must be coastal vertices");
+            }
+
+            boolean onCoastalEdge = edges.values().stream()
+                    .filter(edge -> getAdjacentTiles(edge).size() == 1)
+                    .map(this::getEndpoints)
+                    .anyMatch(endpoints -> endpoints.contains(v0) && endpoints.contains(v1));
+            if (!onCoastalEdge) {
+                throw new IllegalArgumentException("Harbor vertices must share a coastal edge");
+            }
+        }
     }
 
     public Hex getPurpleNimonPosition() {
@@ -409,25 +487,10 @@ public class ConcreteBoard implements Board {
 
     @Override
     public List<Edge> getAdjacentEdges(Edge edge) {
-        Hex h = edge.position().coordinate();
-        int q = h.q(), r = h.r(), s = h.s();
-        List<EdgePos> positions = switch (edge.position().orientation()) {
-            case NORTH_WEST -> List.of(
-                    new EdgePos(new Hex(q, r - 1, s + 1), EdgePos.Orientation.NORTH_WEST),
-                    new EdgePos(new Hex(q - 1, r + 1, s), EdgePos.Orientation.NORTH_WEST),
-                    new EdgePos(new Hex(q - 1, r + 1, s), EdgePos.Orientation.WEST));
-            case WEST -> List.of(
-                    new EdgePos(new Hex(q - 1, r + 1, s), EdgePos.Orientation.NORTH_WEST),
-                    new EdgePos(new Hex(q - 1, r + 1, s), EdgePos.Orientation.WEST),
-                    new EdgePos(new Hex(q - 2, r + 2, s), EdgePos.Orientation.NORTH_WEST));
-            case SOUTH_WEST -> List.of(
-                    new EdgePos(new Hex(q - 1, r + 1, s), EdgePos.Orientation.WEST),
-                    new EdgePos(new Hex(q - 1, r + 1, s), EdgePos.Orientation.SOUTH_WEST),
-                    new EdgePos(new Hex(q, r + 2, s - 2), EdgePos.Orientation.WEST));
-        };
-        return positions.stream()
-                .map(edges::get)
-                .filter(Objects::nonNull)
+        return getEndpoints(edge).stream()
+                .flatMap(vertex -> getAdjacentEdges(vertex).stream())
+                .filter(adjacent -> adjacent != edge)
+                .distinct()
                 .toList();
     }
 }

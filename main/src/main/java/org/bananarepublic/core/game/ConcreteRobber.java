@@ -3,10 +3,12 @@ package org.bananarepublic.core.game;
 import org.bananarepublic.api.board.Board;
 import org.bananarepublic.api.board.Hex;
 import org.bananarepublic.api.board.Tile;
+import org.bananarepublic.api.board.Vertex;
 import org.bananarepublic.api.model.Player;
 import org.bananarepublic.api.model.ResourceType;
 import org.bananarepublic.api.model.Response;
 import org.bananarepublic.api.game.Robber;
+import org.bananarepublic.core.board.ConcreteBoard;
 
 import java.util.List;
 import java.util.Map;
@@ -30,8 +32,8 @@ public class ConcreteRobber implements Robber {
             return Response.err("Purple Nimon is already in that position");
         }
 
-        if (b instanceof org.bananarepublic.core.board.ConcreteBoard) {
-            ((org.bananarepublic.core.board.ConcreteBoard) b).setRobberTile(target);
+        if (b instanceof ConcreteBoard concreteBoard) {
+            concreteBoard.setRobberTile(target);
         } else {
             if (currentPosition != null) {
                 b.getTile(currentPosition).ifPresent(tile -> tile.setPurpleNimon(false));
@@ -51,6 +53,21 @@ public class ConcreteRobber implements Robber {
         int totalResources = robbed.getTotalResourceCount();
         if (totalResources == 0) {
             return Response.err("The player you are trying to rob has no resources");
+        }
+
+        Hex purpleNimonPosition = state.getConcreteBoard().getPurpleNimonPosition();
+        if (purpleNimonPosition == null) {
+            return Response.err("Purple Nimon is not on the board");
+        }
+        Tile purpleNimonTile = state.getConcreteBoard().getTile(purpleNimonPosition).orElse(null);
+        if (purpleNimonTile == null) {
+            return Response.err("Purple Nimon is not on a valid tile");
+        }
+        boolean adjacentToPurpleNimon = state.getConcreteBoard().getVertices(purpleNimonTile).stream()
+                .map(Vertex::getStructure)
+                .anyMatch(structure -> structure != null && structure.getOwner().equals(robbed));
+        if (!adjacentToPurpleNimon) {
+            return Response.err("Target player has no structure adjacent to Purple Nimon");
         }
 
         List<ResourceType> availableResources = robbed.getAllResources().entrySet().stream()

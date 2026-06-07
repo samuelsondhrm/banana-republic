@@ -9,6 +9,7 @@ import java.util.Optional;
 
 public class ConcreteAchievement implements Achievement {
     private final GameContextState state;
+    private int trackedLongestRoadLength = 0;
 
     public ConcreteAchievement(GameContextState state) {
         this.state = state;
@@ -24,15 +25,13 @@ public class ConcreteAchievement implements Achievement {
         return Optional.ofNullable(state.getRawLargestArmyHolder());
     }
 
-    // TODO: FIX BUG behavior
-    // jujur gw kelupaan, tp intinya coba baca spek kl misal terjadi tie
-    // Contoh: awalnya P1 dapet 7 road, P2 punya 5 road only
-    // trus ada pembangunan di tengah sehingga road P1 jd 5, handle case itu
-
     @Override
     public void updateAchievements() {
         Player longestRoadHolder = state.getRawLongestRoadHolder();
         Player largestArmyHolder = state.getRawLargestArmyHolder();
+        if (longestRoadHolder != null && trackedLongestRoadLength == 0) {
+            trackedLongestRoadLength = longestRoadHolder.getRoadLength();
+        }
 
         Player newRoadHolder = longestRoadHolder;
         int maxRoadLength = 0;
@@ -47,6 +46,7 @@ public class ConcreteAchievement implements Achievement {
                 longestRoadHolder.removeCard(state.getLongestRoadCard());
                 state.setRawLongestRoadHolder(null);
             }
+            trackedLongestRoadLength = 0;
         } else {
             List<Player> leaders = new ArrayList<>();
             for (Player p : state.getPlayers()) {
@@ -73,6 +73,8 @@ public class ConcreteAchievement implements Achievement {
                     } else {
                         newRoadHolder = null;
                     }
+                } else if (currentHolderLength < trackedLongestRoadLength && leaders.size() > 1) {
+                    newRoadHolder = null;
                 } else {
                     newRoadHolder = longestRoadHolder;
                 }
@@ -87,6 +89,7 @@ public class ConcreteAchievement implements Achievement {
                     newRoadHolder.addCard(state.getLongestRoadCard());
                 }
             }
+            trackedLongestRoadLength = newRoadHolder == null ? 0 : newRoadHolder.getRoadLength();
         }
 
         Player newArmyHolder = largestArmyHolder;
