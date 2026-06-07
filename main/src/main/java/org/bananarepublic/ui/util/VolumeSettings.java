@@ -19,9 +19,9 @@ public class VolumeSettings {
      */
     private final DoubleProperty masterVolume = new SimpleDoubleProperty(0.5);
     /**
-     * The music volume.
+     * The bgm volume.
      */
-    private final DoubleProperty musicVolume = new SimpleDoubleProperty(0.5);
+    private final DoubleProperty bgmVolume = new SimpleDoubleProperty(0.5);
     /**
      * The sfx volume.
      */
@@ -70,30 +70,30 @@ public class VolumeSettings {
     }
 
     /**
-     * Music volume property.
+     * Bgm volume property.
      *
-     * @return the music volume property value
+     * @return the bgm volume property value
      */
-    public DoubleProperty musicVolumeProperty() {
-        return musicVolume;
+    public DoubleProperty bgmVolumeProperty() {
+        return bgmVolume;
     }
 
     /**
-     * Gets the music volume.
+     * Gets the bgm volume.
      *
-     * @return the get music volume value
+     * @return the get bgm volume value
      */
-    public double getMusicVolume() {
-        return musicVolume.get();
+    public double getBgmVolume() {
+        return bgmVolume.get();
     }
 
     /**
-     * Sets the music volume.
+     * Sets the bgm volume.
      *
      * @param volume the volume
      */
-    public void setMusicVolume(double volume) {
-        musicVolume.set(volume);
+    public void setBgmVolume(double volume) {
+        bgmVolume.set(volume);
     }
 
     /**

@@ -1222,14 +1222,14 @@ public class GameController extends BaseController {
                 }
 
                 @Override
-                public void onVolumeApplyRequested(double master, double music, double sfx) {
+                public void onVolumeApplyRequested(double master, double bgm, double sfx) {
                     org.bananarepublic.ui.util.VolumeSettings settings = org.bananarepublic.ui.util.VolumeSettings
                             .getInstance();
                     settings.setMasterVolume(master / 100.0);
-                    settings.setMusicVolume(music / 100.0);
+                    settings.setBgmVolume(bgm / 100.0);
                     settings.setSfxVolume(sfx / 100.0);
                     System.out
-                            .println("Volume applied and saved: Master=" + master + " Music=" + music + " SFX=" + sfx);
+                            .println("Volume applied and saved: Master=" + master + " BGM=" + bgm + " SFX=" + sfx);
                     rootPane.getChildren().remove(popup);
                 }
             });

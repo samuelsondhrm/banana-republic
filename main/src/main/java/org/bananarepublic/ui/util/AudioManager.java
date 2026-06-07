@@ -50,9 +50,9 @@ public class AudioManager {
 
         // Create a reactive binding for BGM volume
         bgmVolumeBinding = Bindings.createDoubleBinding(
-                () -> settings.getMasterVolume() * settings.getMusicVolume(),
+                () -> settings.getMasterVolume() * settings.getBgmVolume(),
                 settings.masterVolumeProperty(),
-                settings.musicVolumeProperty());
+                settings.bgmVolumeProperty());
     }
 
     /**

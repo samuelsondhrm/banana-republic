@@ -141,9 +141,9 @@ public class SettingsPopupController extends BaseController {
      */
     private double initialMasterVolume;
     /**
-     * The initial music volume.
+     * The initial bgm volume.
      */
-    private double initialMusicVolume;
+    private double initialBgmVolume;
     /**
      * The initial sfx volume.
      */
@@ -171,7 +171,7 @@ public class SettingsPopupController extends BaseController {
             org.bananarepublic.ui.util.VolumeSettings settings = org.bananarepublic.ui.util.VolumeSettings
                     .getInstance();
             settings.setMasterVolume(initialMasterVolume);
-            settings.setMusicVolume(initialMusicVolume);
+            settings.setBgmVolume(initialBgmVolume);
             settings.setSfxVolume(initialSfxVolume);
         }
         if (closeCallback != null)
@@ -480,10 +480,10 @@ public class SettingsPopupController extends BaseController {
         org.bananarepublic.ui.util.VolumeSettings settings = org.bananarepublic.ui.util.VolumeSettings
                 .getInstance();
         initialMasterVolume = settings.getMasterVolume();
-        initialMusicVolume = settings.getMusicVolume();
+        initialBgmVolume = settings.getBgmVolume();
         initialSfxVolume = settings.getSfxVolume();
         setupSlider(masterSlider, masterLabel, initialMasterVolume * 100.0);
-        setupSlider(musicSlider, musicLabel, initialMusicVolume * 100.0);
+        setupSlider(musicSlider, musicLabel, initialBgmVolume * 100.0);
         setupSlider(sfxSlider, sfxLabel, initialSfxVolume * 100.0);
     }
 
@@ -522,7 +522,7 @@ public class SettingsPopupController extends BaseController {
             if (slider == masterSlider) {
                 settings.setMasterVolume(newVal.doubleValue() / 100.0);
             } else if (slider == musicSlider) {
-                settings.setMusicVolume(newVal.doubleValue() / 100.0);
+                settings.setBgmVolume(newVal.doubleValue() / 100.0);
             } else if (slider == sfxSlider) {
                 settings.setSfxVolume(newVal.doubleValue() / 100.0);
             }
@@ -556,10 +556,10 @@ public class SettingsPopupController extends BaseController {
         org.bananarepublic.ui.util.VolumeSettings settings = org.bananarepublic.ui.util.VolumeSettings
                 .getInstance();
         settings.setMasterVolume(initialMasterVolume);
-        settings.setMusicVolume(initialMusicVolume);
+        settings.setBgmVolume(initialBgmVolume);
         settings.setSfxVolume(initialSfxVolume);
         masterSlider.setValue(initialMasterVolume * 100.0);
-        musicSlider.setValue(initialMusicVolume * 100.0);
+        musicSlider.setValue(initialBgmVolume * 100.0);
         sfxSlider.setValue(initialSfxVolume * 100.0);
         System.out.println("Volume settings reset to saved values.");
     }
