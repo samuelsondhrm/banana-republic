@@ -16,7 +16,8 @@ import org.bananarepublic.ui.viewmodel.PlayerViewModel;
 import java.util.List;
 
 /**
- * PlayerSelectPopupController represents the Player select popup controller class.
+ * PlayerSelectPopupController represents the Player select popup controller
+ * class.
  */
 public class PlayerSelectPopupController {
 
@@ -137,8 +138,8 @@ public class PlayerSelectPopupController {
      * Select player.
      *
      * @param playerBox the player box
-     * @param avatar the avatar
-     * @param player the player
+     * @param avatar    the avatar
+     * @param player    the player
      */
     private void selectPlayer(VBox playerBox, Circle avatar, PlayerViewModel player) {
         org.bananarepublic.ui.util.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");

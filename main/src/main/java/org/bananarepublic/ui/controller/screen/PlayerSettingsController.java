@@ -289,8 +289,8 @@ public class PlayerSettingsController extends BaseController {
     /**
      * Gets the unique bot name.
      *
-     * @param baseName the base name
-     * @param allFields the all fields
+     * @param baseName     the base name
+     * @param allFields    the all fields
      * @param currentField the current field
      * @return the get unique bot name value
      */
@@ -307,8 +307,8 @@ public class PlayerSettingsController extends BaseController {
     /**
      * Checks if the name used.
      *
-     * @param name the name
-     * @param allFields the all fields
+     * @param name         the name
+     * @param allFields    the all fields
      * @param excludeField the exclude field
      * @return the is name used value
      */

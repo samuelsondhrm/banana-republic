@@ -235,7 +235,7 @@ public class SettingsPopupController extends BaseController {
     /**
      * Switch tab.
      *
-     * @param content the content
+     * @param content         the content
      * @param activeTabButton the active tab button
      */
     private void switchTab(VBox content, ToggleButton activeTabButton) {
@@ -369,7 +369,7 @@ public class SettingsPopupController extends BaseController {
         /**
          * Constructs a new SaveSlot.
          *
-         * @param name the name
+         * @param name      the name
          * @param timestamp the timestamp
          */
         public SaveSlot(String name, String timestamp) {
@@ -490,8 +490,8 @@ public class SettingsPopupController extends BaseController {
     /**
      * Setup slider.
      *
-     * @param slider the slider
-     * @param label the label
+     * @param slider       the slider
+     * @param label        the label
      * @param initialValue the initial value
      */
     private void setupSlider(Slider slider, Label label, double initialValue) {

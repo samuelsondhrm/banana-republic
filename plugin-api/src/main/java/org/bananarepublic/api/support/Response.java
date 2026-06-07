@@ -32,9 +32,9 @@ public final class Response<T> {
     /**
      * Constructs a new Response.
      *
-     * @param data the data
+     * @param data    the data
      * @param message the message
-     * @param error the error
+     * @param error   the error
      */
     private Response(T data, String message, GameError error) {
         this.data = data;
@@ -45,7 +45,7 @@ public final class Response<T> {
     /**
      * Ok.
      *
-     * @param data the data
+     * @param data    the data
      * @param message the message
      * @return the ok value
      */

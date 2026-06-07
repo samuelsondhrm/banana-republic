@@ -289,7 +289,8 @@ public class GameController extends BaseController {
 
         // Set up listener for turn transition overlay
         gameVM.currentPlayerIdProperty().addListener((obs, oldId, newId) -> {
-            if (oldId.intValue() == -1) return;
+            if (oldId.intValue() == -1)
+                return;
             if (newId.intValue() != -1) {
                 PlayerViewModel nextPlayer = gameVM.getPlayerViewModels().stream()
                         .filter(p -> p.getPlayerId() == newId.intValue())
@@ -447,7 +448,7 @@ public class GameController extends BaseController {
      * Checks if the player capable of trading.
      *
      * @param player the player
-     * @param want the want
+     * @param want   the want
      * @return the is player capable of trading value
      */
     private boolean isPlayerCapableOfTrading(PlayerViewModel player, Map<ResourceType, Integer> want) {
@@ -466,8 +467,8 @@ public class GameController extends BaseController {
     /**
      * Show player select popup.
      *
-     * @param offer the offer
-     * @param want the want
+     * @param offer          the offer
+     * @param want           the want
      * @param capablePlayers the capable players
      */
     private void showPlayerSelectPopup(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want,
@@ -525,12 +526,12 @@ public class GameController extends BaseController {
     /**
      * Show trade incoming popup.
      *
-     * @param proposerName the proposer name
-     * @param responderName the responder name
+     * @param proposerName      the proposer name
+     * @param responderName     the responder name
      * @param responderColorHex the responder color hex
-     * @param offer the offer
-     * @param want the want
-     * @param targetPlayer the target player
+     * @param offer             the offer
+     * @param want              the want
+     * @param targetPlayer      the target player
      */
     private void showTradeIncomingPopup(String proposerName, String responderName, String responderColorHex,
             Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want,
@@ -594,10 +595,10 @@ public class GameController extends BaseController {
     /**
      * Show counter offer popup.
      *
-     * @param counterPlayer the counter player
-     * @param initialWantByProposer the initial want by proposer
+     * @param counterPlayer          the counter player
+     * @param initialWantByProposer  the initial want by proposer
      * @param initialOfferByProposer the initial offer by proposer
-     * @param proposerName the proposer name
+     * @param proposerName           the proposer name
      */
     private void showCounterOfferPopup(PlayerViewModel counterPlayer,
             Map<ResourceType, Integer> initialWantByProposer,
@@ -639,9 +640,9 @@ public class GameController extends BaseController {
     /**
      * Show trade result popup.
      *
-     * @param title the title
+     * @param title   the title
      * @param message the message
-     * @param onOk the on ok
+     * @param onOk    the on ok
      */
     private void showTradeResultPopup(String title, String message, Runnable onOk) {
         try {
@@ -660,13 +661,13 @@ public class GameController extends BaseController {
     /**
      * Show trade result popup with counter offer.
      *
-     * @param counterPlayerName the counter player name
+     * @param counterPlayerName     the counter player name
      * @param counterPlayerColorHex the counter player color hex
-     * @param myPlayerColorHex the my player color hex
-     * @param offer the offer
-     * @param want the want
-     * @param proposerName the proposer name
-     * @param responderName the responder name
+     * @param myPlayerColorHex      the my player color hex
+     * @param offer                 the offer
+     * @param want                  the want
+     * @param proposerName          the proposer name
+     * @param responderName         the responder name
      */
     private void showTradeResultPopupWithCounterOffer(String counterPlayerName,
             String counterPlayerColorHex,
@@ -726,8 +727,8 @@ public class GameController extends BaseController {
     /**
      * Show turn transition overlay.
      *
-     * @param message the message
-     * @param playerName the player name
+     * @param message        the message
+     * @param playerName     the player name
      * @param playerColorHex the player color hex
      * @param customCallback the custom callback
      */
@@ -775,8 +776,8 @@ public class GameController extends BaseController {
     /**
      * Show turn transition overlay.
      *
-     * @param message the message
-     * @param playerName the player name
+     * @param message        the message
+     * @param playerName     the player name
      * @param playerColorHex the player color hex
      */
     private void showTurnTransitionOverlay(String message, String playerName, String playerColorHex) {
@@ -811,8 +812,7 @@ public class GameController extends BaseController {
     private void bindToViewModel() {
         setupPhaseLabel.visibleProperty().bind(Bindings.createBooleanBinding(
                 () -> gameVM.getEngine().isSetupPhase(),
-                gameVM.boardUpdatedProperty()
-        ));
+                gameVM.boardUpdatedProperty()));
         setupPhaseLabel.managedProperty().bind(setupPhaseLabel.visibleProperty());
 
         setupPhaseLabel.setText(gameVM.getEngine().hasPendingSetupRoad()
@@ -947,8 +947,8 @@ public class GameController extends BaseController {
      * Install graphic tooltip.
      *
      * @param wrapper the wrapper
-     * @param btn the btn
-     * @param args the args
+     * @param btn     the btn
+     * @param args    the args
      */
     private void installGraphicTooltip(Node wrapper, Node btn, Object... args) {
         if (wrapper == null || btn == null)
@@ -1047,7 +1047,7 @@ public class GameController extends BaseController {
      * Install tooltip.
      *
      * @param target the target
-     * @param text the text
+     * @param text   the text
      */
     private void installTooltip(Node target, String text) {
         if (target == null)
@@ -1343,8 +1343,8 @@ public class GameController extends BaseController {
     /**
      * Process discard queue.
      *
-     * @param queue the queue
-     * @param index the index
+     * @param queue      the queue
+     * @param index      the index
      * @param onComplete the on complete
      */
     private void processDiscardQueue(List<PlayerViewModel> queue, int index, Runnable onComplete) {
@@ -1381,7 +1381,7 @@ public class GameController extends BaseController {
     /**
      * Show discard popup.
      *
-     * @param player the player
+     * @param player        the player
      * @param onDiscardDone the on discard done
      */
     private void showDiscardPopup(PlayerViewModel player, Runnable onDiscardDone) {

@@ -118,7 +118,8 @@ class GameTest {
     }
 
     /**
-     * Setup phase ends correctly without throwing NullPointerException and transitions to regular play.
+     * Setup phase ends correctly without throwing NullPointerException and
+     * transitions to regular play.
      */
     @Test
     void setupEndDoesNotThrowNpe() {
@@ -154,7 +155,8 @@ class GameTest {
     }
 
     /**
-     * Victory point calculations and winner checks work correctly with secret points.
+     * Victory point calculations and winner checks work correctly with secret
+     * points.
      */
     @Test
     void secretPointsAndWinnerCalculation() {
@@ -394,7 +396,7 @@ class GameTest {
      *
      * @param vertex the vertex
      * @param player the player
-     * @param type the type
+     * @param type   the type
      */
     private void placeStructure(Vertex vertex, Player player, Structure.Type type) {
         Structure structure = new Structure(type, player, null);
@@ -405,7 +407,7 @@ class GameTest {
     /**
      * Sets the bank supply.
      *
-     * @param game the game
+     * @param game      the game
      * @param overrides the overrides
      */
     private void setBankSupply(GameEngine game, Map<ResourceType, Integer> overrides) {
@@ -432,7 +434,7 @@ class GameTest {
         /**
          * Constructs a new AdjustablePlayer.
          *
-         * @param id the id
+         * @param id   the id
          * @param name the name
          */
         AdjustablePlayer(int id, String name) {

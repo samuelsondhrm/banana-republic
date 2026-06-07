@@ -124,8 +124,8 @@ public class StealPopupController {
      * Select player.
      *
      * @param playerBox the player box
-     * @param avatar the avatar
-     * @param player the player
+     * @param avatar    the avatar
+     * @param player    the player
      */
     private void selectPlayer(VBox playerBox, Circle avatar, PlayerViewModel player) {
         org.bananarepublic.ui.util.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");

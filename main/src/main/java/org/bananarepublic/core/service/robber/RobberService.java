@@ -14,7 +14,7 @@ public interface RobberService {
      * Move purple nimon.
      *
      * @param player the player
-     * @param board the board
+     * @param board  the board
      * @param target the target
      * @return the move purple nimon value
      */

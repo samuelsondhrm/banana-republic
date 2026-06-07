@@ -73,8 +73,8 @@ public class DefaultPlayer implements Player {
     /**
      * Constructs a new DefaultPlayer.
      *
-     * @param id the id
-     * @param name the name
+     * @param id    the id
+     * @param name  the name
      * @param color the color
      * @param board the board
      */
@@ -177,7 +177,7 @@ public class DefaultPlayer implements Player {
     /**
      * Add resource.
      *
-     * @param type the type
+     * @param type   the type
      * @param amount the amount
      */
     @Override
@@ -188,7 +188,7 @@ public class DefaultPlayer implements Player {
     /**
      * Remove resource.
      *
-     * @param type the type
+     * @param type   the type
      * @param amount the amount
      */
     @Override

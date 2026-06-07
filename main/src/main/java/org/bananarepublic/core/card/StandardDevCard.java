@@ -35,7 +35,7 @@ public enum StandardDevCard implements DevelopmentCard {
     /**
      * Constructs a new StandardDevCard.
      *
-     * @param cardName the card name
+     * @param cardName    the card name
      * @param description the description
      */
     StandardDevCard(String cardName, String description) {
@@ -66,7 +66,7 @@ public enum StandardDevCard implements DevelopmentCard {
     /**
      * Apply effect.
      *
-     * @param scope the scope
+     * @param scope  the scope
      * @param target the target
      */
     @Override

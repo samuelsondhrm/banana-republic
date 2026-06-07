@@ -66,7 +66,7 @@ public class DefaultProductionService implements ProductionService {
      * Gather resource.
      *
      * @param diceNumber the dice number
-     * @param board the board
+     * @param board      the board
      * @return the gather resource value
      */
     @Override

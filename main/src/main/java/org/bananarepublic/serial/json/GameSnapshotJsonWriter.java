@@ -53,8 +53,8 @@ public final class GameSnapshotJsonWriter {
     /**
      * Append map config.
      *
-     * @param sb the sb
-     * @param map the map
+     * @param sb     the sb
+     * @param map    the map
      * @param indent the indent
      */
     private static void appendMapConfig(StringBuilder sb, GameSnapshot.MapConfig map, int indent) {
@@ -85,9 +85,9 @@ public final class GameSnapshotJsonWriter {
     /**
      * Append players.
      *
-     * @param sb the sb
+     * @param sb      the sb
      * @param players the players
-     * @param indent the indent
+     * @param indent  the indent
      */
     private static void appendPlayers(StringBuilder sb, java.util.List<GameSnapshot.Player> players, int indent) {
         indent(sb, indent).append("\"players\": [\n");
@@ -128,9 +128,9 @@ public final class GameSnapshotJsonWriter {
     /**
      * Append placements.
      *
-     * @param sb the sb
+     * @param sb         the sb
      * @param placements the placements
-     * @param indent the indent
+     * @param indent     the indent
      */
     private static void appendPlacements(StringBuilder sb, GameSnapshot.Placements placements, int indent) {
         indent(sb, indent).append("\"placements\": {\n");
@@ -170,7 +170,7 @@ public final class GameSnapshotJsonWriter {
     /**
      * Append special awards.
      *
-     * @param sb the sb
+     * @param sb     the sb
      * @param awards the awards
      * @param indent the indent
      */
@@ -188,8 +188,8 @@ public final class GameSnapshotJsonWriter {
     /**
      * Append turn.
      *
-     * @param sb the sb
-     * @param turn the turn
+     * @param sb     the sb
+     * @param turn   the turn
      * @param indent the indent
      */
     private static void appendTurn(StringBuilder sb, GameSnapshot.Turn turn, int indent) {
@@ -216,8 +216,8 @@ public final class GameSnapshotJsonWriter {
     /**
      * Append meta.
      *
-     * @param sb the sb
-     * @param meta the meta
+     * @param sb     the sb
+     * @param meta   the meta
      * @param indent the indent
      */
     private static void appendMeta(StringBuilder sb, GameSnapshot.Meta meta, int indent) {
@@ -232,9 +232,9 @@ public final class GameSnapshotJsonWriter {
     /**
      * Append resource map.
      *
-     * @param sb the sb
-     * @param name the name
-     * @param map the map
+     * @param sb     the sb
+     * @param name   the name
+     * @param map    the map
      * @param indent the indent
      */
     private static void appendResourceMap(StringBuilder sb, String name, Map<ResourceType, Integer> map, int indent) {
@@ -255,9 +255,9 @@ public final class GameSnapshotJsonWriter {
     /**
      * Append string int map.
      *
-     * @param sb the sb
-     * @param name the name
-     * @param map the map
+     * @param sb     the sb
+     * @param name   the name
+     * @param map    the map
      * @param indent the indent
      */
     private static void appendStringIntMap(StringBuilder sb, String name, Map<String, Integer> map, int indent) {
@@ -278,9 +278,9 @@ public final class GameSnapshotJsonWriter {
     /**
      * Append field.
      *
-     * @param sb the sb
-     * @param name the name
-     * @param value the value
+     * @param sb     the sb
+     * @param name   the name
+     * @param value  the value
      * @param indent the indent
      */
     private static void appendField(StringBuilder sb, String name, int value, int indent) {
@@ -290,8 +290,8 @@ public final class GameSnapshotJsonWriter {
     /**
      * Append field inline.
      *
-     * @param sb the sb
-     * @param name the name
+     * @param sb    the sb
+     * @param name  the name
      * @param value the value
      */
     private static void appendFieldInline(StringBuilder sb, String name, int value) {
@@ -301,9 +301,9 @@ public final class GameSnapshotJsonWriter {
     /**
      * Append string field.
      *
-     * @param sb the sb
-     * @param name the name
-     * @param value the value
+     * @param sb     the sb
+     * @param name   the name
+     * @param value  the value
      * @param indent the indent
      */
     private static void appendStringField(StringBuilder sb, String name, String value, int indent) {
@@ -314,8 +314,8 @@ public final class GameSnapshotJsonWriter {
     /**
      * Append string inline.
      *
-     * @param sb the sb
-     * @param name the name
+     * @param sb    the sb
+     * @param name  the name
      * @param value the value
      */
     private static void appendStringInline(StringBuilder sb, String name, String value) {
@@ -326,9 +326,9 @@ public final class GameSnapshotJsonWriter {
     /**
      * Append boolean field.
      *
-     * @param sb the sb
-     * @param name the name
-     * @param value the value
+     * @param sb     the sb
+     * @param name   the name
+     * @param value  the value
      * @param indent the indent
      */
     private static void appendBooleanField(StringBuilder sb, String name, boolean value, int indent) {
@@ -338,7 +338,7 @@ public final class GameSnapshotJsonWriter {
     /**
      * Append nullable int.
      *
-     * @param sb the sb
+     * @param sb    the sb
      * @param value the value
      */
     private static void appendNullableInt(StringBuilder sb, Integer value) {
@@ -352,7 +352,7 @@ public final class GameSnapshotJsonWriter {
     /**
      * Append json string.
      *
-     * @param sb the sb
+     * @param sb    the sb
      * @param value the value
      */
     private static void appendJsonString(StringBuilder sb, String value) {
@@ -380,7 +380,7 @@ public final class GameSnapshotJsonWriter {
     /**
      * Indent.
      *
-     * @param sb the sb
+     * @param sb    the sb
      * @param level the level
      * @return the indent value
      */

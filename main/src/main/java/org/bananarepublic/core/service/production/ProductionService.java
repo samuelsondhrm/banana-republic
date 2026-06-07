@@ -28,7 +28,7 @@ public interface ProductionService {
      * Gather resource.
      *
      * @param diceNumber the dice number
-     * @param board the board
+     * @param board      the board
      * @return the gather resource value
      */
     Response<Void> gatherResource(int diceNumber, Board board);

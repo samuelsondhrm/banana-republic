@@ -118,7 +118,7 @@ public class BoardRenderer {
     /**
      * Render.
      *
-     * @param board the board
+     * @param board     the board
      * @param container the container
      */
     public void render(DefaultBoard board, Pane container) {
@@ -292,7 +292,7 @@ public class BoardRenderer {
     /**
      * Vertex to pixel.
      *
-     * @param vertex the vertex
+     * @param vertex  the vertex
      * @param offsetX the offset x
      * @param offsetY the offset y
      * @return the vertex to pixel value
@@ -305,8 +305,8 @@ public class BoardRenderer {
      * Vertex pos to pixel.
      *
      * @param position the position
-     * @param offsetX the offset x
-     * @param offsetY the offset y
+     * @param offsetX  the offset x
+     * @param offsetY  the offset y
      * @return the vertex pos to pixel value
      */
     private double[] vertexPosToPixel(VertexPos position, double offsetX, double offsetY) {
@@ -383,8 +383,8 @@ public class BoardRenderer {
     /**
      * Handle vertex click.
      *
-     * @param vId the v id
-     * @param vertex the vertex
+     * @param vId      the v id
+     * @param vertex   the vertex
      * @param playerId the player id
      */
     private void handleVertexClick(String vId, Vertex vertex, int playerId) {
@@ -404,7 +404,7 @@ public class BoardRenderer {
     /**
      * Update vertex node visual.
      *
-     * @param vId the v id
+     * @param vId    the v id
      * @param vertex the vertex
      */
     private void updateVertexNodeVisual(String vId, Vertex vertex) {
@@ -427,7 +427,7 @@ public class BoardRenderer {
     /**
      * Update edge node visual.
      *
-     * @param pos the pos
+     * @param pos  the pos
      * @param edge the edge
      */
     private void updateEdgeNodeVisual(org.bananarepublic.api.board.EdgePos pos, Edge edge) {
@@ -484,9 +484,9 @@ public class BoardRenderer {
     /**
      * Handle edge click.
      *
-     * @param edge the edge
-     * @param v0Id the v0 id
-     * @param v1Id the v1 id
+     * @param edge     the edge
+     * @param v0Id     the v0 id
+     * @param v1Id     the v1 id
      * @param playerId the player id
      */
     private void handleEdgeClick(Edge edge, String v0Id, String v1Id, int playerId) {
@@ -502,9 +502,9 @@ public class BoardRenderer {
     /**
      * Update interaction highlights.
      *
-     * @param board the board
+     * @param board     the board
      * @param container the container
-     * @param mode the mode
+     * @param mode      the mode
      */
     private void updateInteractionHighlights(DefaultBoard board, Pane container, BoardInteractionMode mode) {
         nimonLayer.getChildren().clear();

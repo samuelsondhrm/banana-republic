@@ -9,7 +9,8 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
 /**
- * TurnTransitionOverlayController represents the Turn transition overlay controller class.
+ * TurnTransitionOverlayController represents the Turn transition overlay
+ * controller class.
  */
 public class TurnTransitionOverlayController {
 
@@ -73,10 +74,10 @@ public class TurnTransitionOverlayController {
     /**
      * Setup.
      *
-     * @param message the message
-     * @param playerName the player name
+     * @param message        the message
+     * @param playerName     the player name
      * @param playerColorHex the player color hex
-     * @param readyCallback the ready callback
+     * @param readyCallback  the ready callback
      */
     public void setup(String message, String playerName, String playerColorHex, Runnable readyCallback) {
         subtitleLabel.setText(message);

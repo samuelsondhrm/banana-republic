@@ -15,7 +15,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * CounterOfferPopupController represents the Counter offer popup controller class.
+ * CounterOfferPopupController represents the Counter offer popup controller
+ * class.
  */
 public class CounterOfferPopupController extends BaseController {
 
@@ -80,7 +81,7 @@ public class CounterOfferPopupController extends BaseController {
          * On submit.
          *
          * @param offer the offer
-         * @param want the want
+         * @param want  the want
          */
         void onSubmit(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want);
 
@@ -93,11 +94,11 @@ public class CounterOfferPopupController extends BaseController {
     /**
      * Init.
      *
-     * @param counterPlayer the counter player
-     * @param proposerPlayer the proposer player
-     * @param initialWantByProposer the initial want by proposer
+     * @param counterPlayer          the counter player
+     * @param proposerPlayer         the proposer player
+     * @param initialWantByProposer  the initial want by proposer
      * @param initialOfferByProposer the initial offer by proposer
-     * @param callback the callback
+     * @param callback               the callback
      */
     public void init(PlayerViewModel counterPlayer,
             PlayerViewModel proposerPlayer,
@@ -355,9 +356,9 @@ public class CounterOfferPopupController extends BaseController {
     /**
      * Adjust selection.
      *
-     * @param map the map
-     * @param type the type
-     * @param delta the delta
+     * @param map    the map
+     * @param type   the type
+     * @param delta  the delta
      * @param maxVal the max val
      */
     private void adjustSelection(Map<ResourceType, Integer> map, ResourceType type, int delta, int maxVal) {

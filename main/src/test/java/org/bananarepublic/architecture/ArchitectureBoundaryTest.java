@@ -64,7 +64,7 @@ class ArchitectureBoundaryTest {
      * Assert no matches.
      *
      * @param relativeDirectory the relative directory
-     * @param forbidden the forbidden
+     * @param forbidden         the forbidden
      * @throws IOException if an error occurs
      */
     private static void assertNoMatches(String relativeDirectory, List<String> forbidden) throws IOException {
@@ -81,7 +81,7 @@ class ArchitectureBoundaryTest {
     /**
      * Matches.
      *
-     * @param path the path
+     * @param path      the path
      * @param forbidden the forbidden
      * @return the matches value
      */

@@ -190,11 +190,11 @@ public final class GameSnapshotCapture {
     /**
      * Capture turn.
      *
-     * @param context the context
-     * @param phase the phase
-     * @param timerSecondsLeft the timer seconds left
+     * @param context               the context
+     * @param phase                 the phase
+     * @param timerSecondsLeft      the timer seconds left
      * @param devCardBoughtThisTurn the dev card bought this turn
-     * @param robberPhaseComplete the robber phase complete
+     * @param robberPhaseComplete   the robber phase complete
      * @return the capture turn value
      */
     private static GameSnapshot.Turn captureTurn(

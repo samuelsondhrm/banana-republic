@@ -28,7 +28,7 @@ public class BankViewModel {
     /**
      * Sets the count.
      *
-     * @param type the type
+     * @param type  the type
      * @param count the count
      */
     public void setCount(ResourceType type, int count) {

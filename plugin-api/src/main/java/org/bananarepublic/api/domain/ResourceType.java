@@ -27,7 +27,7 @@ public enum ResourceType {
     /**
      * Constructs a new ResourceType.
      *
-     * @param name the name
+     * @param name        the name
      * @param description the description
      */
     private ResourceType(String name, String description) {

@@ -69,7 +69,7 @@ public interface GameCommands {
      * Gather resource.
      *
      * @param diceNumber the dice number
-     * @param board the board
+     * @param board      the board
      * @return the gather resource value
      */
     Response<Void> gatherResource(int diceNumber, Board board);
@@ -78,9 +78,9 @@ public interface GameCommands {
      * Build road.
      *
      * @param builder the builder
-     * @param board the board
-     * @param edge the edge
-     * @param bank the bank
+     * @param board   the board
+     * @param edge    the edge
+     * @param bank    the bank
      * @return the build road value
      */
     Response<Void> buildRoad(Player builder, Board board, Edge edge, Bank bank);
@@ -89,9 +89,9 @@ public interface GameCommands {
      * Build watch tower.
      *
      * @param builder the builder
-     * @param board the board
-     * @param vertex the vertex
-     * @param bank the bank
+     * @param board   the board
+     * @param vertex  the vertex
+     * @param bank    the bank
      * @return the build watch tower value
      */
     Response<Void> buildWatchTower(Player builder, Board board, Vertex vertex, Bank bank);
@@ -100,8 +100,8 @@ public interface GameCommands {
      * Upgrade lab.
      *
      * @param builder the builder
-     * @param board the board
-     * @param vertex the vertex
+     * @param board   the board
+     * @param vertex  the vertex
      * @return the upgrade lab value
      */
     Response<Void> upgradeLab(Player builder, Board board, Vertex vertex);
@@ -141,7 +141,7 @@ public interface GameCommands {
      * Offer trade.
      *
      * @param proposer the proposer
-     * @param trade the trade
+     * @param trade    the trade
      * @return the offer trade value
      */
     Response<Void> offerTrade(Player proposer, TradeOffer trade);
@@ -150,8 +150,8 @@ public interface GameCommands {
      * Offer trade.
      *
      * @param proposer the proposer
-     * @param trade the trade
-     * @param bank the bank
+     * @param trade    the trade
+     * @param bank     the bank
      * @return the offer trade value
      */
     Response<Void> offerTrade(Player proposer, TradeOffer trade, Bank bank);
@@ -160,8 +160,8 @@ public interface GameCommands {
      * Counter trade.
      *
      * @param originalProposer the original proposer
-     * @param counter the counter
-     * @param proposer the proposer
+     * @param counter          the counter
+     * @param proposer         the proposer
      * @return the counter trade value
      */
     Response<Void> counterTrade(Player originalProposer, TradeOffer counter, Player proposer);
@@ -170,7 +170,7 @@ public interface GameCommands {
      * Accept trade.
      *
      * @param acceptor the acceptor
-     * @param trade the trade
+     * @param trade    the trade
      * @return the accept trade value
      */
     Response<Void> acceptTrade(Player acceptor, TradeOffer trade);
@@ -179,7 +179,7 @@ public interface GameCommands {
      * Accept trade.
      *
      * @param acceptor the acceptor
-     * @param trade the trade
+     * @param trade    the trade
      * @return the accept trade value
      */
     Response<Void> acceptTrade(Bank acceptor, TradeOffer trade);
@@ -188,7 +188,7 @@ public interface GameCommands {
      * Reject trade.
      *
      * @param proposer the proposer
-     * @param trade the trade
+     * @param trade    the trade
      * @return the reject trade value
      */
     Response<Void> rejectTrade(Player proposer, TradeOffer trade);
@@ -197,7 +197,7 @@ public interface GameCommands {
      * Move purple nimon.
      *
      * @param player the player
-     * @param board the board
+     * @param board  the board
      * @param target the target
      * @return the move purple nimon value
      */

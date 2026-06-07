@@ -9,7 +9,7 @@ public interface Bank {
     /**
      * Checks if the resource.
      *
-     * @param type the type
+     * @param type   the type
      * @param amount the amount
      * @return the has resource value
      */
@@ -18,7 +18,7 @@ public interface Bank {
     /**
      * Take resource.
      *
-     * @param type the type
+     * @param type   the type
      * @param amount the amount
      */
     void takeResource(ResourceType type, int amount);
@@ -26,7 +26,7 @@ public interface Bank {
     /**
      * Return resource.
      *
-     * @param type the type
+     * @param type   the type
      * @param amount the amount
      */
     void returnResource(ResourceType type, int amount);
@@ -49,7 +49,7 @@ public interface Bank {
     /**
      * Gets the trade ratio.
      *
-     * @param player the player
+     * @param player  the player
      * @param offered the offered
      * @return the get trade ratio value
      */

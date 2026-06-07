@@ -10,7 +10,8 @@ import org.bananarepublic.ui.util.CardUIHelper;
 import java.util.Map;
 
 /**
- * TradeIncomingPopupController represents the Trade incoming popup controller class.
+ * TradeIncomingPopupController represents the Trade incoming popup controller
+ * class.
  */
 public class TradeIncomingPopupController extends BaseController {
 
@@ -83,11 +84,11 @@ public class TradeIncomingPopupController extends BaseController {
     /**
      * Init.
      *
-     * @param proposerColorHex the proposer color hex
+     * @param proposerColorHex  the proposer color hex
      * @param responderColorHex the responder color hex
-     * @param offer the offer
-     * @param want the want
-     * @param callback the callback
+     * @param offer             the offer
+     * @param want              the want
+     * @param callback          the callback
      */
     public void init(String proposerColorHex, String responderColorHex,
             Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want,

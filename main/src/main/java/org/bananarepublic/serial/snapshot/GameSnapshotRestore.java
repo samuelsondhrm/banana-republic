@@ -100,7 +100,7 @@ public final class GameSnapshotRestore {
     /**
      * Apply dev cards in hand.
      *
-     * @param player the player
+     * @param player   the player
      * @param devCards the dev cards
      */
     private static void applyDevCardsInHand(DefaultPlayer player, Map<String, Integer> devCards) {
@@ -136,8 +136,8 @@ public final class GameSnapshotRestore {
     /**
      * Apply placements.
      *
-     * @param board the board
-     * @param placements the placements
+     * @param board       the board
+     * @param placements  the placements
      * @param playersById the players by id
      */
     private static void applyPlacements(

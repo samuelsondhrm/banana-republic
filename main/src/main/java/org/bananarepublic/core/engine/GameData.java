@@ -111,10 +111,10 @@ public class GameData implements GameEngineView, BotGameView {
     /**
      * Constructs a new GameData.
      *
-     * @param board the board
+     * @param board   the board
      * @param players the players
-     * @param bank the bank
-     * @param deck the deck
+     * @param bank    the bank
+     * @param deck    the deck
      */
     GameData(DefaultBoard board, List<Player> players, DefaultBank bank, List<DevelopmentCard> deck) {
         this.board = board;
@@ -152,8 +152,8 @@ public class GameData implements GameEngineView, BotGameView {
      * Restore turn state.
      *
      * @param currentPlayerIndex the current player index
-     * @param dice the dice
-     * @param markGameOver the mark game over
+     * @param dice               the dice
+     * @param markGameOver       the mark game over
      */
     public void restoreTurnState(int currentPlayerIndex, DiceResult dice, boolean markGameOver) {
         if (currentPlayerIndex >= 0 && currentPlayerIndex < players.size()) {

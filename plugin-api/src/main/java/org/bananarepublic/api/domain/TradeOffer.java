@@ -28,7 +28,7 @@ public class TradeOffer {
     /**
      * Constructs a new TradeOffer.
      *
-     * @param offerred the offerred
+     * @param offerred  the offerred
      * @param requested the requested
      */
     public TradeOffer(Map<ResourceType, Integer> offerred, Map<ResourceType, Integer> requested) {
@@ -66,7 +66,7 @@ public class TradeOffer {
     /**
      * Add offer.
      *
-     * @param type the type
+     * @param type   the type
      * @param amount the amount
      */
     public void addOffer(ResourceType type, int amount) {
@@ -85,7 +85,7 @@ public class TradeOffer {
     /**
      * Add request.
      *
-     * @param type the type
+     * @param type   the type
      * @param amount the amount
      */
     public void addRequest(ResourceType type, int amount) {
@@ -104,7 +104,7 @@ public class TradeOffer {
     /**
      * Remove offer.
      *
-     * @param type the type
+     * @param type   the type
      * @param amount the amount
      */
     public void removeOffer(ResourceType type, int amount) {
@@ -126,7 +126,7 @@ public class TradeOffer {
     /**
      * Remove request.
      *
-     * @param type the type
+     * @param type   the type
      * @param amount the amount
      */
     public void removeRequest(ResourceType type, int amount) {

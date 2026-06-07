@@ -8,7 +8,8 @@ import java.util.Set;
 import java.util.function.Consumer;
 
 /**
- * ColorPickerOverlayController represents the Color picker overlay controller class.
+ * ColorPickerOverlayController represents the Color picker overlay controller
+ * class.
  */
 public class ColorPickerOverlayController {
 
@@ -41,7 +42,7 @@ public class ColorPickerOverlayController {
     /**
      * Init.
      *
-     * @param usedColors the used colors
+     * @param usedColors    the used colors
      * @param onColorPicked the on color picked
      */
     public void init(Set<Color> usedColors, Consumer<Color> onColorPicked) {

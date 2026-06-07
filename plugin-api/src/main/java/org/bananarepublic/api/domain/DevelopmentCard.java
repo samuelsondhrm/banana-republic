@@ -23,7 +23,7 @@ public interface DevelopmentCard {
     /**
      * Apply effect.
      *
-     * @param scope the scope
+     * @param scope  the scope
      * @param target the target
      */
     void applyEffect(CardEffectScope scope, Player target);

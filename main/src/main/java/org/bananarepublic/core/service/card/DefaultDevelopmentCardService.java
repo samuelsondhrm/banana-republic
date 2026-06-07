@@ -11,7 +11,8 @@ import org.bananarepublic.core.engine.GameData;
 import java.util.List;
 
 /**
- * DefaultDevelopmentCardService represents the Default development card service class.
+ * DefaultDevelopmentCardService represents the Default development card service
+ * class.
  */
 public class DefaultDevelopmentCardService implements DevelopmentCardService {
     /**
@@ -26,7 +27,7 @@ public class DefaultDevelopmentCardService implements DevelopmentCardService {
     /**
      * Constructs a new DefaultDevelopmentCardService.
      *
-     * @param state the state
+     * @param state           the state
      * @param cardEffectScope the card effect scope
      */
     public DefaultDevelopmentCardService(GameData state, CardEffectScope cardEffectScope) {

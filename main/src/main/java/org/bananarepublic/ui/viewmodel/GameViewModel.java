@@ -227,7 +227,7 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
      * Build road.
      *
      * @param startVertexId the start vertex id
-     * @param endVertexId the end vertex id
+     * @param endVertexId   the end vertex id
      */
     public void buildRoad(String startVertexId, String endVertexId) {
         actions.buildRoad(this, startVertexId, endVertexId);
@@ -284,10 +284,10 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
     /**
      * Perform resource exchange.
      *
-     * @param proposerName the proposer name
+     * @param proposerName  the proposer name
      * @param responderName the responder name
-     * @param offer the offer
-     * @param want the want
+     * @param offer         the offer
+     * @param want          the want
      */
     public void performResourceExchange(String proposerName, String responderName,
             Map<ResourceType, Integer> offer,
@@ -301,7 +301,7 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
      * Execute bank trade.
      *
      * @param offer the offer
-     * @param want the want
+     * @param want  the want
      */
     public void executeBankTrade(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want) {
         actions.executeBankTrade(this, offer, want);
@@ -310,10 +310,10 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
     /**
      * Execute player trade.
      *
-     * @param proposerName the proposer name
+     * @param proposerName  the proposer name
      * @param responderName the responder name
-     * @param offer the offer
-     * @param want the want
+     * @param offer         the offer
+     * @param want          the want
      */
     public void executePlayerTrade(String proposerName, String responderName,
             Map<ResourceType, Integer> offer,
@@ -324,7 +324,7 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
     /**
      * Reject player trade.
      *
-     * @param proposerName the proposer name
+     * @param proposerName  the proposer name
      * @param responderName the responder name
      */
     public void rejectPlayerTrade(String proposerName, String responderName) {
@@ -334,10 +334,10 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
     /**
      * Execute counter offer accept.
      *
-     * @param proposerName the proposer name
+     * @param proposerName  the proposer name
      * @param responderName the responder name
-     * @param offer the offer
-     * @param want the want
+     * @param offer         the offer
+     * @param want          the want
      */
     public void executeCounterOfferAccept(String proposerName, String responderName,
             Map<ResourceType, Integer> offer,
@@ -348,7 +348,7 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
     /**
      * Reject counter offer.
      *
-     * @param proposerName the proposer name
+     * @param proposerName  the proposer name
      * @param responderName the responder name
      */
     public void rejectCounterOffer(String proposerName, String responderName) {
@@ -358,7 +358,7 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
     /**
      * Log counter offer reply.
      *
-     * @param proposerName the proposer name
+     * @param proposerName  the proposer name
      * @param responderName the responder name
      */
     public void logCounterOfferReply(String proposerName, String responderName) {
@@ -368,7 +368,7 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
     /**
      * Execute discard.
      *
-     * @param player the player
+     * @param player    the player
      * @param selection the selection
      */
     public void executeDiscard(PlayerViewModel player, Map<ResourceType, Integer> selection) {
@@ -406,11 +406,11 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
     /**
      * Process discard queue.
      *
-     * @param queue the queue
-     * @param index the index
-     * @param showDiscardPopupFn the show discard popup fn
+     * @param queue                the queue
+     * @param index                the index
+     * @param showDiscardPopupFn   the show discard popup fn
      * @param showTurnTransitionFn the show turn transition fn
-     * @param onComplete the on complete
+     * @param onComplete           the on complete
      */
     public void processDiscardQueue(List<PlayerViewModel> queue, int index,
             java.util.function.BiConsumer<PlayerViewModel, Runnable> showDiscardPopupFn,
@@ -458,7 +458,7 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
      * Offer trade.
      *
      * @param proposer the proposer
-     * @param trade the trade
+     * @param trade    the trade
      * @return the offer trade value
      */
     public Response<Void> offerTrade(Player proposer, TradeOffer trade) {
@@ -471,8 +471,8 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
      * Offer trade.
      *
      * @param proposer the proposer
-     * @param trade the trade
-     * @param bank the bank
+     * @param trade    the trade
+     * @param bank     the bank
      * @return the offer trade value
      */
     public Response<Void> offerTrade(Player proposer, TradeOffer trade, Bank bank) {
@@ -485,8 +485,8 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
      * Counter trade.
      *
      * @param originalProposer the original proposer
-     * @param counter the counter
-     * @param proposer the proposer
+     * @param counter          the counter
+     * @param proposer         the proposer
      * @return the counter trade value
      */
     public Response<Void> counterTrade(Player originalProposer, TradeOffer counter, Player proposer) {
@@ -499,7 +499,7 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
      * Accept trade.
      *
      * @param acceptor the acceptor
-     * @param trade the trade
+     * @param trade    the trade
      * @return the accept trade value
      */
     public Response<Void> acceptTrade(Player acceptor, TradeOffer trade) {
@@ -512,7 +512,7 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
      * Accept trade.
      *
      * @param acceptor the acceptor
-     * @param trade the trade
+     * @param trade    the trade
      * @return the accept trade value
      */
     public Response<Void> acceptTrade(Bank acceptor, TradeOffer trade) {
@@ -525,7 +525,7 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
      * Reject trade.
      *
      * @param proposer the proposer
-     * @param trade the trade
+     * @param trade    the trade
      * @return the reject trade value
      */
     public Response<Void> rejectTrade(Player proposer, TradeOffer trade) {

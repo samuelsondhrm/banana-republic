@@ -35,7 +35,7 @@ public class DefaultRobberService implements RobberService {
      * Move purple nimon.
      *
      * @param player the player
-     * @param b the b
+     * @param b      the b
      * @param target the target
      * @return the move purple nimon value
      */

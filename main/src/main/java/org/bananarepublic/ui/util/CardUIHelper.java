@@ -45,7 +45,7 @@ public final class CardUIHelper {
     /**
      * Build card stack.
      *
-     * @param type the type
+     * @param type  the type
      * @param count the count
      * @param cardW the card w
      * @param cardH the card h

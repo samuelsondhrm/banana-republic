@@ -40,7 +40,7 @@ public class DefaultGameSetup implements GameSetup {
      * Constructs a new DefaultGameSetup.
      *
      * @param configs the configs
-     * @param seed the seed
+     * @param seed    the seed
      */
     public DefaultGameSetup(List<PlayerConfig> configs, long seed) {
         this.playerConfigs = configs;

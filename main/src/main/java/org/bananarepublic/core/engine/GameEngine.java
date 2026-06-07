@@ -78,14 +78,14 @@ public class GameEngine implements GameCommands, GameEngineView, CardEffectScope
     /**
      * Constructs a new GameEngine.
      *
-     * @param data the data
-     * @param turnService the turn service
-     * @param constructionService the construction service
-     * @param productionService the production service
+     * @param data                   the data
+     * @param turnService            the turn service
+     * @param constructionService    the construction service
+     * @param productionService      the production service
      * @param developmentCardService the development card service
-     * @param robberService the robber service
-     * @param tradeService the trade service
-     * @param achievementService the achievement service
+     * @param robberService          the robber service
+     * @param tradeService           the trade service
+     * @param achievementService     the achievement service
      */
     GameEngine(
             GameData data,
@@ -137,8 +137,8 @@ public class GameEngine implements GameCommands, GameEngineView, CardEffectScope
      * Restore turn state.
      *
      * @param currentPlayerIndex the current player index
-     * @param dice the dice
-     * @param markGameOver the mark game over
+     * @param dice               the dice
+     * @param markGameOver       the mark game over
      */
     public void restoreTurnState(int currentPlayerIndex, DiceResult dice, boolean markGameOver) {
         data.restoreTurnState(currentPlayerIndex, dice, markGameOver);
@@ -420,7 +420,7 @@ public class GameEngine implements GameCommands, GameEngineView, CardEffectScope
      * Gather resource.
      *
      * @param diceNumber the dice number
-     * @param board the board
+     * @param board      the board
      * @return the gather resource value
      */
     @Override
@@ -432,9 +432,9 @@ public class GameEngine implements GameCommands, GameEngineView, CardEffectScope
      * Build road.
      *
      * @param builder the builder
-     * @param board the board
-     * @param edge the edge
-     * @param bank the bank
+     * @param board   the board
+     * @param edge    the edge
+     * @param bank    the bank
      * @return the build road value
      */
     @Override
@@ -446,9 +446,9 @@ public class GameEngine implements GameCommands, GameEngineView, CardEffectScope
      * Build watch tower.
      *
      * @param builder the builder
-     * @param board the board
-     * @param vertex the vertex
-     * @param bank the bank
+     * @param board   the board
+     * @param vertex  the vertex
+     * @param bank    the bank
      * @return the build watch tower value
      */
     @Override
@@ -460,8 +460,8 @@ public class GameEngine implements GameCommands, GameEngineView, CardEffectScope
      * Upgrade lab.
      *
      * @param builder the builder
-     * @param board the board
-     * @param vertex the vertex
+     * @param board   the board
+     * @param vertex  the vertex
      * @return the upgrade lab value
      */
     @Override
@@ -520,7 +520,7 @@ public class GameEngine implements GameCommands, GameEngineView, CardEffectScope
      * Offer trade.
      *
      * @param proposer the proposer
-     * @param trade the trade
+     * @param trade    the trade
      * @return the offer trade value
      */
     @Override
@@ -532,8 +532,8 @@ public class GameEngine implements GameCommands, GameEngineView, CardEffectScope
      * Offer trade.
      *
      * @param proposer the proposer
-     * @param trade the trade
-     * @param bank the bank
+     * @param trade    the trade
+     * @param bank     the bank
      * @return the offer trade value
      */
     @Override
@@ -545,8 +545,8 @@ public class GameEngine implements GameCommands, GameEngineView, CardEffectScope
      * Counter trade.
      *
      * @param originalProposer the original proposer
-     * @param counter the counter
-     * @param proposer the proposer
+     * @param counter          the counter
+     * @param proposer         the proposer
      * @return the counter trade value
      */
     @Override
@@ -558,7 +558,7 @@ public class GameEngine implements GameCommands, GameEngineView, CardEffectScope
      * Accept trade.
      *
      * @param acceptor the acceptor
-     * @param trade the trade
+     * @param trade    the trade
      * @return the accept trade value
      */
     @Override
@@ -570,7 +570,7 @@ public class GameEngine implements GameCommands, GameEngineView, CardEffectScope
      * Accept trade.
      *
      * @param acceptor the acceptor
-     * @param trade the trade
+     * @param trade    the trade
      * @return the accept trade value
      */
     @Override
@@ -582,7 +582,7 @@ public class GameEngine implements GameCommands, GameEngineView, CardEffectScope
      * Reject trade.
      *
      * @param proposer the proposer
-     * @param trade the trade
+     * @param trade    the trade
      * @return the reject trade value
      */
     @Override
@@ -594,7 +594,7 @@ public class GameEngine implements GameCommands, GameEngineView, CardEffectScope
      * Move purple nimon.
      *
      * @param player the player
-     * @param board the board
+     * @param board  the board
      * @param target the target
      * @return the move purple nimon value
      */
@@ -636,7 +636,7 @@ public class GameEngine implements GameCommands, GameEngineView, CardEffectScope
     /**
      * Discard resources.
      *
-     * @param player the player
+     * @param player    the player
      * @param resources the resources
      * @return the discard resources value
      */
@@ -666,10 +666,10 @@ public class GameEngine implements GameCommands, GameEngineView, CardEffectScope
     /**
      * Exchange resources by name.
      *
-     * @param proposerName the proposer name
+     * @param proposerName  the proposer name
      * @param responderName the responder name
-     * @param offer the offer
-     * @param want the want
+     * @param offer         the offer
+     * @param want          the want
      * @return the exchange resources by name value
      */
     public Response<Void> exchangeResourcesByName(
@@ -720,7 +720,7 @@ public class GameEngine implements GameCommands, GameEngineView, CardEffectScope
     /**
      * Validate can pay.
      *
-     * @param player the player
+     * @param player    the player
      * @param resources the resources
      * @return the validate can pay value
      */

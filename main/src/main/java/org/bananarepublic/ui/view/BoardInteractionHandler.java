@@ -75,7 +75,7 @@ public interface BoardInteractionHandler {
      * Build road.
      *
      * @param startVertexId the start vertex id
-     * @param endVertexId the end vertex id
+     * @param endVertexId   the end vertex id
      */
     void buildRoad(String startVertexId, String endVertexId);
 

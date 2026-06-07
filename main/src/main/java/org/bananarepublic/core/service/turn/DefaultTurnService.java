@@ -23,7 +23,7 @@ public class DefaultTurnService implements TurnService {
     /**
      * Constructs a new DefaultTurnService.
      *
-     * @param state the state
+     * @param state       the state
      * @param achievement the achievement
      */
     public DefaultTurnService(GameData state, AchievementService achievement) {

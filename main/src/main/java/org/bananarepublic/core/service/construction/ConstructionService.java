@@ -48,9 +48,9 @@ public interface ConstructionService {
      * Build road.
      *
      * @param builder the builder
-     * @param board the board
-     * @param edge the edge
-     * @param bank the bank
+     * @param board   the board
+     * @param edge    the edge
+     * @param bank    the bank
      * @return the build road value
      */
     Response<Void> buildRoad(Player builder, Board board, Edge edge, Bank bank);
@@ -59,9 +59,9 @@ public interface ConstructionService {
      * Build watch tower.
      *
      * @param builder the builder
-     * @param board the board
-     * @param vertex the vertex
-     * @param bank the bank
+     * @param board   the board
+     * @param vertex  the vertex
+     * @param bank    the bank
      * @return the build watch tower value
      */
     Response<Void> buildWatchTower(Player builder, Board board, Vertex vertex, Bank bank);
@@ -70,8 +70,8 @@ public interface ConstructionService {
      * Upgrade lab.
      *
      * @param builder the builder
-     * @param board the board
-     * @param vertex the vertex
+     * @param board   the board
+     * @param vertex  the vertex
      * @return the upgrade lab value
      */
     Response<Void> upgradeLab(Player builder, Board board, Vertex vertex);

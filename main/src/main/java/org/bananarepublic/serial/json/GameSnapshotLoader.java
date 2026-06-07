@@ -118,7 +118,7 @@ public final class GameSnapshotLoader {
          * Constructs a new SaveLoadException.
          *
          * @param message the message
-         * @param cause the cause
+         * @param cause   the cause
          */
         public SaveLoadException(String message, Throwable cause) {
             super(message, cause);

@@ -36,7 +36,7 @@ public class DefaultTradeService implements TradeService {
      * Offer trade.
      *
      * @param proposer the proposer
-     * @param trade the trade
+     * @param trade    the trade
      * @return the offer trade value
      */
     @Override
@@ -66,8 +66,8 @@ public class DefaultTradeService implements TradeService {
      * Offer trade.
      *
      * @param proposer the proposer
-     * @param trade the trade
-     * @param bank the bank
+     * @param trade    the trade
+     * @param bank     the bank
      * @return the offer trade value
      */
     @Override
@@ -83,8 +83,8 @@ public class DefaultTradeService implements TradeService {
      * Counter trade.
      *
      * @param originalProposer the original proposer
-     * @param counter the counter
-     * @param proposer the proposer
+     * @param counter          the counter
+     * @param proposer         the proposer
      * @return the counter trade value
      */
     @Override
@@ -117,7 +117,7 @@ public class DefaultTradeService implements TradeService {
      * Accept trade.
      *
      * @param acceptor the acceptor
-     * @param trade the trade
+     * @param trade    the trade
      * @return the accept trade value
      */
     @Override
@@ -170,7 +170,7 @@ public class DefaultTradeService implements TradeService {
      * Accept trade.
      *
      * @param acceptor the acceptor
-     * @param trade the trade
+     * @param trade    the trade
      * @return the accept trade value
      */
     @Override
@@ -251,7 +251,7 @@ public class DefaultTradeService implements TradeService {
      * Reject trade.
      *
      * @param proposer the proposer
-     * @param trade the trade
+     * @param trade    the trade
      * @return the reject trade value
      */
     @Override
@@ -296,7 +296,7 @@ public class DefaultTradeService implements TradeService {
      * Validate positive resources.
      *
      * @param resources the resources
-     * @param label the label
+     * @param label     the label
      * @return the validate positive resources value
      */
     private Response<Void> validatePositiveResources(Map<ResourceType, Integer> resources, String label) {
@@ -314,9 +314,9 @@ public class DefaultTradeService implements TradeService {
     /**
      * Validate player can pay.
      *
-     * @param player the player
+     * @param player    the player
      * @param resources the resources
-     * @param label the label
+     * @param label     the label
      * @return the validate player can pay value
      */
     private Response<Void> validatePlayerCanPay(Player player, Map<ResourceType, Integer> resources, String label) {

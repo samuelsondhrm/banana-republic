@@ -33,7 +33,7 @@ public class ExampleCard implements DevelopmentCard {
     /**
      * Apply effect.
      *
-     * @param scope the scope
+     * @param scope  the scope
      * @param target the target
      */
     @Override

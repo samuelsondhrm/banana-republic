@@ -13,7 +13,8 @@ import org.bananarepublic.ui.util.CardUIHelper;
 import java.util.Map;
 
 /**
- * TradeResultPopupController represents the Trade result popup controller class.
+ * TradeResultPopupController represents the Trade result popup controller
+ * class.
  */
 public class TradeResultPopupController extends BaseController {
 
@@ -123,9 +124,9 @@ public class TradeResultPopupController extends BaseController {
     /**
      * Setup status.
      *
-     * @param title the title
+     * @param title   the title
      * @param message the message
-     * @param onOk the on ok
+     * @param onOk    the on ok
      */
     public void setupStatus(String title, String message, Runnable onOk) {
         this.onOk = onOk;
@@ -146,14 +147,14 @@ public class TradeResultPopupController extends BaseController {
     /**
      * Setup counter offer.
      *
-     * @param counterPlayerName the counter player name
+     * @param counterPlayerName     the counter player name
      * @param counterPlayerColorHex the counter player color hex
-     * @param myPlayerColorHex the my player color hex
-     * @param offer the offer
-     * @param want the want
-     * @param onAccept the on accept
-     * @param onReject the on reject
-     * @param onCounter the on counter
+     * @param myPlayerColorHex      the my player color hex
+     * @param offer                 the offer
+     * @param want                  the want
+     * @param onAccept              the on accept
+     * @param onReject              the on reject
+     * @param onCounter             the on counter
      */
     public void setupCounterOffer(String counterPlayerName,
             String counterPlayerColorHex,

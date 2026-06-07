@@ -46,7 +46,7 @@ public class GameUiActions {
         if (players != null && !players.isEmpty()) {
             vm.getLogbookViewModel().addEntry("Game started — Setup phase begins.");
             vm.getLogbookViewModel().addEntry(
-                players.get(0).nameProperty().get() + " places first.");
+                    players.get(0).nameProperty().get() + " places first.");
         }
     }
 
@@ -68,9 +68,9 @@ public class GameUiActions {
     /**
      * Execute bank trade.
      *
-     * @param vm the vm
+     * @param vm    the vm
      * @param offer the offer
-     * @param want the want
+     * @param want  the want
      */
     public void executeBankTrade(GameViewModel vm,
             java.util.Map<org.bananarepublic.api.domain.ResourceType, java.lang.Integer> offer,
@@ -83,11 +83,11 @@ public class GameUiActions {
     /**
      * Execute player trade.
      *
-     * @param vm the vm
-     * @param proposerName the proposer name
+     * @param vm            the vm
+     * @param proposerName  the proposer name
      * @param responderName the responder name
-     * @param offer the offer
-     * @param want the want
+     * @param offer         the offer
+     * @param want          the want
      */
     public void executePlayerTrade(GameViewModel vm, java.lang.String proposerName, java.lang.String responderName,
             java.util.Map<org.bananarepublic.api.domain.ResourceType, java.lang.Integer> offer,
@@ -99,8 +99,8 @@ public class GameUiActions {
     /**
      * Reject player trade.
      *
-     * @param vm the vm
-     * @param proposerName the proposer name
+     * @param vm            the vm
+     * @param proposerName  the proposer name
      * @param responderName the responder name
      */
     public void rejectPlayerTrade(GameViewModel vm, java.lang.String proposerName, java.lang.String responderName) {
@@ -110,11 +110,11 @@ public class GameUiActions {
     /**
      * Execute counter offer accept.
      *
-     * @param vm the vm
-     * @param proposerName the proposer name
+     * @param vm            the vm
+     * @param proposerName  the proposer name
      * @param responderName the responder name
-     * @param offer the offer
-     * @param want the want
+     * @param offer         the offer
+     * @param want          the want
      */
     public void executeCounterOfferAccept(GameViewModel vm, java.lang.String proposerName,
             java.lang.String responderName,
@@ -128,8 +128,8 @@ public class GameUiActions {
     /**
      * Reject counter offer.
      *
-     * @param vm the vm
-     * @param proposerName the proposer name
+     * @param vm            the vm
+     * @param proposerName  the proposer name
      * @param responderName the responder name
      */
     public void rejectCounterOffer(GameViewModel vm, java.lang.String proposerName, java.lang.String responderName) {
@@ -140,8 +140,8 @@ public class GameUiActions {
     /**
      * Log counter offer reply.
      *
-     * @param vm the vm
-     * @param proposerName the proposer name
+     * @param vm            the vm
+     * @param proposerName  the proposer name
      * @param responderName the responder name
      */
     public void logCounterOfferReply(GameViewModel vm, java.lang.String proposerName, java.lang.String responderName) {
@@ -151,7 +151,7 @@ public class GameUiActions {
     /**
      * Roll dice.
      *
-     * @param vm the vm
+     * @param vm       the vm
      * @param manualD1 the manual d1
      * @param manualD2 the manual d2
      */
@@ -187,7 +187,7 @@ public class GameUiActions {
     /**
      * Build post.
      *
-     * @param vm the vm
+     * @param vm       the vm
      * @param vertexId the vertex id
      */
     public void buildPost(GameViewModel vm, String vertexId) {
@@ -217,7 +217,7 @@ public class GameUiActions {
     /**
      * Build lab.
      *
-     * @param vm the vm
+     * @param vm       the vm
      * @param vertexId the vertex id
      */
     public void buildLab(GameViewModel vm, String vertexId) {
@@ -246,9 +246,9 @@ public class GameUiActions {
     /**
      * Build road.
      *
-     * @param vm the vm
+     * @param vm            the vm
      * @param startVertexId the start vertex id
-     * @param endVertexId the end vertex id
+     * @param endVertexId   the end vertex id
      */
     public void buildRoad(GameViewModel vm, String startVertexId, String endVertexId) {
         try {
@@ -313,7 +313,7 @@ public class GameUiActions {
     /**
      * Move robber.
      *
-     * @param vm the vm
+     * @param vm         the vm
      * @param targetTile the target tile
      */
     public void moveRobber(GameViewModel vm, Tile targetTile) {
@@ -350,7 +350,7 @@ public class GameUiActions {
     /**
      * Steal from.
      *
-     * @param vm the vm
+     * @param vm             the vm
      * @param targetPlayerId the target player id
      */
     public void stealFrom(GameViewModel vm, int targetPlayerId) {
@@ -379,7 +379,7 @@ public class GameUiActions {
     /**
      * Can place post at.
      *
-     * @param vm the vm
+     * @param vm     the vm
      * @param vertex the vertex
      * @return the can place post at value
      */
@@ -392,7 +392,7 @@ public class GameUiActions {
     /**
      * Can place lab at.
      *
-     * @param vm the vm
+     * @param vm     the vm
      * @param vertex the vertex
      * @return the can place lab at value
      */
@@ -405,7 +405,7 @@ public class GameUiActions {
     /**
      * Can place road at.
      *
-     * @param vm the vm
+     * @param vm   the vm
      * @param edge the edge
      * @return the can place road at value
      */

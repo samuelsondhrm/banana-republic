@@ -81,7 +81,7 @@ public class TradePopupController extends BaseController {
          * On trade to bank.
          *
          * @param offer the offer
-         * @param want the want
+         * @param want  the want
          */
         void onTradeToBank(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want);
 
@@ -89,7 +89,7 @@ public class TradePopupController extends BaseController {
          * On trade to player.
          *
          * @param offer the offer
-         * @param want the want
+         * @param want  the want
          */
         void onTradeToPlayer(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want);
 
@@ -102,7 +102,7 @@ public class TradePopupController extends BaseController {
     /**
      * Init.
      *
-     * @param gameVM the game vm
+     * @param gameVM   the game vm
      * @param callback the callback
      */
     public void init(GameViewModel gameVM, TradeCallback callback) {
@@ -361,9 +361,9 @@ public class TradePopupController extends BaseController {
     /**
      * Adjust selection.
      *
-     * @param map the map
-     * @param type the type
-     * @param delta the delta
+     * @param map    the map
+     * @param type   the type
+     * @param delta  the delta
      * @param maxVal the max val
      */
     private void adjustSelection(Map<ResourceType, Integer> map, ResourceType type, int delta, int maxVal) {

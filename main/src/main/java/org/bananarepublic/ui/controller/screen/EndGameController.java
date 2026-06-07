@@ -237,12 +237,12 @@ public class EndGameController {
         /**
          * Constructs a new PlayerScore.
          *
-         * @param playerName the player name
-         * @param colorHex the color hex
-         * @param posPantau the pos pantau
+         * @param playerName   the player name
+         * @param colorHex     the color hex
+         * @param posPantau    the pos pantau
          * @param laboratorium the laboratorium
          * @param kartuSpesial the kartu spesial
-         * @param poinRahasia the poin rahasia
+         * @param poinRahasia  the poin rahasia
          */
         public PlayerScore(String playerName, String colorHex, int posPantau, int laboratorium, int kartuSpesial,
                 int poinRahasia) {

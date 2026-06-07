@@ -133,9 +133,9 @@ public class DefaultConstructionService implements ConstructionService {
      * Build road.
      *
      * @param builder the builder
-     * @param b the b
-     * @param e the e
-     * @param bank the bank
+     * @param b       the b
+     * @param e       the e
+     * @param bank    the bank
      * @return the build road value
      */
     @Override
@@ -204,9 +204,9 @@ public class DefaultConstructionService implements ConstructionService {
      * Build watch tower.
      *
      * @param builder the builder
-     * @param b the b
-     * @param v the v
-     * @param bank the bank
+     * @param b       the b
+     * @param v       the v
+     * @param bank    the bank
      * @return the build watch tower value
      */
     @Override
@@ -271,8 +271,8 @@ public class DefaultConstructionService implements ConstructionService {
      * Upgrade lab.
      *
      * @param builder the builder
-     * @param b the b
-     * @param v the v
+     * @param b       the b
+     * @param v       the v
      * @return the upgrade lab value
      */
     @Override
@@ -301,9 +301,9 @@ public class DefaultConstructionService implements ConstructionService {
     /**
      * Distribute initial resources.
      *
-     * @param builder the builder
+     * @param builder    the builder
      * @param secondPost the second post
-     * @param bank the bank
+     * @param bank       the bank
      */
     private void distributeInitialResources(Player builder, Vertex secondPost, Bank bank) {
         for (Tile tile : state.getConcreteBoard().getAdjacentTiles(secondPost)) {

@@ -60,7 +60,7 @@ public class PlayerCardController {
     /**
      * Bind.
      *
-     * @param pvm the pvm
+     * @param pvm                     the pvm
      * @param currentPlayerIdProperty the current player id property
      */
     public void bind(PlayerViewModel pvm, javafx.beans.property.IntegerProperty currentPlayerIdProperty) {

@@ -69,7 +69,7 @@ public final class PluginLoader {
     /**
      * Load plugin.
      *
-     * @param jarFile the jar file
+     * @param jarFile         the jar file
      * @param pluginInterface the plugin interface
      * @return the load plugin value
      * @throws Exception if an error occurs

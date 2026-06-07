@@ -34,8 +34,8 @@ public class PopupManager {
     /**
      * Constructs a new PopupManager.
      *
-     * @param rootPane the root pane
-     * @param gameVM the game vm
+     * @param rootPane      the root pane
+     * @param gameVM        the game vm
      * @param playerHandBox the player hand box
      */
     public PopupManager(StackPane rootPane, GameViewModel gameVM, javafx.scene.layout.HBox playerHandBox) {
@@ -47,10 +47,10 @@ public class PopupManager {
     /**
      * Show turn transition.
      *
-     * @param msg the msg
-     * @param name the name
+     * @param msg      the msg
+     * @param name     the name
      * @param colorHex the color hex
-     * @param onReady the on ready
+     * @param onReady  the on ready
      */
     public void showTurnTransition(String msg, String name, String colorHex, Runnable onReady) {
         try {
@@ -223,7 +223,7 @@ public class PopupManager {
      * Checks if the player capable of trading.
      *
      * @param player the player
-     * @param want the want
+     * @param want   the want
      * @return the is player capable of trading value
      */
     private boolean isPlayerCapableOfTrading(PlayerViewModel player, Map<ResourceType, Integer> want) {
@@ -242,8 +242,8 @@ public class PopupManager {
     /**
      * Show player select popup.
      *
-     * @param offer the offer
-     * @param want the want
+     * @param offer          the offer
+     * @param want           the want
      * @param capablePlayers the capable players
      */
     private void showPlayerSelectPopup(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want,
@@ -275,12 +275,12 @@ public class PopupManager {
     /**
      * Show trade incoming popup.
      *
-     * @param proposerName the proposer name
-     * @param responderName the responder name
+     * @param proposerName      the proposer name
+     * @param responderName     the responder name
      * @param responderColorHex the responder color hex
-     * @param offer the offer
-     * @param want the want
-     * @param targetPlayer the target player
+     * @param offer             the offer
+     * @param want              the want
+     * @param targetPlayer      the target player
      */
     private void showTradeIncomingPopup(String proposerName, String responderName, String responderColorHex,
             Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want,
@@ -335,10 +335,10 @@ public class PopupManager {
     /**
      * Show counter offer popup.
      *
-     * @param counterPlayer the counter player
-     * @param initialWantByProposer the initial want by proposer
+     * @param counterPlayer          the counter player
+     * @param initialWantByProposer  the initial want by proposer
      * @param initialOfferByProposer the initial offer by proposer
-     * @param proposerName the proposer name
+     * @param proposerName           the proposer name
      */
     private void showCounterOfferPopup(PlayerViewModel counterPlayer,
             Map<ResourceType, Integer> initialWantByProposer,
@@ -380,9 +380,9 @@ public class PopupManager {
     /**
      * Show trade result popup.
      *
-     * @param title the title
+     * @param title   the title
      * @param message the message
-     * @param onOk the on ok
+     * @param onOk    the on ok
      */
     private void showTradeResultPopup(String title, String message, Runnable onOk) {
         try {
@@ -401,13 +401,13 @@ public class PopupManager {
     /**
      * Show trade result popup with counter offer.
      *
-     * @param counterPlayerName the counter player name
+     * @param counterPlayerName     the counter player name
      * @param counterPlayerColorHex the counter player color hex
-     * @param myPlayerColorHex the my player color hex
-     * @param offer the offer
-     * @param want the want
-     * @param proposerName the proposer name
-     * @param responderName the responder name
+     * @param myPlayerColorHex      the my player color hex
+     * @param offer                 the offer
+     * @param want                  the want
+     * @param proposerName          the proposer name
+     * @param responderName         the responder name
      */
     private void showTradeResultPopupWithCounterOffer(String counterPlayerName,
             String counterPlayerColorHex,

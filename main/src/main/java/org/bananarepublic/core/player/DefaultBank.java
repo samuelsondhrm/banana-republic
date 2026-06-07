@@ -36,7 +36,7 @@ public class DefaultBank implements Bank {
     /**
      * Checks if the resource.
      *
-     * @param type the type
+     * @param type   the type
      * @param amount the amount
      * @return the has resource value
      */
@@ -48,7 +48,7 @@ public class DefaultBank implements Bank {
     /**
      * Take resource.
      *
-     * @param type the type
+     * @param type   the type
      * @param amount the amount
      */
     @Override
@@ -62,7 +62,7 @@ public class DefaultBank implements Bank {
     /**
      * Return resource.
      *
-     * @param type the type
+     * @param type   the type
      * @param amount the amount
      */
     @Override
@@ -116,7 +116,7 @@ public class DefaultBank implements Bank {
     /**
      * Gets the trade ratio.
      *
-     * @param player the player
+     * @param player  the player
      * @param offered the offered
      * @return the get trade ratio value
      */

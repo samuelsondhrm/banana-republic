@@ -83,7 +83,7 @@ public interface Player {
     /**
      * Add resource.
      *
-     * @param type the type
+     * @param type   the type
      * @param amount the amount
      */
     void addResource(ResourceType type, int amount);
@@ -91,7 +91,7 @@ public interface Player {
     /**
      * Remove resource.
      *
-     * @param type the type
+     * @param type   the type
      * @param amount the amount
      */
     void removeResource(ResourceType type, int amount);

@@ -186,8 +186,8 @@ public class DefaultBoard implements Board {
     /**
      * Require count.
      *
-     * @param counts the counts
-     * @param type the type
+     * @param counts   the counts
+     * @param type     the type
      * @param expected the expected
      */
     private void requireCount(Map<Tile.Type, Integer> counts, Tile.Type type, int expected) {

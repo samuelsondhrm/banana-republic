@@ -40,10 +40,10 @@ public final class GameEngineFactory {
     /**
      * Restore.
      *
-     * @param board the board
+     * @param board   the board
      * @param players the players
-     * @param bank the bank
-     * @param deck the deck
+     * @param bank    the bank
+     * @param deck    the deck
      * @return the restore value
      */
     public static GameEngine restore(
@@ -97,7 +97,7 @@ public final class GameEngineFactory {
         /**
          * Constructs a new CardEffectScopeAdapter.
          *
-         * @param data the data
+         * @param data          the data
          * @param robberService the robber service
          */
         CardEffectScopeAdapter(GameData data, RobberService robberService) {
@@ -138,7 +138,7 @@ public final class GameEngineFactory {
          * Move purple nimon.
          *
          * @param player the player
-         * @param board the board
+         * @param board  the board
          * @param target the target
          * @return the move purple nimon value
          */

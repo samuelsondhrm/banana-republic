@@ -89,7 +89,7 @@ public class DiscardPopupController {
     /**
      * Init.
      *
-     * @param player the player
+     * @param player   the player
      * @param callback the callback
      */
     public void init(PlayerViewModel player, DiscardCallback callback) {
@@ -185,9 +185,9 @@ public class DiscardPopupController {
     /**
      * Create card node.
      *
-     * @param type the type
+     * @param type       the type
      * @param isHandDeck the is hand deck
-     * @param count the count
+     * @param count      the count
      * @return the create card node value
      */
     private Node createCardNode(ResourceType type, boolean isHandDeck, int count) {
