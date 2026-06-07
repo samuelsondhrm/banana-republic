@@ -223,8 +223,6 @@ public class CounterOfferPopupController extends BaseController {
         return counterPlayer.getResourceCount(type);
     }
 
-
-
     private void adjustSelection(Map<ResourceType, Integer> map, ResourceType type, int delta, int maxVal) {
         int current = map.getOrDefault(type, 0);
         int next = current + delta;

@@ -21,6 +21,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import org.bananarepublic.api.model.GameState;
+import org.bananarepublic.core.game.DefaultGameSetup;
 import org.bananarepublic.core.game.GameContext;
 
 public class PlayerSettingsController extends BaseController {
@@ -181,11 +182,10 @@ public class PlayerSettingsController extends BaseController {
                     (int) (fxColors[i].getRed() * 255),
                     (int) (fxColors[i].getGreen() * 255),
                     (int) (fxColors[i].getBlue() * 255));
-            String colorName = CardUIHelper.getColorName(hex);
-            configs.add(new DefaultGameSetup.PlayerConfig(names[i], hex, colorName, types[i]));
+            configs.add(new DefaultGameSetup.PlayerConfig(i, names[i], hex, types[i]));
         }
 
-        GameState gameState = new GameContext(new DefaultGameSetup(configs));
+        GameState gameState = new GameContext(new DefaultGameSetup(configs, new java.util.Random().nextLong()));
         GameViewModel gvm = new GameViewModel(gameState);
         gvm.initializeBotStrategies(configs);
         AppSession.getInstance().setGameViewModel(gvm);

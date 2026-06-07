@@ -20,7 +20,7 @@ import org.bananarepublic.core.game.GameContext;
 import java.util.List;
 import java.util.Map;
 import java.io.File;
-import org.bananarepublic.controller.DefaultGameSetup.PlayerConfig;
+import org.bananarepublic.core.game.DefaultGameSetup.PlayerConfig;
 import org.bananarepublic.api.model.PlayerStrategy;
 import org.bananarepublic.loader.PluginLoader;
 
