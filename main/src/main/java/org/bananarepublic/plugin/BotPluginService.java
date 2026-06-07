@@ -27,7 +27,7 @@ public final class BotPluginService {
                 continue;
             }
             try {
-                strategies.put(i, loadStrategy(config.type()));
+                strategies.put(config.id(), loadStrategy(config.type()));
             } catch (Exception e) {
                 System.err.println("Failed to load bot strategy for player " + config.name() + ": " + e.getMessage());
             }
