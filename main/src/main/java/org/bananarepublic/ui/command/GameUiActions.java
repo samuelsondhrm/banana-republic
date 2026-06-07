@@ -75,7 +75,9 @@ public class GameUiActions {
     public void executeBankTrade(GameViewModel vm,
             java.util.Map<org.bananarepublic.api.domain.ResourceType, java.lang.Integer> offer,
             java.util.Map<org.bananarepublic.api.domain.ResourceType, java.lang.Integer> want) {
-        // Real mode bank trade execution when implemented in the engine
+        org.bananarepublic.api.domain.TradeOffer tradeOffer = new org.bananarepublic.api.domain.TradeOffer(offer, want);
+        Response<Void> res = vm.acceptTrade(vm.getEngine().getBank(), tradeOffer);
+        vm.getLogbookViewModel().addEntry(res.message());
     }
 
     /**
