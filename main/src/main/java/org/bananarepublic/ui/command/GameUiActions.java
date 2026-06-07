@@ -42,20 +42,12 @@ public class GameUiActions {
                 vm.getTimer().start();
             }
         }
-        vm.getLogbookViewModel().addEntry("Roll dice to determine starting turn order:");
         List<PlayerViewModel> players = vm.getPlayerViewModels();
         if (players != null && !players.isEmpty()) {
-            int currentRoll = 12;
-            java.util.Random rnd = new java.util.Random();
-            for (int i = 0; i < players.size(); i++) {
-                PlayerViewModel p = players.get(i);
-                int roll = currentRoll - rnd.nextInt(2);
-                currentRoll = roll - 1;
-                vm.getLogbookViewModel().addEntry("  - " + p.nameProperty().get() + " rolled a " + roll);
-            }
-            vm.getLogbookViewModel().addEntry(" " + players.get(0).nameProperty().get() + " goes first!");
+            vm.getLogbookViewModel().addEntry("Game started — Setup phase begins.");
+            vm.getLogbookViewModel().addEntry(
+                players.get(0).nameProperty().get() + " places first.");
         }
-        vm.getLogbookViewModel().addEntry("Game started");
     }
 
     /**
