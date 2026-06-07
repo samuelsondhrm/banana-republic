@@ -5,16 +5,15 @@ import org.bananarepublic.api.model.Player;
 import org.bananarepublic.api.model.ResourceType;
 import org.bananarepublic.api.model.Response;
 import org.bananarepublic.api.model.TradeOffer;
-import org.bananarepublic.api.model.TradeState;
 
 import java.util.Map;
 
-public class ConcreteTrade implements TradeState {
-    private final GameContextState state;
+public class ConcreteTrade implements TradeService {
+    private final GameData state;
 
     private Player activeProposer = null;
 
-    public ConcreteTrade(GameContextState state) {
+    public ConcreteTrade(GameData state) {
         this.state = state;
     }
 

@@ -3,15 +3,14 @@ package org.bananarepublic.core.game;
 import org.bananarepublic.api.model.Player;
 import org.bananarepublic.api.model.Response;
 import org.bananarepublic.api.game.Achievement;
-import org.bananarepublic.api.game.Turn;
 
 import java.util.Optional;
 
-public class ConcreteTurn implements Turn {
-    private final GameContextState state;
+public class ConcreteTurn implements TurnService {
+    private final GameData state;
     private final Achievement achievement;
 
-    public ConcreteTurn(GameContextState state, Achievement achievement) {
+    public ConcreteTurn(GameData state, Achievement achievement) {
         this.state = state;
         this.achievement = achievement;
     }

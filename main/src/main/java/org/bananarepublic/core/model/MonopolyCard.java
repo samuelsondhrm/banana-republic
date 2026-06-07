@@ -1,6 +1,6 @@
 package org.bananarepublic.core.model;
 
-import org.bananarepublic.api.model.CardEffectContext;
+import org.bananarepublic.api.model.CardEffectScope;
 import org.bananarepublic.api.model.DevelopmentCard;
 import org.bananarepublic.api.model.Player;
 import org.bananarepublic.api.model.ResourceType;
@@ -26,13 +26,13 @@ public class MonopolyCard implements DevelopmentCard {
     }
 
     @Override
-    public void applyEffect(CardEffectContext ctx, Player target) {
+    public void applyEffect(CardEffectScope scope, Player target) {
         // Find which resource type is most abundant among all OTHER players
         ResourceType selectedType = ResourceType.WOOD;
         int maxFound = -1;
         for (ResourceType type : ResourceType.values()) {
             int currentTotal = 0;
-            for (Player p : ctx.getAllPlayers()) {
+            for (Player p : scope.view().getAllPlayers()) {
                 if (!p.equals(target)) {
                     currentTotal += p.getResourceCount(type);
                 }
@@ -44,7 +44,7 @@ public class MonopolyCard implements DevelopmentCard {
         }
 
         // Steal all resources of selectedType from other players
-        for (Player p : ctx.getAllPlayers()) {
+        for (Player p : scope.view().getAllPlayers()) {
             if (!p.equals(target)) {
                 int count = p.getResourceCount(selectedType);
                 if (count > 0) {

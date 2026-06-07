@@ -7,17 +7,16 @@ import org.bananarepublic.api.model.DiceResult;
 import org.bananarepublic.api.model.Player;
 import org.bananarepublic.api.model.ResourceType;
 import org.bananarepublic.api.model.Response;
-import org.bananarepublic.api.game.Production;
 
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class ConcreteProduction implements Production {
-    private final GameContextState state;
+public class ConcreteProduction implements ProductionService {
+    private final GameData state;
 
-    public ConcreteProduction(GameContextState state) {
+    public ConcreteProduction(GameData state) {
         this.state = state;
     }
 

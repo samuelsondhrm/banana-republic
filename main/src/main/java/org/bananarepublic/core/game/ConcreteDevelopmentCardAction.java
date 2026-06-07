@@ -1,22 +1,21 @@
 package org.bananarepublic.core.game;
 
-import org.bananarepublic.api.model.CardEffectContext;
+import org.bananarepublic.api.model.CardEffectScope;
 import org.bananarepublic.api.model.DevelopmentCard;
 import org.bananarepublic.api.model.Player;
 import org.bananarepublic.api.model.ResourceType;
 import org.bananarepublic.api.model.Response;
-import org.bananarepublic.api.game.DevelopmentCardAction;
 import org.bananarepublic.core.model.VictoryPointCard;
 
 import java.util.List;
 
-public class ConcreteDevelopmentCardAction implements DevelopmentCardAction {
-    private final GameContextState state;
-    private final CardEffectContext cardEffectContext;
+public class ConcreteDevelopmentCardAction implements DevelopmentCardService {
+    private final GameData state;
+    private final CardEffectScope cardEffectScope;
 
-    public ConcreteDevelopmentCardAction(GameContextState state, CardEffectContext cardEffectContext) {
+    public ConcreteDevelopmentCardAction(GameData state, CardEffectScope cardEffectScope) {
         this.state = state;
-        this.cardEffectContext = cardEffectContext;
+        this.cardEffectScope = cardEffectScope;
     }
 
     @Override
@@ -60,7 +59,7 @@ public class ConcreteDevelopmentCardAction implements DevelopmentCardAction {
 
         state.setPlayedDevCardThisTurn(true);
         user.removeCard(card);
-        card.applyEffect(cardEffectContext, user);
+        card.applyEffect(cardEffectScope, user);
 
         return Response.ok("Development card used successfully");
     }

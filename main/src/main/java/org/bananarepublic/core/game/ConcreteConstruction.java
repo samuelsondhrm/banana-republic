@@ -10,18 +10,16 @@ import org.bananarepublic.api.model.Player;
 import org.bananarepublic.api.model.ResourceType;
 import org.bananarepublic.api.model.Response;
 import org.bananarepublic.api.model.Structure;
-import org.bananarepublic.api.game.Construction;
 
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
 
-public class ConcreteConstruction implements Construction {
-    private final GameContextState state;
-    private final Map<Integer, Vertex> secondWatchTowerVertices = new HashMap<>();
+public class ConcreteConstruction implements ConstructionService {
+    private final GameData state;
 
-    public ConcreteConstruction(GameContextState state) {
+    public ConcreteConstruction(GameData state) {
         this.state = state;
     }
 

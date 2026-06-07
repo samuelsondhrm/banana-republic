@@ -7,16 +7,15 @@ import org.bananarepublic.api.board.Vertex;
 import org.bananarepublic.api.model.Player;
 import org.bananarepublic.api.model.ResourceType;
 import org.bananarepublic.api.model.Response;
-import org.bananarepublic.api.game.Robber;
 import org.bananarepublic.core.board.ConcreteBoard;
 
 import java.util.List;
 import java.util.Map;
 
-public class ConcreteRobber implements Robber {
-    private final GameContextState state;
+public class ConcreteRobber implements RobberService {
+    private final GameData state;
 
-    public ConcreteRobber(GameContextState state) {
+    public ConcreteRobber(GameData state) {
         this.state = state;
     }
 

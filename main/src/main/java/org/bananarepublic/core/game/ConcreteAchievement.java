@@ -1,17 +1,16 @@
 package org.bananarepublic.core.game;
 
 import org.bananarepublic.api.model.Player;
-import org.bananarepublic.api.game.Achievement;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class ConcreteAchievement implements Achievement {
-    private final GameContextState state;
+public class ConcreteAchievement implements AchievementService {
+    private final GameData state;
     private int trackedLongestRoadLength = 0;
 
-    public ConcreteAchievement(GameContextState state) {
+    public ConcreteAchievement(GameData state) {
         this.state = state;
     }
 

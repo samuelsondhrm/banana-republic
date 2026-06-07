@@ -1,6 +1,6 @@
 package org.bananarepublic.core.model;
 
-import org.bananarepublic.api.model.CardEffectContext;
+import org.bananarepublic.api.model.CardEffectScope;
 import org.bananarepublic.api.model.DevelopmentCard;
 import org.bananarepublic.api.model.Player;
 
@@ -31,7 +31,7 @@ public enum StandardDevCard implements DevelopmentCard {
     }
 
     @Override
-    public void applyEffect(CardEffectContext ctx, Player target) {
+    public void applyEffect(CardEffectScope scope, Player target) {
         // Card-specific effects are handled by the game engine when played.
     }
 

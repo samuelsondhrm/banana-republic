@@ -1,6 +1,6 @@
 package org.bananarepublic.core.model;
 
-import org.bananarepublic.api.model.CardEffectContext;
+import org.bananarepublic.api.model.CardEffectScope;
 import org.bananarepublic.api.model.DevelopmentCard;
 import org.bananarepublic.api.model.Player;
 import org.bananarepublic.api.model.ResourceType;
@@ -26,16 +26,16 @@ public class RoadBuildingCard implements DevelopmentCard {
     }
 
     @Override
-    public void applyEffect(CardEffectContext ctx, Player target) {
+    public void applyEffect(CardEffectScope scope, Player target) {
         // Add 2 WOOD and 2 BRICK from bank if available, otherwise add directly
         for (int i = 0; i < 2; i++) {
-            if (ctx.getBank().hasResource(ResourceType.WOOD, 1)) {
-                ctx.getBank().takeResource(ResourceType.WOOD, 1);
+            if (scope.bank().hasResource(ResourceType.WOOD, 1)) {
+                scope.bank().takeResource(ResourceType.WOOD, 1);
             }
             target.addResource(ResourceType.WOOD, 1);
 
-            if (ctx.getBank().hasResource(ResourceType.BRICK, 1)) {
-                ctx.getBank().takeResource(ResourceType.BRICK, 1);
+            if (scope.bank().hasResource(ResourceType.BRICK, 1)) {
+                scope.bank().takeResource(ResourceType.BRICK, 1);
             }
             target.addResource(ResourceType.BRICK, 1);
         }

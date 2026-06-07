@@ -1,6 +1,6 @@
 package org.bananarepublic.core.model;
 
-import org.bananarepublic.api.model.CardEffectContext;
+import org.bananarepublic.api.model.CardEffectScope;
 import org.bananarepublic.api.model.DevelopmentCard;
 import org.bananarepublic.api.model.Player;
 
@@ -25,7 +25,7 @@ public class VictoryPointCard implements DevelopmentCard {
     }
 
     @Override
-    public void applyEffect(CardEffectContext ctx, Player target) {
+    public void applyEffect(CardEffectScope scope, Player target) {
         // Passive effect
     }
 }
