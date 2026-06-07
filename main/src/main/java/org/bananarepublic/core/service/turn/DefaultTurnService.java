@@ -97,7 +97,7 @@ public class DefaultTurnService implements TurnService {
     @Override
     public Optional<Player> getWinner() {
         for (Player player : state.getPlayers()) {
-            if (player.getSecretPoints() >= 10) {
+            if (player.getPublicPoints() + player.getSecretPoints() >= 10) {
                 return Optional.of(player);
             }
         }

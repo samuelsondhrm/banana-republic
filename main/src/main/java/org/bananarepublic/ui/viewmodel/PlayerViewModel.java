@@ -257,6 +257,6 @@ public class PlayerViewModel {
      * @return the get total vp value
      */
     public int getTotalVp() {
-        return corePlayer.getSecretPoints();
+        return corePlayer.getPublicPoints() + corePlayer.getSecretPoints();
     }
 }

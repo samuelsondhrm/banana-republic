@@ -154,6 +154,45 @@ class GameTest {
     }
 
     /**
+     * Victory point calculations and winner checks work correctly with secret points.
+     */
+    @Test
+    void secretPointsAndWinnerCalculation() {
+        GameEngine game = newGame(2);
+        Player p1 = game.getPlayers().get(0);
+
+        // Initially 0 public points (no structures) and 0 secret points
+        assertEquals(0, p1.getPublicPoints());
+        assertEquals(0, p1.getSecretPoints());
+        assertFalse(game.getWinner().isPresent());
+
+        // Add structures (1 watch tower = 1 point)
+        Structure wt = new Structure(Structure.Type.WATCH_TOWER, p1, null);
+        p1.addStructure(wt);
+        assertEquals(1, p1.getPublicPoints());
+        assertEquals(0, p1.getSecretPoints());
+
+        // Add secret victory point card
+        p1.addCard(org.bananarepublic.core.card.VictoryPointCard.INSTANCE);
+        assertEquals(1, p1.getPublicPoints());
+        assertEquals(1, p1.getSecretPoints());
+
+        // Should not win yet (total is 2)
+        assertFalse(game.getWinner().isPresent());
+
+        // Bring total points to 10: 9 public points + 1 secret point
+        for (int i = 0; i < 8; i++) {
+            p1.addStructure(new Structure(Structure.Type.WATCH_TOWER, p1, null));
+        }
+        assertEquals(9, p1.getPublicPoints());
+        assertEquals(1, p1.getSecretPoints());
+
+        // P1 should now be the winner
+        assertTrue(game.getWinner().isPresent());
+        assertEquals(p1, game.getWinner().get());
+    }
+
+    /**
      * Purple nimon can only rob adjacent players.
      */
     @Test
