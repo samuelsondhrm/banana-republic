@@ -41,14 +41,9 @@ public class ConcreteProduction implements Production {
 
     @Override
     public Response<Void> gatherResource(int diceNumber, Board board) {
-        if (diceNumber == 7)
+        if (diceNumber == 7) {
             return Response.err("Harusnya pindahin pencuri bang");
-        // TODO: handle case diceNumber = 7
-        // Pikir: apakah viewmodel/controller yg validasi trus manggil movePurpleNimon,
-        // atau kita yg handle di sini dan panggil itu?
-        // Note: perhatikan bahwa kita perlu prompt ke user mau dipindah ke mana
-        // Bisa utilization Response.err, kasih error code buat call itu atau buat
-        // mediator baru
+        }
 
         List<Tile> tiles = board.getTiles().stream()
                 .filter(tile -> tile.number() == diceNumber && !tile.hasPurpleNimon())
@@ -68,35 +63,34 @@ public class ConcreteProduction implements Production {
             }
         }
 
-        // Handle bank shortage
-        for (Map.Entry<ResourceType, Integer> entry : resourcesToGive.entrySet()) {
-            if (!state.getBank().hasResource(entry.getKey(), entry.getValue())) {
+        // Handle bank shortage per resource type independently to prevent early return bugs
+        boolean hasShortage = false;
+        StringBuilder warningMsg = new StringBuilder();
+
+        for (ResourceType resourceType : ResourceType.values()) {
+            int required = resourcesToGive.getOrDefault(resourceType, 0);
+            if (required == 0) continue;
+
+            if (!state.getBank().hasResource(resourceType, required)) {
+                hasShortage = true;
                 List<Player> affectedPlayers = tiles.stream()
+                        .filter(tile -> tile.type().toResource() == resourceType)
                         .flatMap(tile -> board.getVertices(tile).stream())
                         .filter(vertex -> vertex.getStructure() != null)
                         .map(vertex -> vertex.getStructure().getOwner())
                         .distinct()
-                        .collect(Collectors.toList());
-
-                // TODO: BUG FIX
-                // Kalau begini, nanti bisa jadi ada resource lain yang ga kekasih karena early
-                // return.
-                // Contoh: Bank ada 3 Wood, 6 Banana, roll dice 2 (ada 3 player), harus ngasih 6
-                // per player
-                // Ketika iterasi sampai di 4 Wood bakal early return, tapi 6 banana harusnya
-                // dikasih
-                // Solusi: break/kasih boolean. Jangan lupa di Response.err kasih keterangan
+                        .toList();
 
                 if (affectedPlayers.size() > 1) {
-                    return Response.err("Bank does not have enough resources to distribute");
+                    // Multiple players affected: no one gets this resource type
+                    resourcesToGive.put(resourceType, 0);
+                    warningMsg.append("Shortage of ").append(resourceType).append(": no one receives it. ");
+                } else if (affectedPlayers.size() == 1) {
+                    // Only one player affected: they get as much as the bank has
+                    int available = state.getBank().getResourceCount(resourceType);
+                    resourcesToGive.put(resourceType, available);
+                    warningMsg.append("Shortage of ").append(resourceType).append(": player only receives ").append(available).append(". ");
                 }
-
-                // Give as much as bank has
-                for (Map.Entry<ResourceType, Integer> resourceEntry : resourcesToGive.entrySet()) {
-                    int available = state.getBank().getResourceCount(resourceEntry.getKey());
-                    resourceEntry.setValue(Math.max(available, 0));
-                }
-                break;
             }
         }
 
@@ -120,6 +114,9 @@ public class ConcreteProduction implements Production {
             }
         }
 
+        if (hasShortage) {
+            return Response.ok(warningMsg.toString().trim());
+        }
         return Response.ok("Resources gathered successfully");
     }
 }
