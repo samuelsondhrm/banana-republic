@@ -10,6 +10,11 @@ import org.bananarepublic.core.board.DefaultBoardGenerator;
 import org.bananarepublic.core.model.ConcretePlayer;
 import java.util.*;
 
+import org.bananarepublic.core.model.KnightCard;
+import org.bananarepublic.core.model.MonopolyCard;
+import org.bananarepublic.core.model.RoadBuildingCard;
+import org.bananarepublic.core.model.VictoryPointCard;
+
 public class DefaultGameSetup implements GameSetup {
 
     public record PlayerConfig(String name, String colorHex, String colorName, String type) {
@@ -31,8 +36,10 @@ public class DefaultGameSetup implements GameSetup {
     @Override
     public List<Player> setupPlayers(Board board) {
         List<Player> players = new ArrayList<>();
-        for (int i = 0; i < configs.size(); i++) {
-            PlayerConfig cfg = configs.get(i);
+        List<PlayerConfig> shuffled = new ArrayList<>(configs);
+        Collections.shuffle(shuffled, new Random(seed));
+        for (int i = 0; i < shuffled.size(); i++) {
+            PlayerConfig cfg = shuffled.get(i);
             players.add(new ConcretePlayer(i, cfg.name(), cfg.colorHex(), (ConcreteBoard) board));
         }
         return players;
@@ -40,6 +47,25 @@ public class DefaultGameSetup implements GameSetup {
 
     @Override
     public List<DevelopmentCard> setupDevelopmentCards() {
-        return new ArrayList<>(); // card plugin loaded separately
+        List<DevelopmentCard> deck = new ArrayList<>();
+        // Add 14 Knights
+        for (int i = 0; i < 14; i++) {
+            deck.add(KnightCard.INSTANCE);
+        }
+        // Add 3 Monopoly
+        for (int i = 0; i < 3; i++) {
+            deck.add(MonopolyCard.INSTANCE);
+        }
+        // Add 3 Road Building
+        for (int i = 0; i < 3; i++) {
+            deck.add(RoadBuildingCard.INSTANCE);
+        }
+        // Add 5 Victory Points
+        for (int i = 0; i < 5; i++) {
+            deck.add(VictoryPointCard.INSTANCE);
+        }
+        // Shuffle using the seed
+        Collections.shuffle(deck, new Random(seed));
+        return deck;
     }
 }
