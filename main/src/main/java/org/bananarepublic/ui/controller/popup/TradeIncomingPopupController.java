@@ -10,8 +10,8 @@ import org.bananarepublic.ui.util.CardUIHelper;
 import java.util.Map;
 
 /**
- * TradeIncomingPopupController represents the Trade incoming popup controller
- * class.
+ * Controller for the popup shown to an inactive player when a domestic trade
+ * offer needs a response.
  */
 public class TradeIncomingPopupController extends BaseController {
     /**
@@ -21,53 +21,53 @@ public class TradeIncomingPopupController extends BaseController {
     }
 
     /**
-     * The root pane.
+     * Popup root used for closing/removal.
      */
     @FXML
     private StackPane rootPane;
     /**
-     * The proposer player circle.
+     * Color marker for the player proposing the trade.
      */
     @FXML
     private StackPane proposerPlayerCircle;
     /**
-     * The responder player circle.
+     * Color marker for the player responding to the trade.
      */
     @FXML
     private StackPane responderPlayerCircle;
     /**
-     * The offer box.
+     * Container for resources offered by the proposer.
      */
     @FXML
     private HBox offerBox;
     /**
-     * The want box.
+     * Container for resources requested by the proposer.
      */
     @FXML
     private HBox wantBox;
     /**
-     * The edit btn.
+     * Button for opening a counter-offer flow.
      */
     @FXML
     private Button editBtn;
     /**
-     * The reject btn.
+     * Button for rejecting the incoming trade.
      */
     @FXML
     private Button rejectBtn;
     /**
-     * The accept btn.
+     * Button for accepting the incoming trade.
      */
     @FXML
     private Button acceptBtn;
 
     /**
-     * The callback.
+     * Callback receiving the chosen trade response.
      */
     private IncomingTradeCallback callback;
 
     /**
-     * IncomingTradeCallback represents the Incoming trade callback interface.
+     * Receives the selected response to an incoming domestic trade offer.
      */
     public interface IncomingTradeCallback {
         /**
@@ -87,13 +87,14 @@ public class TradeIncomingPopupController extends BaseController {
     }
 
     /**
-     * Init.
+     * Populates the popup with player colors, offered resources, requested
+     * resources, and a response callback.
      *
-     * @param proposerColorHex  the proposer color hex
-     * @param responderColorHex the responder color hex
-     * @param offer             the offer
-     * @param want              the want
-     * @param callback          the callback
+     * @param proposerColorHex  color of the player who proposed the trade
+     * @param responderColorHex color of the player reviewing the offer
+     * @param offer             resources the proposer gives
+     * @param want              resources the proposer requests
+     * @param callback          callback invoked for accept, reject, or counter-offer
      */
     public void init(String proposerColorHex, String responderColorHex,
             Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want,
@@ -161,7 +162,7 @@ public class TradeIncomingPopupController extends BaseController {
     }
 
     /**
-     * Close popup.
+     * Removes this popup from its overlay parent.
      */
     private void closePopup() {
         if (rootPane != null && rootPane.getParent() instanceof StackPane) {

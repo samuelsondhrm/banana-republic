@@ -19,7 +19,8 @@ import org.bananarepublic.core.card.SpecialCard;
 import org.bananarepublic.core.setup.Setup;
 
 /**
- * GameData represents the Game data class.
+ * Mutable state holder shared by the core engine services and read-only plugin
+ * views.
  */
 public class GameData implements GameEngineView, BotGameView {
     /**
@@ -191,27 +192,28 @@ public class GameData implements GameEngineView, BotGameView {
     }
 
     /**
-     * Gets the concrete board.
+     * Returns the concrete board used by core services that need implementation
+     * helpers beyond the public board API.
      *
-     * @return the get concrete board value
+     * @return concrete game board
      */
     public DefaultBoard getConcreteBoard() {
         return board;
     }
 
     /**
-     * Gets the players.
+     * Returns players in turn-order storage order.
      *
-     * @return the get players value
+     * @return mutable player list used by engine services
      */
     public List<Player> getPlayers() {
         return players;
     }
 
     /**
-     * Gets the all players.
+     * Returns all players for public engine/plugin views.
      *
-     * @return the get all players value
+     * @return players in current engine order
      */
     @Override
     public List<Player> getAllPlayers() {
@@ -219,9 +221,9 @@ public class GameData implements GameEngineView, BotGameView {
     }
 
     /**
-     * Gets the bank.
+     * Returns the finite resource bank.
      *
-     * @return the get bank value
+     * @return bank state
      */
     @Override
     public Bank getBank() {
@@ -229,18 +231,19 @@ public class GameData implements GameEngineView, BotGameView {
     }
 
     /**
-     * Gets the card deck.
+     * Returns the mutable development-card deck used by save/restore and card
+     * services.
      *
-     * @return the get card deck value
+     * @return development-card deck
      */
     public List<DevelopmentCard> getCardDeck() {
         return cardDeck;
     }
 
     /**
-     * Gets the development card deck.
+     * Returns the development-card deck through the plugin-facing view contract.
      *
-     * @return the get development card deck value
+     * @return development-card deck
      */
     @Override
     public List<DevelopmentCard> getDevelopmentCardDeck() {
@@ -248,9 +251,9 @@ public class GameData implements GameEngineView, BotGameView {
     }
 
     /**
-     * Gets the board.
+     * Returns the board through the public board API.
      *
-     * @return the get board value
+     * @return game board
      */
     @Override
     public Board getBoard() {
@@ -258,9 +261,9 @@ public class GameData implements GameEngineView, BotGameView {
     }
 
     /**
-     * Gets the current player.
+     * Returns the active player for the current turn.
      *
-     * @return the get current player value
+     * @return current player
      */
     @Override
     public Player getCurrentPlayer() {
@@ -268,10 +271,10 @@ public class GameData implements GameEngineView, BotGameView {
     }
 
     /**
-     * Gets the player by id.
+     * Finds a player by stable player id.
      *
-     * @param id the id
-     * @return the get player by id value
+     * @param id player id
+     * @return matching player, if present
      */
     @Override
     public Optional<Player> getPlayerById(int id) {
@@ -279,9 +282,9 @@ public class GameData implements GameEngineView, BotGameView {
     }
 
     /**
-     * Gets the dice result.
+     * Returns the last dice result visible to plugins and UI.
      *
-     * @return the get dice result value
+     * @return last dice result
      */
     @Override
     public DiceResult getDiceResult() {
@@ -289,9 +292,9 @@ public class GameData implements GameEngineView, BotGameView {
     }
 
     /**
-     * Checks if the trade phase.
+     * Reports whether the active player is in the trade/build phase.
      *
-     * @return the is trade phase value
+     * @return {@code true} after rolling dice in a non-setup, non-ended game
      */
     @Override
     public boolean isTradePhase() {
@@ -299,9 +302,9 @@ public class GameData implements GameEngineView, BotGameView {
     }
 
     /**
-     * Gets the longest road holder.
+     * Returns the current Longest Road holder.
      *
-     * @return the get longest road holder value
+     * @return Longest Road holder, if any
      */
     @Override
     public Optional<Player> getLongestRoadHolder() {
@@ -309,9 +312,9 @@ public class GameData implements GameEngineView, BotGameView {
     }
 
     /**
-     * Gets the largest army holder.
+     * Returns the current Largest Army holder.
      *
-     * @return the get largest army holder value
+     * @return Largest Army holder, if any
      */
     @Override
     public Optional<Player> getLargestArmyHolder() {
@@ -319,9 +322,9 @@ public class GameData implements GameEngineView, BotGameView {
     }
 
     /**
-     * Gets the current player index.
+     * Returns the active player's index in the player list.
      *
-     * @return the get current player index value
+     * @return current player index
      */
     @Override
     public int getCurrentPlayerIndex() {
@@ -329,18 +332,18 @@ public class GameData implements GameEngineView, BotGameView {
     }
 
     /**
-     * Sets the current player index.
+     * Updates the active player index during turn progression or save restore.
      *
-     * @param index the index
+     * @param index player-list index to make active
      */
     public void setCurrentPlayerIndex(int index) {
         this.currentPlayerIndex = index;
     }
 
     /**
-     * Gets the turn counter.
+     * Returns the number of main-phase turns that have started.
      *
-     * @return the get turn counter value
+     * @return turn counter
      */
     @Override
     public int getTurnCounter() {
@@ -348,18 +351,18 @@ public class GameData implements GameEngineView, BotGameView {
     }
 
     /**
-     * Sets the turn counter.
+     * Restores or adjusts the main-phase turn counter.
      *
-     * @param counter the counter
+     * @param counter new turn counter value
      */
     public void setTurnCounter(int counter) {
         this.turnCounter = counter;
     }
 
     /**
-     * Checks if the game over.
+     * Reports whether the game has been marked as finished.
      *
-     * @return the is game over value
+     * @return {@code true} when no more turns should be processed
      */
     @Override
     public boolean isGameOver() {
@@ -367,153 +370,154 @@ public class GameData implements GameEngineView, BotGameView {
     }
 
     /**
-     * Sets the game over.
+     * Marks or clears the finished-game state.
      *
-     * @param gameOver the game over
+     * @param gameOver whether the game is finished
      */
     public void setGameOver(boolean gameOver) {
         this.gameOver = gameOver;
     }
 
     /**
-     * Gets the last dice result.
+     * Returns the last dice result stored by the production service.
      *
-     * @return the get last dice result value
+     * @return last dice result
      */
     public DiceResult getLastDiceResult() {
         return lastDiceResult;
     }
 
     /**
-     * Sets the last dice result.
+     * Stores the latest dice result.
      *
-     * @param result the result
+     * @param result dice result to store
      */
     public void setLastDiceResult(DiceResult result) {
         this.lastDiceResult = result;
     }
 
     /**
-     * Gets the setup.
+     * Returns setup-phase state, or {@code null} after setup is complete.
      *
-     * @return the get setup value
+     * @return setup state
      */
     public Setup getSetup() {
         return setup;
     }
 
     /**
-     * Sets the setup.
+     * Restores or replaces setup-phase state.
      *
-     * @param setup the setup
+     * @param setup setup state to store
      */
     public void setSetup(Setup setup) {
         this.setup = setup;
     }
 
     /**
-     * Gets the bought this turn.
+     * Returns cards bought this turn so they can be blocked from immediate play.
      *
-     * @return the get bought this turn value
+     * @return cards bought during the current turn
      */
     public List<DevelopmentCard> getBoughtThisTurn() {
         return boughtThisTurn;
     }
 
     /**
-     * Checks if the played dev card this turn.
+     * Reports whether the active player has already played a development card this
+     * turn.
      *
-     * @return the is played dev card this turn value
+     * @return {@code true} if a development card has been played this turn
      */
     public boolean isPlayedDevCardThisTurn() {
         return playedDevCardThisTurn;
     }
 
     /**
-     * Sets the played dev card this turn.
+     * Updates the one-development-card-per-turn flag.
      *
-     * @param played the played
+     * @param played whether a development card has been played this turn
      */
     public void setPlayedDevCardThisTurn(boolean played) {
         this.playedDevCardThisTurn = played;
     }
 
     /**
-     * Gets the raw longest road holder.
+     * Returns the Longest Road holder without wrapping it in an {@link Optional}.
      *
-     * @return the get raw longest road holder value
+     * @return Longest Road holder, or {@code null}
      */
     public Player getRawLongestRoadHolder() {
         return longestRoadHolder;
     }
 
     /**
-     * Sets the raw longest road holder.
+     * Sets the Longest Road holder reference used by achievement restore logic.
      *
-     * @param player the player
+     * @param player new Longest Road holder, or {@code null}
      */
     public void setRawLongestRoadHolder(Player player) {
         this.longestRoadHolder = player;
     }
 
     /**
-     * Gets the raw largest army holder.
+     * Returns the Largest Army holder without wrapping it in an {@link Optional}.
      *
-     * @return the get raw largest army holder value
+     * @return Largest Army holder, or {@code null}
      */
     public Player getRawLargestArmyHolder() {
         return largestArmyHolder;
     }
 
     /**
-     * Sets the raw largest army holder.
+     * Sets the Largest Army holder reference used by achievement restore logic.
      *
-     * @param player the player
+     * @param player new Largest Army holder, or {@code null}
      */
     public void setRawLargestArmyHolder(Player player) {
         this.largestArmyHolder = player;
     }
 
     /**
-     * Gets the longest road card.
+     * Returns the shared Longest Road special card instance.
      *
-     * @return the get longest road card value
+     * @return Longest Road card
      */
     public SpecialCard getLongestRoadCard() {
         return longestRoadCard;
     }
 
     /**
-     * Gets the largest army card.
+     * Returns the shared Largest Army special card instance.
      *
-     * @return the get largest army card value
+     * @return Largest Army card
      */
     public SpecialCard getLargestArmyCard() {
         return largestArmyCard;
     }
 
     /**
-     * Gets the random.
+     * Returns the random source used for dice rolls and random stealing.
      *
-     * @return the get random value
+     * @return engine random source
      */
     public Random getRandom() {
         return random;
     }
 
     /**
-     * Sets the rolled this turn.
+     * Updates whether the active player has rolled this turn.
      *
-     * @param rolledThisTurn the rolled this turn
+     * @param rolledThisTurn whether dice have been rolled this turn
      */
     public void setRolledThisTurn(boolean rolledThisTurn) {
         this.rolledThisTurn = rolledThisTurn;
     }
 
     /**
-     * Checks if the setup phase.
+     * Reports whether setup placement is still in progress.
      *
-     * @return the is setup phase value
+     * @return {@code true} while setup order still has turns remaining
      */
     @Override
     public boolean isSetupPhase() {
@@ -529,9 +533,10 @@ public class GameData implements GameEngineView, BotGameView {
     }
 
     /**
-     * Gets the winner.
+     * Returns the first player whose visible plus secret points reach the winning
+     * threshold.
      *
-     * @return the get winner value
+     * @return winner, if any
      */
     @Override
     public Optional<Player> getWinner() {
@@ -541,9 +546,10 @@ public class GameData implements GameEngineView, BotGameView {
     }
 
     /**
-     * Checks if the pending setup road.
+     * Reports whether the current setup player has placed a post and still needs
+     * to place the connected road.
      *
-     * @return the has pending setup road value
+     * @return {@code true} when setup is waiting for a road placement
      */
     @Override
     public boolean hasPendingSetupRoad() {

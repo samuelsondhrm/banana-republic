@@ -4,7 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
 
 /**
- * LogbookPanelController represents the Logbook panel controller class.
+ * Controller for the logbook list embedded in the game screen.
  */
 public class LogbookPanelController {
 
@@ -15,23 +15,16 @@ public class LogbookPanelController {
     }
 
     /**
-     * The logbook list.
+     * List view populated with logbook entries.
      */
     @FXML
     private ListView<String> logbookList;
 
     /**
-     * Initialize.
-     */
-    @FXML
-    public void initialize() {
-        // Initialization logic for LogbookPanel
-    }
-
-    /**
-     * Gets the logbook list.
+     * Returns the injected logbook list so the game controller can bind it to the
+     * logbook view model.
      *
-     * @return the get logbook list value
+     * @return the logbook list view
      */
     public ListView<String> getLogbookList() {
         return logbookList;

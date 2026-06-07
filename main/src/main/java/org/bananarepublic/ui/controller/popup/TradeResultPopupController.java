@@ -13,8 +13,7 @@ import org.bananarepublic.ui.util.CardUIHelper;
 import java.util.Map;
 
 /**
- * TradeResultPopupController represents the Trade result popup controller
- * class.
+ * Controller for trade status messages and counter-offer response prompts.
  */
 public class TradeResultPopupController extends BaseController {
     /**
@@ -24,114 +23,114 @@ public class TradeResultPopupController extends BaseController {
     }
 
     /**
-     * The root pane.
+     * Popup root used for closing/removal.
      */
     @FXML
     private StackPane rootPane;
 
     /**
-     * The status box.
+     * Container shown for simple trade status messages.
      */
     @FXML
     private VBox statusBox;
 
     /**
-     * The title label.
+     * Status title label.
      */
     @FXML
     private Label titleLabel;
 
     /**
-     * The message label.
+     * Status message label.
      */
     @FXML
     private Label messageLabel;
 
     // --- Counter Offer specific layouts ---
     /**
-     * The counter box.
+     * Container shown for counter-offer details.
      */
     @FXML
     private VBox counterBox;
 
     /**
-     * The counter title label.
+     * Title label naming the counter-offer player.
      */
     @FXML
     private Label counterTitleLabel;
 
     /**
-     * The counter player circle.
+     * Color marker for the player who made the counter-offer.
      */
     @FXML
     private StackPane counterPlayerCircle;
 
     /**
-     * The my player circle.
+     * Color marker for the current player.
      */
     @FXML
     private StackPane myPlayerCircle;
 
     /**
-     * The offer box.
+     * Container for resources offered in the counter-offer.
      */
     @FXML
     private HBox offerBox;
 
     /**
-     * The want box.
+     * Container for resources requested in the counter-offer.
      */
     @FXML
     private HBox wantBox;
 
     // --- Buttons ---
     /**
-     * The ok btn.
+     * Button for dismissing a status message.
      */
     @FXML
     private Button okBtn;
 
     /**
-     * The counter btn.
+     * Button for making another counter-offer.
      */
     @FXML
     private Button counterBtn;
 
     /**
-     * The reject btn.
+     * Button for rejecting a counter-offer.
      */
     @FXML
     private Button rejectBtn;
 
     /**
-     * The accept btn.
+     * Button for accepting a counter-offer.
      */
     @FXML
     private Button acceptBtn;
 
     /**
-     * The on ok.
+     * Callback for dismissing a status message.
      */
     private Runnable onOk;
     /**
-     * The on accept.
+     * Callback for accepting a counter-offer.
      */
     private Runnable onAccept;
     /**
-     * The on reject.
+     * Callback for rejecting a counter-offer.
      */
     private Runnable onReject;
     /**
-     * The on counter.
+     * Callback for composing another counter-offer.
      */
     private Runnable onCounter;
 
     /**
-     * Setup status.
+     * Shows a simple status message after a trade action completes or fails.
      *
-     * @param title   the title
-     * @param message the message
-     * @param onOk    the on ok
+     * @param title   status title
+     * @param message status message
+     * @param onOk    callback invoked after the user dismisses the popup
      */
     public void setupStatus(String title, String message, Runnable onOk) {
         this.onOk = onOk;
@@ -150,16 +149,16 @@ public class TradeResultPopupController extends BaseController {
     }
 
     /**
-     * Setup counter offer.
+     * Shows an incoming counter-offer and wires the response callbacks.
      *
-     * @param counterPlayerName     the counter player name
-     * @param counterPlayerColorHex the counter player color hex
-     * @param myPlayerColorHex      the my player color hex
-     * @param offer                 the offer
-     * @param want                  the want
-     * @param onAccept              the on accept
-     * @param onReject              the on reject
-     * @param onCounter             the on counter
+     * @param counterPlayerName     player who proposed the counter-offer
+     * @param counterPlayerColorHex color for the counter-offer player marker
+     * @param myPlayerColorHex      color for the current player's marker
+     * @param offer                 resources the counter-offer gives
+     * @param want                  resources the counter-offer requests
+     * @param onAccept              callback for accepting the counter-offer
+     * @param onReject              callback for rejecting the counter-offer
+     * @param onCounter             callback for making another counter-offer
      */
     public void setupCounterOffer(String counterPlayerName,
             String counterPlayerColorHex,

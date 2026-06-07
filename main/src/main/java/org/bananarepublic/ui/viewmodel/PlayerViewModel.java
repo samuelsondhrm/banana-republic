@@ -13,7 +13,6 @@ public class PlayerViewModel {
      * The core player.
      */
     private final Player corePlayer;
-    // private final PlayerStrategy botStrategy;
     /**
      * The name.
      */

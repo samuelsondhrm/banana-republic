@@ -9,8 +9,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
 /**
- * TurnTransitionOverlayController represents the Turn transition overlay
- * controller class.
+ * Controller for the hotseat handoff overlay shown between player turns.
  */
 public class TurnTransitionOverlayController {
     /**
@@ -20,13 +19,13 @@ public class TurnTransitionOverlayController {
     }
 
     /**
-     * The root pane.
+     * Overlay root used for sizing and closing.
      */
     @FXML
     private StackPane rootPane;
 
     /**
-     * The bg image.
+     * Background image stretched to the overlay root.
      */
     @FXML
     private ImageView bgImage;
@@ -42,47 +41,47 @@ public class TurnTransitionOverlayController {
     }
 
     /**
-     * The title label.
+     * Main handoff title.
      */
     @FXML
     private Label titleLabel;
 
     /**
-     * The subtitle label.
+     * Instruction text for the handoff.
      */
     @FXML
     private Label subtitleLabel;
 
     /**
-     * The waiting label.
+     * Label showing the player who should take the device.
      */
     @FXML
     private Label waitingLabel;
 
     /**
-     * The player color circle.
+     * Color marker for the next player.
      */
     @FXML
     private Circle playerColorCircle;
 
     /**
-     * The ready btn.
+     * Button confirming the next player is ready.
      */
     @FXML
     private Button readyBtn;
 
     /**
-     * The ready callback.
+     * Callback invoked after the ready button is pressed.
      */
     private Runnable readyCallback;
 
     /**
-     * Setup.
+     * Configures the handoff message, next player identity, and ready callback.
      *
-     * @param message        the message
-     * @param playerName     the player name
-     * @param playerColorHex the player color hex
-     * @param readyCallback  the ready callback
+     * @param message        instruction shown above the player name
+     * @param playerName     player who should take control of the device
+     * @param playerColorHex color used for the player marker
+     * @param readyCallback  callback invoked when the player confirms readiness
      */
     public void setup(String message, String playerName, String playerColorHex, Runnable readyCallback) {
         subtitleLabel.setText(message);
@@ -113,7 +112,7 @@ public class TurnTransitionOverlayController {
     }
 
     /**
-     * Close overlay.
+     * Removes this overlay from its parent.
      */
     private void closeOverlay() {
         if (rootPane != null && rootPane.getParent() instanceof StackPane) {

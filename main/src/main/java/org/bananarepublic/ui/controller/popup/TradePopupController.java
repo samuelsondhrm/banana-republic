@@ -16,7 +16,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * TradePopupController represents the Trade popup controller class.
+ * Controller for composing bank or player trade offers during the active
+ * player's trade/build phase.
  */
 public class TradePopupController extends BaseController {
     /**
@@ -26,60 +27,60 @@ public class TradePopupController extends BaseController {
     }
 
     /**
-     * The root pane.
+     * Popup root used for closing/removal.
      */
     @FXML
     private StackPane rootPane;
 
     /**
-     * The player color circle.
+     * Color marker for the active player.
      */
     @FXML
     private Circle playerColorCircle;
 
     /**
-     * The want cards container.
+     * Container for resources the active player wants to receive.
      */
     @FXML
     private HBox wantCardsContainer;
 
     /**
-     * The offer cards container.
+     * Container for resources the active player offers.
      */
     @FXML
     private HBox offerCardsContainer;
 
     // --- Buttons ---
     /**
-     * The trade bank btn.
+     * Submit button for bank trades.
      */
     @FXML
     private Button tradeBankBtn;
     /**
-     * The trade player btn.
+     * Submit button for domestic player trades.
      */
     @FXML
     private Button tradePlayerBtn;
 
     /**
-     * The active player.
+     * View model for the active player composing the offer.
      */
     private PlayerViewModel activePlayer;
     /**
-     * The want selection.
+     * Resource counts requested by the active player.
      */
     private final Map<ResourceType, Integer> wantSelection = new HashMap<>();
     /**
-     * The offer selection.
+     * Resource counts offered by the active player.
      */
     private final Map<ResourceType, Integer> offerSelection = new HashMap<>();
     /**
-     * The callback.
+     * Callback receiving submitted trade selections.
      */
     private TradeCallback callback;
 
     /**
-     * TradeCallback represents the Trade callback interface.
+     * Receives completed trade selections from the popup.
      */
     public interface TradeCallback {
         /**
@@ -105,10 +106,11 @@ public class TradePopupController extends BaseController {
     }
 
     /**
-     * Init.
+     * Connects the popup to the current game view model and initializes the
+     * active player's trade selections.
      *
-     * @param gameVM   the game vm
-     * @param callback the callback
+     * @param gameVM   game view model containing the active player state
+     * @param callback callback invoked when a bank/player trade is submitted
      */
     public void init(GameViewModel gameVM, TradeCallback callback) {
         this.callback = callback;
@@ -135,7 +137,7 @@ public class TradePopupController extends BaseController {
     }
 
     /**
-     * Update ui.
+     * Refreshes rendered resource stacks and submit-button enabled states.
      */
     private void updateUI() {
         if (wantCardsContainer != null) {
@@ -176,10 +178,10 @@ public class TradePopupController extends BaseController {
     }
 
     /**
-     * Gets the sum.
+     * Sums the selected resource counts.
      *
-     * @param map the map
-     * @return the get sum value
+     * @param map resource counts to sum
+     * @return total selected resource count
      */
     private int getSum(Map<ResourceType, Integer> map) {
         int sum = 0;
