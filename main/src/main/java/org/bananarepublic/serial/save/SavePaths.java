@@ -1,4 +1,4 @@
-package org.bananarepublic.data;
+package org.bananarepublic.serial.save;
 
 import java.io.IOException;
 import java.nio.file.Files;

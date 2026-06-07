@@ -1,4 +1,4 @@
-package org.bananarepublic.data;
+package org.bananarepublic.serial.snapshot;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -11,15 +11,15 @@ import org.bananarepublic.api.board.Edge;
 import org.bananarepublic.api.board.Hex;
 import org.bananarepublic.api.board.Tile;
 import org.bananarepublic.api.board.Vertex;
-import org.bananarepublic.api.model.DevelopmentCard;
-import org.bananarepublic.api.model.Player;
-import org.bananarepublic.api.model.ResourceType;
-import org.bananarepublic.api.model.Structure;
-import org.bananarepublic.core.board.ConcreteBoard;
-import org.bananarepublic.core.game.GameEngine;
-import org.bananarepublic.core.model.ConcreteBank;
-import org.bananarepublic.core.model.SpecialCard;
-import org.bananarepublic.core.model.StandardDevCard;
+import org.bananarepublic.api.domain.DevelopmentCard;
+import org.bananarepublic.api.domain.Player;
+import org.bananarepublic.api.domain.ResourceType;
+import org.bananarepublic.api.domain.Structure;
+import org.bananarepublic.core.board.DefaultBoard;
+import org.bananarepublic.core.engine.GameEngine;
+import org.bananarepublic.core.player.DefaultBank;
+import org.bananarepublic.core.card.SpecialCard;
+import org.bananarepublic.core.card.StandardDevCard;
 
 /**
  * Builds a {@link GameSnapshot} from a live {@link GameEngine}.
@@ -45,7 +45,7 @@ public final class GameSnapshotCapture {
             int timerSecondsLeft,
             boolean devCardBoughtThisTurn,
             boolean robberPhaseComplete) {
-        ConcreteBoard board = context.getConcreteBoard();
+        DefaultBoard board = context.getConcreteBoard();
         GameSnapshot.MapConfig mapConfig = captureMap(board);
         List<GameSnapshot.Player> players = capturePlayers(context);
         GameSnapshot.Placements placements = capturePlacements(board);
@@ -69,7 +69,7 @@ public final class GameSnapshotCapture {
                 meta);
     }
 
-    private static GameSnapshot.MapConfig captureMap(ConcreteBoard board) {
+    private static GameSnapshot.MapConfig captureMap(DefaultBoard board) {
         List<GameSnapshot.Tile> tiles = new ArrayList<>();
         for (Tile tile : board.getTiles()) {
             Hex hex = tile.coordinate();
@@ -123,7 +123,7 @@ public final class GameSnapshotCapture {
         return counts;
     }
 
-    private static GameSnapshot.Placements capturePlacements(ConcreteBoard board) {
+    private static GameSnapshot.Placements capturePlacements(DefaultBoard board) {
         List<GameSnapshot.Structure> structures = new ArrayList<>();
         List<GameSnapshot.Road> roads = new ArrayList<>();
 
@@ -131,7 +131,7 @@ public final class GameSnapshotCapture {
             if (vertex.getStructure() != null) {
                 Structure structure = vertex.getStructure();
                 structures.add(new GameSnapshot.Structure(
-                        ConcreteBoard.vertexPosToId(vertex.position()),
+                        DefaultBoard.vertexPosToId(vertex.position()),
                         structure.getOwner().getId(),
                         structure.getType()));
             }
@@ -140,7 +140,7 @@ public final class GameSnapshotCapture {
         for (Edge edge : board.getEdges()) {
             if (edge.hasRoad()) {
                 roads.add(new GameSnapshot.Road(
-                        ConcreteBoard.edgePosToId(edge.position()),
+                        DefaultBoard.edgePosToId(edge.position()),
                         edge.getRoadOwner().getId()));
             }
         }
@@ -172,7 +172,7 @@ public final class GameSnapshotCapture {
 
     private static Map<ResourceType, Integer> captureBank(GameEngine context) {
         Map<ResourceType, Integer> bank = new EnumMap<>(ResourceType.class);
-        if (context.getBank() instanceof ConcreteBank concreteBank) {
+        if (context.getBank() instanceof DefaultBank concreteBank) {
             for (ResourceType type : ResourceType.values()) {
                 bank.put(type, concreteBank.getAvailableSupply(type));
             }

@@ -1,4 +1,4 @@
-package org.bananarepublic.data;
+package org.bananarepublic.serial.snapshot;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -8,7 +8,7 @@ import org.bananarepublic.api.board.BoardGenerator;
 import org.bananarepublic.api.board.Hex;
 import org.bananarepublic.api.board.Tile;
 import org.bananarepublic.api.board.VertexPos;
-import org.bananarepublic.api.model.Harbor;
+import org.bananarepublic.api.domain.Harbor;
 import org.bananarepublic.core.board.DefaultBoardGenerator;
 
 /**

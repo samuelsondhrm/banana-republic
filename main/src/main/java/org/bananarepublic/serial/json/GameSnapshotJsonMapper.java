@@ -1,6 +1,8 @@
-package org.bananarepublic.data;
+package org.bananarepublic.serial.json;
 
-import org.bananarepublic.api.model.ResourceType;
+import org.bananarepublic.api.domain.ResourceType;
+import org.bananarepublic.serial.save.SaveIdNormalizer;
+import org.bananarepublic.serial.snapshot.GameSnapshot;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -126,7 +128,7 @@ public final class GameSnapshotJsonMapper {
                         return new GameSnapshot.HarborConfig(
                                 enumValue(
                                         harbor.get("type"),
-                                        org.bananarepublic.api.model.Harbor.Type.class,
+                                        org.bananarepublic.api.domain.Harbor.Type.class,
                                         "harbor.type"),
                                 asString(harbor.get("vertexId0"), "harbor.vertexId0"),
                                 asString(harbor.get("vertexId1"), "harbor.vertexId1"));
@@ -177,7 +179,7 @@ public final class GameSnapshotJsonMapper {
                         return new GameSnapshot.Structure(
                                 asString(s.get("vertexId"), "structure.vertexId"),
                                 asInt(s.get("ownerId"), "structure.ownerId"),
-                                enumValue(typeName, org.bananarepublic.api.model.Structure.Type.class,
+                                enumValue(typeName, org.bananarepublic.api.domain.Structure.Type.class,
                                         "structure.type"));
                     })
                     .toList();

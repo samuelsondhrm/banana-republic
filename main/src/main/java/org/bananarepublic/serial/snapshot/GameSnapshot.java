@@ -1,6 +1,6 @@
-package org.bananarepublic.data;
+package org.bananarepublic.serial.snapshot;
 
-import org.bananarepublic.api.model.ResourceType;
+import org.bananarepublic.api.domain.ResourceType;
 
 import java.util.List;
 import java.util.Map;
@@ -8,11 +8,10 @@ import java.util.Map;
 /**
  * Immutable root snapshot of a Banana Republic match (save format v1).
  * <p>
- * Loaded from JSON via {@link GameSnapshotLoader} and intended to be consumed
- * by
- * {@code Game.restore(...)} in the core layer. All nested types are co-located
- * here
- * as records and enums.
+ * Loaded from JSON via
+ * {@link org.bananarepublic.serial.json.GameSnapshotLoader} and intended to be
+ * consumed by {@code Game.restore(...)} in the core layer. All nested types are
+ * co-located here as records and enums.
  * </p>
  *
  * @param version       save format version; must be
@@ -30,7 +29,7 @@ import java.util.Map;
  * @param deckRemaining development deck counts by card id (order not stored)
  * @param meta          optional metadata (map plugin id, save policy); may be
  *                      {@code null}
- * @see GameSnapshotLoader
+ * @see org.bananarepublic.serial.json.GameSnapshotLoader
  */
 public record GameSnapshot(
         int version,
@@ -97,7 +96,7 @@ public record GameSnapshot(
      * @param vertexId1 second vertex id
      */
     public record HarborConfig(
-            org.bananarepublic.api.model.Harbor.Type type,
+            org.bananarepublic.api.domain.Harbor.Type type,
             String vertexId0,
             String vertexId1) {
     }
@@ -163,7 +162,7 @@ public record GameSnapshot(
      * @param ownerId  {@link Player#id()} of the owner
      * @param type     post or laboratory
      */
-    public record Structure(String vertexId, int ownerId, org.bananarepublic.api.model.Structure.Type type) {
+    public record Structure(String vertexId, int ownerId, org.bananarepublic.api.domain.Structure.Type type) {
     }
 
     /**

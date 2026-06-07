@@ -1,6 +1,11 @@
-package org.bananarepublic.data;
+package org.bananarepublic.serial.save;
 
-import org.bananarepublic.core.game.GameEngine;
+import org.bananarepublic.core.engine.GameEngine;
+import org.bananarepublic.serial.json.GameSnapshotJsonWriter;
+import org.bananarepublic.serial.json.GameSnapshotLoader;
+import org.bananarepublic.serial.snapshot.GameSnapshot;
+import org.bananarepublic.serial.snapshot.GameSnapshotCapture;
+import org.bananarepublic.serial.snapshot.GameSnapshotRestore;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;

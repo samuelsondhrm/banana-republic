@@ -1,6 +1,7 @@
-package org.bananarepublic.data;
+package org.bananarepublic.serial.json;
 
-import org.bananarepublic.api.model.ResourceType;
+import org.bananarepublic.api.domain.ResourceType;
+import org.bananarepublic.serial.snapshot.GameSnapshot;
 
 import java.util.Map;
 

@@ -1,14 +1,14 @@
-package org.bananarepublic.data;
+package org.bananarepublic.serial.save;
 
 /**
  * Normalizes legacy save id strings to the current board id format.
  */
-final class SaveIdNormalizer {
+public final class SaveIdNormalizer {
 
     private SaveIdNormalizer() {
     }
 
-    static String vertexId(String id) {
+    public static String vertexId(String id) {
         if (id == null) {
             return null;
         }
@@ -21,7 +21,7 @@ final class SaveIdNormalizer {
                 .replace(",BOTTOM_RIGHT", ",SOUTH");
     }
 
-    static String edgeId(String id) {
+    public static String edgeId(String id) {
         if (id == null) {
             return null;
         }
@@ -34,7 +34,7 @@ final class SaveIdNormalizer {
                 .replace(",BOTTOM_RIGHT", ",SOUTH_WEST");
     }
 
-    static String tileTerrain(String name) {
+    public static String tileTerrain(String name) {
         if (name == null) {
             return null;
         }
@@ -49,7 +49,7 @@ final class SaveIdNormalizer {
         };
     }
 
-    static String resourceType(String name) {
+    public static String resourceType(String name) {
         if (name == null) {
             return null;
         }
@@ -63,7 +63,7 @@ final class SaveIdNormalizer {
         };
     }
 
-    static String structureType(String name) {
+    public static String structureType(String name) {
         if (name == null) {
             return null;
         }

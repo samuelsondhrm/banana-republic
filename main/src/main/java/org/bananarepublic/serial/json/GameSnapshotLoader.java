@@ -1,9 +1,12 @@
-package org.bananarepublic.data;
+package org.bananarepublic.serial.json;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+
+import org.bananarepublic.serial.save.SavePaths;
+import org.bananarepublic.serial.snapshot.GameSnapshot;
 
 /**
  * Entry point for loading {@link GameSnapshot} instances from JSON on disk.

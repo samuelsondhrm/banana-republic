@@ -1,4 +1,4 @@
-package org.bananarepublic.data;
+package org.bananarepublic.serial.snapshot;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -8,19 +8,20 @@ import java.util.Map;
 import org.bananarepublic.api.board.Edge;
 import org.bananarepublic.api.board.Hex;
 import org.bananarepublic.api.board.Vertex;
-import org.bananarepublic.api.model.DevelopmentCard;
-import org.bananarepublic.api.model.DiceResult;
-import org.bananarepublic.api.model.Harbor;
-import org.bananarepublic.api.model.Player;
-import org.bananarepublic.api.model.ResourceType;
-import org.bananarepublic.api.model.Structure;
-import org.bananarepublic.core.board.ConcreteBoard;
-import org.bananarepublic.core.game.GameEngine;
-import org.bananarepublic.core.game.GameEngineFactory;
-import org.bananarepublic.core.model.ConcreteBank;
-import org.bananarepublic.core.model.ConcretePlayer;
-import org.bananarepublic.core.model.SpecialCard;
-import org.bananarepublic.core.model.StandardDevCard;
+import org.bananarepublic.api.domain.DevelopmentCard;
+import org.bananarepublic.api.domain.DiceResult;
+import org.bananarepublic.api.domain.Harbor;
+import org.bananarepublic.api.domain.Player;
+import org.bananarepublic.api.domain.ResourceType;
+import org.bananarepublic.api.domain.Structure;
+import org.bananarepublic.core.board.DefaultBoard;
+import org.bananarepublic.core.engine.GameEngine;
+import org.bananarepublic.core.engine.GameEngineFactory;
+import org.bananarepublic.core.player.DefaultBank;
+import org.bananarepublic.core.player.DefaultPlayer;
+import org.bananarepublic.serial.save.SaveIdNormalizer;
+import org.bananarepublic.core.card.SpecialCard;
+import org.bananarepublic.core.card.StandardDevCard;
 
 /**
  * Rebuilds a live {@link GameEngine} from a {@link GameSnapshot}.
@@ -39,15 +40,15 @@ public final class GameSnapshotRestore {
     public static GameEngine restore(GameSnapshot snapshot) {
         long harborSeed = snapshot.meta() != null ? snapshot.meta().mapGeneratorId().hashCode() : 42L;
         SnapshotBoardGenerator generator = new SnapshotBoardGenerator(snapshot.mapConfig(), harborSeed);
-        ConcreteBoard board = new ConcreteBoard(generator);
+        DefaultBoard board = new DefaultBoard(generator);
 
         Hex robberHex = SnapshotBoardGenerator.parseTileKey(snapshot.mapConfig().robberTileKey());
         board.setRobberTile(robberHex);
 
-        Map<Integer, ConcretePlayer> playersById = new HashMap<>();
+        Map<Integer, DefaultPlayer> playersById = new HashMap<>();
         List<Player> players = new ArrayList<>();
         for (GameSnapshot.Player snapPlayer : snapshot.players()) {
-            ConcretePlayer player = new ConcretePlayer(
+            DefaultPlayer player = new DefaultPlayer(
                     snapPlayer.id(),
                     snapPlayer.name(),
                     snapPlayer.colorId(),
@@ -68,7 +69,7 @@ public final class GameSnapshotRestore {
 
         applyPlacements(board, snapshot.placements(), playersById);
 
-        ConcreteBank bank = new ConcreteBank();
+        DefaultBank bank = new DefaultBank();
         bank.replaceSupply(snapshot.bank());
 
         List<DevelopmentCard> deck = buildDeck(snapshot.deckRemaining());
@@ -93,7 +94,7 @@ public final class GameSnapshotRestore {
         return engine;
     }
 
-    private static void applyDevCardsInHand(ConcretePlayer player, Map<String, Integer> devCards) {
+    private static void applyDevCardsInHand(DefaultPlayer player, Map<String, Integer> devCards) {
         for (Map.Entry<String, Integer> entry : devCards.entrySet()) {
             int count = entry.getValue();
             if (count <= 0) {
@@ -124,9 +125,9 @@ public final class GameSnapshotRestore {
     }
 
     private static void applyPlacements(
-            ConcreteBoard board,
+            DefaultBoard board,
             GameSnapshot.Placements placements,
-            Map<Integer, ConcretePlayer> playersById) {
+            Map<Integer, DefaultPlayer> playersById) {
         for (GameSnapshot.Structure structure : placements.structures()) {
             Vertex vertex = board.getVertexById(SaveIdNormalizer.vertexId(structure.vertexId()));
             if (vertex == null) {
