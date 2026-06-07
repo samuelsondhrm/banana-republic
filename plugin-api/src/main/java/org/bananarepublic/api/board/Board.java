@@ -4,7 +4,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
-import org.bananarepublic.api.model.Harbor;
+import org.bananarepublic.api.domain.Harbor;
 
 public interface Board {
     public Hex getPurpleNimonPosition();

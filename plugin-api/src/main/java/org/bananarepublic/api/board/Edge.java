@@ -1,6 +1,6 @@
 package org.bananarepublic.api.board;
 
-import org.bananarepublic.api.model.Player;
+import org.bananarepublic.api.domain.Player;
 
 /**
  * Edge represents a connection between two vertices on the board where roads

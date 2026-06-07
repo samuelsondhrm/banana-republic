@@ -1,6 +1,6 @@
 package org.bananarepublic.api.board;
 
-import org.bananarepublic.api.model.ResourceType;
+import org.bananarepublic.api.domain.ResourceType;
 
 /**
  * Tile represents a single tile in hex grid
