@@ -223,12 +223,7 @@ public class CounterOfferPopupController extends BaseController {
         return counterPlayer.getResourceCount(type);
     }
 
-    // TODO: Unused method, bisa didelete kalau ga dipakai
-    private int getMaxResourceProposer(ResourceType type) {
-        if (proposerPlayer == null)
-            return 0;
-        return proposerPlayer.getResourceCount(type);
-    }
+
 
     private void adjustSelection(Map<ResourceType, Integer> map, ResourceType type, int delta, int maxVal) {
         int current = map.getOrDefault(type, 0);
