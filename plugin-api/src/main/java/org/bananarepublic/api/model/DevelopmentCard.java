@@ -5,5 +5,5 @@ public interface DevelopmentCard {
 
     String getDescription();
 
-    void applyEffect(CardEffectContext ctx, Player target);
+    void applyEffect(CardEffectScope scope, Player target);
 }

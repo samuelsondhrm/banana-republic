@@ -2,7 +2,7 @@ package org.bananarepublic.api.model;
 
 /**
  * Trade-specific slice of the game state.
- * Separated from GameState per ISP so trade-UI components and mediators
+ * Separated from broad game APIs so trade-UI components and mediators
  * receive only the trade methods they need.
  */
 public interface TradeState {
