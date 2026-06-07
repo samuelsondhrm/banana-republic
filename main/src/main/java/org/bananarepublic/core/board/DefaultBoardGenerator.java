@@ -13,7 +13,7 @@ import org.bananarepublic.api.board.EdgePos;
 import org.bananarepublic.api.board.Hex;
 import org.bananarepublic.api.board.Tile;
 import org.bananarepublic.api.board.VertexPos;
-import org.bananarepublic.api.model.Harbor;
+import org.bananarepublic.api.domain.Harbor;
 
 public class DefaultBoardGenerator implements BoardGenerator {
     private final Random random;
