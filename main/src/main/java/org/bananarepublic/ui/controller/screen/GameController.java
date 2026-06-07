@@ -284,6 +284,7 @@ public class GameController extends BaseController {
 
         // Set up listener for turn transition overlay
         gameVM.currentPlayerIdProperty().addListener((obs, oldId, newId) -> {
+            if (oldId.intValue() == -1) return;
             if (newId.intValue() != -1) {
                 PlayerViewModel nextPlayer = gameVM.getPlayerViewModels().stream()
                         .filter(p -> p.getPlayerId() == newId.intValue())
