@@ -12,20 +12,7 @@ import java.util.Map;
 public class ConcreteTrade implements TradeState {
     private final GameContextState state;
 
-    // TODO: Unused attributes, hapus aja kalau ga perlu
-    private TradeOffer activeOffer = null;
     private Player activeProposer = null;
-
-    // TODO; DESIGN ISSUE FIX
-    // jujur agak ngaco ini ada TradeOffer active offer di TradeState
-    // bakal race condition kl ada double counter trade (coba bayangin)
-
-    // or kl ga race condition pun ini menurutku salah konsep
-    // trader ini service/mediator, jgn state namanya
-    // jd harusnya stateless, jgn nyimpen data (GameData yg nyimpen data)
-    // kan di OfferTrade, Reject, Counter dll. itu udah ada trade yg dikasih
-    // ga usah disimpen lg sebagai atribut di sini, pass aja itu ke view/model
-    // TODO: rencananya kasih mediator ke ViewModel/Controller
 
     public ConcreteTrade(GameContextState state) {
         this.state = state;
@@ -33,72 +20,91 @@ public class ConcreteTrade implements TradeState {
 
     @Override
     public Response<Void> offerTrade(Player proposer, TradeOffer trade) {
+        if (proposer == null) {
+            return Response.err("Trade proposer is required");
+        }
         Player currentPlayer = state.getPlayers().get(state.getCurrentPlayerIndex());
         if (!proposer.equals(currentPlayer)) {
             return Response.err("Only the active player can propose a trade");
         }
-        for (Map.Entry<ResourceType, Integer> entry : trade.getOffer().entrySet()) {
-            if (proposer.getResourceCount(entry.getKey()) < entry.getValue()) {
-                return Response.err("Proposer does not have enough " + entry.getKey() + " to offer");
-            }
+
+        Response<Void> validation = validateTradeShape(trade);
+        if (!validation.isSuccess()) {
+            return validation;
+        }
+        validation = validatePlayerCanPay(proposer, trade.getOffer(), "Proposer");
+        if (!validation.isSuccess()) {
+            return validation;
         }
 
-        for (ResourceType type : trade.getOffer().keySet()) {
-            int offerQty = trade.getOffer().getOrDefault(type, 0);
-            int requestQty = trade.getRequest().getOrDefault(type, 0);
-            if (offerQty > 0 && requestQty > 0) {
-                return Response.err("You cannot trade a resource for itself");
-            }
-        }
-
-        this.activeOffer = trade;
         this.activeProposer = proposer;
         return Response.ok("Trade offer proposed successfully");
     }
 
     @Override
     public Response<Void> offerTrade(Player proposer, TradeOffer trade, Bank bank) {
+        Player currentPlayer = state.getPlayers().get(state.getCurrentPlayerIndex());
+        if (proposer == null || !proposer.equals(currentPlayer)) {
+            return Response.err("Only the active player can trade with the bank");
+        }
         return acceptTrade(bank, trade);
     }
 
     @Override
     public Response<Void> counterTrade(Player originalProposer, TradeOffer counter, Player proposer) {
-        for (Map.Entry<ResourceType, Integer> entry : counter.getOffer().entrySet()) {
-            if (proposer.getResourceCount(entry.getKey()) < entry.getValue()) {
-                return Response.err("Counter-proposer does not have enough " + entry.getKey() + " to offer");
-            }
+        if (originalProposer == null || proposer == null) {
+            return Response.err("Trade participants are required");
         }
-        for (ResourceType type : counter.getOffer().keySet()) {
-            int offerQty = counter.getOffer().getOrDefault(type, 0);
-            int requestQty = counter.getRequest().getOrDefault(type, 0);
-            if (offerQty > 0 && requestQty > 0) {
-                return Response.err("You cannot trade a resource for itself");
-            }
+        if (originalProposer.equals(proposer)) {
+            return Response.err("A player cannot counter-trade with themselves");
         }
-        this.activeOffer = counter;
+        Player currentPlayer = state.getPlayers().get(state.getCurrentPlayerIndex());
+        if (!originalProposer.equals(currentPlayer) && !proposer.equals(currentPlayer)) {
+            return Response.err("All domestic trades must involve the active player");
+        }
+
+        Response<Void> validation = validateTradeShape(counter);
+        if (!validation.isSuccess()) {
+            return validation;
+        }
+        validation = validatePlayerCanPay(proposer, counter.getOffer(), "Counter-proposer");
+        if (!validation.isSuccess()) {
+            return validation;
+        }
+
         this.activeProposer = proposer;
         return Response.ok("Counter offer proposed successfully");
     }
 
     @Override
     public Response<Void> acceptTrade(Player acceptor, TradeOffer trade) {
+        if (acceptor == null) {
+            return Response.err("Trade acceptor is required");
+        }
+        Response<Void> validation = validateTradeShape(trade);
+        if (!validation.isSuccess()) {
+            return validation;
+        }
+
         Player currentPlayer = state.getPlayers().get(state.getCurrentPlayerIndex());
         Player proposer = acceptor.equals(currentPlayer) ? activeProposer : currentPlayer;
         if (proposer == null) {
             return Response.err("No active trade proposer found");
         }
-
-        for (Map.Entry<ResourceType, Integer> entry : trade.getOffer().entrySet()) {
-            if (proposer.getResourceCount(entry.getKey()) < entry.getValue()) {
-                return Response
-                        .err(proposer.getName() + " does not have enough " + entry.getKey() + " to complete the trade");
-            }
+        if (proposer.equals(acceptor)) {
+            return Response.err("A player cannot trade with themselves");
         }
-        for (Map.Entry<ResourceType, Integer> entry : trade.getRequest().entrySet()) {
-            if (acceptor.getResourceCount(entry.getKey()) < entry.getValue()) {
-                return Response
-                        .err(acceptor.getName() + " does not have enough " + entry.getKey() + " to complete the trade");
-            }
+        if (!proposer.equals(currentPlayer) && !acceptor.equals(currentPlayer)) {
+            return Response.err("All domestic trades must involve the active player");
+        }
+
+        validation = validatePlayerCanPay(proposer, trade.getOffer(), proposer.getName());
+        if (!validation.isSuccess()) {
+            return validation;
+        }
+        validation = validatePlayerCanPay(acceptor, trade.getRequest(), acceptor.getName());
+        if (!validation.isSuccess()) {
+            return validation;
         }
 
         // Execute transfer
@@ -111,7 +117,6 @@ public class ConcreteTrade implements TradeState {
             proposer.addResource(entry.getKey(), entry.getValue());
         }
 
-        this.activeOffer = null;
         this.activeProposer = null;
 
         return Response.ok("Trade accepted and executed successfully");
@@ -124,10 +129,16 @@ public class ConcreteTrade implements TradeState {
             return Response.err("No active player to trade with the bank");
         }
 
-        for (Map.Entry<ResourceType, Integer> entry : trade.getOffer().entrySet()) {
-            if (proposer.getResourceCount(entry.getKey()) < entry.getValue()) {
-                return Response.err("You do not have enough " + entry.getKey() + " to trade");
-            }
+        Response<Void> validation = validateTradeShape(trade);
+        if (!validation.isSuccess()) {
+            return validation;
+        }
+        validation = validatePlayerCanPay(proposer, trade.getOffer(), "You");
+        if (!validation.isSuccess()) {
+            return validation;
+        }
+        if (trade.getOffer().size() > 1) {
+            return Response.err("Bank trades must offer one resource type at a time");
         }
 
         for (Map.Entry<ResourceType, Integer> entry : trade.getRequest().entrySet()) {
@@ -187,8 +198,54 @@ public class ConcreteTrade implements TradeState {
 
     @Override
     public Response<Void> rejectTrade(Player proposer, TradeOffer trade) {
-        this.activeOffer = null;
         this.activeProposer = null;
         return Response.ok("Trade rejected successfully");
+    }
+
+    private Response<Void> validateTradeShape(TradeOffer trade) {
+        if (trade == null) {
+            return Response.err("Trade offer is required");
+        }
+        Response<Void> offerValidation = validatePositiveResources(trade.getOffer(), "offer");
+        if (!offerValidation.isSuccess()) {
+            return offerValidation;
+        }
+        Response<Void> requestValidation = validatePositiveResources(trade.getRequest(), "request");
+        if (!requestValidation.isSuccess()) {
+            return requestValidation;
+        }
+        if (trade.getOffer().isEmpty()) {
+            return Response.err("Trade offer must include at least one offered resource");
+        }
+        if (trade.getRequest().isEmpty()) {
+            return Response.err("Trade offer must request at least one resource");
+        }
+        for (ResourceType type : trade.getOffer().keySet()) {
+            if (trade.getRequest().containsKey(type)) {
+                return Response.err("You cannot trade a resource for itself");
+            }
+        }
+        return Response.ok("Trade is valid");
+    }
+
+    private Response<Void> validatePositiveResources(Map<ResourceType, Integer> resources, String label) {
+        for (Map.Entry<ResourceType, Integer> entry : resources.entrySet()) {
+            if (entry.getKey() == null) {
+                return Response.err("Trade " + label + " contains an unknown resource");
+            }
+            if (entry.getValue() == null || entry.getValue() <= 0) {
+                return Response.err("Trade " + label + " quantities must be positive");
+            }
+        }
+        return Response.ok("Resources are valid");
+    }
+
+    private Response<Void> validatePlayerCanPay(Player player, Map<ResourceType, Integer> resources, String label) {
+        for (Map.Entry<ResourceType, Integer> entry : resources.entrySet()) {
+            if (player.getResourceCount(entry.getKey()) < entry.getValue()) {
+                return Response.err(label + " does not have enough " + entry.getKey() + " to complete the trade");
+            }
+        }
+        return Response.ok("Player can pay");
     }
 }

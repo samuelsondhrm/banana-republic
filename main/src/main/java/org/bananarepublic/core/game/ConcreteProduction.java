@@ -9,10 +9,10 @@ import org.bananarepublic.api.model.ResourceType;
 import org.bananarepublic.api.model.Response;
 import org.bananarepublic.api.game.Production;
 
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 public class ConcreteProduction implements Production {
     private final GameContextState state;
@@ -41,15 +41,14 @@ public class ConcreteProduction implements Production {
 
     @Override
     public Response<Void> gatherResource(int diceNumber, Board board) {
-        if (diceNumber == 7) {
-            return Response.err("Harusnya pindahin pencuri bang");
-        }
+        if (diceNumber == 7)
+            return Response.ok("Purple Nimon must be moved before resources are gathered");
 
         List<Tile> tiles = board.getTiles().stream()
                 .filter(tile -> tile.number() == diceNumber && !tile.hasPurpleNimon())
                 .toList();
 
-        Map<ResourceType, Integer> resourcesToGive = new HashMap<>();
+        Map<ResourceType, Map<Player, Integer>> demandByResource = new EnumMap<>(ResourceType.class);
         for (Tile tile : tiles) {
             ResourceType resourceType = tile.type().toResource();
             if (resourceType == null)
@@ -58,65 +57,32 @@ public class ConcreteProduction implements Production {
             for (Vertex vertex : board.getVertices(tile)) {
                 if (vertex.getStructure() != null) {
                     int amount = vertex.getStructure().getPoint();
-                    resourcesToGive.merge(resourceType, amount, Integer::sum);
+                    demandByResource
+                            .computeIfAbsent(resourceType, ignored -> new HashMap<>())
+                            .merge(vertex.getStructure().getOwner(), amount, Integer::sum);
                 }
             }
         }
 
-        // Handle bank shortage per resource type independently to prevent early return bugs
-        boolean hasShortage = false;
-        StringBuilder warningMsg = new StringBuilder();
+        for (Map.Entry<ResourceType, Map<Player, Integer>> entry : demandByResource.entrySet()) {
+            ResourceType resourceType = entry.getKey();
+            Map<Player, Integer> playerDemand = entry.getValue();
+            int totalDemand = playerDemand.values().stream().mapToInt(Integer::intValue).sum();
+            int available = state.getBank().getResourceCount(resourceType);
 
-        for (ResourceType resourceType : ResourceType.values()) {
-            int required = resourcesToGive.getOrDefault(resourceType, 0);
-            if (required == 0) continue;
-
-            if (!state.getBank().hasResource(resourceType, required)) {
-                hasShortage = true;
-                List<Player> affectedPlayers = tiles.stream()
-                        .filter(tile -> tile.type().toResource() == resourceType)
-                        .flatMap(tile -> board.getVertices(tile).stream())
-                        .filter(vertex -> vertex.getStructure() != null)
-                        .map(vertex -> vertex.getStructure().getOwner())
-                        .distinct()
-                        .toList();
-
-                if (affectedPlayers.size() > 1) {
-                    // Multiple players affected: no one gets this resource type
-                    resourcesToGive.put(resourceType, 0);
-                    warningMsg.append("Shortage of ").append(resourceType).append(": no one receives it. ");
-                } else if (affectedPlayers.size() == 1) {
-                    // Only one player affected: they get as much as the bank has
-                    int available = state.getBank().getResourceCount(resourceType);
-                    resourcesToGive.put(resourceType, available);
-                    warningMsg.append("Shortage of ").append(resourceType).append(": player only receives ").append(available).append(". ");
-                }
-            }
-        }
-
-        // Take resources from bank and give to players (single pass)
-        for (Tile tile : tiles) {
-            ResourceType resourceType = tile.type().toResource();
-            if (resourceType == null)
+            if (available < totalDemand && playerDemand.size() > 1) {
                 continue;
+            }
 
-            for (Vertex vertex : board.getVertices(tile)) {
-                if (vertex.getStructure() != null) {
-                    int amount = vertex.getStructure().getPoint();
-                    int available = resourcesToGive.getOrDefault(resourceType, 0);
-                    int toGive = Math.min(amount, available);
-                    if (toGive > 0 && state.getBank().hasResource(resourceType, toGive)) {
-                        state.getBank().takeResource(resourceType, toGive);
-                        vertex.getStructure().getOwner().addResource(resourceType, toGive);
-                        resourcesToGive.put(resourceType, available - toGive);
-                    }
+            for (Map.Entry<Player, Integer> demand : playerDemand.entrySet()) {
+                int amount = Math.min(demand.getValue(), state.getBank().getResourceCount(resourceType));
+                if (amount > 0) {
+                    state.getBank().takeResource(resourceType, amount);
+                    demand.getKey().addResource(resourceType, amount);
                 }
             }
         }
 
-        if (hasShortage) {
-            return Response.ok(warningMsg.toString().trim());
-        }
         return Response.ok("Resources gathered successfully");
     }
 }

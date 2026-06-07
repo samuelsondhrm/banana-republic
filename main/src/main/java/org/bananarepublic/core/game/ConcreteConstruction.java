@@ -182,9 +182,8 @@ public class ConcreteConstruction implements Construction {
             builder.addStructure(watchTower);
             state.getSetup().setLastBuiltPost(v);
 
-            // Record the 2nd watch tower vertex to distribute resources at the end of setup
             if (builder.numPosts() == 3) {
-                secondWatchTowerVertices.put(builder.getId(), v);
+                distributeInitialResources(builder, v, bank);
             }
             return Response.ok("Watch tower built successfully in setup");
         }
@@ -238,54 +237,16 @@ public class ConcreteConstruction implements Construction {
         return Response.ok("Laboratory upgraded successfully");
     }
 
-    private void distributeInitialResources(Bank bank) {
-        Map<ResourceType, Map<Player, Integer>> requests = new HashMap<>();
-        for (ResourceType rt : ResourceType.values()) {
-            requests.put(rt, new HashMap<>());
-        }
-
-        for (Player player : state.getPlayers()) {
-            Vertex secondPost = secondWatchTowerVertices.get(player.getId());
-            if (secondPost == null) {
+    private void distributeInitialResources(Player builder, Vertex secondPost, Bank bank) {
+        for (Tile tile : state.getConcreteBoard().getAdjacentTiles(secondPost)) {
+            ResourceType resourceType = tile.type().toResource();
+            if (resourceType == null) {
                 continue;
             }
-            for (Tile tile : state.getConcreteBoard().getTiles()) {
-                if (tile.type() != Tile.Type.DESERT && state.getConcreteBoard().getVertices(tile).contains(secondPost)) {
-                    ResourceType r = tile.type().toResource();
-                    if (r != null) {
-                        requests.get(r).merge(player, 1, Integer::sum);
-                    }
-                }
+            if (bank.getResourceCount(resourceType) > 0) {
+                bank.takeResource(resourceType, 1);
+                builder.addResource(resourceType, 1);
             }
         }
-
-        for (ResourceType r : ResourceType.values()) {
-            Map<Player, Integer> playerRequests = requests.get(r);
-            if (playerRequests.isEmpty()) {
-                continue;
-            }
-
-            int totalRequired = playerRequests.values().stream().mapToInt(Integer::intValue).sum();
-            if (bank.getResourceCount(r) >= totalRequired) {
-                for (Map.Entry<Player, Integer> entry : playerRequests.entrySet()) {
-                    Player p = entry.getKey();
-                    int amount = entry.getValue();
-                    bank.takeResource(r, amount);
-                    p.addResource(r, amount);
-                }
-            } else {
-                if (playerRequests.size() > 1) {
-                } else if (playerRequests.size() == 1) {
-                    Player p = playerRequests.keySet().iterator().next();
-                    int available = bank.getResourceCount(r);
-                    if (available > 0) {
-                        bank.takeResource(r, available);
-                        p.addResource(r, available);
-                    }
-                }
-            }
-        }
-
-        secondWatchTowerVertices.clear();
     }
 }
