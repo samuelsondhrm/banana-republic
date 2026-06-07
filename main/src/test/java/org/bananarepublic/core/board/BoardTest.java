@@ -1,8 +1,8 @@
 // package org.bananarepublic.core.board;
 
-// import org.bananarepublic.core.game.Dice;
-// import org.bananarepublic.core.game.HumanPlayer;
-// import org.bananarepublic.core.game.Player;
+// import org.bananarepublic.core.engine.Dice;
+// import org.bananarepublic.core.engine.HumanPlayer;
+// import org.bananarepublic.core.engine.Player;
 // import org.junit.jupiter.api.BeforeEach;
 // import org.junit.jupiter.api.DisplayName;
 // import org.junit.jupiter.api.Test;

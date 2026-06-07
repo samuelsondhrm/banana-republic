@@ -1,16 +1,14 @@
 package org.bananarepublic.plugin.bot;
 
-import org.bananarepublic.api.model.GameState;
-import org.bananarepublic.api.model.PlayerStrategy;
-import org.bananarepublic.api.model.Response;
+import org.bananarepublic.api.plugin.bot.BotGameView;
+import org.bananarepublic.api.plugin.bot.BotTurnPlan;
+import org.bananarepublic.api.plugin.bot.command.EndTurnCommand;
+import org.bananarepublic.api.plugin.bot.PlayerStrategy;
+import org.bananarepublic.api.plugin.bot.command.RollDiceCommand;
 
 public class ExampleBot implements PlayerStrategy {
-    // private final GameState state;
     @Override
-    public Response<Void> takeTurn(GameState state) {
-        state.rollDice();
-
-        state.endTurn();
-        return Response.ok("Turn ended. bot has rolled a dice");
+    public BotTurnPlan chooseTurn(BotGameView view) {
+        return BotTurnPlan.of(new RollDiceCommand(), new EndTurnCommand());
     }
 }

@@ -6,7 +6,7 @@ import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
-import org.bananarepublic.view.SceneRouter;
+import org.bananarepublic.ui.navigation.SceneRouter;
 
 public class App extends Application {
     @Override

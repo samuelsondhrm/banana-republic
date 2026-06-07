@@ -1,6 +1,6 @@
 package org.bananarepublic.api.board;
 
-import org.bananarepublic.api.model.Structure;
+import org.bananarepublic.api.domain.Structure;
 
 /**
  * Vertex represents an intersection point on the board where structures can be

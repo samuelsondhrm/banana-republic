@@ -3,7 +3,7 @@ package org.bananarepublic.api.board;
 import java.util.Collection;
 import java.util.List;
 
-import org.bananarepublic.api.model.Harbor;
+import org.bananarepublic.api.domain.Harbor;
 
 public interface BoardGenerator {
     Collection<Tile> generateTiles();

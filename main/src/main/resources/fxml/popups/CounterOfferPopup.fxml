@@ -14,7 +14,7 @@
 <StackPane fx:id="rootPane" 
            xmlns="http://javafx.com/javafx/17" 
            xmlns:fx="http://javafx.com/fxml/1" 
-           fx:controller="org.bananarepublic.controller.CounterOfferPopupController"
+           fx:controller="org.bananarepublic.ui.controller.popup.CounterOfferPopupController"
            style="-fx-background-color: rgba(0,0,0,0.5);" 
            stylesheets="@../../css/style.css">
 

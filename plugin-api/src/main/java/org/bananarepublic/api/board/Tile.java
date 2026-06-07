@@ -1,6 +1,6 @@
 package org.bananarepublic.api.board;
 
-import org.bananarepublic.api.model.ResourceType;
+import org.bananarepublic.api.domain.ResourceType;
 
 /**
  * Tile represents a single tile in hex grid
@@ -13,32 +13,32 @@ public class Tile {
         /**
          * Hutan (Forest) terrain - produces Kayu
          */
-        FOREST(ResourceType.WOOD, "forest-tile.png"),
+        FOREST(ResourceType.WOOD),
 
         /**
          * Bukit (Hills) terrain - produces Batu Bata
          */
-        HILL(ResourceType.BRICK, "brick-hill-tile.png"),
+        HILL(ResourceType.BRICK),
 
         /**
          * Ladang (Fields) terrain - produces Gandum
          */
-        FIELD(ResourceType.GRAIN, "wheat-field-tile.png"),
+        FIELD(ResourceType.GRAIN),
 
         /**
          * Gunung (Mountains) terrain - produces Bijih
          */
-        MOUNTAIN(ResourceType.ORE, "ore-mine-tile.png"),
+        MOUNTAIN(ResourceType.ORE),
 
         /**
          * Kebun Pisang (Banana Garden) terrain - produces Pisang
          */
-        GARDEN(ResourceType.BANANA, "banana-field-tile.png"),
+        GARDEN(ResourceType.BANANA),
 
         /**
          * Gurun (Desert) terrain - produces no resources, has Nimon Ungu
          */
-        DESERT(null, "desert-tile.png");
+        DESERT(null);
 
         /**
          * Resource type produced by this terrain
@@ -46,28 +46,12 @@ public class Tile {
         private final ResourceType resource;
 
         /**
-         * Asset filename for this terrain type
-         */
-        private final String assetFile;
-
-        /**
          * Constructor for TerrainType
          * 
-         * @param resource  the resource type produced, null for desert
-         * @param assetFile the image file name for the tile asset
+         * @param resource the resource type produced, null for desert
          */
-        Type(ResourceType resource, String assetFile) {
+        Type(ResourceType resource) {
             this.resource = resource;
-            this.assetFile = assetFile;
-        }
-
-        /**
-         * Getter for asset file name
-         * 
-         * @return asset file name string
-         */
-        public String getAssetFile() {
-            return assetFile;
         }
 
         /**

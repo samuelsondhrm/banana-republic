@@ -13,7 +13,7 @@
 <StackPane fx:id="rootPane" 
            xmlns="http://javafx.com/javafx/17" 
            xmlns:fx="http://javafx.com/fxml/1" 
-           fx:controller="org.bananarepublic.controller.TradeResultPopupController"
+           fx:controller="org.bananarepublic.ui.controller.popup.TradeResultPopupController"
            style="-fx-background-color: rgba(0,0,0,0.7);" 
            stylesheets="@../../css/style.css">
 
