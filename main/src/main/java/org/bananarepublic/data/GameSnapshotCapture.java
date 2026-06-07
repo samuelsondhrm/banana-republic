@@ -16,13 +16,13 @@ import org.bananarepublic.api.model.Player;
 import org.bananarepublic.api.model.ResourceType;
 import org.bananarepublic.api.model.Structure;
 import org.bananarepublic.core.board.ConcreteBoard;
-import org.bananarepublic.core.game.GameContext;
+import org.bananarepublic.core.game.GameEngine;
 import org.bananarepublic.core.model.ConcreteBank;
 import org.bananarepublic.core.model.SpecialCard;
 import org.bananarepublic.core.model.StandardDevCard;
 
 /**
- * Builds a {@link GameSnapshot} from a live {@link GameContext}.
+ * Builds a {@link GameSnapshot} from a live {@link GameEngine}.
  */
 public final class GameSnapshotCapture {
 
@@ -40,7 +40,7 @@ public final class GameSnapshotCapture {
      * @return immutable snapshot
      */
     public static GameSnapshot capture(
-            GameContext context,
+            GameEngine context,
             GameSnapshot.TurnPhase phase,
             int timerSecondsLeft,
             boolean devCardBoughtThisTurn,
@@ -81,7 +81,7 @@ public final class GameSnapshotCapture {
         return new GameSnapshot.MapConfig(tiles, robberKey, List.of());
     }
 
-    private static List<GameSnapshot.Player> capturePlayers(GameContext context) {
+    private static List<GameSnapshot.Player> capturePlayers(GameEngine context) {
         List<GameSnapshot.Player> result = new ArrayList<>();
         int activeIndex = context.getCurrentPlayerIndex();
         int index = 0;
@@ -148,14 +148,14 @@ public final class GameSnapshotCapture {
         return new GameSnapshot.Placements(structures, roads);
     }
 
-    private static GameSnapshot.SpecialAwards captureAwards(GameContext context) {
+    private static GameSnapshot.SpecialAwards captureAwards(GameEngine context) {
         Integer longest = context.getLongestRoadHolder().map(Player::getId).orElse(null);
         Integer largest = context.getLargestArmyHolder().map(Player::getId).orElse(null);
         return new GameSnapshot.SpecialAwards(longest, largest);
     }
 
     private static GameSnapshot.Turn captureTurn(
-            GameContext context,
+            GameEngine context,
             GameSnapshot.TurnPhase phase,
             int timerSecondsLeft,
             boolean devCardBoughtThisTurn,
@@ -170,7 +170,7 @@ public final class GameSnapshotCapture {
                 robberPhaseComplete);
     }
 
-    private static Map<ResourceType, Integer> captureBank(GameContext context) {
+    private static Map<ResourceType, Integer> captureBank(GameEngine context) {
         Map<ResourceType, Integer> bank = new EnumMap<>(ResourceType.class);
         if (context.getBank() instanceof ConcreteBank concreteBank) {
             for (ResourceType type : ResourceType.values()) {
@@ -184,7 +184,7 @@ public final class GameSnapshotCapture {
         return bank;
     }
 
-    private static Map<String, Integer> captureDeck(GameContext context) {
+    private static Map<String, Integer> captureDeck(GameEngine context) {
         Map<String, Integer> counts = new LinkedHashMap<>();
         for (DevelopmentCard card : context.getDevelopmentCardDeck()) {
             String id;

@@ -15,14 +15,15 @@ import org.bananarepublic.api.model.Player;
 import org.bananarepublic.api.model.ResourceType;
 import org.bananarepublic.api.model.Structure;
 import org.bananarepublic.core.board.ConcreteBoard;
-import org.bananarepublic.core.game.GameContext;
+import org.bananarepublic.core.game.GameEngine;
+import org.bananarepublic.core.game.GameEngineFactory;
 import org.bananarepublic.core.model.ConcreteBank;
 import org.bananarepublic.core.model.ConcretePlayer;
 import org.bananarepublic.core.model.SpecialCard;
 import org.bananarepublic.core.model.StandardDevCard;
 
 /**
- * Rebuilds a live {@link GameContext} from a {@link GameSnapshot}.
+ * Rebuilds a live {@link GameEngine} from a {@link GameSnapshot}.
  */
 public final class GameSnapshotRestore {
 
@@ -33,9 +34,9 @@ public final class GameSnapshotRestore {
      * Creates game state that matches the given snapshot.
      *
      * @param snapshot parsed save data
-     * @return restored game context
+     * @return restored game engine
      */
-    public static GameContext restore(GameSnapshot snapshot) {
+    public static GameEngine restore(GameSnapshot snapshot) {
         long harborSeed = snapshot.meta() != null ? snapshot.meta().mapGeneratorId().hashCode() : 42L;
         SnapshotBoardGenerator generator = new SnapshotBoardGenerator(snapshot.mapConfig(), harborSeed);
         ConcreteBoard board = new ConcreteBoard(generator);
@@ -72,11 +73,11 @@ public final class GameSnapshotRestore {
 
         List<DevelopmentCard> deck = buildDeck(snapshot.deckRemaining());
 
-        GameContext context = GameContext.createForRestore(board, players, bank, deck);
+        GameEngine engine = GameEngineFactory.restore(board, players, bank, deck);
 
         GameSnapshot.Turn turn = snapshot.turn();
         boolean gameOverPhase = turn.phase() == GameSnapshot.TurnPhase.GAME_OVER;
-        context.restoreTurnState(
+        engine.restoreTurnState(
                 turn.currentPlayerIndex(),
                 new DiceResult(turn.lastDice().d1(), turn.lastDice().d2()),
                 gameOverPhase);
@@ -88,8 +89,8 @@ public final class GameSnapshotRestore {
         Player largest = awards.largestArmyHolderId() == null
                 ? null
                 : playersById.get(awards.largestArmyHolderId());
-        context.restoreAwardHolders(longest, largest);
-        return context;
+        engine.restoreAwardHolders(longest, largest);
+        return engine;
     }
 
     private static void applyDevCardsInHand(ConcretePlayer player, Map<String, Integer> devCards) {

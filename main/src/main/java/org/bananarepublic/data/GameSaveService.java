@@ -1,6 +1,6 @@
 package org.bananarepublic.data;
 
-import org.bananarepublic.core.game.GameContext;
+import org.bananarepublic.core.game.GameEngine;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -50,14 +50,18 @@ public final class GameSaveService {
      * Restores live game state from a slot.
      *
      * @param slotIndex slot index
-     * @return restored game context
+     * @return restored game engine
      * @throws GameSnapshotLoader.SaveLoadException if parsing fails
      * @throws IOException                          if the file is missing or
      *                                              unreadable
      */
-    public static GameContext loadGameFromSlot(int slotIndex)
+    public static GameEngine loadGameFromSlot(int slotIndex)
             throws GameSnapshotLoader.SaveLoadException, IOException {
-        return GameSnapshotRestore.restore(loadFromSlot(slotIndex));
+        return restore(loadFromSlot(slotIndex));
+    }
+
+    public static GameEngine restore(GameSnapshot snapshot) {
+        return GameSnapshotRestore.restore(snapshot);
     }
 
     /**
@@ -101,7 +105,7 @@ public final class GameSaveService {
      * Captures and saves the current game to a slot.
      *
      * @param slotIndex             slot index
-     * @param context               live game
+     * @param engine                live game
      * @param phase                 turn phase for the save file
      * @param timerSecondsLeft      timer value
      * @param devCardBoughtThisTurn dev card flag
@@ -111,13 +115,13 @@ public final class GameSaveService {
      */
     public static void saveGameToSlot(
             int slotIndex,
-            GameContext context,
+            GameEngine engine,
             GameSnapshot.TurnPhase phase,
             int timerSecondsLeft,
             boolean devCardBoughtThisTurn,
             boolean robberPhaseComplete) throws GameSnapshotLoader.SaveLoadException, IOException {
         GameSnapshot snapshot = GameSnapshotCapture.capture(
-                context, phase, timerSecondsLeft, devCardBoughtThisTurn, robberPhaseComplete);
+                engine, phase, timerSecondsLeft, devCardBoughtThisTurn, robberPhaseComplete);
         saveToSlot(slotIndex, snapshot);
     }
 

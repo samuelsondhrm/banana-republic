@@ -1,6 +1,6 @@
 package org.bananarepublic.plugin.card;
 
-import org.bananarepublic.api.model.CardEffectContext;
+import org.bananarepublic.api.model.CardEffectScope;
 import org.bananarepublic.api.model.DevelopmentCard;
 import org.bananarepublic.api.model.Player;
 import org.bananarepublic.api.model.ResourceType;
@@ -18,7 +18,7 @@ public class ExampleCard implements DevelopmentCard {
     }
 
     @Override
-    public void applyEffect(CardEffectContext ctx, Player target) {
+    public void applyEffect(CardEffectScope scope, Player target) {
         if (target.getResourceCount(ResourceType.BANANA) > 0) {
             target.removeResource(ResourceType.BANANA, 1);
         }
