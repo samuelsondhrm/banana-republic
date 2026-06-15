@@ -240,6 +240,11 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
         actions.buyDevCard(this);
     }
 
+
+    public Response<Void> playDevCard(org.bananarepublic.api.domain.DevelopmentCard card) {
+        return actions.playDevCard(this, card);
+    }
+
     /**
      * Sets the on steal targets found.
      *

@@ -1,0 +1,186 @@
+package org.bananarepublic.ui.controller.popup;
+
+import javafx.fxml.FXML;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
+import org.bananarepublic.api.domain.DevelopmentCard;
+import org.bananarepublic.api.support.Response;
+import org.bananarepublic.core.card.VictoryPointCard;
+import org.bananarepublic.ui.util.CardUIHelper;
+import org.bananarepublic.ui.viewmodel.PlayerViewModel;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * DevCardPopupController represents the Development card hand popup controller class.
+ */
+public class DevCardPopupController {
+
+    /**
+     * Constructs a new DevCardPopupController.
+     */
+    public DevCardPopupController() {
+    }
+
+    /**
+     * The root pane.
+     */
+    @FXML
+    private StackPane rootPane;
+
+    /**
+     * The message label.
+     */
+    @FXML
+    private Label messageLabel;
+
+    /**
+     * The cards container.
+     */
+    @FXML
+    private javafx.scene.layout.HBox cardsContainer;
+
+    /**
+     * The close btn.
+     */
+    @FXML
+    private Button closeBtn;
+
+    /**
+     * The player whose hand is shown.
+     */
+    private PlayerViewModel player;
+
+    /**
+     * Callback invoked when the user chooses to play a card.
+     */
+    private PlayCardCallback callback;
+
+    /**
+     * PlayCardCallback represents the callback invoked when a card is played.
+     */
+    public interface PlayCardCallback {
+        /**
+         * Plays the given development card.
+         *
+         * @param card the card to play
+         * @return the engine response
+         */
+        Response<Void> onPlayCard(DevelopmentCard card);
+    }
+
+    /**
+     * Initializes the popup with the player's hand and play callback.
+     *
+     * @param player   the player whose development cards are shown
+     * @param callback the callback used to play a card
+     */
+    public void init(PlayerViewModel player, PlayCardCallback callback) {
+        this.player = player;
+        this.callback = callback;
+        renderCards();
+    }
+
+    /**
+     * Renders the player's development cards.
+     */
+    private void renderCards() {
+        cardsContainer.getChildren().clear();
+
+        List<DevelopmentCard> cards = new ArrayList<>(player.getCorePlayer().getCards());
+        if (cards.isEmpty()) {
+            messageLabel.setText("YOU HAVE NO DEVELOPMENT CARDS.");
+            return;
+        }
+
+        messageLabel.setText("YOUR DEVELOPMENT CARDS - PLAY AT MOST ONE PER TURN");
+        for (DevelopmentCard card : cards) {
+            cardsContainer.getChildren().add(createCardNode(card));
+        }
+    }
+
+    /**
+     * Creates the visual node for a single development card.
+     *
+     * @param card the card
+     * @return the card node
+     */
+    private VBox createCardNode(DevelopmentCard card) {
+        VBox cardBox = new VBox(6);
+        cardBox.setAlignment(Pos.TOP_CENTER);
+        cardBox.setPrefWidth(110);
+        cardBox.setMaxWidth(110);
+        cardBox.setPadding(new Insets(5));
+
+        try {
+            ImageView imgView = new ImageView(
+                    new Image(getClass().getResourceAsStream(CardUIHelper.getDevCardImagePath(card))));
+            imgView.setFitWidth(90);
+            imgView.setFitHeight(135);
+            imgView.setPreserveRatio(false);
+            cardBox.getChildren().add(imgView);
+        } catch (Exception ignored) {
+        }
+
+        Label nameLabel = new Label(card.getCardName());
+        nameLabel.setWrapText(true);
+        nameLabel.setStyle(
+                "-fx-font-family: 'Cinzel Bold', 'Cinzel'; -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #3d2b1f; -fx-text-alignment: center;");
+        nameLabel.setMaxWidth(110);
+
+        Label descLabel = new Label(card.getDescription());
+        descLabel.setWrapText(true);
+        descLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: #3d2b1f; -fx-text-alignment: center;");
+        descLabel.setMaxWidth(110);
+
+        cardBox.getChildren().addAll(nameLabel, descLabel);
+
+        if (card instanceof VictoryPointCard) {
+            Label passiveLabel = new Label("PASSIVE");
+            passiveLabel.setStyle("-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #6b4423;");
+            cardBox.getChildren().add(passiveLabel);
+        } else {
+            Button playBtn = new Button("PLAY");
+            playBtn.setStyle(
+                    "-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-family: 'Cinzel Bold', 'Cinzel'; -fx-font-size: 11px; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 6;");
+            playBtn.setOnAction(e -> handlePlayCard(card));
+            cardBox.getChildren().add(playBtn);
+        }
+
+        return cardBox;
+    }
+
+    /**
+     * Handles a play card request.
+     *
+     * @param card the card to play
+     */
+    private void handlePlayCard(DevelopmentCard card) {
+        org.bananarepublic.ui.util.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
+        Response<Void> response = callback.onPlayCard(card);
+        if (response.isSuccess()) {
+            renderCards();
+        } else {
+            messageLabel.setText(response.message());
+        }
+    }
+
+    /**
+     * Handles closing the popup.
+     */
+    @FXML
+    private void handleClose() {
+        org.bananarepublic.ui.util.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
+        if (rootPane != null && rootPane.getParent() instanceof StackPane) {
+            StackPane parent = (StackPane) rootPane.getParent();
+            parent.getChildren().remove(rootPane);
+        }
+    }
+}

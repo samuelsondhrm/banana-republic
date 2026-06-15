@@ -6,7 +6,13 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
+import org.bananarepublic.api.domain.DevelopmentCard;
 import org.bananarepublic.api.domain.ResourceType;
+import org.bananarepublic.core.card.KnightCard;
+import org.bananarepublic.core.card.MonopolyCard;
+import org.bananarepublic.core.card.PluginDevelopmentCard;
+import org.bananarepublic.core.card.RoadBuildingCard;
+import org.bananarepublic.core.card.VictoryPointCard;
 
 /**
  * CardUIHelper represents the Card ui helper class.
@@ -81,6 +87,26 @@ public final class CardUIHelper {
             stack.getChildren().add(badge);
         }
         return stack;
+    }
+
+
+    public static String getDevCardImagePath(DevelopmentCard card) {
+        if (card instanceof KnightCard) {
+            return "/assets/knight-card.png";
+        }
+        if (card instanceof MonopolyCard) {
+            return "/assets/monopoly-card.png";
+        }
+        if (card instanceof RoadBuildingCard) {
+            return "/assets/road-building-card.png";
+        }
+        if (card instanceof VictoryPointCard) {
+            return "/assets/secret-VP-card.png";
+        }
+        if (card instanceof PluginDevelopmentCard) {
+            return "/assets/template-plugin-card.png";
+        }
+        return "/assets/devcard-icon.png";
     }
 
     /**

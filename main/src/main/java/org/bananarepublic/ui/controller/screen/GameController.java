@@ -1152,6 +1152,29 @@ public class GameController extends BaseController {
         gameVM.buyDevCard();
     }
 
+
+    @FXML
+    private void handleDevCardHand() {
+        playClickSfx();
+        PlayerViewModel active = gameVM.getPlayerViewModels().stream()
+                .filter(p -> p.getPlayerId() == gameVM.currentPlayerIdProperty().get())
+                .findFirst().orElse(null);
+        if (active == null) {
+            return;
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/popups/DevCardPopup.fxml"));
+            Parent popup = loader.load();
+
+            org.bananarepublic.ui.controller.popup.DevCardPopupController controller = loader.getController();
+            controller.init(active, gameVM::playDevCard);
+
+            rootPane.getChildren().add(popup);
+        } catch (java.io.IOException e) {
+            e.printStackTrace();
+        }
+    }
+
     /**
      * Handle end turn.
      */

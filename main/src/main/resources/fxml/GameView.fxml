@@ -60,7 +60,7 @@
                 </Pane>
 
                 <!-- Dev Card counter -->
-                <Pane fx:id="devCardHandPane" prefWidth="50" prefHeight="75">
+                <Pane fx:id="devCardHandPane" prefWidth="50" prefHeight="75" onMouseClicked="#handleDevCardHand" style="-fx-cursor: hand;">
                     <ImageView fitWidth="50" fitHeight="75">
                         <Image url="@../assets/devcard-icon.png"/>
                     </ImageView>

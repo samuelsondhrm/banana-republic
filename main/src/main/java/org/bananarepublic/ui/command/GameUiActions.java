@@ -339,6 +339,21 @@ public class GameUiActions {
         }
     }
 
+
+    public Response<Void> playDevCard(GameViewModel vm, org.bananarepublic.api.domain.DevelopmentCard card) {
+        Player current = vm.getEngine().getCurrentPlayer();
+        Response<Void> response = vm.getEngine().useDevelopmentCard(current, card);
+        if (response.isSuccess()) {
+            AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
+            vm.syncFromState();
+            vm.getLogbookViewModel().addEntry("Played development card: " + card.getCardName());
+            vm.notifyBoardChanged();
+        } else {
+            vm.getLogbookViewModel().addEntry("Play dev card failed: " + response.message());
+        }
+        return response;
+    }
+
     /**
      * Move robber.
      *
