@@ -1167,7 +1167,9 @@ public class GameController extends BaseController {
             Parent popup = loader.load();
 
             org.bananarepublic.ui.controller.popup.DevCardPopupController controller = loader.getController();
-            controller.init(active, gameVM::playDevCard);
+            controller.init(active, gameVM::playDevCard, rootPane,
+                    () -> gameVM.interactionModeProperty()
+                            .set(org.bananarepublic.ui.viewmodel.BoardInteractionMode.MOVING_ROBBER));
 
             rootPane.getChildren().add(popup);
         } catch (java.io.IOException e) {

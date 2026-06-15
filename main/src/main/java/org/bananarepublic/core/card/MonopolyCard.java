@@ -16,9 +16,24 @@ public class MonopolyCard implements DevelopmentCard {
     public static final MonopolyCard INSTANCE = new MonopolyCard();
 
     /**
+     * Resource type chosen by the player for the next play of this card, if any.
+     * Set by the UI layer before {@code useDevelopmentCard} is invoked.
+     */
+    private ResourceType chosenType;
+
+    /**
      * Constructs a new MonopolyCard.
      */
     private MonopolyCard() {
+    }
+
+    /**
+     * Sets the resource type the player chose to monopolize on the next play.
+     *
+     * @param type the chosen resource type
+     */
+    public void setChosenType(ResourceType type) {
+        this.chosenType = type;
     }
 
     /**
@@ -49,19 +64,24 @@ public class MonopolyCard implements DevelopmentCard {
      */
     @Override
     public void applyEffect(CardEffectScope scope, Player target) {
-        // Find which resource type is most abundant among all OTHER players
-        ResourceType selectedType = ResourceType.WOOD;
-        int maxFound = -1;
-        for (ResourceType type : ResourceType.values()) {
-            int currentTotal = 0;
-            for (Player p : scope.view().getAllPlayers()) {
-                if (!p.equals(target)) {
-                    currentTotal += p.getResourceCount(type);
+        ResourceType selectedType = this.chosenType;
+        this.chosenType = null;
+
+        if (selectedType == null) {
+            // No explicit choice (e.g. bot play): pick the type most abundant among
+            // all OTHER players.
+            int maxFound = -1;
+            for (ResourceType type : ResourceType.values()) {
+                int currentTotal = 0;
+                for (Player p : scope.view().getAllPlayers()) {
+                    if (!p.equals(target)) {
+                        currentTotal += p.getResourceCount(type);
+                    }
                 }
-            }
-            if (currentTotal > maxFound) {
-                maxFound = currentTotal;
-                selectedType = type;
+                if (currentTotal > maxFound) {
+                    maxFound = currentTotal;
+                    selectedType = type;
+                }
             }
         }
 

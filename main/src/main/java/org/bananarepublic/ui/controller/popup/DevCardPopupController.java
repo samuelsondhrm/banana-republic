@@ -1,8 +1,10 @@
 package org.bananarepublic.ui.controller.popup;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -11,10 +13,13 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import org.bananarepublic.api.domain.DevelopmentCard;
 import org.bananarepublic.api.support.Response;
+import org.bananarepublic.core.card.KnightCard;
+import org.bananarepublic.core.card.MonopolyCard;
 import org.bananarepublic.core.card.VictoryPointCard;
 import org.bananarepublic.ui.util.CardUIHelper;
 import org.bananarepublic.ui.viewmodel.PlayerViewModel;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -64,6 +69,17 @@ public class DevCardPopupController {
     private PlayCardCallback callback;
 
     /**
+     * The root pane of the game screen, used to host follow-up popups.
+     */
+    private StackPane gameRootPane;
+
+    /**
+     * Invoked after a Knight card has been successfully played, so the caller
+     * can switch the board into robber-moving mode.
+     */
+    private Runnable onKnightPlayed;
+
+    /**
      * PlayCardCallback represents the callback invoked when a card is played.
      */
     public interface PlayCardCallback {
@@ -79,12 +95,17 @@ public class DevCardPopupController {
     /**
      * Initializes the popup with the player's hand and play callback.
      *
-     * @param player   the player whose development cards are shown
-     * @param callback the callback used to play a card
+     * @param player         the player whose development cards are shown
+     * @param callback       the callback used to play a card
+     * @param gameRootPane   the game screen's root pane, used for follow-up popups
+     * @param onKnightPlayed callback run after a Knight card is successfully played
      */
-    public void init(PlayerViewModel player, PlayCardCallback callback) {
+    public void init(PlayerViewModel player, PlayCardCallback callback, StackPane gameRootPane,
+            Runnable onKnightPlayed) {
         this.player = player;
         this.callback = callback;
+        this.gameRootPane = gameRootPane;
+        this.onKnightPlayed = onKnightPlayed;
         renderCards();
     }
 
@@ -165,8 +186,59 @@ public class DevCardPopupController {
      */
     private void handlePlayCard(DevelopmentCard card) {
         org.bananarepublic.ui.util.AudioManager.getInstance().playSfx("/audio/click-sfx.mp3");
+
+        if (card instanceof MonopolyCard) {
+            showResourcePicker((MonopolyCard) card);
+            return;
+        }
+
         Response<Void> response = callback.onPlayCard(card);
+        finishPlay(card, response);
+    }
+
+    /**
+     * Shows the resource picker popup for a Monopoly card, then plays it with
+     * the chosen resource type.
+     *
+     * @param card the Monopoly card being played
+     */
+    private void showResourcePicker(MonopolyCard card) {
+        if (gameRootPane == null) {
+            return;
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/popups/ResourcePickerPopup.fxml"));
+            Parent popup = loader.load();
+
+            ResourcePickerPopupController controller = loader.getController();
+            controller.init("MONOPOLY: CHOOSE A RESOURCE TYPE TO MONOPOLIZE", chosenType -> {
+                card.setChosenType(chosenType);
+                Response<Void> response = callback.onPlayCard(card);
+                finishPlay(card, response);
+            });
+
+            gameRootPane.getChildren().add(popup);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Finalizes the result of playing a card: updates the popup, and for Knight
+     * cards triggers the robber-moving follow-up.
+     *
+     * @param card     the card that was played
+     * @param response the response from the engine
+     */
+    private void finishPlay(DevelopmentCard card, Response<Void> response) {
         if (response.isSuccess()) {
+            if (card instanceof KnightCard) {
+                handleClose();
+                if (onKnightPlayed != null) {
+                    onKnightPlayed.run();
+                }
+                return;
+            }
             renderCards();
         } else {
             messageLabel.setText(response.message());

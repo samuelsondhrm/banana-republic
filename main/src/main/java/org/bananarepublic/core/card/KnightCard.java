@@ -6,6 +6,7 @@ import org.bananarepublic.api.domain.Player;
 
 /**
  * Knight card (Penjaga).
+ *
  * Increments the player's Knight count (army count) when played.
  */
 public class KnightCard implements DevelopmentCard {
@@ -48,6 +49,7 @@ public class KnightCard implements DevelopmentCard {
      */
     @Override
     public void applyEffect(CardEffectScope scope, Player target) {
+
         target.addArmyCount();
     }
 }
