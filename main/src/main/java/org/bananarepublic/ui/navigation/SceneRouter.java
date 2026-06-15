@@ -177,6 +177,7 @@ public class SceneRouter {
             return FXMLLoader.load(url);
         } catch (Exception e) {
             System.err.println("Gagal memuat FXML: " + path + " | Detail: " + e.getMessage());
+            e.printStackTrace();
 
             // Tampilkan visual placeholder yang estetik sehingga aplikasi tidak crash
             StackPane placeholder = new StackPane();

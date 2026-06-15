@@ -157,6 +157,8 @@ public class BoardRenderer {
         }
         modeListener = (obs, oldMode, newMode) -> updateInteractionHighlights(board, container, newMode);
         interactionHandler.interactionModeProperty().addListener(modeListener);
+
+        updateInteractionHighlights(board, container, interactionHandler.interactionModeProperty().get());
     }
 
     /**
