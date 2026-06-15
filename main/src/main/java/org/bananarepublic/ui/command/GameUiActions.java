@@ -101,7 +101,20 @@ public class GameUiActions {
     public void executeBankTrade(GameViewModel vm,
             java.util.Map<ResourceType, java.lang.Integer> offer,
             java.util.Map<ResourceType, java.lang.Integer> want) {
-        TradeOffer tradeOffer = new TradeOffer(offer, want);
+        // Filter out zero-value entries to avoid false "trade for itself" rejection
+        java.util.Map<ResourceType, Integer> cleanOffer = new java.util.HashMap<>();
+        for (java.util.Map.Entry<ResourceType, Integer> e : offer.entrySet()) {
+            if (e.getValue() != null && e.getValue() > 0) {
+                cleanOffer.put(e.getKey(), e.getValue());
+            }
+        }
+        java.util.Map<ResourceType, Integer> cleanWant = new java.util.HashMap<>();
+        for (java.util.Map.Entry<ResourceType, Integer> e : want.entrySet()) {
+            if (e.getValue() != null && e.getValue() > 0) {
+                cleanWant.put(e.getKey(), e.getValue());
+            }
+        }
+        TradeOffer tradeOffer = new TradeOffer(cleanOffer, cleanWant);
         Response<Void> res = vm.acceptTrade(vm.getEngine().getBank(), tradeOffer);
         vm.getLogbookViewModel().addEntry(res.message());
     }

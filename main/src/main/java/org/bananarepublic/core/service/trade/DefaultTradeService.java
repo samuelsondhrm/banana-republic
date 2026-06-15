@@ -292,7 +292,9 @@ public class DefaultTradeService implements TradeService {
             return Response.err("Trade offer must request at least one resource");
         }
         for (ResourceType type : trade.getOffer().keySet()) {
-            if (trade.getRequest().containsKey(type) && !trade.getRequest().get(type).equals(0)) {
+            int offerQty = trade.getOffer().getOrDefault(type, 0);
+            int requestQty = trade.getRequest().getOrDefault(type, 0);
+            if (offerQty > 0 && requestQty > 0) {
                 return Response.err("You cannot trade a resource for itself");
             }
         }
