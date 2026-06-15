@@ -34,6 +34,8 @@ public class TradeOffer {
     public TradeOffer(Map<ResourceType, Integer> offerred, Map<ResourceType, Integer> requested) {
         this.offer = new HashMap<>(offerred);
         this.request = new HashMap<>(requested);
+        System.out.println(offer == null);
+        System.out.println(request == null);
     }
 
     /**

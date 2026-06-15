@@ -161,7 +161,7 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
     public GameViewModel(GameEngine engine) {
         this.engine = engine;
         this.actions = new org.bananarepublic.ui.command.GameUiActions();
-        this.timer = new TurnTimer(90);
+        this.timer = new TurnTimer(999999);
         this.timer.setOnTimeUp(() -> Platform.runLater(this::endTurn));
         this.board = engine.getConcreteBoard();
         actions.initialize(this);

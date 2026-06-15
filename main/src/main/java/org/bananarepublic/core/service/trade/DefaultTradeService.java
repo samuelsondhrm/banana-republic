@@ -300,13 +300,20 @@ public class DefaultTradeService implements TradeService {
      * @return the validate positive resources value
      */
     private Response<Void> validatePositiveResources(Map<ResourceType, Integer> resources, String label) {
+        boolean exist = false;
         for (Map.Entry<ResourceType, Integer> entry : resources.entrySet()) {
             if (entry.getKey() == null) {
                 return Response.err("Trade " + label + " contains an unknown resource");
             }
-            if (entry.getValue() == null || entry.getValue() <= 0) {
+            if (entry.getValue() == null || entry.getValue() < 0) {
                 return Response.err("Trade " + label + " quantities must be positive");
             }
+            if (entry.getValue() > 0) {
+                exist = true;
+            }
+        }
+        if (!exist) {
+            return Response.err("Trade " + label + " has no resource.");
         }
         return Response.ok("Resources are valid");
     }
