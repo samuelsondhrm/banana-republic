@@ -2,6 +2,7 @@ package org.bananarepublic.ui.controller.popup;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 
 /**
@@ -25,6 +26,12 @@ public class NimonUnguPopupController {
      */
     @FXML
     private Button okButton;
+
+    /**
+     * The message label.
+     */
+    @FXML
+    private Label messageLabel;
 
     /**
      * The close callback.
@@ -51,6 +58,17 @@ public class NimonUnguPopupController {
      */
     public void setOnOkCallback(Runnable callback) {
         this.onOkCallback = callback;
+    }
+
+    /**
+     * Sets the message text.
+     *
+     * @param message the message
+     */
+    public void setMessage(String message) {
+        if (messageLabel != null) {
+            messageLabel.setText(message);
+        }
     }
 
     /**

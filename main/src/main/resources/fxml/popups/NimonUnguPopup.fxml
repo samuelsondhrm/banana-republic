@@ -32,7 +32,7 @@
         
         <VBox alignment="TOP_LEFT" spacing="8.0" HBox.hgrow="ALWAYS">
             <Label text="THE PURPLE NIMON" textFill="#3d2b1f" style="-fx-font-family: 'Cinzel Bold', 'Cinzel'; -fx-font-size: 17px; -fx-font-weight: 900;" minHeight="-Infinity" />
-            <Label wrapText="true" text="7 rolled! Move the purple nimon to a tile to block its production. Choose a player to steal a random resource from." textFill="#4a3628" style="-fx-font-size: 11px; -fx-line-spacing: 1px;" minHeight="-Infinity" VBox.vgrow="ALWAYS" />
+            <Label fx:id="messageLabel" wrapText="true" text="7 rolled! Move the purple nimon to a tile to block its production. Choose a player to steal a random resource from." textFill="#4a3628" style="-fx-font-size: 11px; -fx-line-spacing: 1px;" minHeight="-Infinity" VBox.vgrow="ALWAYS" />
             
             <HBox alignment="BOTTOM_RIGHT" VBox.vgrow="ALWAYS">
                 <Button fx:id="okButton" mnemonicParsing="false" onAction="#handleOkClick" prefHeight="25.0" prefWidth="60.0" style="-fx-background-color: #3d2b1f; -fx-text-fill: #f5e6d3; -fx-font-family: 'Cinzel'; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8;" text="OK" >

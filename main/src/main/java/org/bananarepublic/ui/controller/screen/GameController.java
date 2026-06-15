@@ -1189,8 +1189,8 @@ public class GameController extends BaseController {
 
             org.bananarepublic.ui.controller.popup.DevCardPopupController controller = loader.getController();
             controller.init(active, gameVM::playDevCard, rootPane,
-                    () -> gameVM.interactionModeProperty()
-                            .set(org.bananarepublic.ui.viewmodel.BoardInteractionMode.MOVING_ROBBER));
+                    () -> showNimonUnguPopup("Knight played! Move the purple nimon to a tile to block its"
+                            + " production. Choose a player to steal a random resource from."));
 
             rootPane.getChildren().add(popup);
         } catch (java.io.IOException e) {
@@ -1325,12 +1325,24 @@ public class GameController extends BaseController {
      * Show nimon ungu popup.
      */
     private void showNimonUnguPopup() {
+        showNimonUnguPopup(null);
+    }
+
+    /**
+     * Show nimon ungu popup with a custom message.
+     *
+     * @param message the message to display, or null to keep the default text
+     */
+    private void showNimonUnguPopup(String message) {
         try {
             javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
                     getClass().getResource("/fxml/popups/NimonUnguPopup.fxml"));
             javafx.scene.Parent popup = loader.load();
 
             org.bananarepublic.ui.controller.popup.NimonUnguPopupController controller = loader.getController();
+            if (message != null) {
+                controller.setMessage(message);
+            }
             controller.setOnOkCallback(() -> {
                 gameVM.interactionModeProperty()
                         .set(org.bananarepublic.ui.viewmodel.BoardInteractionMode.MOVING_ROBBER);
