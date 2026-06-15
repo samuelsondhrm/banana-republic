@@ -113,17 +113,17 @@ public class DevCardPopupController {
      * @return the card node
      */
     private VBox createCardNode(DevelopmentCard card) {
-        VBox cardBox = new VBox(6);
+        VBox cardBox = new VBox(4);
         cardBox.setAlignment(Pos.TOP_CENTER);
         cardBox.setPrefWidth(110);
         cardBox.setMaxWidth(110);
-        cardBox.setPadding(new Insets(5));
+        cardBox.setPadding(new Insets(4));
 
         try {
             ImageView imgView = new ImageView(
                     new Image(getClass().getResourceAsStream(CardUIHelper.getDevCardImagePath(card))));
-            imgView.setFitWidth(90);
-            imgView.setFitHeight(135);
+            imgView.setFitWidth(80);
+            imgView.setFitHeight(115);
             imgView.setPreserveRatio(false);
             cardBox.getChildren().add(imgView);
         } catch (Exception ignored) {
@@ -137,7 +137,8 @@ public class DevCardPopupController {
 
         Label descLabel = new Label(card.getDescription());
         descLabel.setWrapText(true);
-        descLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: #3d2b1f; -fx-text-alignment: center;");
+        descLabel.setMaxHeight(75);
+        descLabel.setStyle("-fx-font-size: 9px; -fx-text-fill: #3d2b1f; -fx-text-alignment: center;");
         descLabel.setMaxWidth(110);
 
         cardBox.getChildren().addAll(nameLabel, descLabel);

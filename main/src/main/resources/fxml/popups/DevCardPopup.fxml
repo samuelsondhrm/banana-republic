@@ -31,14 +31,14 @@
         </StackPane>
 
         <!-- MIDDLE: Cards -->
-        <StackPane prefWidth="560.0" prefHeight="220.0" maxWidth="560.0">
-            <ImageView fitWidth="560.0" fitHeight="220.0" preserveRatio="false">
+        <StackPane prefWidth="560.0" prefHeight="300.0" minHeight="300.0" maxWidth="560.0">
+            <ImageView fitWidth="560.0" fitHeight="300.0" preserveRatio="false">
                 <image>
                     <Image url="@../../assets/trade-card-deck.png" />
                 </image>
             </ImageView>
-            <ScrollPane fitToHeight="true" hbarPolicy="AS_NEEDED" vbarPolicy="NEVER"
-                        style="-fx-background-color: transparent;">
+            <ScrollPane fitToHeight="true" prefHeight="300.0" hbarPolicy="AS_NEEDED" vbarPolicy="NEVER"
+                        style="-fx-background-color: transparent; -fx-background: transparent;">
                 <padding>
                     <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                 </padding>
