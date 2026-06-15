@@ -8,6 +8,8 @@ import org.bananarepublic.api.domain.TradeOffer;
 import org.bananarepublic.core.engine.GameData;
 
 import java.util.Map;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 
 /**
  * DefaultTradeService represents the Default trade service class.
@@ -48,6 +50,11 @@ public class DefaultTradeService implements TradeService {
         if (!proposer.equals(currentPlayer)) {
             return Response.err("Only the active player can propose a trade");
         }
+
+        // var offer = trade.getOffer().entrySet().stream().filter(e -> e.getValue() >
+        // 0).collect(Collectors.toMap());
+        // var request = trade.getRequest().entrySet().stream().filter(e -> e.getValue()
+        // > 0);
 
         Response<Void> validation = validateTradeShape(trade);
         if (!validation.isSuccess()) {
@@ -285,7 +292,9 @@ public class DefaultTradeService implements TradeService {
             return Response.err("Trade offer must request at least one resource");
         }
         for (ResourceType type : trade.getOffer().keySet()) {
-            if (trade.getRequest().containsKey(type)) {
+            int offerQty = trade.getOffer().getOrDefault(type, 0);
+            int requestQty = trade.getRequest().getOrDefault(type, 0);
+            if (offerQty > 0 && requestQty > 0) {
                 return Response.err("You cannot trade a resource for itself");
             }
         }

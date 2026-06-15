@@ -370,7 +370,9 @@ public class GameController extends BaseController {
                 @Override
                 public void onTradeToBank(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want) {
                     System.out.println("Bank trade selected: offer=" + offer + ", want=" + want);
-                    TradeOffer tradeOffer = new TradeOffer(offer, want);
+                    Map<ResourceType, Integer> cleanOffer = cleanResourceMap(offer);
+                    Map<ResourceType, Integer> cleanWant = cleanResourceMap(want);
+                    TradeOffer tradeOffer = new TradeOffer(cleanOffer, cleanWant);
                     Response<Void> res = gameVM.acceptTrade(gameVM.getBank(), tradeOffer);
                     if (res.isSuccess()) {
                         org.bananarepublic.ui.util.AudioManager.getInstance().playSfx("/audio/trade-sfx.mp3");
@@ -386,6 +388,8 @@ public class GameController extends BaseController {
 
                 @Override
                 public void onTradeToPlayer(Map<ResourceType, Integer> offer, Map<ResourceType, Integer> want) {
+                    offer = cleanResourceMap(offer);
+                    want = cleanResourceMap(want);
                     System.out.println("Player trade selected: offer=" + offer + ", want=" + want);
 
                     int activeId = gameVM.currentPlayerIdProperty().get();
@@ -467,6 +471,23 @@ public class GameController extends BaseController {
             }
         }
         return true;
+    }
+
+    /**
+     * Removes zero-value entries from a resource map so that
+     * TradeOffer validation in the core does not see phantom keys.
+     *
+     * @param raw the raw resource map (may contain 0-value entries)
+     * @return a new map containing only entries with value > 0
+     */
+    private Map<ResourceType, Integer> cleanResourceMap(Map<ResourceType, Integer> raw) {
+        Map<ResourceType, Integer> clean = new HashMap<>();
+        for (Map.Entry<ResourceType, Integer> e : raw.entrySet()) {
+            if (e.getValue() != null && e.getValue() > 0) {
+                clean.put(e.getKey(), e.getValue());
+            }
+        }
+        return clean;
     }
 
     /**
