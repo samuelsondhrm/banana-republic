@@ -928,19 +928,19 @@ public class GameController extends BaseController {
             // Bind resource counts
             woodCountLabel.textProperty().bind(Bindings.createStringBinding(
                     () -> String.valueOf(active.getResourceCount(ResourceType.WOOD)),
-                    active.resourceCountProperty()));
+                    active.resourceCountProperty(), gameVM.boardUpdatedProperty()));
             brickCountLabel.textProperty().bind(Bindings.createStringBinding(
                     () -> String.valueOf(active.getResourceCount(ResourceType.BRICK)),
-                    active.resourceCountProperty()));
+                    active.resourceCountProperty(), gameVM.boardUpdatedProperty()));
             bananaCountLabel.textProperty().bind(Bindings.createStringBinding(
                     () -> String.valueOf(active.getResourceCount(ResourceType.BANANA)),
-                    active.resourceCountProperty()));
+                    active.resourceCountProperty(), gameVM.boardUpdatedProperty()));
             wheatCountLabel.textProperty().bind(Bindings.createStringBinding(
                     () -> String.valueOf(active.getResourceCount(ResourceType.GRAIN)),
-                    active.resourceCountProperty()));
+                    active.resourceCountProperty(), gameVM.boardUpdatedProperty()));
             oreCountLabel.textProperty().bind(Bindings.createStringBinding(
                     () -> String.valueOf(active.getResourceCount(ResourceType.ORE)),
-                    active.resourceCountProperty()));
+                    active.resourceCountProperty(), gameVM.boardUpdatedProperty()));
 
             // Dev card & Special cards bindings
             devCardHandLabel.textProperty().bind(active.devCardCountProperty().asString());
