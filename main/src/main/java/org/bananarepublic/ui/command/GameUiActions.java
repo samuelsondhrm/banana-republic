@@ -447,9 +447,8 @@ public class GameUiActions {
      * @return the can place post at value
      */
     public boolean canPlacePostAt(GameViewModel vm, Vertex vertex) {
-        if (vertex.hasStructure())
-            return false;
-        return vm.getBoard().getAdjacentVertices(vertex).stream().allMatch(Vertex::isEmpty);
+        Player current = vm.getEngine().getCurrentPlayer();
+        return vm.getEngine().getValidPostPlacements(current).contains(vertex);
     }
 
     /**
@@ -473,12 +472,7 @@ public class GameUiActions {
      * @return the can place road at value
      */
     public boolean canPlaceRoadAt(GameViewModel vm, Edge edge) {
-        if (edge.hasRoad())
-            return false;
-        if (vm.getEngine().isSetupPhase()) {
-            Player current = vm.getEngine().getCurrentPlayer();
-            return vm.getEngine().getValidRoadPlacements(current).contains(edge);
-        }
-        return true;
+        Player current = vm.getEngine().getCurrentPlayer();
+        return vm.getEngine().getValidRoadPlacements(current).contains(edge);
     }
 }
