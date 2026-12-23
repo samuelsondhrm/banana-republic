@@ -538,6 +538,8 @@ public class BoardRenderer {
             if (!(node instanceof Circle))
                 continue;
             Circle c = (Circle) node;
+            // The click area of a tower covers half of the roads next to it.
+            c.setMouseTransparent(mode == BoardInteractionMode.PLACING_ROAD);
             String vId = c.getId();
             Vertex vertex = board.getVertexById(vId);
             if (vertex == null || !vertex.isEmpty())
