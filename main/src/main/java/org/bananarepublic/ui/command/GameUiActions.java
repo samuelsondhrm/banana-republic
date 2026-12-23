@@ -209,6 +209,8 @@ public class GameUiActions {
                 org.bananarepublic.api.domain.DiceResult dice = response.getValue()
                         .orElse(vm.getEngine().getDiceResult());
                 vm.diceResult1Property().set(dice.d1());
+                // The board checks for a 7 when the second die changes, so an equal value must change too
+                vm.diceResult2Property().set(0);
                 vm.diceResult2Property().set(dice.d2());
 
                 // Gather resources
