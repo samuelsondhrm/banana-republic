@@ -2,9 +2,9 @@
 
 A Catan-style board game for 3 to 4 players, built with JavaFX, where you collect resources, build, and trade to win.
 
-<p align="center"><img src="docs/preview.gif" alt="Players place towers and roads, roll the dice, trade a banana for a brick, and build a road" width="860"></p>
+<p align="center"><img src="docs/preview.gif" alt="Players place a tower and roads, roll the dice, move the purple Nimon, steal and trade cards, and build a road" width="860"></p>
 
-<p align="center"><sub>Shown at about 2x speed.</sub></p>
+<p align="center"><sub>Shown at about 2.5x speed.</sub></p>
 
 ## Installation
 
