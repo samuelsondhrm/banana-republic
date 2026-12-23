@@ -296,6 +296,8 @@ public class GameController extends BaseController {
         gameVM.currentPlayerIdProperty().addListener((obs, oldId, newId) -> {
             if (oldId.intValue() == -1)
                 return;
+            // Popups belong to the turn that just ended, so drop everything above the board
+            rootPane.getChildren().retainAll(oceanBackground, mapContainer.getParent());
             if (newId.intValue() != -1) {
                 PlayerViewModel nextPlayer = gameVM.getPlayerViewModels().stream()
                         .filter(p -> p.getPlayerId() == newId.intValue())
