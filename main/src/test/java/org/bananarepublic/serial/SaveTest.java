@@ -122,6 +122,9 @@ class SaveTest {
 
             assertEquals(1, restored.getDevelopmentCardDeck().size());
             assertEquals("Save Card", restored.getDevelopmentCardDeck().getFirst().getCardName());
+            // Windows cannot delete the temporary jar while its class loader is open
+            var card = (org.bananarepublic.core.card.PluginDevelopmentCard) restored.getDevelopmentCardDeck().getFirst();
+            ((java.net.URLClassLoader) card.getDelegate().getClass().getClassLoader()).close();
         } finally {
             restoreSystemProperty(PluginRegistry.PLUGIN_DIR_PROPERTY, oldPluginDir);
         }
