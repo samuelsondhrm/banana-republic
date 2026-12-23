@@ -106,6 +106,10 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
      * The board changed.
      */
     private final BooleanProperty boardChanged = new SimpleBooleanProperty(false);
+    /**
+     * The free roads remaining for Road Building card.
+     */
+    private int freeRoadsRemaining = 0;
 
     /**
      * The player view models.
@@ -231,6 +235,17 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
      */
     public void buildRoad(String startVertexId, String endVertexId) {
         actions.buildRoad(this, startVertexId, endVertexId);
+    }
+
+    /**
+     * Build free road (Road Building card).
+     *
+     * @param startVertexId the start vertex id
+     * @param endVertexId   the end vertex id
+     */
+    @Override
+    public void buildFreeRoad(String startVertexId, String endVertexId) {
+        actions.buildFreeRoad(this, startVertexId, endVertexId);
     }
 
     /**
@@ -549,6 +564,14 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
     }
 
     /**
+     * Enter free road placement mode.
+     */
+    public void enterFreeRoadMode() {
+        this.freeRoadsRemaining = 2;
+        actions.continueFreeRoads(this);
+    }
+
+    /**
      * Enter build post mode.
      */
     public void enterBuildPostMode() {
@@ -566,7 +589,26 @@ public class GameViewModel implements org.bananarepublic.ui.view.BoardInteractio
      * Cancel interaction.
      */
     public void cancelInteraction() {
+        this.freeRoadsRemaining = 0;
         interactionMode.set(BoardInteractionMode.IDLE);
+    }
+
+    /**
+     * Gets the free roads remaining.
+     *
+     * @return the free roads remaining
+     */
+    public int getFreeRoadsRemaining() {
+        return freeRoadsRemaining;
+    }
+
+    /**
+     * Decrements the free roads remaining.
+     */
+    public void decrementFreeRoadsRemaining() {
+        if (freeRoadsRemaining > 0) {
+            freeRoadsRemaining--;
+        }
     }
 
     /**

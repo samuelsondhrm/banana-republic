@@ -498,6 +498,9 @@ public class BoardRenderer {
             interactionHandler.buildRoad(v0Id, v1Id);
             interactionHandler.cancelInteraction();
             updateEdgeNodeVisual(edge.position(), edge);
+        } else if (mode == BoardInteractionMode.PLACING_ROAD_FREE && interactionHandler.canPlaceRoadAt(edge)) {
+            interactionHandler.buildFreeRoad(v0Id, v1Id);
+            updateEdgeNodeVisual(edge.position(), edge);
         }
     }
 
@@ -570,7 +573,8 @@ public class BoardRenderer {
             if (edge == null || edge.getRoadOwner() != null)
                 continue;
 
-            if (mode == BoardInteractionMode.PLACING_ROAD && interactionHandler.canPlaceRoadAt(edge)) {
+            if ((mode == BoardInteractionMode.PLACING_ROAD || mode == BoardInteractionMode.PLACING_ROAD_FREE)
+                    && interactionHandler.canPlaceRoadAt(edge)) {
                 line.setStroke(Color.web("#00BFA5", 0.7));
             } else {
                 line.setStroke(Color.TRANSPARENT);

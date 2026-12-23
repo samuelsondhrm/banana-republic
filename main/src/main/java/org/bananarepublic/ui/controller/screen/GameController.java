@@ -1201,7 +1201,28 @@ public class GameController extends BaseController {
             org.bananarepublic.ui.controller.popup.DevCardPopupController controller = loader.getController();
             controller.init(active, gameVM::playDevCard, rootPane,
                     () -> showNimonUnguPopup("Knight played! Move the purple nimon to a tile to block its"
-                            + " production. Choose a player to steal a random resource from."));
+                            + " production. Choose a player to steal a random resource from."),
+                    () -> showRoadBuildingPopup("Road Building played! Place 2 roads on the highlighted edges for free."));
+
+            rootPane.getChildren().add(popup);
+        } catch (java.io.IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Show road building popup.
+     */
+    private void showRoadBuildingPopup(String message) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/popups/NimonUnguPopup.fxml"));
+            Parent popup = loader.load();
+
+            org.bananarepublic.ui.controller.popup.NimonUnguPopupController controller = loader.getController();
+            controller.setHeader("ROAD BUILDING", "/assets/road-building-card.png");
+            controller.setMessage(message);
+            controller.setOnOkCallback(gameVM::enterFreeRoadMode);
+            controller.setCloseCallback(() -> rootPane.getChildren().remove(popup));
 
             rootPane.getChildren().add(popup);
         } catch (java.io.IOException e) {

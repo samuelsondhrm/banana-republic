@@ -86,6 +86,18 @@ public interface GameCommands {
     Response<Void> buildRoad(Player builder, Board board, Edge edge, Bank bank);
 
     /**
+     * Build road without charging resources (for Road Building card).
+     *
+     * @param builder the builder
+     * @param board   the board
+     * @param edge    the edge
+     * @param bank    the bank
+     * @param charge  whether to charge resources
+     * @return the build road value
+     */
+    Response<Void> buildRoad(Player builder, Board board, Edge edge, Bank bank, boolean charge);
+
+    /**
      * Build watch tower.
      *
      * @param builder the builder

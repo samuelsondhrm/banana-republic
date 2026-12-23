@@ -3,6 +3,8 @@ package org.bananarepublic.ui.controller.popup;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 
 /**
@@ -32,6 +34,29 @@ public class NimonUnguPopupController {
      */
     @FXML
     private Label messageLabel;
+
+    /**
+     * The title label.
+     */
+    @FXML
+    private Label titleLabel;
+
+    /**
+     * The picture next to the message.
+     */
+    @FXML
+    private ImageView pictureView;
+
+    /**
+     * Sets the header, for messages that are not about the purple nimon.
+     *
+     * @param title     the title
+     * @param imagePath the image resource path
+     */
+    public void setHeader(String title, String imagePath) {
+        titleLabel.setText(title);
+        pictureView.setImage(new Image(getClass().getResourceAsStream(imagePath)));
+    }
 
     /**
      * The close callback.

@@ -16,6 +16,7 @@ import org.bananarepublic.api.support.Response;
 import org.bananarepublic.core.card.KnightCard;
 import org.bananarepublic.core.card.MonopolyCard;
 import org.bananarepublic.core.card.VictoryPointCard;
+import org.bananarepublic.core.card.RoadBuildingCard;
 import org.bananarepublic.ui.util.CardUIHelper;
 import org.bananarepublic.ui.viewmodel.PlayerViewModel;
 
@@ -80,6 +81,12 @@ public class DevCardPopupController {
     private Runnable onKnightPlayed;
 
     /**
+     * Invoked after a Road Building card has been successfully played, so the caller
+     * can switch the board into free road placing mode.
+     */
+    private Runnable onRoadBuildingPlayed;
+
+    /**
      * PlayCardCallback represents the callback invoked when a card is played.
      */
     public interface PlayCardCallback {
@@ -95,17 +102,19 @@ public class DevCardPopupController {
     /**
      * Initializes the popup with the player's hand and play callback.
      *
-     * @param player         the player whose development cards are shown
-     * @param callback       the callback used to play a card
-     * @param gameRootPane   the game screen's root pane, used for follow-up popups
-     * @param onKnightPlayed callback run after a Knight card is successfully played
+     * @param player               the player whose development cards are shown
+     * @param callback             the callback used to play a card
+     * @param gameRootPane         the game screen's root pane, used for follow-up popups
+     * @param onKnightPlayed       callback run after a Knight card is successfully played
+     * @param onRoadBuildingPlayed callback run after a Road Building card is successfully played
      */
     public void init(PlayerViewModel player, PlayCardCallback callback, StackPane gameRootPane,
-            Runnable onKnightPlayed) {
+            Runnable onKnightPlayed, Runnable onRoadBuildingPlayed) {
         this.player = player;
         this.callback = callback;
         this.gameRootPane = gameRootPane;
         this.onKnightPlayed = onKnightPlayed;
+        this.onRoadBuildingPlayed = onRoadBuildingPlayed;
         renderCards();
     }
 
@@ -236,6 +245,12 @@ public class DevCardPopupController {
                 handleClose();
                 if (onKnightPlayed != null) {
                     onKnightPlayed.run();
+                }
+                return;
+            } else if (card instanceof RoadBuildingCard) {
+                handleClose();
+                if (onRoadBuildingPlayed != null) {
+                    onRoadBuildingPlayed.run();
                 }
                 return;
             }

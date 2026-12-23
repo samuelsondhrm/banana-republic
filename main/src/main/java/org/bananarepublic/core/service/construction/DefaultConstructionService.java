@@ -140,6 +140,21 @@ public class DefaultConstructionService implements ConstructionService {
      */
     @Override
     public Response<Void> buildRoad(Player builder, Board b, Edge e, Bank bank) {
+        return buildRoad(builder, b, e, bank, true);
+    }
+
+    /**
+     * Build road with optional charging.
+     *
+     * @param builder the builder
+     * @param b       the b
+     * @param e       the e
+     * @param bank    the bank
+     * @param charge  whether to charge resources
+     * @return the build road value
+     */
+    @Override
+    public Response<Void> buildRoad(Player builder, Board b, Edge e, Bank bank, boolean charge) {
         if (builder.numRoads() <= 0) {
             return Response.err("You have reached the maximum number of roads");
         }
@@ -176,7 +191,7 @@ public class DefaultConstructionService implements ConstructionService {
             return Response.ok("Road built successfully in setup");
         }
 
-        if (!builder.canBuildRoad()) {
+        if (charge && !builder.canBuildRoad()) {
             return Response.err("Not enough resources to build a road");
         }
 
@@ -189,10 +204,12 @@ public class DefaultConstructionService implements ConstructionService {
             return Response.err("The road must be adjacent to your own road or structure");
         }
 
-        builder.removeResource(ResourceType.BRICK, 1);
-        builder.removeResource(ResourceType.WOOD, 1);
-        bank.returnResource(ResourceType.BRICK, 1);
-        bank.returnResource(ResourceType.WOOD, 1);
+        if (charge) {
+            builder.removeResource(ResourceType.BRICK, 1);
+            builder.removeResource(ResourceType.WOOD, 1);
+            bank.returnResource(ResourceType.BRICK, 1);
+            bank.returnResource(ResourceType.WOOD, 1);
+        }
 
         e.setRoad(builder);
         builder.addRoad(e);

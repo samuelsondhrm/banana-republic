@@ -33,5 +33,9 @@ public enum BoardInteractionMode {
     /**
      * The moving_robber.
      */
-    MOVING_ROBBER // Klik hex untuk pindahkan Nimon Ungu
+    MOVING_ROBBER, // Klik hex untuk pindahkan Nimon Ungu
+    /**
+     * The placing_road_free (Road Building card).
+     */
+    PLACING_ROAD_FREE // Klik edge untuk bangun jalan gratis (kartu Pembangunan Jalan)
 }

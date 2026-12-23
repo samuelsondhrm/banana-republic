@@ -23,7 +23,7 @@
         </effect>
         
         <VBox alignment="CENTER" prefWidth="80.0">
-            <ImageView fitHeight="80.0" fitWidth="80.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fx:id="pictureView" fitHeight="80.0" fitWidth="80.0" pickOnBounds="true" preserveRatio="true">
                 <image>
                     <Image url="@../../assets/purple-nimon.png" />
                 </image>
@@ -31,7 +31,7 @@
         </VBox>
         
         <VBox alignment="TOP_LEFT" spacing="8.0" HBox.hgrow="ALWAYS">
-            <Label text="THE PURPLE NIMON" textFill="#3d2b1f" style="-fx-font-family: 'Cinzel Bold', 'Cinzel'; -fx-font-size: 17px; -fx-font-weight: 900;" minHeight="-Infinity" />
+            <Label fx:id="titleLabel" text="THE PURPLE NIMON" textFill="#3d2b1f" style="-fx-font-family: 'Cinzel Bold', 'Cinzel'; -fx-font-size: 17px; -fx-font-weight: 900;" minHeight="-Infinity" />
             <Label fx:id="messageLabel" wrapText="true" text="7 rolled! Move the purple nimon to a tile to block its production. Choose a player to steal a random resource from." textFill="#4a3628" style="-fx-font-size: 11px; -fx-line-spacing: 1px;" minHeight="-Infinity" VBox.vgrow="ALWAYS" />
             
             <HBox alignment="BOTTOM_RIGHT" VBox.vgrow="ALWAYS">

@@ -332,6 +332,66 @@ public class GameUiActions {
     }
 
     /**
+     * Build free road (Road Building card).
+     *
+     * @param vm            the vm
+     * @param startVertexId the start vertex id
+     * @param endVertexId   the end vertex id
+     */
+    public void buildFreeRoad(GameViewModel vm, String startVertexId, String endVertexId) {
+        try {
+            Vertex v0 = vm.getBoard().getVertexById(startVertexId);
+            Vertex v1 = vm.getBoard().getVertexById(endVertexId);
+            if (v0 == null || v1 == null) {
+                vm.getLogbookViewModel().addEntry("Invalid edge endpoints");
+                return;
+            }
+            Edge edge = vm.getBoard().getEdges().stream()
+                    .filter(e -> {
+                        List<Vertex> endpoints = vm.getBoard().getEndpoints(e);
+                        return endpoints.size() == 2
+                                && ((endpoints.get(0).equals(v0) && endpoints.get(1).equals(v1))
+                                        || (endpoints.get(0).equals(v1) && endpoints.get(1).equals(v0)));
+                    })
+                    .findFirst().orElse(null);
+            if (edge == null) {
+                vm.getLogbookViewModel().addEntry("No edge found between those vertices");
+                return;
+            }
+            Player current = vm.getEngine().getCurrentPlayer();
+            Response<Void> response = vm.getEngine().buildRoad(current, vm.getBoard(), edge,
+                    vm.getEngine().getBank(), false);
+            if (response.isSuccess()) {
+                AudioManager.getInstance().playSfx("/audio/build-sfx.MP3");
+                vm.decrementFreeRoadsRemaining();
+                vm.syncFromState();
+                vm.getLogbookViewModel().addEntry(response.message());
+                vm.notifyBoardChanged();
+            } else {
+                vm.getLogbookViewModel().addEntry(response.message());
+            }
+        } catch (Exception e) {
+            vm.getLogbookViewModel().addEntry("Error building free road: " + e.getMessage());
+        }
+        continueFreeRoads(vm);
+    }
+
+    /**
+     * Offers the next free road, or ends the free road mode when none is left to place.
+     *
+     * @param vm the vm
+     */
+    public void continueFreeRoads(GameViewModel vm) {
+        Player current = vm.getEngine().getCurrentPlayer();
+        // The board redraws its highlights only when the mode changes
+        vm.interactionModeProperty().set(BoardInteractionMode.IDLE);
+        if (vm.getFreeRoadsRemaining() > 0 && current.numRoads() > 0
+                && !vm.getEngine().getValidRoadPlacements(current).isEmpty()) {
+            vm.interactionModeProperty().set(BoardInteractionMode.PLACING_ROAD_FREE);
+        }
+    }
+
+    /**
      * Buy dev card.
      *
      * @param vm the vm

@@ -80,6 +80,14 @@ public interface BoardInteractionHandler {
     void buildRoad(String startVertexId, String endVertexId);
 
     /**
+     * Build free road (Road Building card).
+     *
+     * @param startVertexId the start vertex id
+     * @param endVertexId   the end vertex id
+     */
+    void buildFreeRoad(String startVertexId, String endVertexId);
+
+    /**
      * Move robber.
      *
      * @param tile the tile

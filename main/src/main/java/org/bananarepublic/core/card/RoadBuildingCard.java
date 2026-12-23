@@ -3,11 +3,10 @@ package org.bananarepublic.core.card;
 import org.bananarepublic.api.plugin.card.CardEffectScope;
 import org.bananarepublic.api.domain.DevelopmentCard;
 import org.bananarepublic.api.domain.Player;
-import org.bananarepublic.api.domain.ResourceType;
 
 /**
  * Road Building card (Pembangunan Jalan).
- * Grants the player resources to build 2 roads (2 Wood and 2 Brick).
+ * Allows the player to place 2 roads for free.
  */
 public class RoadBuildingCard implements DevelopmentCard {
     /**
@@ -38,28 +37,18 @@ public class RoadBuildingCard implements DevelopmentCard {
      */
     @Override
     public String getDescription() {
-        return "Memberikan sumber daya untuk membangun 2 jalan (2 Kayu dan 2 Bata).";
+        return "Bangun 2 jalan gratis tanpa biaya sumber daya.";
     }
 
     /**
      * Apply effect.
+     * No-op: the UI handles the 2 free road placements directly via buildRoad(..., charge=false).
      *
      * @param scope  the scope
      * @param target the target
      */
     @Override
     public void applyEffect(CardEffectScope scope, Player target) {
-        // Add 2 WOOD and 2 BRICK from bank if available, otherwise add directly
-        for (int i = 0; i < 2; i++) {
-            if (scope.bank().hasResource(ResourceType.WOOD, 1)) {
-                scope.bank().takeResource(ResourceType.WOOD, 1);
-            }
-            target.addResource(ResourceType.WOOD, 1);
-
-            if (scope.bank().hasResource(ResourceType.BRICK, 1)) {
-                scope.bank().takeResource(ResourceType.BRICK, 1);
-            }
-            target.addResource(ResourceType.BRICK, 1);
-        }
+        // No-op: free road placement is handled by the UI interaction flow
     }
 }
