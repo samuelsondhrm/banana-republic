@@ -612,7 +612,7 @@ public class GameController extends BaseController {
 
                             @Override
                             public void onCounterOffer() {
-                                showCounterOfferPopup(targetPlayer, offer, want, proposerName);
+                                showCounterOfferPopup(targetPlayer, want, offer, proposerName);
                             }
                         });
 
