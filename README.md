@@ -1,6 +1,10 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/FE4lxIC7)
-
 # Banana Republic
+
+A Catan-style board game for 3 to 4 players, built with JavaFX, where you collect resources, build, and trade to win.
+
+<p align="center"><img src="docs/preview.gif" alt="Players place towers and roads, roll the dice, trade a banana for a brick, and build a road" width="860"></p>
+
+<p align="center"><sub>Shown at about 2x speed.</sub></p>
 
 ## Installation
 
@@ -25,7 +29,7 @@ mvn -version
 
 * Setup and install dependencies
 ```bash
-# in folder main/
+# in the project root, so the plugin API is built first
 mvn clean install
 ```
 
@@ -36,6 +40,7 @@ mvn test
 
 * Run app
 ```bash
+cd main
 mvn javafx:run
 ```
 * Build artifact
@@ -44,7 +49,7 @@ mvn clean package
 ```
 
 Output JAR:
-- `target/if2010-oop2526-tubes2-1.0-SNAPSHOT.jar`
+- `main/target/banana-republic-game-1.0-SNAPSHOT.jar`
 
 ### Multiple JDKs on one machine
 
@@ -77,7 +82,7 @@ mvn -version
 This repository includes a minimal `makefile`, but it only wraps Maven commands and does not download SDKs:
 - `make build` -> `mvn clean package`
 - `make test` -> `mvn test`
-- `make run` -> `mvn javafx:run`
+- `make run` -> `cd main && mvn javafx:run`
 - `make all` -> `mvn clean verify`
 
 ### Common Problems
@@ -94,7 +99,7 @@ If Java version is not 25, set `JAVA_HOME` to JDK 25 and retry.
 
 #### JavaFX runtime errors when launching
 
-Run from project root and force dependency refresh:
+Run from the `main/` folder and force dependency refresh:
 
 ```bash
 mvn -U clean javafx:run
@@ -112,7 +117,16 @@ If your local environment has graphics-related issues, use CI/autograder Linux e
 
 ## Project Structure
 
-> WIP
+```text
+plugin-api/                 Interfaces shared by the game and its plugins
+main/src/main/java/org/bananarepublic/
+├── app/                    Session and game setup data
+├── core/                   Board, cards, players, and game rules
+├── plugin/                 Loads bot and card plugins
+├── serial/                 Save and load games as JSON
+└── ui/                     JavaFX screens, popups, and board view
+plugins/                    Example bot and card plugins
+docs/                       Project report
+```
 
-## Credits
-
+Course project for IF2010 Object-Oriented Programming, ITB.
