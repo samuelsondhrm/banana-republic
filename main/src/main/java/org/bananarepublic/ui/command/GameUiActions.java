@@ -433,6 +433,7 @@ public class GameUiActions {
      */
     public void endTurn(GameViewModel vm) {
         vm.getTimer().stop();
+        vm.cancelInteraction();
         Response<Void> response = vm.getEngine().endTurn();
         vm.getEngine().checkStatus();
         vm.syncFromState(true);
