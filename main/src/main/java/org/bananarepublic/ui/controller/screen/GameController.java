@@ -532,9 +532,10 @@ public class GameController extends BaseController {
      * @param player2Name the player2 name
      * @param player1Give the player1 give
      * @param player1Want the player1 want
+     * @return the trade result
      */
-    private void executePlayerTrade(String player1Name, String player2Name, Map<ResourceType, Integer> player1Give,
-            Map<ResourceType, Integer> player1Want) {
+    private Response<Void> executePlayerTrade(String player1Name, String player2Name,
+            Map<ResourceType, Integer> player1Give, Map<ResourceType, Integer> player1Want) {
         PlayerViewModel p1 = gameVM.getPlayerViewModels().stream()
                 .filter(p -> p.nameProperty().get().equals(player1Name))
                 .findFirst().orElse(null);
@@ -548,7 +549,9 @@ public class GameController extends BaseController {
             if (!res.isSuccess()) {
                 System.err.println("Trade accept failed in GameEngine: " + res.message());
             }
+            return res;
         }
+        return Response.err("Trade participants could not be found");
     }
 
     /**
@@ -648,6 +651,10 @@ public class GameController extends BaseController {
                             String proposerColor = proposerPlayer != null ? proposerPlayer.colorIdProperty().get()
                                     : "#000000";
                             String counterColor = counterPlayer.colorIdProperty().get();
+                            if (proposerPlayer != null) {
+                                gameVM.counterTrade(proposerPlayer.getCorePlayer(), new TradeOffer(offer, want),
+                                        counterPlayer.getCorePlayer());
+                            }
                             showTurnTransitionOverlay("Counter Offer Handover", proposerName, proposerColor, () -> {
                                 showTradeResultPopupWithCounterOffer(counterPlayer.nameProperty().get(), counterColor,
                                         proposerColor, offer, want, proposerName, counterPlayer.nameProperty().get());
@@ -712,12 +719,14 @@ public class GameController extends BaseController {
             controller.setupCounterOffer(counterPlayerName, counterPlayerColorHex, myPlayerColorHex, offer, want,
                     () -> {
                         String otherPlayerName = counterPlayerName.equals(proposerName) ? responderName : proposerName;
-                        executePlayerTrade(counterPlayerName, otherPlayerName, offer, want);
+                        Response<Void> res = executePlayerTrade(counterPlayerName, otherPlayerName, offer, want);
 
                         showTurnTransitionOverlay("Trade Complete Handover", counterPlayerName, counterPlayerColorHex,
                                 () -> {
-                                    showTradeResultPopup("TRADE SUCCESSFUL",
-                                            "The counter offer was accepted! Trade complete.", () -> {
+                                    showTradeResultPopup(res.isSuccess() ? "TRADE SUCCESSFUL" : "TRADE FAILED",
+                                            res.isSuccess() ? "The counter offer was accepted! Trade complete."
+                                                    : res.message(),
+                                            () -> {
                                             });
                                 });
                     },
